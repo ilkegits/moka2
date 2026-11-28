@@ -1104,7 +1104,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   font:600 10.5px/1 var(--ui);letter-spacing:.02em;color:var(--grid);opacity:.75}
 .tzg{position:relative;width:var(--s,150px);height:var(--s,150px);background:var(--card);border-radius:6px;box-shadow:var(--shadow-sm);touch-action:none;color:var(--grid);transition:opacity .25s, transform .25s}
 .tzg *{touch-action:none}
-.tzg-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+/* 3.45.122 (ilkem: "make the tianziges red outline cover the white"): the outline is the box's own edge, with the box's own
+   corners, so no white paper shows outside the red line (it used to be drawn a little inside, more so the bigger the box) */
+.tzg-bg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;box-sizing:border-box;border:1.6px solid currentColor;border-radius:inherit}
 .tzg canvas,.tzg .ans,.tzg .quiz{position:absolute;inset:0}
 .tzg .quiz:empty{display:none}
 .tzg .ans{pointer-events:none;opacity:0;transition:opacity .4s ease-out}
@@ -3977,8 +3979,7 @@ const IF = {
   profile: icOn('<circle cx="12" cy="8.5" r="3.8" fill="currentColor"/><path d="M4.5 20c1.2-3.6 4-5.5 7.5-5.5s6.3 1.9 7.5 5.5z" fill="currentColor"/>'),
 };
 const TZG = `<svg class="tzg-bg" viewBox="0 0 100 100" preserveAspectRatio="none">
-  <rect x=".8" y=".8" width="98.4" height="98.4" rx="3" fill="none" stroke="currentColor" stroke-width="1.6" vector-effect="non-scaling-stroke"/>
-  <path d="M50 1V99M1 50H99" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>`;
+  <path d="M50 0V100M0 50H100" fill="none" stroke="currentColor" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" opacity=".8"/></svg>`;
 const miniTZG = ch => `<div class="tzg" style="--s:44px;box-shadow:none;border-radius:4px">${TZG}<div style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);font-size:28px;color:var(--ink)">${ch}</div></div>`;
 
 /* ---------- storage ---------- */
@@ -15117,7 +15118,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.121';
+const APP_VERSION = '3.45.122';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
