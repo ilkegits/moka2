@@ -2925,14 +2925,26 @@ button.st-d:active{transform:scale(.9);transition:none}
 .lb-t4 .lb-tip{width:34px;height:34px;margin-top:-22px;right:-15px}
 .lb-t4 .lb-tip .flame,.lb-t4 .lb-tag .flame{filter:hue-rotate(195deg) saturate(1.4) brightness(1.1)}
 .lb-t4 .lb-tag{color:#2F5BFF}
+/* 30 or more in a row: purple (the flame uses the purple gradients flOutP, flMidP, flCoreP at the top of <body>) */
+.les-bar.lb-t5{background:color-mix(in srgb,#9B4DFF 15%,var(--fill))}
+.les-bar.lb-t5 i{background:linear-gradient(90deg,#F0DCFF,#A855F7 25%,#6A2BE8 50%,#A855F7 75%,#F0DCFF) 0 0/200% 100%;box-shadow:0 0 18px rgba(155,77,255,.7),0 0 5px rgba(240,220,255,.9);animation:lbBlaze 1.1s linear infinite}
+.lb-t5 .lb-tip{width:36px;height:36px;margin-top:-23px;right:-16px}
+.lb-t5 .lb-tag{color:#7A2FE0}
+.lb-t5 .flame .f-out,.les-fire.purple .flame .f-out{fill:url(#flOutP);stroke:#4E1A9E}
+.lb-t5 .flame .f-mid,.les-fire.purple .flame .f-mid{fill:url(#flMidP)}
+.lb-t5 .flame .f-core,.les-fire.purple .flame .f-core{fill:url(#flCoreP)}
+.les-fire.purple{background:color-mix(in srgb,#9B4DFF 16%,var(--card));color:#7A2FE0}
 .lb-sparks{position:absolute;top:50%;width:0;height:0;z-index:2;pointer-events:none}
 .lb-sparks span{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:#FFD15C;box-shadow:0 0 7px #FF7A1A;opacity:0;animation:lbSpark .8s cubic-bezier(.15,.8,.3,1) forwards}
 .lb-t4 .lb-sparks span{background:#CFF4FF;box-shadow:0 0 8px #3D8BFF}
+.lb-t5 .lb-sparks span{background:#F3E2FF;box-shadow:0 0 8px #9B4DFF}
 .lb-sparks span:nth-child(odd){width:6px;height:6px;animation-duration:.95s}
 @keyframes lbSpark{0%{transform:rotate(var(--a)) translateX(4px) scale(1.2);opacity:1}70%{opacity:1}100%{transform:rotate(var(--a)) translateX(var(--d)) scale(.2);opacity:0}}
 .les-bar.ms::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;animation:lbBurst .9s ease-out forwards}
 @keyframes lbBurst{0%{box-shadow:0 0 0 0 rgba(255,200,60,.95),0 0 30px 6px rgba(255,120,30,.8)}100%{box-shadow:0 0 0 16px rgba(255,140,30,0),0 0 30px 6px rgba(255,120,30,0)}}
 .lb-t4.ms::before{animation-name:lbBurstB}
+.lb-t5.ms::before{animation-name:lbBurstP}
+@keyframes lbBurstP{0%{box-shadow:0 0 0 0 rgba(235,210,255,.95),0 0 30px 6px rgba(155,77,255,.8)}100%{box-shadow:0 0 0 16px rgba(155,77,255,0),0 0 30px 6px rgba(155,77,255,0)}}
 @keyframes lbBurstB{0%{box-shadow:0 0 0 0 rgba(180,230,255,.95),0 0 30px 6px rgba(61,139,255,.8)}100%{box-shadow:0 0 0 16px rgba(61,139,255,0),0 0 30px 6px rgba(61,139,255,0)}}
 .ms .lb-tip{animation:lbTipBig .7s cubic-bezier(.2,.9,.3,1.4)}
 @keyframes lbTipBig{0%{transform:scale(.6)}45%{transform:scale(1.8) translateY(-4px)}100%{transform:none}}
@@ -3897,6 +3909,9 @@ button.scene-tile:active svg{opacity:.92}
   <linearGradient id="flOut" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F2442B"/><stop offset=".55" stop-color="#FF6A1F"/><stop offset="1" stop-color="#FF8A1A"/></linearGradient>
   <linearGradient id="flMid" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF9A1F"/><stop offset="1" stop-color="#FFC233"/></linearGradient>
   <linearGradient id="flCore" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFF6C4"/><stop offset="1" stop-color="#FFE066"/></linearGradient>
+  <linearGradient id="flOutP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A2BE8"/><stop offset=".55" stop-color="#8E44FF"/><stop offset="1" stop-color="#B06BFF"/></linearGradient>
+  <linearGradient id="flMidP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B47CFF"/><stop offset="1" stop-color="#DDB4FF"/></linearGradient>
+  <linearGradient id="flCoreP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5FF"/><stop offset="1" stop-color="#EBD6FF"/></linearGradient>
   <radialGradient id="xpPearl" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFF1D6"/><stop offset=".85" stop-color="#F2C98A"/><stop offset="1" stop-color="#D9A04E"/></radialGradient>
   <radialGradient id="xpPearlBall" cx=".5" cy=".34" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFF1D6"/><stop offset=".82" stop-color="#F2C98A"/><stop offset="1" stop-color="#C98A3A"/></radialGradient>
   <linearGradient id="xpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFD15C"/></linearGradient>
@@ -7511,7 +7526,7 @@ function lesAutoNext() {
 const lesBoxSize = () => Math.max(170, Math.min(250, (document.documentElement.clientWidth || 360) - 130));
 function lesTop() {
   const E = S.les, prog = E.test ? E.settled / E.total : (E.qi + (E.ans != null ? 1 : 0)) / E.q.length;
-  const fire = E.combo >= 3 ? `<span class="les-fire on${E.flash ? E.combo === 3 ? ' new' : ' bump' : ''}" aria-label="${E.combo} in a row">${FLAME}<b>${E.combo}</b></span>` : '';
+  const fire = E.combo >= 3 ? `<span class="les-fire on${E.combo >= 30 ? ' purple' : ''}${E.flash ? E.combo === 3 || E.combo === 30 ? ' new' : ' bump' : ''}" aria-label="${E.combo} in a row">${FLAME}<b>${E.combo}</b></span>` : '';
   if (E.combo < 3) E.fireBuzzed = 0;
   if (E.flash && E.combo >= 3 && E.fireBuzzed !== E.combo) { E.fireBuzzed = E.combo; E.combo === 3 || E.combo % 5 === 0 ? fireBuzz(E.combo >= 10 ? 4 : E.combo >= 5 ? 3 : 2) : haptic(18); }   // the flame appearing: an excited shake
   return `<div class="les-top"><button class="icon-btn" data-les="quit" aria-label="Quit the ${E.test ? 'test' : 'lesson'}">${I.close}</button><span class="les-bar"><i style="width:${gBar(prog)}%"></i></span>
@@ -11927,9 +11942,9 @@ function whenLabel(due, now = Date.now()) {
 }
 const gradeLabel = (c, g) => { const p = srsPlan(c, g); return whenLabel(p ? p.due : c.srs.due); };
 /* 3.45.27, the bar from ShiHanzi2 (its v3.74-v3.77 lesson bar) on deck and writing rounds: 2 right in a row warms it to amber,
-   from 3 it burns orange with a flame at its tip, from 5 it is a moving blaze, from 10 blue-hot; a miss puts it out.
+   from 3 it burns orange with a flame at its tip, from 5 it is a moving blaze, from 10 blue-hot, from 30 purple; a miss puts it out.
    Right of it, the XP this round has earned so far (where ShiHanzi2 showed its coins) */
-const sbTier = c => c >= 10 ? 4 : c >= 5 ? 3 : c >= 3 ? 2 : c >= 2 ? 1 : 0;
+const sbTier = c => c >= 30 ? 5 : c >= 10 ? 4 : c >= 5 ? 3 : c >= 3 ? 2 : c >= 2 ? 1 : 0;
 function sbHtml(R, f) {   // R: S.study or S.write (combo, barT, flash, xp); f: how far through the round, 0-1
   const w = gBar(f), c = R.combo || 0, t = sbTier(c), was = R.barT || 0; R.barT = t;
   const ms = R.flash && c >= 5 && c % 5 === 0, fx = (t > was ? ' up' : t < was ? ' out' : '') + (ms ? ' ms' : '');
@@ -15197,7 +15212,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.115';
+const APP_VERSION = '3.45.116';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
