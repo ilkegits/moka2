@@ -987,6 +987,19 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .w-zoom svg.i{width:23px;height:23px;stroke-width:2.1}
 @media (max-width:360px){.tools:has(.w-zoom){gap:7px}.tools:has(.w-zoom) .pill{padding:0 9px}}
 .w-zoom:active{transform:scale(.9)}
+/* 3.45.114 (ilkem picked the "Shutter" redesign): Free's buttons in one camera-style row at the bottom: Hint, Undo, a big round
+   green Check in the middle, Clear, Zoom */
+.w-shrow{display:grid;grid-template-columns:repeat(5,1fr);align-items:center;justify-items:center;max-width:380px;margin:0 auto}
+.w-sb{width:52px;height:52px;padding:0;border-radius:50%;background:var(--fill);display:grid;place-items:center;color:var(--ink);transition:transform .15s}
+.w-sb svg.i{width:23px;height:23px;stroke-width:2}
+.w-sb:active{transform:scale(.9)}
+.w-shut{width:84px;height:84px;padding:0;border-radius:50%;border:4px solid var(--jade);display:grid;place-items:center;background:var(--paper);transition:opacity .25s,transform .15s}
+.w-shut i{width:66px;height:66px;border-radius:50%;background:var(--jade);display:grid;place-items:center;color:#fff;box-shadow:inset 0 -4px 0 rgba(0,40,30,.3)}
+.w-shut svg.i{width:32px;height:32px;stroke-width:2.5}
+.w-shut:active{transform:scale(.93)}
+.w-check.w-shut.wait{visibility:visible;opacity:.35}   /* not on the last box yet: there, but faint */
+.tools:empty{min-height:0;margin-top:0}
+@media (max-width:360px){.w-sb{width:44px;height:44px}.w-sb svg.i{width:21px;height:21px}.w-shut{width:74px;height:74px;border-width:3.5px}.w-shut i{width:58px;height:58px}.w-shut svg.i{width:28px;height:28px}}
 /* 3.45.112 (ilkem: "make the dots also better ... copy from tiktok"): round dots all the same size, the box on screen solid,
    the others see-through */
 .wp-dots{display:flex;justify-content:center;align-items:center;gap:11px;height:30px;padding:0 14px;touch-action:pan-y}
@@ -12550,18 +12563,18 @@ function WriteView(d) {
 const writeSeg = () => { const guided = db.prefs.writeMode === 'guided';
   return `<div class="seg"><button data-act="wmode" data-m="free" class="${guided ? '' : 'on'}">Free</button><button data-act="wmode" data-m="guided" class="${guided ? 'on' : ''}">Guided</button></div>`; };
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
-const zoomBtn = () => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
-  return `<button class="w-zoom" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
+const zoomBtn = (cls = 'w-zoom') => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
+  return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
 function writeBody(c) {   // the prompt, the writing boxes, the note and the tools: the word bank's writing screen, also used inside lessons
   const chars = wChars(c), guided = db.prefs.writeMode === 'guided';
   return `<div class="w-chars" id="wpg">${chars.map((ch, i) => `<button class="w-ch" data-act="wpg" data-i="${i}" aria-label="Character ${i + 1}"><b></b></button>`).join('')}</div>
     <section class="prompt" id="wprompt">${promptHtml(c)}</section>
     <div class="grid" id="grid"><div class="trk">${chars.map((ch, i) => `<div class="tzg" data-i="${i}" data-n="${i + 1}">${TZG}<canvas></canvas><div class="ans"></div><div class="quiz"></div></div>`).join('')}</div></div>
     ${chars.length > 1 && !layAll() ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots">${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div></div>` : ''}
-    <div class="note" id="note">${guided ? 'Draw each stroke in order — wrong strokes bounce back.' : 'Write each character. It checks itself when you finish.'}</div>
+    <div class="note" id="note">${guided ? 'Draw each stroke in order — wrong strokes bounce back.' : ''}</div>
     <div class="tools" id="tools">${guided
       ? `<button class="pill" data-act="whint" id="whint">${I.bulb}Hint</button><button class="pill ${db.prefs.outline ? 'on' : ''}" data-act="outline">${I.eye}Outline</button><button class="pill" data-act="giveup">Show me</button>${chars.length > 1 ? zoomBtn() : ''}`
-      : `<button class="pill" data-act="whint" id="whint">${I.bulb}Hint</button><button class="pill" data-act="undo">${I.undo}Undo</button><button class="pill" data-act="clear">${I.trash}Clear</button>${chars.length > 1 ? zoomBtn() : ''}`}</div>`;   // 3.45.111: Check moved to the dock, under the last box
+      : ''}</div>`;   // 3.45.114: Free's buttons are in the shutter row at the bottom (writeDock)   // 3.45.111: Check moved to the dock, under the last box
 }
 const revealLine = c => `<span class="py">${esc(PY(c.hanzi, writeAsk(c).py))}</span>`;   // 3.45.108: the characters show in the line above
 /* Hint: each tap draws the next part of the character faintly in red (晴: 日, then 龶, then 月), its strokes one after
@@ -12587,7 +12600,8 @@ async function writeHint() {
   $('#note').innerHTML = g.stroke ? `Hint: stroke ${g.ix[0] + 1} of ${refs[i].strokes.length}${where}`
     : g.n ? `Hint: ${partLabel(g.n)}${g.bit ? ', a few strokes' : ''}${where}` : `Hint: the next part${where}`;
   const left = guided ? W.hg.some(x => x && x.shown.size < x.groups.length) : freeHintNext(W, boxes, refs)[0] >= 0;
-  const btn = $('#whint'); if (btn) btn.innerHTML = `${I.bulb}${left ? (g.stroke ? 'Next stroke' : 'Next part') : 'All shown'}`;
+  const btn = $('#whint'), lbl = left ? (g.stroke ? 'Next stroke' : 'Next part') : 'All shown';
+  if (btn) btn.classList.contains('w-sb') ? btn.setAttribute('aria-label', 'Hint: ' + lbl.toLowerCase()) : btn.innerHTML = `${I.bulb}${lbl}`;
   LOG.add('write-hint', { hz: c.hanzi, box: i + 1, part: g.n || undefined, strokes: g.ix.length, mode: guided ? 'guided' : undefined });
 }
 /* Free: the next hint goes to the box you are on. A box counts as finished once you have written in a later box, so its
@@ -12638,7 +12652,10 @@ function writeDock() {
   const n = wChars(cardById(curDeck(), W.order[W.i])).length, onLast = n < 2 || layAll() || W.pg >= n - 1;
   // 3.45.110: Free checks by itself once the last box is written (see pgAuto). 3.45.111 (ilkem: "there should be a check button
   // for when ur done with a word (on its last character)"): a Check button shows while the last box is on screen
-  if (!guided && !W.revealed && !W.checking && !W.guidedDone) return `<button class="btn btn-jade wide w-check${onLast ? '' : ' wait'}" data-act="check"${onLast ? '' : ' tabindex="-1" aria-hidden="true"'}>${I.check}Check</button>`;
+  if (!guided && !W.revealed && !W.checking && !W.guidedDone) return `<div class="w-shrow">
+    <button class="w-sb" data-act="whint" id="whint" aria-label="Hint">${I.bulb}</button><button class="w-sb" data-act="undo" aria-label="Undo">${I.undo}</button>
+    <button class="w-shut w-check${onLast ? '' : ' wait'}" data-act="check" aria-label="Check"><i>${I.check}</i></button>
+    <button class="w-sb" data-act="clear" aria-label="Clear">${I.trash}</button>${n > 1 ? zoomBtn('w-sb') : '<span></span>'}</div>`;
   if (W.revealed && W.checking) return `<button class="btn btn-seal wide" disabled><span class="spin"></span>Checking…</button>`;
   if (W.revealed && W.judge && W.judge.ok !== null)
     return W.judge.ok
@@ -12749,14 +12766,14 @@ const pager = () => !!$('#grid')?.classList.contains('pg');
 function pgGo(i, anim = true) {
   const W = S.write, grid = $('#grid'); if (!grid?.classList.contains('pg')) return;
   const boxes = $$('.tzg', grid); i = Math.max(0, Math.min(boxes.length - 1, i));
-  if (W.pg !== i) { clearTimeout(W.pgT); const b = $('#whint'); if (b && db.prefs.writeMode !== 'guided') b.innerHTML = `${I.bulb}Hint`;
+  if (W.pg !== i) { clearTimeout(W.pgT); const b = $('#whint'); if (b && db.prefs.writeMode !== 'guided') b.setAttribute('aria-label', 'Hint');
     const was = boxes[W.pg]; if (was?._strokes?.length) was._fin = true; }
   W.pg = i;
   const trk = grid.firstElementChild, s = boxes[0]._s || boxes[0].offsetWidth, gap = parseFloat(grid.style.getPropertyValue('--gap')) || 14;
   trk.style.transition = anim && !matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'none';
   trk.style.transform = `translateX(${-i * (s + gap)}px)`;
   boxes.forEach((b, j) => b.classList.toggle('off', j !== i));
-  const chk = $('#wdock .w-check'); if (chk) { const w = i < boxes.length - 1; chk.classList.toggle('wait', w); w ? chk.setAttribute('tabindex', '-1') : chk.removeAttribute('tabindex'); chk.toggleAttribute('aria-hidden', w); }
+  $('#wdock .w-check')?.classList.toggle('wait', i < boxes.length - 1);
   pgDots();
 }
 function pgDots() {   // the characters above: each appears once its box is written (box._fin, set by pgAuto or by moving on)
@@ -15179,7 +15196,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.113';
+const APP_VERSION = '3.45.114';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
