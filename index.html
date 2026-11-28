@@ -12554,10 +12554,11 @@ function writeDock() {
     <button class="w-sb" data-act="clear" aria-label="Clear">${I.trash}</button>${n > 1 ? zoomBtn('w-sb') : '<span></span>'}</div>`;
   if (W.revealed && W.checking) return `<button class="btn btn-seal wide" disabled><span class="spin"></span>Checking…</button>`;
   if (W.revealed && W.judge && W.judge.ok !== null)
+    // 3.45.118 (ilkem): "I was right" only on a phone with the GitHub log connected, so ilkem's overrides get tracked;
+    // everyone else just gets Next. 3.45.120: the same for "Count as wrong" on a right answer
     return W.judge.ok
-      ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Count as wrong</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Next</button></div>`
-      // 3.45.118 (ilkem): "I was right" only on a phone with the GitHub log connected, so ilkem's overrides get tracked;
-      // everyone else just gets Next
+      ? SYNC.on ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Count as wrong</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Next</button></div>`
+      : `<button class="btn btn-jade wide" data-act="grade" data-ok="1">${I.check}Next</button>`
       : SYNC.on ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="1">I was right</button><button class="btn btn-primary" data-act="grade" data-ok="0">Next</button></div>`
       : `<button class="btn btn-primary wide" data-act="grade" data-ok="0">Next</button>`;
   if (W.revealed || W.guidedDone)
@@ -15096,7 +15097,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.119';
+const APP_VERSION = '3.45.120';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
