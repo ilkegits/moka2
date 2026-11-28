@@ -978,18 +978,23 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .screen > .w-mode .seg button.on{background:var(--fill);color:var(--ink-2);box-shadow:none;font-weight:600}
 /* 3.45.111 (ilkem: "click, it goes 1 tianzige per page ... click again, as many as needed onto 1 page"): the layout switch beside Free / Guided */
 .screen > .w-mode{gap:6px;align-items:center}
-.w-lay{display:inline-flex;align-items:center;gap:4px;height:24px;padding:0 8px;border-radius:7px;box-shadow:inset 0 0 0 1px var(--line);font-size:11px;font-weight:600;color:var(--ink-2)}
-.w-lay svg.i{width:13px;height:13px;fill:none;stroke:currentColor;stroke-width:2}
-.w-lay:active{opacity:.6}
-.w-lay.gone{visibility:hidden}
-/* 3.45.111 (ilkem: "when its 1 per page. Pls have the dots so it looks scrollable"): one dot per box, the one on screen long */
-.w-dots{display:flex;justify-content:center;align-items:center;gap:7px;height:22px;margin:10px 0 -6px}
-.w-dots[hidden]{display:none}
-.w-dot{position:relative;width:8px;height:8px;padding:0;border-radius:4px;background:var(--line-2);transition:width .3s cubic-bezier(.3,.8,.3,1),background .25s}
-.w-dot::after{content:"";position:absolute;inset:-8px -4px}
-.w-dot.fin{background:color-mix(in srgb,#2EB872 60%,var(--line-2))}
-.w-dot.on{width:22px;background:var(--ink-2)}
-@media (prefers-reduced-motion:reduce){.w-dot{transition:none}}
+.w-ctl{display:grid;grid-template-columns:46px 1fr 46px;align-items:center;margin:12px 0 -6px}
+.w-ctl[hidden]{display:none}
+/* 3.45.112 (ilkem: "the ratio button should be like a zoom button. and make it bigger"): a round magnifier, minus to see every
+   box at once, plus to go back to one big box */
+.w-zoom{grid-column:3;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);color:var(--ink);
+  box-shadow:var(--shadow-sm),0 0 0 1px var(--line);transition:transform .15s}
+.w-zoom svg.i{width:24px;height:24px;stroke-width:2.1}
+.w-zoom:active{transform:scale(.9)}
+/* 3.45.112 (ilkem: "make the dots also better ... copy from tiktok"): round dots all the same size, the box on screen solid,
+   the others see-through */
+.wp-dots{grid-column:2;display:flex;justify-content:center;align-items:center;gap:11px;height:46px;touch-action:pan-y}
+.wp-dots[hidden]{visibility:hidden}
+.wp-dot{position:relative;flex:none;width:9px;height:9px;padding:0;border-radius:50%;background:var(--ink);opacity:.2;transform:scale(.9);
+  transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
+.wp-dot::after{content:"";position:absolute;inset:-14px -6px}
+.wp-dot.on{opacity:.9;transform:scale(1.12)}
+@media (prefers-reduced-motion:reduce){.wp-dot{transition:none}}
 /* 3.45.111 (ilkem: "a check button for when ur done with a word (on its last character)") */
 .w-check.wait{visibility:hidden;pointer-events:none}
 .prompt .reveal-line{min-height:28px;display:flex;justify-content:center;align-items:center;gap:10px}
@@ -12537,22 +12542,21 @@ function WriteView(d) {
   return `<div class="screen fade-in" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button>
       ${sbHtml(W, W.i / n)}</header>
-    <div class="w-mode">${layBtn()}${writeSeg()}</div>
+    <div class="w-mode">${writeSeg()}</div>
     ${writeBody(c)}
     <div class="dock" id="wdock">${writeDock()}</div></div>`;
 }
 const writeSeg = () => { const guided = db.prefs.writeMode === 'guided';
   return `<div class="seg"><button data-act="wmode" data-m="free" class="${guided ? '' : 'on'}">Free</button><button data-act="wmode" data-m="guided" class="${guided ? 'on' : ''}">Guided</button></div>`; };
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
-const layBtn = () => `<button class="w-lay" id="wlay" data-act="wlay" aria-label="${layAll() ? 'All boxes on one page. Tap for one per page' : 'One box per page. Tap for all on one page'}">${layAll()
-  ? `${ic('<rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.5"/>')}All on 1 page`
-  : `${ic('<rect x="5" y="5" width="14" height="14" rx="2"/>')}1 per page`}</button>`;
+const zoomBtn = () => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
+  return `<button class="w-zoom" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
 function writeBody(c) {   // the prompt, the writing boxes, the note and the tools: the word bank's writing screen, also used inside lessons
   const chars = wChars(c), guided = db.prefs.writeMode === 'guided';
   return `<div class="w-chars" id="wpg">${chars.map((ch, i) => `<button class="w-ch" data-act="wpg" data-i="${i}" aria-label="Character ${i + 1}"><b></b></button>`).join('')}</div>
     <section class="prompt" id="wprompt">${promptHtml(c)}</section>
     <div class="grid" id="grid"><div class="trk">${chars.map((ch, i) => `<div class="tzg" data-i="${i}" data-n="${i + 1}">${TZG}<canvas></canvas><div class="ans"></div><div class="quiz"></div></div>`).join('')}</div></div>
-    ${chars.length > 1 && !layAll() && !S.write?.revealed && !S.write?.guidedDone ? `<div class="w-dots" id="wdots">${chars.map((ch, i) => `<button class="w-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div>` : ''}
+    ${chars.length > 1 ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots"${layAll() ? ' hidden' : ''}>${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div>${zoomBtn()}</div>` : ''}
     <div class="note" id="note">${guided ? 'Draw each stroke in order — wrong strokes bounce back.' : 'Write each character. It checks itself when you finish.'}</div>
     <div class="tools" id="tools">${guided
       ? `<button class="pill" data-act="whint" id="whint">${I.bulb}Hint</button><button class="pill ${db.prefs.outline ? 'on' : ''}" data-act="outline">${I.eye}Outline</button><button class="pill" data-act="giveup">Show me</button>`
@@ -12716,7 +12720,7 @@ function mountWrite() {
   grid.style.setProperty('--s', s + 'px'); grid.style.setProperty('--gap', gap + 'px');
   grid.style.maxWidth = s + 'px';
   const boxes = $$('.tzg', grid);
-  $('#wlay')?.classList.toggle('gone', boxes.length < 2);   // one character: nothing to lay out
+  ctlSwipe();
   if (boxes.length > 1 && layAll()) {   // 3.45.111: every box at once, as big as the screen lets them all be
     const L = fitAll(boxes.length, cw, room, gap); s = L.s;
     grid.style.setProperty('--s', s + 'px'); grid.classList.add('all'); grid.firstElementChild.style.width = L.w + 'px'; gridAt(grid, L.w); }
@@ -12760,10 +12764,17 @@ function pgDots() {   // the characters above: each appears once its box is writ
     el.classList.toggle('on', !open && !fill && (!pager() || j === W.pg));
     el.classList.toggle('fill', fill);
     if (t.textContent !== (fill ? chars[j] : '')) t.textContent = fill ? chars[j] : ''; });
-  const dots = $('#wdots'); if (!dots) return;
-  dots.hidden = !pager();
-  $$('.w-dot', dots).forEach((el, j) => { const b = boxes[j];
-    el.classList.toggle('on', j === W.pg); el.classList.toggle('fin', !!b && (!!b._fin || b.classList.contains('done-ok'))); });
+  const ctl = $('#wctl'); if (!ctl) return;
+  ctl.hidden = open;   // checked: the boxes sit side by side, nothing to page or zoom
+  const dots = $('#wdots'); dots.hidden = !pager();
+  $$('.wp-dot', dots).forEach((el, j) => el.classList.toggle('on', j === W.pg));
+}
+function ctlSwipe() {   // a sideways swipe along the dots turns the page, as on a photo post
+  const dots = $('#wdots'); if (!dots) return; let x0 = null;
+  dots.addEventListener('pointerdown', e => { x0 = e.clientX; });
+  dots.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null;
+    if (Math.abs(dx) > 24 && pager()) pgGo(S.write.pg + (dx < 0 ? 1 : -1)); });
+  dots.addEventListener('pointercancel', () => { x0 = null; });
 }
 /* Free: a box counts as finished once you have drawn as many strokes as the character has, or (strokes run together) every
    stroke of it has your ink along it. Then, after a short pause so a last stroke is never cut off, the next box slides in. */
@@ -13361,7 +13372,7 @@ function gradeWrite(ok) {
   if (W.done || S.view !== 'write' || !dock) return render();
   const side = $('.shi-side'); if (side) { side.animate([{ opacity: 1 }, { opacity: 0, transform: 'translateX(-24px)' }], { duration: 180, fill: 'forwards' }).onfinish = () => side.remove(); }   // Shi Shi's note goes with the old word
   iconBadge();
-  qSlide(scr, '#wprompt, #grid, #wpg, #wdots, #note, #tools', () => {   // the next word slides in; the bar, the mode switch and the button row stay
+  qSlide(scr, '#wprompt, #grid, #wpg, #wctl, #note, #tools', () => {   // the next word slides in; the bar, the mode switch and the button row stay
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(d, W.order[W.i])));
     sbPaint(W, W.i / W.order.length);
     dock.innerHTML = writeDock(); dock.firstElementChild?.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
@@ -15165,7 +15176,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.111';
+const APP_VERSION = '3.45.112';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16657,24 +16668,24 @@ const A = {
     if (S.view !== 'write' || !dock || !W || W.done) return render();
     // 3.45.110 (ilkem: "there is reload lag when u switch between free and guided"): only the writing part is drawn again
     $$('.w-mode .seg button').forEach(b => b.classList.toggle('on', b.dataset.m === t.dataset.m));
-    $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wdots, #note, #tools').forEach(n => n.remove());
+    $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i]))); dock.innerHTML = writeDock();
     mountWrite(); },
   'wlay': () => { db.prefs.writeAll = !layAll(); save(); LOG.add('write-layout', layAll() ? 'all' : 'one');
-    const W = S.write, dock = $('#wdock'), lay = $('#wlay');
-    if (lay) lay.outerHTML = layBtn();
-    if (S.view !== 'write' || !dock || !W || W.done) return;
-    if (W.revealed || W.checking || W.guidedDone) { toast(layAll() ? 'The next word shows all its boxes' : 'The next word shows one box per page'); return; }
+    const W = S.write, dock = $('#wdock');
+    if (S.view !== 'write' || !dock || !W || W.done || W.revealed || W.checking || W.guidedDone) return;
     // the writing part is drawn again in the new layout; Free keeps your ink (scaled to the new box size), Guided starts the word over
     const free = db.prefs.writeMode !== 'guided', ink = free ? $$('#grid .tzg').map(b => ({ st: b._strokes || [], s: b._s || 1, fin: !!b._fin })) : null;
     free ? Object.assign(W, { history: [], hg: [] }) : resetCardState();
-    $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wdots, #note, #tools').forEach(n => n.remove());
+    $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i])));
     if (ink) { const last = ink.reduce((a, x, i) => x.st.length ? i : a, -1), k = ink.findIndex((x, i) => !x.fin && i >= last); W.pg = k < 0 ? ink.length - 1 : k; }   // one per page: the first box still to write
     dock.innerHTML = writeDock(); mountWrite();
     if (ink) { $$('#grid .tzg').forEach((b, i) => { const x = ink[i]; if (!x) return; const k = b._s / x.s;
       b._strokes = x.st.map(st => st.map(p => ({ ...p, x: p.x * k, y: p.y * k }))); b._fin = x.fin; redraw(b); b._strokes.forEach(() => W.history.push(b)); });
-      if (pager()) pgGo(W.pg, false); else pgDots(); } },
+      if (pager()) pgGo(W.pg, false); else pgDots(); }
+    const g = $('#grid'), z = layAll();   // a zoom: the boxes come in from bigger (zoomed out) or smaller (zoomed in)
+    if (g && !matchMedia('(prefers-reduced-motion: reduce)').matches) g.animate([{ transform: `scale(${z ? 1.18 : .82})`, opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); },
   'py-hint': () => { const W = S.write; W.pyShown = true; $('#wprompt').innerHTML = promptHtml(cardById(curDeck(), W.order[W.i])); },
   'whint': () => writeHint(),
   'undo': () => { const W = S.write, box = W.history.pop(); if (box) { box._strokes.pop(); redraw(box); box._fin = false; clearTimeout(W.pgT); if (pager() && +box.dataset.i !== W.pg) pgGo(+box.dataset.i); pgDots(); } },

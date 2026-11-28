@@ -1,1 +1,1 @@
-{"version": "3.45.111", "notes": "Writing: a button switches between one box per page and all boxes on one page; dots under the box show the pages; the green ring for a right answer is brighter and thicker; a Check button shows on the last character"}
+{"version": "3.45.112", "notes": "Writing: the layout switch is now a big round zoom button under the box (minus: see every box, plus: one big box); the page dots look like a photo post's, and a swipe along them turns the page"}
