@@ -12566,8 +12566,8 @@ function hintCheck(box) {   // Free: after each stroke, has your ink covered a h
 function writeDock() {
   const W = S.write, guided = db.prefs.writeMode === 'guided';
   const n = wChars(cardById(curDeck(), W.order[W.i])).length, onLast = n < 2 || layAll() || W.pg >= n - 1;
-  // 3.45.110: Free checks by itself once the last box is written (see pgAuto). 3.45.111 (ilkem: "there should be a check button
-  // for when ur done with a word (on its last character)"): a Check button shows while the last box is on screen
+  // 3.45.110: Free checked by itself once the last box was written; 3.45.123 took that out again, you press Check. 3.45.111 (ilkem:
+  // "there should be a check button for when ur done with a word (on its last character)"): a Check button shows while the last box is on screen
   if (!guided && !W.revealed && !W.checking && !W.guidedDone) return `<div class="w-shrow">
     <button class="w-sb" data-act="whint" id="whint" aria-label="Hint">${I.bulb}</button><button class="w-sb" data-act="undo" aria-label="Undo">${I.undo}</button>
     <button class="w-shut w-check${onLast ? '' : ' wait'}" data-act="check" aria-label="Check"><i>${I.check}</i></button>
@@ -12724,7 +12724,8 @@ function ctlSwipe() {   // a sideways swipe along the dots (3.45.121: or the wor
   dots.addEventListener('pointercancel', () => { x0 = null; });
 }
 /* Free: a box counts as finished once you have drawn as many strokes as the character has, or (strokes run together) every
-   stroke of it has your ink along it. Then, after a short pause so a last stroke is never cut off, the next box slides in. */
+   stroke of it has your ink along it. Then, after a short pause so a last stroke is never cut off, the next box slides in.
+   The last box of a word (or a word's only box) never checks itself: that is the green Check button's job (3.45.123). */
 function pgAuto(box) {
   const W = S.write, i = +box.dataset.i; clearTimeout(W.pgT);
   if (W.revealed || W.checking || (pager() && i !== W.pg) || !window.HanziWriter) return;
@@ -12737,7 +12738,7 @@ function pgAuto(box) {
     if (!each && !full) return;
     W.pgT = setTimeout(() => { if (S.write === W && (W.pg === i || !pager()) && !W.revealed && !W.checking && box._strokes.length === k && !box._down) { box._fin = true;
       if (!last) return pgGo(i + 1);
-      pgDots(); if ($$('#grid .tzg').every(b => b._strokes?.length)) A.check(); } },   // the last box written: check the word (every box has ink)
+      pgDots(); } },   // 3.45.123 (ilkem: "not automatically ... me pressing the check"): the last box only counts as written; the word is checked when you press Check
       each ? 280 : inkCovers(box, ref, all) ? 380 : 850);   // 3.45.113 (ilkem: "make the reception of correct characters quicker"): was 650 / 750 / 1300
   }, () => {});
 }
@@ -15118,7 +15119,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.122';
+const APP_VERSION = '3.45.123';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

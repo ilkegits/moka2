@@ -1,1 +1,1 @@
-{"version": "3.45.122", "notes": "Writing boxes: the red outline sits on the very edge of the box, so no white shows outside it"}
+{"version": "3.45.123", "notes": "Writing: the last box of a word no longer checks itself; you press the green Check"}
