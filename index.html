@@ -67,7 +67,7 @@ p,li,.muted,.row-s,.group-foot{text-wrap:pretty}
    corner-shape; other browsers keep the plain rounded corner. Round buttons and pill shapes are left out on purpose:
    a squircle at full radius would square off their ends */
 .group,.sheet,.dlg,.btn,.pill,.input,.search,.mode,.mode-ic,.deck-face,.decks,.cards,.shelf-tile,.scene-tile,.crs,.wbp-face,.bk-f,.cl,
-.rd-hero,.pf-card,.pf-ov,.bdg,.st-cal,.st-fz,.goal-row,.face,.hd-card,.un-hud,.icon-sq,#toast{corner-shape:squircle}
+.rd-scene,.rd-len button,.pf-card,.pf-ov,.bdg,.st-cal,.st-fz,.goal-row,.face,.hd-card,.un-hud,.icon-sq,#toast{corner-shape:squircle}
 img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--ui); font-size:15px; line-height:1.45;
@@ -2128,20 +2128,30 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .rd-head{display:flex;align-items:center;justify-content:space-between;margin:18px 2px 10px}
 .rd-head h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink);display:flex;align-items:baseline;gap:8px}
 .rd-head .hm-streak{margin-right:-12px}
-.rd-hero{margin:0 0 26px;border-radius:22px;background:var(--card);box-shadow:var(--ring),var(--shadow-sm);overflow:hidden}
-.rd-scene{display:block;width:100%;height:auto}
-.rd-body{padding:14px 18px 12px}
-.rd-eye{font-size:13px;font-weight:700;color:var(--seal)}
-.rd-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin:2px 0 0}
-.rd-title h3{margin:0;font:600 32px/1.25 var(--hanzi);letter-spacing:.04em;color:var(--seal)}
-.rd-title span{font-size:16px;color:var(--ink-2)}
-.rd-meta{margin:10px 0 16px;font-size:13px;line-height:1.4;color:var(--muted)}
-.rd-keep{display:flex;align-items:center;gap:5px;margin:-8px 0 16px;font-size:13.5px;font-weight:700;color:#C2591B}
+/* 3.45.127 (ilkem: "i like minutes, do 2min, 5min, 10min"): the story's title leads the page, Shi Shi's picture sits
+   under it, and the length is asked as time: three tiles, 2, 5 or 10 minutes, each with its sentence count under it */
+.rd-top{margin:-6px 2px 14px}
+.rd-eye{font-size:13.5px;font-weight:700;color:var(--seal)}
+.rd-title{display:flex;align-items:baseline;flex-wrap:wrap;gap:0 12px;margin:0}
+.rd-title h3{margin:0;font:600 46px/1.16 var(--hanzi);letter-spacing:.04em;color:var(--seal)}
+.rd-title span{font-size:18px;color:var(--ink-2)}
+.rd-hero{margin:0 0 24px}
+.rd-scene{display:block;width:100%;height:auto;border-radius:22px;box-shadow:var(--ring),var(--shadow-sm)}
+.rd-body{padding:18px 0 0}
+.rd-ask{margin:0 2px 9px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.rd-len{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 16px}
+.rd-len button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;height:60px;border-radius:14px;background:var(--card);box-shadow:var(--ring);transition:opacity .2s}
+.rd-len button:active{opacity:.6;transition:none}
+.rd-len b{font:600 18px/1 var(--display);color:var(--ink)}
+.rd-len span{font-size:12px;color:var(--muted)}
+.rd-len button.on{background:#fff;box-shadow:0 0 0 2px var(--seal),0 8px 16px -10px rgba(178,58,44,.55)}
+.rd-len button.on b{color:var(--seal)}
+.rd-len button.on span{color:var(--ink-2)}
+.rd-len button:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.rd-meta{margin:-6px 2px 14px;font-size:13px;line-height:1.4;color:var(--muted)}
+.rd-keep{display:flex;align-items:center;gap:5px;margin:0 2px 14px;font-size:13.5px;font-weight:700;color:#C2591B}
 .rd-keep .flame{flex:none;width:18px;height:18px}
 .rd-other{display:block;margin:4px auto 0}
-.rd-len{margin:12px 0 0}
-.rd-len button{flex:1;height:34px;font-size:14px}
-.rd-len+.rd-meta{margin-top:10px}
 .story-brk{display:flex;align-items:center;gap:12px;margin:6px 8px 14px;color:var(--muted)}
 .story-brk i{flex:1;height:1px;background:var(--line-2)}
 .story-brk b{font-size:13px;font-weight:400;opacity:.7}
@@ -8722,13 +8732,16 @@ const READ_PUNCT = /^[，。！？：、“”"'…（）]+$/;
 /* One story at a time. The story you are reading stays (db.readCur) until you finish it. Finishing offers the
    story's new words for your word bank, then files the story under its HSK level in db.readDone (newest first).
    Stories keep only their words; pinyin is worked out when they are shown. */
-const READ_LENS = [[1, 'Short'], [2, 'Medium'], [3, 'Long']];   // how many scenes a story strings together
-const readLen = () => Math.max(1, Math.min(3, db.prefs.readLen || 1));
+/* 3.45.127: the length is asked as time. One scene (about four short sentences) is about a minute of reading for a
+   learner, so a 2-minute story strings 2 scenes together, a 5-minute one 5 and a 10-minute one 10 */
+const READ_MINS = [2, 5, 10];
+const readLen = () => READ_MINS.includes(db.prefs.readMin) ? db.prefs.readMin : READ_MINS[0];   // scenes in a story = its minutes
 const READ_WHEN = new Set(['今天', '周末', '星期六', '早上', '明天', '今年', '晚上', '下午', '后来']);
-/* len: 1 a short story (one scene), 2 or 3 a longer one: that many scenes one after the other, with the same people and
-   pets in each (the friend who comes to the park is the one at the restaurant later), and 后来 (later) leading into
-   each new scene that does not start with a time of its own. first: the scene to start with (the cover's length picker
-   keeps the story you were looking at and makes it longer or shorter). br: where each later scene starts, by sentence */
+/* len: how many scenes the story strings together, one after the other, with the same people and pets in each (the
+   friend who comes to the park is the one at the restaurant later), and 后来 (later) leading into each new scene that
+   does not start with a time of its own. The story keeps the len it was made for (it can come out a scene or two
+   short when no words are left to fill a scene). first: the scene to start with (the cover's length picker keeps the
+   story you were looking at and makes it longer or shorter). br: where each later scene starts, by sentence */
 function makeStory(skip, o = {}) {
   const len = o.len || readLen();
   const bank = db.bank, inBank = new Set(bank.map(w => w.hanzi)), done = {}, my = Math.min(7, db.prefs.level || 1);
@@ -8772,7 +8785,7 @@ function makeStory(skip, o = {}) {
     lines.push(...ls); parts.push(tpl);
   }
   const first = parts[0];
-  return { id: uid(), zh: first[0], en: first[1], started: Date.now(), lines, ...(br.length ? { br, parts: parts.map(t => t[0]) } : {}) };
+  return { id: uid(), zh: first[0], en: first[1], started: Date.now(), len, lines, ...(br.length ? { br, parts: parts.map(t => t[0]) } : {}) };
 }
 /* per word: pinyin read in its sentence (so 一, 不 and other many-sound characters come out right) and its meaning */
 function readTokens(toks) {
@@ -8820,6 +8833,8 @@ function readMeaning(h) {
 function readStory() {
   if (S.readId) return db.readDone.find(s => s.id === S.readId) || null;
   if (!db.readCur) { db.readCur = makeStory(); save(); }
+  // a waiting story made for another length (before 3.45.127 a story was 1 to 3 scenes): the same story at the length picked now
+  else if (!db.readCur.opened && db.readCur.len !== readLen()) { const s = makeStory(undefined, { first: db.readCur.zh }); if (s) { db.readCur = s; save(); } }
   return db.readCur;
 }
 const shortDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
@@ -9009,15 +9024,20 @@ function riffleBook(from) {
   el.outerHTML = readScene(s, storyKnow(s).mine.filter(h => bankHas(h)), from);
   hero.classList.remove('flip'); hero.offsetWidth; hero.classList.add('flip');
 }
-/* the next story waits behind a cover: the picture, its title and one button */
+/* the next story waits behind a cover: its title, the picture, how long you have got and one button.
+   The tile of the length picked shows the story's real sentence count; the others what a story of that length has */
 function StoryCover(s, st, readToday) {
   const K = storyKnow(s), fresh = K.n - K.mine.length, reads = db.readDone.filter(x => x.zh === s.zh).length;
   const hint = st.today ? '' : st.n ? `Finish it to keep your ${st.n}-day streak` : 'Finish it to start a streak';
-  return `<article class="rd-hero">${readScene(s, K.mine.filter(h => bankHas(h)))}
-      <div class="rd-body"><div class="rd-eye">${readToday ? 'Another story' : 'Today’s story'}</div>
-        <div class="rd-title"><h3>${esc(s.zh)}</h3><span>${esc(s.en)}</span></div>
-        <div class="seg rd-len" role="radiogroup" aria-label="Story length">${READ_LENS.map(([n, t]) => `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${readLen() === n}" class="${readLen() === n ? 'on' : ''}">${t}</button>`).join('')}</div>
-        <p class="rd-meta">${s.br ? `${s.br.length + 1} parts · ` : ''}${plural(s.lines.length, 'sentence')}${fresh && db.bank.length ? ` · ${plural(fresh, 'new word')}` : ''}${reads === 1 ? ' · read it again and its book turns gold' : ''}</p>
+  const meta = [fresh && db.bank.length ? plural(fresh, 'new word') : '', reads === 1 ? 'Read it again and its book turns gold' : ''].filter(Boolean).join(' · ');
+  const tile = n => { const on = readLen() === n;
+    return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${plural(on && s.len === n ? s.lines.length : n * 4, 'sentence')}</span></button>`; };
+  return `<div class="rd-top"><div class="rd-eye">${readToday ? 'Another story' : 'Today’s story'}</div>
+      <div class="rd-title"><h3>${esc(s.zh)}</h3><span>${esc(s.en)}</span></div></div>
+    <article class="rd-hero">${readScene(s, K.mine.filter(h => bankHas(h)))}
+      <div class="rd-body"><p class="rd-ask" id="rdAsk">How long have you got?</p>
+        <div class="rd-len" role="radiogroup" aria-labelledby="rdAsk">${READ_MINS.map(tile).join('')}</div>
+        ${meta ? `<p class="rd-meta">${meta}</p>` : ''}
         ${hint ? `<p class="rd-keep">${FLAME}${hint}</p>` : ''}
         <button class="btn btn-seal wide" data-act="read-start">${I.read}Start reading</button>
         <button class="link-btn rd-other" data-act="read-new">Different story</button></div>
@@ -15133,7 +15153,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.126';
+const APP_VERSION = '3.45.127';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16541,8 +16561,8 @@ const A = {
   'read-aa': () => { const i = ((db.prefs.readSize ?? 1) + 1) % READ_SIZES.length; db.prefs.readSize = i; save(); closeReadPop();   // each tap: the next size, after the biggest back to the smallest
     $('.story')?.style.setProperty('--rd-fs', READ_SIZES[i] + 'px'); },
   'read-py': t => { db.prefs.readPy = !db.prefs.readPy; save(); closeReadPop(); t.querySelector('.switch')?.classList.toggle('on', db.prefs.readPy); t.setAttribute('aria-checked', db.prefs.readPy); $('.story')?.classList.toggle('st-py', db.prefs.readPy); },
-  'read-len': t => { const n = +t.dataset.n; if (n === readLen() && (db.readCur?.br?.length || 0) + 1 === n) return;   // Short, Medium or Long: the same story, with fewer or more scenes
-    db.prefs.readLen = n; const was = db.readCur; if (was?.opened) { save(); return; }
+  'read-len': t => { const n = +t.dataset.n; if (n === readLen() && db.readCur?.len === n) return;   // 2, 5 or 10 minutes: the same story, with fewer or more scenes
+    db.prefs.readMin = n; const was = db.readCur; if (was?.opened) { save(); return; }
     db.readCur = makeStory(undefined, { len: n, first: was?.zh }) || was; save(); haptic(); LOG.add('read-len', { len: n }); S.instant = true; render(); },
   'read-new': () => { const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
   'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); },
