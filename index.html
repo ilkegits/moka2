@@ -649,16 +649,20 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .dk-add:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 6px 12px -8px rgba(30,20,10,.6)}
 .dk-add svg.i{width:20px;height:20px;stroke-width:2.4}
 /* 3.45.96: which side of the cards you see first, at the far right of the Cards line (it sat in the bottom bar); the picked one is black */
-.section-head.dk-head{align-items:center;gap:10px}
-.dk-side{display:flex;align-items:center;gap:8px}
-.dk-side > span{font-size:13px;font-weight:600;color:var(--muted)}
-.dk-side .seg{padding:2px}
-.dk-side .seg button{height:30px;padding:0 11px;font-size:13.5px;color:var(--muted)}
-.dk-side .seg button.on{background:var(--ink);color:var(--paper)}
-.dk-side .seg b{font:500 15px/1 var(--hanzi)}
+/* 3.45.121 (ilkem, from the Quiet page mockup): one plain line under the deck name, the card count on the left and Show first
+   on the right as words; the side in use is dark, bold and underlined. No "Cards" heading, no dark switch */
+.dkh-row{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+.dk-side{display:flex;align-items:baseline;gap:8px;margin-left:auto;font-size:14px;color:var(--muted);white-space:nowrap}
+.dk-side > span{margin-right:5px}
+.dk-side > i{font-style:normal;opacity:.7}
+.dk-side button{position:relative;padding:0;font:inherit;color:inherit;transition:color .2s}
+.dk-side button::after{content:"";position:absolute;inset:-14px -4px}
+.dk-side button.on{color:var(--ink);font-weight:600;text-decoration:underline 1.5px;text-underline-offset:5px}
+.dk-side button b{font:500 15.5px/1 var(--hanzi)}
+.dk-side button.on b{font-weight:600}
 /* 3.45.43 the deck page's bottom bar: Write (black since 3.45.103, with a 写 square) and Flip (red, the main button) */
 .dk-dock{display:flex;gap:10px}
-#frame.tabs .dock.dk-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}   /* rows scrolling under the bar fade out instead of showing between the buttons */
+#frame.tabs .dock.dk-dock,#frame.tabs .dock.rd-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}   /* rows scrolling under the bar fade out instead of showing between the buttons */
 .dk-dock .btn{height:62px;border-radius:18px}
 .dk-write{flex:0 0 auto;gap:9px;padding:0 16px 4px 9px}
 .dk-tz{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--tzg) center/100% 100% no-repeat,var(--card);font:400 24px/1 var(--hanzi);color:var(--seal);box-shadow:0 0 0 1px rgba(120,95,60,.12)}
@@ -672,6 +676,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .fab.fab-ink:active{box-shadow:inset 0 -2px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 6px 12px -8px rgba(30,20,10,.6)}
 .fab.fab-ink svg.i{filter:none}
 .dock .fab.fab-ink{right:0;bottom:calc(100% - 4px)}   /* 3.45.60 (from ShiHanzi2 v4.70): the word bank's + rides in the dock, 14px above Practise, so the two can never meet */
+/* 3.45.121 (ilkem: "move the practise button up"): Practise sits under the count, above the HSK levels; the + is alone in the dock, just above the tab bar */
+.dock.bk-lone .fab.fab-ink{bottom:calc(100% - 30px)}
+.bk-prac{flex:none;margin:-8px 0 28px}
 .fab-menu{position:absolute;right:max(18px,calc(50% - 222px));bottom:calc(12px + var(--tabh) + 16px + 76px + env(safe-area-inset-bottom));display:flex;flex-direction:column;align-items:flex-end;gap:14px}
 .fab-opt{display:flex;align-items:center;gap:14px;margin-right:4px;text-align:right;opacity:0;transform:translateY(16px) scale(.94);transform-origin:right center;transition:opacity .16s,transform .16s}
 #fab-root.open .fab-opt{opacity:1;transform:none;pointer-events:auto;transition:opacity .24s,transform .4s cubic-bezier(.25,1.4,.5,1)}
@@ -908,13 +915,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .fc-en{font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
 .fc-q{font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
 /* 3.45.55: the Aa button in the cards' top bar: each tap makes the card's words the next size up, and after the biggest
-   back to the smallest (db.prefs.cardScale); the four dots under Aa show which size it is on */
-.bar .fs-btn{flex:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:40px;height:40px;border-radius:12px;color:var(--ink-2);background:var(--fill)}
+   back to the smallest (db.prefs.cardScale). 3.45.121 (ilkem: "i only want Aa, no grey box, no dots"): just the letters */
+.bar .fs-btn{flex:none;width:40px;height:40px;color:var(--ink-2)}
 .fs-btn>span{font:800 17px/1 var(--ui);letter-spacing:-.02em}
 .fs-btn>span small{font-size:12.5px;font-weight:800}
-.fs-dots{display:flex;gap:2.5px}
-.fs-dots b{width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.25;transition:opacity .15s,background .15s}
-.fs-dots b.on{opacity:1;background:var(--seal)}
 /* 3.45.55: the card counter sits above the card, so the progress bar gets the room in the top bar */
 .st-count{position:absolute;top:2px;left:0;right:0;margin:0;text-align:center;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums;pointer-events:none}
 .face .foot{position:absolute;bottom:14px;left:0;right:0;font-size:12.5px;color:var(--muted)}
@@ -978,7 +982,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .screen > .w-mode .seg button.on{background:var(--fill);color:var(--ink-2);box-shadow:none;font-weight:600}
 /* 3.45.111 (ilkem: "click, it goes 1 tianzige per page ... click again, as many as needed onto 1 page"): the layout switch beside Free / Guided */
 .screen > .w-mode{gap:6px;align-items:center}
-.w-ctl{display:flex;justify-content:center;margin:8px 0 -8px}   /* 3.45.113: only the dots; the zoom button went into the tool row, so the boxes keep their room */
+.w-ctl{display:flex;flex-direction:column;align-items:center;margin:8px 0 -8px;touch-action:pan-y}   /* 3.45.113: only the dots; the zoom button went into the tool row, so the boxes keep their room */
 .w-ctl[hidden]{display:none}
 /* 3.45.112 (ilkem: "the ratio button should be like a zoom button. and make it bigger"): a round magnifier, minus to see every
    box at once, plus to go back to one big box */
@@ -1002,12 +1006,14 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 @media (max-width:360px){.w-sb{width:44px;height:44px}.w-sb svg.i{width:21px;height:21px}.w-shut{width:74px;height:74px;border-width:3.5px}.w-shut i{width:58px;height:58px}.w-shut svg.i{width:28px;height:28px}}
 /* 3.45.112 (ilkem: "make the dots also better ... copy from tiktok"): round dots all the same size, the box on screen solid,
    the others see-through */
-.wp-dots{display:flex;justify-content:center;align-items:center;gap:11px;height:30px;padding:0 14px;touch-action:pan-y}
+/* 3.45.121 (ilkem, from the Quiet page mockup): small flat dots, the box on screen black and the others light grey, and under
+   them the words "Box 1 of 2" */
+.wp-dots{display:flex;justify-content:center;align-items:center;gap:8px;height:14px;padding:0 14px}   /* 14 + 16 for the words = the 30px the old dots had, so the box keeps its size */
 .wp-dots[hidden]{visibility:hidden}
-.wp-dot{position:relative;flex:none;width:9px;height:9px;padding:0;border-radius:50%;background:var(--ink);opacity:.2;transform:scale(.9);
-  transition:opacity .25s,transform .35s cubic-bezier(.34,1.56,.64,1)}
-.wp-dot::after{content:"";position:absolute;inset:-14px -6px}
-.wp-dot.on{opacity:.9;transform:scale(1.12)}
+.wp-dot{position:relative;flex:none;width:7px;height:7px;padding:0;border-radius:50%;background:var(--ink);opacity:.17;transition:opacity .25s}
+.wp-dot::after{content:"";position:absolute;inset:-14px -4px}
+.wp-dot.on{opacity:.92}
+.wp-cap{margin:0;font-size:13px;line-height:16px;color:var(--muted)}
 @media (prefers-reduced-motion:reduce){.wp-dot{transition:none}}
 /* 3.45.111 (ilkem: "a check button for when ur done with a word (on its last character)") */
 .w-check.wait{visibility:hidden;pointer-events:none}
@@ -2072,8 +2078,9 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 
 /* ---------- read ---------- */
 .read-tools{display:flex;justify-content:flex-end;gap:8px;margin:-10px 0 12px}
-/* the story's own tools, inside the card above its title: Aa (text size) on the left, Pinyin with a slim switch on the right */
-.story-tools{display:flex;align-items:center;justify-content:space-between;margin:-8px -4px 4px -6px}
+/* the story's own tools: Aa (text size) and Pinyin with a slim switch. 3.45.121: in the top bar beside the back arrow */
+.bar.rd-bar{gap:2px}
+.rd-bar .rd-py{margin-right:6px}   /* the switch ends where the text column ends */
 .rd-py{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 4px 0 6px;font-size:15px;font-weight:500;color:var(--ink)}
 .rd-py .py-glyph{color:var(--ink-2)}
 .rd-py .switch{width:40px;height:24px}
@@ -2082,15 +2089,19 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .aa-btn{min-width:44px;min-height:44px;padding:0 6px;font-size:17px;font-weight:600;color:var(--ink);letter-spacing:-.02em}
 .aa-btn small{font-size:13px}
 .aa-btn:active{opacity:.5}
-.story:has(.story-stamp) .story-stamp{top:56px}
 .py-glyph{font-family:var(--hanzi);font-weight:600;font-size:15px;line-height:1}
 .read-note{font-size:13.5px;color:var(--muted);margin:0 2px 14px}
 .read-note u{text-decoration:underline dotted var(--seal) 1.5px;text-underline-offset:4px}
-.story{position:relative;background:var(--card);border-radius:14px;box-shadow:var(--ring);padding:15px 14px 14px 16px;margin-bottom:26px}
-.story-head{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
-.story-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:21px;letter-spacing:.02em;color:var(--seal)}   /* the story title is red (ilkem) */
-.story-en{font-size:14px;color:var(--muted)}
-.story-done{margin-top:14px}
+/* 3.45.121 (ilkem: "during the story a quiet page, but in my style"): the story lies straight on the paper, no card around it.
+   Above it only the back arrow, Aa and Pinyin; the lines get more air; the hint is one small line under a hairline at the
+   end; the one red button waits at the foot of the screen */
+.story{position:relative;padding:8px 2px 0;margin-bottom:10px}
+.story-head{display:flex;align-items:baseline;flex-wrap:wrap;gap:2px 10px;margin-bottom:18px}
+.story-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:23px;letter-spacing:.02em;color:var(--seal)}   /* the story title is red (ilkem) */
+.story-en{font-size:14.5px;color:var(--muted)}
+.story>.read-note,.story>.story-meta{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line-2);font-size:13.5px}
+.story>.rd-other{display:inline-block;margin:2px 0 0;padding-left:0}
+.story .story-stamp{top:0;right:0}
 .story-cover{padding:24px 18px 18px;text-align:center}
 .cover-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:.04em;color:var(--ink)}
 .cover-en{font-size:15px;color:var(--ink-2);margin-top:4px}
@@ -2216,7 +2227,7 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .rd-hero.flip .rd-body{animation:fadeIn .35s .2s both}
 @media (prefers-reduced-motion:reduce){.pg-fly,.pg-old,.pg-ride{display:none}.pg-new,.pg-new.pg-l{opacity:1;animation:none}.rd-pop,.rd-hero.flip .rd-body{animation:none}}
 @media (prefers-reduced-motion:reduce){.mo-book{animation:none}.bk-art{transition:none}}
-.story-line{margin:0 0 2px;display:flex;flex-wrap:wrap;align-items:flex-start;font-family:var(--hanzi);font-size:var(--rd-fs,28px);line-height:1.6;color:var(--ink)}
+.story-line{margin:0 0 calc(var(--rd-fs,28px)*.36);display:flex;flex-wrap:wrap;align-items:flex-start;font-family:var(--hanzi);font-size:var(--rd-fs,28px);line-height:1.6;color:var(--ink)}
 .rw,.rp{display:inline-flex;flex-direction:column;align-items:center}
 .rw{border-radius:6px;padding:0 1px;font:inherit;line-height:inherit;transition:background .2s}
 .rg{display:inline-flex;align-items:flex-start}
@@ -8808,14 +8819,19 @@ function readStory() {
 }
 const shortDate = t => new Date(t).toLocaleDateString('en-GB', { day: 'numeric', month: 'short' });
 const READ_SIZES = [22, 28, 34, 40];   // story text sizes; each tap on Aa moves to the next
+/* 3.45.121: the top bar of a story: back, then Aa and Pinyin on the right */
+function StoryBar(act) {
+  const on = !!db.prefs.readPy;
+  return `<header class="bar rd-bar"><button class="icon-btn" data-act="${act}" aria-label="Back">${I.back}</button><div class="bar-title"></div>
+      <button class="aa-btn" data-act="read-aa" aria-label="Text size: tap for the next size">A<small>a</small></button>
+      <button class="rd-py" data-act="read-py" role="switch" aria-checked="${on}"><span class="py-glyph">${ZH.jp ? '粵' : '拼'}</span>${PYN()}<span class="switch${on ? ' on' : ''}"></span></button></header>`;
+}
 function StoryCard(s, foot) {
   const on = !!db.prefs.readPy, fresh = new Set(storyNewWords(s).map(w => w.h));   // new for you: the words the end of the story asks and offers for your word bank
   const word = (t, li, wi) => READ_PUNCT.test(t.h) ? `<span class="rp">${esc(t.h)}</span>`
     : `<button class="rw${fresh.has(t.h) ? ' new' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${esc(PY(t.h, t.p))}</span></button>`;
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
   return `<article class="story${on ? ' st-py' : ''}" style="--rd-fs:${sz}px">
-      <div class="story-tools"><button class="aa-btn" data-act="read-aa" aria-label="Text size: tap for the next size">A<small>a</small></button>
-        <button class="rd-py" data-act="read-py" role="switch" aria-checked="${on}"><span class="py-glyph">${ZH.jp ? '粵' : '拼'}</span>${PYN()}<span class="switch${on ? ' on' : ''}"></span></button></div>
       <div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>
       ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
       ${foot || ''}
@@ -8943,18 +8959,22 @@ function shelfOpen(zh) {   // a book on the shelf: the story, or the list of the
 function ReadView() {
   const s = readStory();
   if (S.readId) return `<div class="screen fade-in">
-    <header class="bar"><button class="icon-btn" data-act="read-back" aria-label="Back">${I.back}</button><div class="bar-title">Finished story</div><div style="width:42px"></div></header>
+    ${s ? StoryBar('read-back') : `<header class="bar"><button class="icon-btn" data-act="read-back" aria-label="Back">${I.back}</button><div class="bar-title">Finished story</div><div style="width:42px"></div></header>`}
     ${s ? `${StoryCard(s, `<div class="story-stamp" aria-label="Finished, ${s.hsk ? HSK_NAME(s.hsk) : 'not on the HSK lists'}"><b>读完</b><span>${s.hsk ? HSK_NAME(s.hsk) : 'HSK —'}</span></div>
         <p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p>`)}`
       : '<div class="empty"><p>This story is no longer saved.</p></div>'}
   </div>`;
   const st = practiceStreak(), tk = dayKey(Date.now()), readToday = db.readDone.some(x => dayKey(x.done) === tk);
   const empty = '<p class="read-note">Your word bank is empty, so this story uses common words. <button class="link-btn" data-act="open-hsk" style="padding:0">Add words you know</button></p>';
+  // 3.45.121: an open story is a quiet page of its own: no Stories heading, no reading card; the back arrow closes the book again
+  if (s?.opened) return `<div class="screen fade-in">
+    ${StoryBar('read-shut')}
+    ${StoryCard(s, `${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="link-btn rd-other" data-act="read-new">Different story</button>`)}
+    <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
+  </div>`;
   return `<div class="screen fade-in">
     <div class="rd-head pg-head"><h2>Stories <span class="cal-zh">故事</span></h2><span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
-    ${!s ? '' : s.opened ? `${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}
-        ${StoryCard(s, '<button class="btn btn-seal wide story-done" data-act="read-finish">I finished this story</button><button class="link-btn rd-other" data-act="read-new">Different story</button>')}`
-      : StoryCover(s, st, readToday) + (db.bank.length ? '' : empty)}
+    ${!s ? '' : StoryCover(s, st, readToday) + (db.bank.length ? '' : empty)}
     ${ReadCard()}
   </div>`;
 }
@@ -11605,10 +11625,9 @@ function DeckView(d) {
   return `<div class="screen fade-in dk-page" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title"></div>
       <button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button></header>
-    <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="muted">${plural(n, 'card')}${state}</div></section>
-    ${n ? `<div class="section-head dk-head"><h2>Cards</h2>
-      <div class="dk-side" role="group" aria-label="Show first"><span>Show first</span><div class="seg">${[[0, '<b lang="zh">中文</b>', 'Chinese'], [1, 'English', 'English']].map(([v, t, a]) =>
-          `<button data-act="flip-front" data-v="${v}" class="${!!db.prefs.englishFirst === !!v ? 'on' : ''}" aria-label="${a} first" aria-pressed="${!!db.prefs.englishFirst === !!v}">${t}</button>`).join('')}</div></div></div><ul class="cards">${d.cards.map(c => `<li><button class="crow" data-act="edit-card" data-id="${c.id}">
+    <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="dkh-row"><span class="muted">${plural(n, 'card')}${state}</span>${n ? `<div class="dk-side" role="group" aria-label="Show first"><span>Show first</span>${[[0, '<b lang="zh">中文</b>', 'Chinese'], [1, 'English', 'English']].map(([v, t, a]) =>
+          `<button data-act="flip-front" data-v="${v}" class="${!!db.prefs.englishFirst === !!v ? 'on' : ''}" aria-label="${a} first" aria-pressed="${!!db.prefs.englishFirst === !!v}">${t}</button>`).join('<i aria-hidden="true">·</i>')}</div>` : ''}</div></section>
+    ${n ? `<ul class="cards">${d.cards.map(c => `<li><button class="crow" data-act="edit-card" data-id="${c.id}">
         <span class="crow-hz">${esc(c.hanzi)}</span>
         <span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${dots(c)}</button></li>`).join('')}</ul><div class="bk-fabgap"></div>`
       : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
@@ -11902,7 +11921,7 @@ const FS_STEPS = [[.7, 'Smallest'], [.85, 'Small'], [1, 'Medium'], [1.2, 'Large'
 const cardScale = () => FS_STEPS.some(([v]) => v === db.prefs.cardScale) ? db.prefs.cardScale : FS_DEF;
 function fsBtn() {
   const v = cardScale(), k = FS_STEPS.findIndex(([x]) => x === v);
-  return `<button class="icon-btn fs-btn" data-act="fsize" aria-label="Card text size: ${FS_STEPS[k][1]}. Tap for the next size"><span aria-hidden="true">A<small>a</small></span><i class="fs-dots" aria-hidden="true">${FS_STEPS.map((_, i) => `<b class="${i <= k ? 'on' : ''}"></b>`).join('')}</i></button>`;
+  return `<button class="icon-btn fs-btn" data-act="fsize" aria-label="Card text size: ${FS_STEPS[k][1]}. Tap for the next size"><span aria-hidden="true">A<small>a</small></span></button>`;
 }
 function hzSize(n) { return [0, 96, 92, 84, 68][n] || Math.max(34, Math.min(60, Math.floor(280 / n))); }   // close to one size; shrinks only where a long word wouldn't fit
 function enSize(s) { const l = s.length; return l < 9 ? 46 : l < 16 ? 38 : l < 28 ? 30 : l < 50 ? 24 : 20; }
@@ -12466,7 +12485,7 @@ function writeBody(c) {   // the prompt, the writing boxes, the note and the too
   return `<div class="w-chars" id="wpg">${chars.map((ch, i) => `<button class="w-ch" data-act="wpg" data-i="${i}" aria-label="Character ${i + 1}"><b></b></button>`).join('')}</div>
     <section class="prompt" id="wprompt">${promptHtml(c)}</section>
     <div class="grid" id="grid"><div class="trk">${chars.map((ch, i) => `<div class="tzg" data-i="${i}" data-n="${i + 1}">${TZG}<canvas></canvas><div class="ans"></div><div class="quiz"></div></div>`).join('')}</div></div>
-    ${chars.length > 1 && !layAll() ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots">${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div></div>` : ''}
+    ${chars.length > 1 && !layAll() ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots">${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div><p class="wp-cap" id="wcap">Box ${Math.min(chars.length, (S.write?.pg || 0) + 1)} of ${chars.length}</p></div>` : ''}
     <div class="note" id="note">${guided ? 'Draw each stroke in order — wrong strokes bounce back.' : ''}</div>
     <div class="tools" id="tools">${guided
       ? `<button class="pill" data-act="whint" id="whint">${I.bulb}Hint</button><button class="pill ${db.prefs.outline ? 'on' : ''}" data-act="outline">${I.eye}Outline</button><button class="pill" data-act="giveup">Show me</button>${chars.length > 1 ? zoomBtn() : ''}`
@@ -12694,9 +12713,10 @@ function pgDots() {
   const ctl = $('#wctl'); if (!ctl) return;
   ctl.hidden = open || !pager();
   $$('.wp-dot', ctl).forEach((el, j) => el.classList.toggle('on', j === W.pg));
+  const cap = $('#wcap'), txt = `Box ${(W.pg || 0) + 1} of ${slots.length}`; if (cap && cap.textContent !== txt) cap.textContent = txt;
 }
-function ctlSwipe() {   // a sideways swipe along the dots turns the page, as on a photo post
-  const dots = $('#wdots'); if (!dots) return; let x0 = null;
+function ctlSwipe() {   // a sideways swipe along the dots (3.45.121: or the words under them) turns the page, as on a photo post
+  const dots = $('#wctl'); if (!dots) return; let x0 = null;
   dots.addEventListener('pointerdown', e => { x0 = e.clientX; });
   dots.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null;
     if (Math.abs(dx) > 24 && pager()) pgGo(S.write.pg + (dx < 0 ? 1 : -1)); });
@@ -14575,6 +14595,7 @@ function BankView() {
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title">Word bank</div>
       <span class="icon-btn" aria-hidden="true"></span></header>
     ${n ? `${BankWall(n, chars, cnt, shown.length >= 3)}
+      <button class="btn btn-seal wide bk-prac" data-act="practise-bank">${I.flip}Practise ${plural(n, 'word')}</button>
       ${BankLadder()}
       ${searchField('bankQ', 'Search hanzi, pinyin or English')}
       ${n > 1 ? `<div class="bk-sort"><button class="bk-sort-btn" data-act="bank-sort" aria-label="Filter words: ${bankModeLabel(lvls)}. Change">${I.sort}${bankModeLabel(lvls)}</button></div>` : ''}
@@ -14585,8 +14606,7 @@ function BankView() {
       <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from CC-CEDICT (mdbg.net, CC BY-SA 4.0)</p>
       <div class="bk-fabgap"></div>`
     : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Words from the lessons you finish land here by themselves. Already know some? Tick them in an HSK level below, or tap + to add one.</p></div>${BankLadder()}`}
-    <div class="dock"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? `<button class="btn btn-seal wide" data-act="practise-bank">${I.flip}Practise ${plural(n, 'word')}</button>`
-      : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
+    <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
   </div>`;
 }
 function mountBank() {
@@ -15097,7 +15117,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.120';
+const APP_VERSION = '3.45.121';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16510,6 +16530,7 @@ const A = {
     db.readCur = makeStory(undefined, { len: n, first: was?.zh }) || was; save(); haptic(); LOG.add('read-len', { len: n }); S.instant = true; render(); },
   'read-new': () => { const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
   'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); },
+  'read-shut': () => { if (!db.readCur) return; closeReadPop(); db.readCur.opened = 0; save(); LOG.add('read-shut', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },   // 3.45.121: back from the story to the Stories page
   'read-finish': () => finishSheet(),
   'read-open': t => nav('#/read/' + t.dataset.id),
   'read-back': () => goBack('#/read'),
