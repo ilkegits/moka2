@@ -12682,7 +12682,10 @@ function writeDock() {
   if (W.revealed && W.judge && W.judge.ok !== null)
     return W.judge.ok
       ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Count as wrong</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Next</button></div>`
-      : `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="1">I was right</button><button class="btn btn-primary" data-act="grade" data-ok="0">Next</button></div>`;
+      // 3.45.118 (ilkem): "I was right" only on a phone with the GitHub log connected, so ilkem's overrides get tracked;
+      // everyone else just gets Next
+      : SYNC.on ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="1">I was right</button><button class="btn btn-primary" data-act="grade" data-ok="0">Next</button></div>`
+      : `<button class="btn btn-primary wide" data-act="grade" data-ok="0">Next</button>`;
   if (W.revealed || W.guidedDone)
     return `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Missed it</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Got it</button></div>`;
   return `<button class="btn btn-quiet wide" data-act="skip">Skip card</button>`;   // Guided
@@ -15224,7 +15227,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.117';
+const APP_VERSION = '3.45.118';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
