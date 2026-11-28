@@ -1080,6 +1080,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .grid.pg .tzg{flex:none;transition:opacity .3s}
 .grid.pg .tzg.off{opacity:0;pointer-events:none}
 .grid.pg .tzg::before{content:none}
+/* 3.45.124: a sideways swipe anywhere under the box turns the page (pgSwipe), so the browser leaves sideways drags there to the app */
+.grid.pg ~ *{touch-action:pan-y}
+:has(> .grid.pg){touch-action:pan-y}
 .grid.all > .trk{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--gap);margin:0 auto}
 .grid.all .tzg{zoom:var(--z,1)}
 .grid.all .tzg::before{content:attr(data-n);position:absolute;top:6px;left:8px;z-index:2;pointer-events:none;
@@ -12658,7 +12661,6 @@ function mountWrite() {
   grid.style.setProperty('--s', s + 'px'); grid.style.setProperty('--gap', gap + 'px');
   grid.style.maxWidth = s + 'px';
   const boxes = $$('.tzg', grid);
-  ctlSwipe();
   if (boxes.length > 1 && layAll()) {   // 3.45.111: every box at once, as big as the screen lets them all be
     // 3.45.113 (ilkem: "make the tianzige bigger, so they almost corner the edge of the screen when 2 are next to each other")
     const pad = parseFloat(getComputedStyle($('#app')).paddingLeft) || 20, ag = 10;
@@ -12716,13 +12718,27 @@ function pgDots() {
   $$('.wp-dot', ctl).forEach((el, j) => el.classList.toggle('on', j === W.pg));
   const cap = $('#wcap'), txt = `Box ${(W.pg || 0) + 1} of ${slots.length}`; if (cap && cap.textContent !== txt) cap.textContent = txt;
 }
-function ctlSwipe() {   // a sideways swipe along the dots (3.45.121: or the words under them) turns the page, as on a photo post
-  const dots = $('#wctl'); if (!dots) return; let x0 = null;
-  dots.addEventListener('pointerdown', e => { x0 = e.clientX; });
-  dots.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0; x0 = null;
-    if (Math.abs(dx) > 24 && pager()) pgGo(S.write.pg + (dx < 0 ? 1 : -1)); });
-  dots.addEventListener('pointercancel', () => { x0 = null; });
-}
+/* 3.45.124 (ilkem: "swipe anywhere below the tianzige (on 1 page mode) when writing, to swipe to the next tianzige"): a sideways
+   swipe anywhere under the box turns the page, as on a photo post: over the dots, the note, the buttons or the empty paper.
+   It used to work only along the dots. A swipe that starts or ends on a button does not press it. */
+(function pgSwipe() {
+  let g = null, noClickUntil = 0;
+  document.addEventListener('pointerdown', e => {
+    g = null; const W = S.write, grid = $('#grid');
+    if (!e.isPrimary || !W || !pager() || W.revealed || W.checking || W.guidedDone) return;
+    const box = $$('.tzg', grid)[W.pg] || grid;
+    if (!grid.parentElement.contains(e.target) || e.clientY <= box.getBoundingClientRect().bottom) return;   // only the writing screen, under the box
+    g = { id: e.pointerId, x: e.clientX, y: e.clientY };
+  });
+  document.addEventListener('pointerup', e => {
+    if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; g = null;
+    if (Math.abs(dx) <= 24 || Math.abs(dx) < Math.abs(dy) * 1.2 || !pager()) return;   // a tap, or a drag up or down
+    noClickUntil = performance.now() + 350;
+    pgGo(S.write.pg + (dx < 0 ? 1 : -1));
+  });
+  document.addEventListener('pointercancel', e => { if (g && e.pointerId === g.id) g = null; });
+  document.addEventListener('click', e => { if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
+})();
 /* Free: a box counts as finished once you have drawn as many strokes as the character has, or (strokes run together) every
    stroke of it has your ink along it. Then, after a short pause so a last stroke is never cut off, the next box slides in.
    The last box of a word (or a word's only box) never checks itself: that is the green Check button's job (3.45.123). */
@@ -15119,7 +15135,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.123';
+const APP_VERSION = '3.45.124';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
