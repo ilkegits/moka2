@@ -1091,13 +1091,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
    appears here once you have written it; tap one to go back to its box */
 .w-chars{display:flex;justify-content:center;flex-wrap:wrap;margin:6px 0 0;min-height:34px}
 .w-ch{position:relative;height:34px;padding:0;display:grid;place-items:center;font:400 22px/1 system-ui,"PingFang SC","PingFang TC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink)}   /* the phone's plain Chinese font */
-.w-ch:not(.fill):not(.dot){display:none}   /* 3.45.109 (ilkem: "It shouldnt show ＿ ＿＿＿. The hanzi should just appear, more next to eachother") */
-/* 3.45.117: until Check a character not yet shown is a dot: grey, dark once its box is written; the box you see is red (a red ring once written) */
-.w-ch.dot{width:20px}
-.w-ch.dot b{display:block;width:8px;height:8px;border-radius:50%;background:var(--ink);opacity:.18;transition:opacity .2s,transform .2s,box-shadow .2s}
-.w-ch.dot.wrote b{opacity:.85}
-.w-ch.dot.on b{opacity:1;background:var(--seal);transform:scale(1.15)}
-.w-ch.dot.wrote.on b{background:var(--ink);box-shadow:0 0 0 2px var(--paper),0 0 0 3.5px var(--seal)}
+.w-ch:not(.fill){display:none}   /* 3.45.109 (ilkem: "It shouldnt show ＿ ＿＿＿. The hanzi should just appear, more next to eachother") */
+/* 3.45.117 had a dot here for each character not yet shown (grey, dark once written, red for the box on screen). 3.45.125 (ilkem:
+   "get rid of the red dots over the english word"): no dots; the line stays empty until the characters appear */
 .w-ch b{font-weight:400}
 .w-ch.fill b{animation:wchIn .32s cubic-bezier(.2,.9,.3,1.3) both}
 .w-ch::after{content:"";position:absolute;inset:-6px -1px}
@@ -12699,17 +12695,14 @@ function pgGo(i, anim = true) {
   pgDots();
 }
 /* the characters above the English. 3.45.117 (ilkem: "on the top it says the proper hanzi, but when u write it wrongly, its like
-   instant feedback"; picked "dots until Check"): in Free a box you have written shows only a dark dot there, not its character,
-   so the right answer never shows before Check. Every character appears at Check. Guided still shows each one once its box
-   is done (done-ok), as Guided only lets right strokes through. */
+   instant feedback"): in Free nothing shows there for a box you have written, so the right answer never shows before Check.
+   Every character appears at Check. Guided still shows each one once its box is done (done-ok), as Guided only lets right
+   strokes through. 3.45.125: the dots that stood in for the characters until then are gone. */
 function pgDots() {
   const W = S.write, slots = $$('#wpg .w-ch'), boxes = $$('#grid .tzg'); if (!slots.length || !W) return;
-  const chars = wChars(cardById(curDeck(), W.order[W.i])), open = W.revealed || W.guidedDone || W.checking, many = slots.length > 1;
+  const chars = wChars(cardById(curDeck(), W.order[W.i])), open = W.revealed || W.guidedDone || W.checking;
   slots.forEach((el, j) => { const b = boxes[j]; if (!b) return;
     const fill = open || b.classList.contains('done-ok'), t = el.querySelector('b');
-    el.classList.toggle('dot', many && !fill);
-    el.classList.toggle('wrote', !fill && !!b._fin);
-    el.classList.toggle('on', !open && !fill && pager() && j === W.pg);   // 3.45.117: no red dot when every box is on the page
     el.classList.toggle('fill', fill);
     if (t.textContent !== (fill ? chars[j] : '')) t.textContent = fill ? chars[j] : ''; });
   $('#wlay')?.toggleAttribute('hidden', open);   // checked: the boxes sit side by side, nothing to page or zoom
@@ -15135,7 +15128,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.124';
+const APP_VERSION = '3.45.125';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
