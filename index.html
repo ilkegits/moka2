@@ -1223,6 +1223,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .picker .group{margin-bottom:16px}
 .pk-dot{width:10px;height:10px;border-radius:3px;flex:none}
 .picker .row.has .tick svg.i{opacity:.4}
+.picker .row.pk-bank .tick svg.i{opacity:1}
 .picker .row.has .pk-dot{opacity:.45}
 .pk-new{color:var(--seal)}
 .pk-new svg.i{width:18px;height:18px;flex:none;margin-left:-4px}
@@ -14539,7 +14540,8 @@ function newDeckNamed(name) {
 }
 /* a second pop-up on top of the current one: every deck in a tick list, plus New deck. `sel` is the set of picked deck ids;
    `has` = decks that already have the word (shown ticked and greyed, not tappable) */
-function deckPicker(sel, onChange, has = new Set(), single = false) {   // single: pick one deck, a tap picks it and closes
+function deckPicker(sel, onChange, has = new Set(), single = false, bank = null) {   // single: pick one deck, a tap picks it and closes
+  /* 3.45.137 bank: a Word bank row on top. 'pick' = ticked to start, tap to untick (id 'bank' in sel); 'lock' = always added; 'has' = already in it */
   const root = $('#sheet-root');
   root.querySelector('.picker')?.remove();
   const wrap = document.createElement('div'); wrap.className = 'picker';
@@ -14548,7 +14550,10 @@ function deckPicker(sel, onChange, has = new Set(), single = false) {   // singl
   root.appendChild(wrap);
   const list = wrap.querySelector('#pkList'), sh = wrap.querySelector('.sheet'), scrim = wrap.querySelector('.scrim');
   const paint = () => {
-    list.innerHTML = db.decks.map(d => has.has(d.id)
+    list.innerHTML = (!bank ? '' : bank === 'pick'
+      ? `<button class="row ${sel.has('bank') ? 'on' : ''}" data-id="bank"><span class="row-main"><span class="row-t">Word bank</span><span class="row-s">${plural(db.bank.length, 'word')}</span></span><span class="tick">${I.check}</span></button>`
+      : `<div class="row has pk-bank"><span class="row-main"><span class="row-t">Word bank</span><span class="row-s">${bank === 'has' ? 'already in your word bank' : 'always added'}</span></span><span class="tick">${I.check}</span></div>`)
+      + db.decks.map(d => has.has(d.id)
       ? `<div class="row has">
         <span class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">already in this deck</span></span><span class="tick">${I.check}</span></div>`
       : `<button class="row ${sel.has(d.id) ? 'on' : ''}" data-id="${d.id}">
@@ -14658,7 +14663,7 @@ function quickAddSheet() {
       $q('#qaDeckVal').textContent = !ds.length ? 'None' : ds.length === 1 ? ds[0].name : plural(ds.length, 'deck');
       paintButton();
     };
-    $q('#qaDecks').onclick = () => deckPicker(sel, paintDecks);
+    $q('#qaDecks').onclick = () => deckPicker(sel, paintDecks, undefined, false, 'lock');
     paintDecks();
 
     /* --- the three ways in --- */
@@ -14943,7 +14948,7 @@ function wordSheet(id) {
       sh.querySelector('#wDeckVal').textContent = ds.length ? (ds.length === 1 ? ds[0].name : plural(ds.length, 'deck'))
         : has.size ? `In ${has.size === 1 ? deckById([...has][0])?.name || '1 deck' : plural(has.size, 'deck')}` : 'None';
     };
-    sh.querySelector('#wDecks').onclick = () => deckPicker(sel, paint, has);
+    sh.querySelector('#wDecks').onclick = () => deckPicker(sel, paint, has, false, 'has');
     paint();
     btn.onclick = () => {
       w.en = en.value.trim();
@@ -15291,16 +15296,20 @@ function mountLib() {
 }
 function libAddOne(j = S.libI || 0) {
   const t = topicByKey(S.topic), w = t?.w[j]; if (!w) return;
-  const [hanzi, pinyin, en] = w, sel = new Set();
+  const [hanzi, pinyin, en] = w, inBank = !!bankHas(hanzi), sel = new Set(inBank ? [] : ['bank']);   // 3.45.137: Word bank ticked to start
   const has = new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === hanzi)).map(d => d.id));
   deckPicker(sel, () => {
-    const into = [...sel].map(deckById).filter(Boolean).filter(d => addCardTo(d, { hanzi, pinyin, en }));
-    if (!into.length) return;
-    save(); LOG.add('lib-one', { topic: t.k, word: hanzi, decks: into.length });
-    toast(`Added ${hanzi} to ${into.length === 1 ? into[0].name : plural(into.length, 'deck')}`);
+    const toBank = sel.has('bank') && !bankHas(hanzi);
+    if (toBank) db.bank.unshift({ id: uid(), hanzi, pinyin, en, added: Date.now(), hsk: S.H ? S.H.byHz.get(hanzi)?.lv || 0 : undefined });
+    const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => addCardTo(d, { hanzi, pinyin, en }));
+    if (!into.length && !toBank) return;
+    save(); LOG.add('lib-one', { topic: t.k, word: hanzi, decks: into.length, bank: toBank });
+    const names = [...(toBank ? ['your word bank'] : []), ...into.map(d => d.name)];
+    toast(`Added ${hanzi} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
     $('#libUnder') && ($('#libUnder').innerHTML = LibOne(t, S.libI || 0));
     const pl = $(`#libChars .lib-plus[data-i="${j}"]`); if (pl) pl.outerHTML = LibPlus(hanzi, j);
-  }, has);
+    const row = $(`#libChars li[data-i="${j}"] .crow`); if (toBank && row && !row.querySelector('.lib-kn')) row.insertAdjacentHTML('beforeend', '<span class="lib-kn">Known</span>');
+  }, has, false, inBank ? 'has' : 'pick');
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
 }
 function libAddDeck() {
@@ -15427,7 +15436,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.136';
+const APP_VERSION = '3.45.137';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
