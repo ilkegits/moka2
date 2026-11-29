@@ -724,6 +724,14 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-key{font-size:13px;font-weight:600;color:var(--muted);margin:10px 4px 10px}
 /* 3.45.139 (ilkem): no card on a topic page, only the list; tap a word to hear it */
 .lib-snd{flex:none;display:grid;place-items:center;color:var(--muted)}.lib-snd svg{width:18px;height:18px}
+/* 3.45.140: hold a word to pick several; picked rows get a red tick circle in place of the + */
+.lib-li .sel.lib-ck{display:none;margin:0 16px 0 8px}
+.lib-list.selecting .sel.lib-ck{display:grid}
+.lib-list.selecting .lib-plus,.lib-list.selecting .lib-snd{display:none}
+.lib-li.on{background:var(--seal-soft)}
+.lib-li.on .sel{background:var(--seal);border-color:var(--seal)}.lib-li.on .sel svg.i{opacity:1}
+.lib-li{-webkit-touch-callout:none;user-select:none}
+.bar .lib-all{margin-left:auto;padding-right:4px}
 #frame.tabs .dock.lib-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}
 /* v3.62 Create deck / Create group: a small card in the middle, above the keyboard: a floating Name label, a colour, Cancel and Create */
 #dlg-root{position:fixed;inset:0;z-index:55;pointer-events:none}
@@ -4326,7 +4334,7 @@ function route() {
   const r = parse(); S.view = r.view; S.deckId = r.deckId;
   S.mapLv = r.view === 'map' ? r.city || null : null; if (S.view === 'map' && !S.mapLv && fromCity) S.mapFrom = fromCity;
   if ((r.lv || null) !== S.hskLevel || !S.hskSel) S.hskSel = new Set();   // words ticked on an HSK level page, kept while you stay on it
-  S.topic = r.topic || null;
+  if ((r.topic || null) !== S.topic || r.view !== 'lib') S.libSel = null; S.topic = r.topic || null;
   S.hskLevel = r.lv || null; S.groupId = r.groupId || null; S.readId = r.readId || null; S.cPart = r.part || null; S.cBasics = !!r.basics; S.cUnit = r.unit || null; S.cLv = r.clv || 1;
   const d = curDeck();
   if ((S.view === 'study' || S.view === 'write') && (!d || !d.cards.length)) {
@@ -4661,7 +4669,7 @@ function render() {
   else if (S.view === 'streak') { app.innerHTML = StreakView(); }
   else if (S.view === 'bank') { app.innerHTML = BankView(); mountBank(); }
   else if (S.view === 'hsk') { app.innerHTML = HskView(); mountHsk(); }
-  else if (S.view === 'lib') app.innerHTML = LibView();
+  else if (S.view === 'lib') { app.innerHTML = LibView(); mountLib(); }
   else if (S.view === 'course') { app.innerHTML = CourseView(); mountCourse(); }
   else if (S.view === 'lesson') { app.innerHTML = LessonView(); mountLesson(); }
   if (S.instant) { app.firstElementChild?.classList.remove('fade-in'); S.instant = false; }  // tab switches are instant, like Uber
@@ -15232,32 +15240,70 @@ function LibView() {
         <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
     }).join('')}</div>`; }).join('')}
   </div>`;
-  const n = t.w.length, mine = db.decks.find(d => d.topic === t.k);
-  return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar"><button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div></header>
-    <div class="lib-key">${plural(n, 'word')} · tap one to hear it</div>
-    <ul class="cards lib-list" id="libChars">${t.w.map(([h, p, e], j) => `<li class="lib-li"><button class="crow" data-act="say" data-h="${esc(h)}" data-p="${esc(p)}" aria-label="Hear ${h}">
-      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button>${LibPlus(h, j)}</li>`).join('')}</ul>
-    <div class="dock lib-dock"><button class="btn btn-seal wide" data-act="lib-add">${mine ? `Open your ${esc(mine.name)} deck` : 'Add deck'}</button></div>
+  const n = t.w.length, sel = S.libSel;
+  return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar" id="libBar">${LibBar(t)}</header>
+    <div class="lib-key">${plural(n, 'word')} · tap to hear, hold to pick several</div>
+    <ul class="cards lib-list${sel ? ' selecting' : ''}" id="libChars">${t.w.map(([h, p, e], j) => `<li class="lib-li${sel?.has(j) ? ' on' : ''}" data-i="${j}"><button class="crow" data-act="say" data-h="${esc(h)}" data-p="${esc(p)}" aria-label="Hear ${h}">
+      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button>${LibPlus(h, j)}<span class="sel lib-ck" aria-hidden="true">${I.check}</span></li>`).join('')}</ul>
+    <div class="dock lib-dock" id="libDock">${LibDock(t)}</div>
   </div>`;
+}
+function LibBar(t) {   // the top bar: the topic's name, or "3 selected" while picking several words
+  const sel = S.libSel;
+  return sel ? `<button class="icon-btn" data-act="lib-sel-x" aria-label="Stop picking">${I.close}</button><div class="bar-title lib-bt">${sel.size} selected</div>
+    <button class="link-btn lib-all" data-act="lib-sel-all">${sel.size === t.w.length ? 'Deselect all' : 'Select all'}</button>`
+    : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div>`;
+}
+function LibDock(t) {
+  if (S.libSel) return `<button class="btn btn-seal wide" data-act="lib-add-sel">Add ${plural(S.libSel.size, 'word')}</button>`;
+  const mine = db.decks.find(d => d.topic === t.k);
+  return `<button class="btn btn-seal wide" data-act="lib-add">${mine ? `Open your ${esc(mine.name)} deck` : 'Add deck'}</button>`;
+}
+function libSelPaint() {   // after picking or unpicking a word: rows, top bar and button, in place (the list keeps its scroll)
+  const t = topicByKey(S.topic), list = $('#libChars'); if (!t || !list) return;
+  if (S.libSel && !S.libSel.size) S.libSel = null;
+  list.classList.toggle('selecting', !!S.libSel);
+  $$('li[data-i]', list).forEach(li => li.classList.toggle('on', !!S.libSel?.has(+li.dataset.i)));
+  $('#libBar').innerHTML = LibBar(t); $('#libDock').innerHTML = LibDock(t);
+}
+function mountLib() {   // 3.45.140: hold a word to start picking several; while picking, a tap ticks a word instead of playing it
+  const list = $('#libChars'); if (!list) return;
+  let tm = 0, x0 = 0, y0 = 0, lift = false;   // lift: the click that comes as the finger lets go after the hold, eaten
+  const stop = () => { clearTimeout(tm); tm = 0; };
+  list.addEventListener('pointerdown', e => {
+    lift = false; const li = e.target.closest('li[data-i]'); if (!li || S.libSel || (e.pointerType === 'mouse' && e.button)) return;
+    x0 = e.clientX; y0 = e.clientY; stop();
+    tm = setTimeout(() => { tm = 0; lift = true; S.libSel = new Set([+li.dataset.i]); haptic(15); libSelPaint(); LOG.add('lib-select', { topic: S.topic }); }, 450);
+  });
+  list.addEventListener('pointermove', e => { if (tm && Math.hypot(e.clientX - x0, e.clientY - y0) > 10) stop(); });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(k => list.addEventListener(k, stop));
+  list.addEventListener('click', e => {
+    const li = e.target.closest('li[data-i]'); if (!li) return;
+    if (lift) { lift = false; e.stopPropagation(); e.preventDefault(); return; }
+    if (!S.libSel) return;
+    e.stopPropagation(); e.preventDefault();
+    const i = +li.dataset.i; S.libSel.has(i) ? S.libSel.delete(i) : S.libSel.add(i); libSelPaint();
+  }, true);
 }
 function LibPlus(h, j) {   // the + on each word in the list; a tick once the word is added (word bank or any deck)
   const inD = libAdded(h);
   return `<button class="lib-plus${inD ? ' in' : ''}" data-act="lib-one" data-i="${j}" aria-label="Add ${h} to a deck">${inD ? I.check : I.plus}</button>`;
 }
-function libAddOne(j) {
-  const t = topicByKey(S.topic), w = t?.w[j]; if (!w) return;
-  const [hanzi, pinyin, en] = w, inBank = !!bankHas(hanzi), sel = new Set(inBank ? [] : ['bank']);   // 3.45.137: Word bank ticked to start
-  const has = new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === hanzi)).map(d => d.id));
+function libAddWords(js) {   // the words at these places in the list: into the word bank and the decks you pick (3.45.140: one or several)
+  const t = topicByKey(S.topic), ws = js.map(j => t?.w[j]).filter(Boolean); if (!ws.length) return;
+  const allBank = ws.every(w => bankHas(w[0])), sel = new Set(allBank ? [] : ['bank']);   // 3.45.137: Word bank ticked to start
+  const has = new Set(db.decks.filter(d => ws.every(w => d.cards.some(c => c.hanzi === w[0]))).map(d => d.id));
   deckPicker(sel, () => {
-    const toBank = sel.has('bank') && !bankHas(hanzi);
-    if (toBank) db.bank.unshift({ id: uid(), hanzi, pinyin, en, added: Date.now(), hsk: S.H ? S.H.byHz.get(hanzi)?.lv || 0 : undefined });
-    const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => addCardTo(d, { hanzi, pinyin, en }));
-    if (!into.length && !toBank) return;
-    save(); LOG.add('lib-one', { topic: t.k, word: hanzi, decks: into.length, bank: toBank });
-    const names = [...(toBank ? ['your word bank'] : []), ...into.map(d => d.name)];
-    toast(`Added ${hanzi} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
-    const pl = $(`#libChars .lib-plus[data-i="${j}"]`); if (pl) pl.outerHTML = LibPlus(hanzi, j);
-  }, has, false, inBank ? 'has' : 'pick');
+    const now = Date.now(); let nb = 0;
+    if (sel.has('bank')) ws.forEach(([hanzi, pinyin, en, lv], i) => { if (!bankHas(hanzi)) { db.bank.unshift({ id: uid(), hanzi, pinyin, en, added: now - i, hsk: lv < 9 ? lv : 0 }); nb++; } });
+    const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => ws.map(([hanzi, pinyin, en]) => addCardTo(d, { hanzi, pinyin, en })).some(Boolean));
+    if (!into.length && !nb) return;
+    save(); LOG.add('lib-one', { topic: t.k, words: ws.length, decks: into.length, bank: nb });
+    const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
+    toast(`Added ${ws.length === 1 ? ws[0][0] : plural(ws.length, 'word')} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
+    js.forEach(j => { const pl = $(`#libChars .lib-plus[data-i="${j}"]`); if (pl) pl.outerHTML = LibPlus(t.w[j][0], j); });
+    if (S.libSel) { S.libSel = null; libSelPaint(); }
+  }, has, false, allBank ? 'has' : 'pick');
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
 }
 function libAddDeck() {
@@ -15384,7 +15430,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.139';
+const APP_VERSION = '3.45.140';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16745,7 +16791,10 @@ const A = {
   'lib-lv': t => { db.prefs.libLv = +t.dataset.b || 0; save(); LOG.add('lib-level', { b: db.prefs.libLv }); render(); },
   'lib-topic': t => nav('#/lib/' + t.dataset.k),
   'lib-back': () => goBack(S.topic ? '#/lib' : '#/'),
-  'lib-one': t => libAddOne(+t.dataset.i),
+  'lib-one': t => libAddWords([+t.dataset.i]),
+  'lib-add-sel': () => S.libSel && libAddWords([...S.libSel].sort((a, b) => a - b)),
+  'lib-sel-x': () => { S.libSel = null; libSelPaint(); },
+  'lib-sel-all': () => { const n = topicByKey(S.topic)?.w.length || 0; S.libSel = S.libSel?.size === n ? null : new Set([...Array(n).keys()]); libSelPaint(); },
   'lib-add': () => libAddDeck(),
   'hsk-level': t => nav('#/hsk/' + t.dataset.lv),
   'c1-open': t => nav('#/course/' + (lvHas(+t?.dataset?.lv) ? +t.dataset.lv : 1)),
