@@ -67,6 +67,114 @@ TOPICS = [
   早 zǎo = early | 晚 wǎn = late"""),
 ]
 
+# v3.45.136: more topics, and longer lists for some
+TOPICS += [
+ ('Everyday', 'numbers', '数字', 'Numbers', '一', '#3E5C80', """
+  一 yī = one | 二 èr = two | 三 sān = three | 四 sì = four | 五 wǔ = five | 六 liù = six | 七 qī = seven | 八 bā = eight
+  九 jiǔ = nine | 十 shí = ten | 零 líng = zero | 百 bǎi = hundred | 千 qiān = thousand | 万 wàn = ten thousand
+  两 liǎng = two (of something) | 半 bàn = half | 几 jǐ = how many (small numbers) | 多少 duōshao = how many; how much
+  号 hào = number; day of the month | 第一 dì-yī = first | 块 kuài = yuan (money) | 岁 suì = years old"""),
+ ('Everyday', 'time', '时间', 'Time', '时', '#7B4B67', """
+  时间 shíjiān = time | 现在 xiànzài = now | 今天 jīntiān = today | 明天 míngtiān = tomorrow | 昨天 zuótiān = yesterday
+  早上 zǎoshang = morning | 上午 shàngwǔ = morning (before noon) | 中午 zhōngwǔ = noon | 下午 xiàwǔ = afternoon
+  晚上 wǎnshang = evening | 点 diǎn = o'clock | 分钟 fēnzhōng = minute | 小时 xiǎoshí = hour | 天 tiān = day
+  星期 xīngqī = week | 星期天 xīngqītiān = Sunday | 周末 zhōumò = weekend | 月 yuè = month | 年 nián = year
+  去年 qùnián = last year | 明年 míngnián = next year | 时候 shíhou = time; moment | 以前 yǐqián = before
+  以后 yǐhòu = after; later | 刚才 gāngcái = just now | 生日 shēngrì = birthday | 春节 Chūnjié = Spring Festival"""),
+ ('Everyday', 'clothes', '衣服', 'Clothes', '衣', '#B23A2C', """
+  衣服 yīfu = clothes | 穿 chuān = to wear; to put on | 裤子 kùzi = trousers | 裙子 qúnzi = skirt | 鞋 xié = shoe
+  帽子 màozi = hat | 衬衫 chènshān = shirt | 毛衣 máoyī = jumper | 袜子 wàzi = socks | 大衣 dàyī = overcoat
+  外套 wàitào = jacket | 手套 shǒutào = gloves | 围巾 wéijīn = scarf | 眼镜 yǎnjìng = glasses | 包 bāo = bag
+  戴 dài = to wear (hat, glasses) | 脱 tuō = to take off | 换 huàn = to change | 短裤 duǎnkù = shorts
+  西装 xīzhuāng = suit | 雨伞 yǔsǎn = umbrella"""),
+ ('Everyday', 'home', '家里', 'At home', '门', '#3F7A5F', """
+  房间 fángjiān = room | 门 mén = door | 窗户 chuānghu = window | 桌子 zhuōzi = table | 椅子 yǐzi = chair | 床 chuáng = bed
+  沙发 shāfā = sofa | 电视 diànshì = TV | 冰箱 bīngxiāng = fridge | 厨房 chúfáng = kitchen | 卫生间 wèishēngjiān = bathroom
+  客厅 kètīng = living room | 卧室 wòshì = bedroom | 灯 dēng = lamp; light | 钥匙 yàoshi = key | 杯子 bēizi = cup
+  碗 wǎn = bowl | 筷子 kuàizi = chopsticks | 盘子 pánzi = plate | 电脑 diànnǎo = computer | 手机 shǒujī = mobile phone
+  空调 kōngtiáo = air conditioner | 洗衣机 xǐyījī = washing machine | 镜子 jìngzi = mirror | 楼梯 lóutī = stairs
+  照片 zhàopiàn = photo | 花园 huāyuán = garden"""),
+ ('Everyday', 'shopping', '买东西', 'Shopping', '钱', '#B5893A', """
+  钱 qián = money | 买 mǎi = to buy | 卖 mài = to sell | 东西 dōngxi = thing | 贵 guì = expensive | 便宜 piányi = cheap
+  元 yuán = yuan | 块 kuài = yuan (spoken) | 毛 máo = ten fen (spoken) | 多少钱 duōshao qián = how much is it
+  商店 shāngdiàn = shop | 超市 chāoshì = supermarket | 付 fù = to pay | 打折 dǎzhé = to give a discount
+  信用卡 xìnyòngkǎ = credit card | 现金 xiànjīn = cash | 价格 jiàgé = price | 试 shì = to try | 送 sòng = to deliver; to give
+  网上 wǎngshàng = online | 顾客 gùkè = customer | 售货员 shòuhuòyuán = shop assistant"""),
+ ('Out and about', 'travel', '旅行', 'Travel', '飞', '#3E5C80', """
+  旅行 lǚxíng = to travel | 旅游 lǚyóu = tourism; to tour | 飞机 fēijī = plane | 火车 huǒchē = train | 船 chuán = boat
+  护照 hùzhào = passport | 签证 qiānzhèng = visa | 行李 xíngli = luggage | 票 piào = ticket | 机场 jīchǎng = airport
+  酒店 jiǔdiàn = hotel | 地图 dìtú = map | 出发 chūfā = to set off | 到达 dàodá = to arrive | 国家 guójiā = country
+  外国 wàiguó = foreign country | 照相 zhàoxiàng = to take photos | 导游 dǎoyóu = tour guide | 礼物 lǐwù = gift
+  订 dìng = to book | 自行车 zìxíngchē = bicycle | 开车 kāichē = to drive | 迷路 mílù = to get lost | 晚点 wǎndiǎn = to be late (trains, planes)"""),
+ ('Out and about', 'directions', '方向', 'Directions', '东', '#3F7A5F', """
+  上 shàng = up; on | 下 xià = down; under | 左边 zuǒbian = left | 右边 yòubian = right | 前边 qiánbian = in front
+  后边 hòubian = behind | 里 lǐ = inside | 外 wài = outside | 旁边 pángbiān = beside | 中间 zhōngjiān = in the middle
+  东 dōng = east | 南 nán = south | 西 xī = west | 北 běi = north | 对面 duìmiàn = opposite | 附近 fùjìn = nearby
+  这里 zhèlǐ = here | 那里 nàli = there | 哪里 nǎlǐ = where | 一直 yīzhí = straight on | 往 wǎng = towards | 拐 guǎi = to turn"""),
+ ('Out and about', 'countries', '国家', 'Countries', '国', '#B23A2C', """
+  国家 guójiā = country | 中国 Zhōngguó = China | 美国 Měiguó = USA | 英国 Yīngguó = UK | 法国 Fǎguó = France
+  德国 Déguó = Germany | 日本 Rìběn = Japan | 韩国 Hánguó = South Korea | 意大利 Yìdàlì = Italy | 西班牙 Xībānyá = Spain
+  俄罗斯 Éluósī = Russia | 加拿大 Jiānádà = Canada | 澳大利亚 Àodàlìyà = Australia | 印度 Yìndù = India
+  土耳其 Tǔ'ěrqí = Türkiye | 巴西 Bāxī = Brazil | 中文 Zhōngwén = Chinese (language) | 汉语 Hànyǔ = Chinese (spoken)
+  英语 Yīngyǔ = English | 法语 Fǎyǔ = French | 外国人 wàiguórén = foreigner | 中国人 Zhōngguórén = Chinese person
+  北京 Běijīng = Beijing | 上海 Shànghǎi = Shanghai | 香港 Xiānggǎng = Hong Kong"""),
+ ('People', 'feelings', '心情', 'Feelings', '心', '#7B4B67', """
+  高兴 gāoxìng = happy | 快乐 kuàilè = joyful | 开心 kāixīn = cheerful | 难过 nánguò = sad | 伤心 shāngxīn = heartbroken
+  生气 shēngqì = angry | 害怕 hàipà = afraid | 累 lèi = tired | 饿 è = hungry | 渴 kě = thirsty | 着急 zháojí = anxious; in a hurry
+  担心 dānxīn = worried | 紧张 jǐnzhāng = nervous | 舒服 shūfu = comfortable | 无聊 wúliáo = bored | 爱 ài = to love
+  喜欢 xǐhuan = to like | 讨厌 tǎoyàn = to dislike | 满意 mǎnyì = satisfied | 激动 jīdòng = excited | 放心 fàngxīn = to feel at ease
+  失望 shīwàng = disappointed | 吃惊 chījīng = surprised | 害羞 hàixiū = shy | 感动 gǎndòng = moved | 孤独 gūdú = lonely"""),
+ ('People', 'health', '健康', 'Health', '药', '#3F7A5F', """
+  健康 jiànkāng = healthy | 病 bìng = illness | 生病 shēngbìng = to fall ill | 药 yào = medicine | 疼 téng = to hurt
+  发烧 fāshāo = to have a fever | 感冒 gǎnmào = a cold | 咳嗽 késou = to cough | 头疼 tóuténg = headache | 休息 xiūxi = to rest
+  看病 kànbìng = to see a doctor | 医院 yīyuàn = hospital | 医生 yīshēng = doctor | 护士 hùshi = nurse | 检查 jiǎnchá = to examine
+  受伤 shòushāng = to get hurt | 打针 dǎzhēn = to have an injection | 牙医 yáyī = dentist | 过敏 guòmǐn = allergy
+  运动 yùndòng = exercise | 睡觉 shuìjiào = to sleep | 舒服 shūfu = well; comfortable"""),
+ ('Life', 'school', '学校', 'School', '书', '#3E5C80', """
+  学校 xuéxiào = school | 老师 lǎoshī = teacher | 学生 xuésheng = student | 同学 tóngxué = classmate | 上课 shàngkè = to go to class
+  下课 xiàkè = class is over | 教室 jiàoshì = classroom | 书 shū = book | 本子 běnzi = notebook | 笔 bǐ = pen | 铅笔 qiānbǐ = pencil
+  作业 zuòyè = homework | 考试 kǎoshì = exam | 问题 wèntí = question; problem | 回答 huídá = to answer | 学习 xuéxí = to study
+  练习 liànxí = to practise | 汉字 Hànzì = Chinese character | 词典 cídiǎn = dictionary | 大学 dàxué = university | 课 kè = lesson
+  黑板 hēibǎn = blackboard | 成绩 chéngjì = grades | 毕业 bìyè = to graduate | 图书馆 túshūguǎn = library
+  留学生 liúxuéshēng = student from abroad | 校长 xiàozhǎng = head teacher | 班 bān = class | 意思 yìsi = meaning
+  句子 jùzi = sentence | 生词 shēngcí = new word | 复习 fùxí = to revise | 预习 yùxí = to prepare a lesson | 讲 jiǎng = to explain
+  明白 míngbai = to understand | 难 nán = difficult | 容易 róngyì = easy"""),
+ ('Life', 'hobbies', '爱好', 'Hobbies and sport', '球', '#B5893A', """
+  爱好 àihào = hobby | 运动 yùndòng = sport | 跑步 pǎobù = to run | 游泳 yóuyǒng = to swim | 篮球 lánqiú = basketball
+  足球 zúqiú = football | 乒乓球 pīngpāngqiú = table tennis | 网球 wǎngqiú = tennis | 爬山 páshān = to climb mountains
+  唱歌 chànggē = to sing | 跳舞 tiàowǔ = to dance | 画画 huàhuà = to paint; to draw | 电影 diànyǐng = film | 音乐 yīnyuè = music
+  游戏 yóuxì = game | 照相 zhàoxiàng = to take photos | 做饭 zuòfàn = to cook | 钓鱼 diàoyú = to fish | 下棋 xiàqí = to play chess
+  钢琴 gāngqín = piano | 吉他 jítā = guitar | 比赛 bǐsài = match; competition | 健身 jiànshēn = to work out
+  散步 sànbù = to go for a walk | 滑雪 huáxuě = to ski | 踢 tī = to kick | 打 dǎ = to play (ball games)"""),
+ ('Kinds of words', 'small', '常用词', 'Little words', '的', '#7B4B67', """
+  我 wǒ = I; me | 你 nǐ = you | 他 tā = he | 她 tā = she | 我们 wǒmen = we | 你们 nǐmen = you (more than one) | 他们 tāmen = they
+  这 zhè = this | 那 nà = that | 哪 nǎ = which | 谁 shéi = who | 什么 shénme = what | 为什么 wèishénme = why | 怎么 zěnme = how
+  怎么样 zěnmeyàng = how about; how is it | 和 hé = and | 也 yě = also | 都 dōu = all; both | 很 hěn = very | 不 bù = not
+  没 méi = not (have); didn't | 在 zài = at; in | 是 shì = to be | 有 yǒu = to have; there is | 吗 ma = (makes a question)
+  呢 ne = (and ...?) | 吧 ba = (suggestion) | 了 le = (done; changed) | 的 de = of; 's | 还 hái = still; also | 再 zài = again
+  就 jiù = just; then | 太 tài = too | 最 zuì = most | 可以 kěyǐ = can; may | 会 huì = can (know how to); will
+  能 néng = can (be able to) | 要 yào = to want; will | 因为 yīnwèi = because | 所以 suǒyǐ = so | 但是 dànshì = but
+  如果 rúguǒ = if | 已经 yǐjīng = already | 一起 yīqǐ = together | 一点 yīdiǎn = a little | 每 měi = every | 别 bié = don't"""),
+]
+EXTRA = {   # longer lists for two of the first topics
+ 'verbs': """打 dǎ = to hit; to play | 叫 jiào = to call; to be called | 问 wèn = to ask | 告诉 gàosu = to tell | 认识 rènshi = to know (someone)
+  觉得 juéde = to feel; to think | 住 zhù = to live | 用 yòng = to use | 拿 ná = to take; to hold | 放 fàng = to put | 穿 chuān = to wear
+  送 sòng = to give; to see off | 借 jiè = to borrow; to lend | 回 huí = to go back | 到 dào = to arrive | 出 chū = to go out | 进 jìn = to enter
+  起床 qǐchuáng = to get up | 洗澡 xǐzǎo = to have a shower | 做饭 zuòfàn = to cook | 上班 shàngbān = to go to work
+  下班 xiàbān = to finish work | 开始 kāishǐ = to start | 结束 jiéshù = to end | 记得 jìde = to remember | 忘 wàng = to forget
+  懂 dǒng = to understand | 准备 zhǔnbèi = to prepare | 教 jiāo = to teach | 笑 xiào = to laugh; to smile | 哭 kū = to cry
+  站 zhàn = to stand | 跳 tiào = to jump | 飞 fēi = to fly""",
+ 'adj': """好吃 hǎochī = tasty | 好看 hǎokàn = good-looking | 有意思 yǒu yìsi = interesting | 胖 pàng = fat | 瘦 shòu = thin
+  老 lǎo = old (people) | 年轻 niánqīng = young | 聪明 cōngming = clever | 安静 ānjìng = quiet | 热闹 rènao = lively
+  重要 zhòngyào = important | 简单 jiǎndān = simple | 舒服 shūfu = comfortable | 可爱 kě'ài = cute | 有名 yǒumíng = famous
+  奇怪 qíguài = strange | 对 duì = right | 错 cuò = wrong | 甜 tián = sweet | 辣 là = spicy | 酸 suān = sour | 苦 kǔ = bitter
+  亮 liàng = bright | 干 gān = dry""",
+}
+REGROUP = {'city': 'Out and about'}
+GROUPS = ['Everyday', 'Out and about', 'People', 'Life', 'The world', 'Kinds of words']
+TOPICS = [(REGROUP.get(k, g), k, zh, en, hz, c, raw + ('\n|' + EXTRA[k] if k in EXTRA else '')) for g, k, zh, en, hz, c, raw in TOPICS]
+TOPICS.sort(key=lambda x: GROUPS.index(x[0]))
+
 def norm(p):  # compare readings without spaces, apostrophes or case
     return unicodedata.normalize('NFC', re.sub(r"[\s'’·]", '', p.lower()))
 
@@ -88,6 +196,7 @@ for g, key, zh, en, hz, col, raw in TOPICS:
         if h in hsk:
             lvls = hsk[h]; lv = min(l for l, _ in lvls)
             if not any(norm(q) == norm(p) for _, q in lvls): problems.append(f'{key}: {h} {p} but HSK list says {", ".join(q for _, q in lvls)}')
+        if any(x[2] == h for x in words): problems.append(f'{key}: {h} is in the list twice')
         words.append((lv, i, h, p, e))
     words.sort()
     total += len(words)
