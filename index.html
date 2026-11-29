@@ -714,7 +714,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib .ring-s b{font-family:var(--hanzi);font-weight:600;font-size:17px}
 .lib .ring-s .rf{stroke:var(--c)}
 .lib-zh{font-family:var(--hanzi);font-weight:600;font-size:14px;color:var(--muted);margin-left:2px}
-.lib-stick{position:sticky;top:0;z-index:3;margin:0 -4px;padding:6px 4px 12px;background:var(--paper)}
+.lib-stick{padding:6px 0 12px;scroll-margin-top:62px}   /* 3.45.132: not pinned any more (it hid most of the list); tapping a word scrolls up to it */
 /* 3.45.131 (ilkem): the card reads like the flashcards' answer side: the same character size (hzSize × .8), regular weight
    and spacing, 20px pinyin with its sound button, the English in Chillax at about half the flashcard question size */
 .lib-card{background:var(--card);border-radius:22px;corner-shape:squircle;padding:26px 16px 14px;text-align:center;touch-action:pan-y;box-shadow:var(--shadow)}
@@ -735,14 +735,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-one svg{width:16px;height:16px}
 .lib-one:active{background:var(--seal-soft)}
 .lib-one.in{color:var(--jade)}
-.lib-key{display:flex;gap:16px;font-size:13.5px;color:var(--muted);margin:10px 4px 8px}.lib-key b{color:var(--jade);font-weight:600}
-.lib-chars{display:flex;flex-wrap:wrap;gap:2px 4px;margin:0 -2px}
-.lib-chars button{font-family:var(--hanzi);font-weight:600;font-size:26px;line-height:1.5;padding:2px 8px;border-radius:10px;color:var(--ink-2);
-  transition:transform .2s ease-out,color .2s}
-.lib-chars button.k{color:var(--jade)}
-.lib-chars button.on{transform:scale(1.12);color:var(--ink)}   /* 3.45.131 (ilkem): only a little bigger, no box or shadow */
-.lib-chars button.on.k{color:var(--jade)}
-.lib-chars button.on.w3{transform:scale(1.06)}   /* three or more characters: grow less, or it touches the next word */
+.lib-key{font-size:13px;font-weight:600;color:var(--muted);margin:10px 4px 10px}
+/* 3.45.132 (ilkem): the words as a list, the same rows as inside a deck; the one on the card has a light fill */
+.lib-list .crow.on{background:rgba(120,95,60,.08)}
+.lib-kn{flex:none;font-size:12.5px;font-weight:600;color:var(--jade);background:var(--jade-soft);padding:3px 8px;border-radius:7px}
 #frame.tabs .dock.lib-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}
 /* v3.62 Create deck / Create group: a small card in the middle, above the keyboard: a floating Name label, a colour, Cancel and Create */
 #dlg-root{position:fixed;inset:0;z-index:55;pointer-events:none}
@@ -15249,8 +15245,9 @@ function LibView() {
     <section class="deck-hero" style="padding-bottom:12px"><h1 class="deck-title">${t.en} <span class="c1-zh">${t.zh}</span></h1>
       <div class="muted">${plural(n, 'word')}${k ? ` · ${k} you know` : ''}</div></section>
     <div class="lib-stick"><div class="lib-card" id="libCard">${LibFace(t, i)}</div></div>
-    <div class="lib-key"><span>All ${n}</span>${k ? '<span><b>Green</b> = you know it</span>' : ''}</div>
-    <div class="lib-chars" id="libChars">${t.w.map(([h], j) => `<button class="${bank.has(h) ? 'k' : ''}${h.length > 2 ? ' w3' : ''}${j === i ? ' on' : ''}" data-i="${j}" lang="zh" aria-label="${h}">${h}</button>`).join('')}</div>
+    <div class="lib-key">All ${plural(n, 'word')}</div>
+    <ul class="cards lib-list" id="libChars">${t.w.map(([h, p, e], j) => `<li><button class="crow${j === i ? ' on' : ''}" data-i="${j}" aria-label="${h}">
+      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span>${bank.has(h) ? '<span class="lib-kn">Known</span>' : ''}</button></li>`).join('')}</ul>
     <div class="dock lib-dock"><button class="btn btn-seal wide" data-act="lib-add">${mine ? `Open your ${esc(mine.name)} deck` : 'Add deck'}</button></div>
   </div>`;
 }
@@ -15274,7 +15271,8 @@ function libShow(i, from) {   // put word i on the card; the picked character gr
 function mountLib() {
   const card = $('#libCard'), chars = $('#libChars'); if (!card) return;
   chars.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, was = S.libI || 0;
-    libShow(i, i < was ? 'l' : 'r'); LOG.add('lib-pick', { topic: S.topic, word: topicByKey(S.topic).w[i][0] }); };
+    libShow(i, i < was ? 'l' : 'r'); LOG.add('lib-pick', { topic: S.topic, word: topicByKey(S.topic).w[i][0] });
+    const st = $('.lib-stick'); if (st && st.getBoundingClientRect().top < 0) st.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
   let x0 = null, y0 = 0;   // swipe the card: left for the next word, right for the one before
   card.addEventListener('pointerdown', e => { x0 = e.clientX; y0 = e.clientY; });
   card.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
@@ -15418,7 +15416,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.131';
+const APP_VERSION = '3.45.132';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
