@@ -9051,11 +9051,14 @@ function mountRead() {
     if (S.view === 'read' && (ch || $('.rd-hero') || $('.story'))) { S.instant = true; render(); }   // the new words of a story are only all known once the HSK lists are in
   }, () => {});
 }
-/* the quick check: every new word of the story (the ones not in your word bank yet, the same ones the next step
+/* the quick check: the new words of the story (the ones not in your word bank yet, the same ones the next step
    offers for it), each with three meanings to pick from, in the order they come in the story. A story with no new word
    has no check: words in your word bank are not asked again. A word you get wrong is asked again after the others, its
    meanings in a new order, until you get it right. The wrong meanings come from words of the same kind,
-   never one that means the same. A word whose meaning can't be asked (了, 的) is left out */
+   never one that means the same. A word whose meaning can't be asked (了, 的) is left out.
+   3.45.128 (ilkem: "cap at 10"): ten words at most. A 10-minute story has about 75 new words for a beginner, so a long
+   story's check asks ten of them, spread evenly from its first scene to its last; the list after it still offers them all */
+const RC_MAX = 10;
 const RC_TWINS = [['pretty', 'good-looking'], ['small', 'little', 'a little', 'a bit'], ['to study', 'to learn'], ['happy', 'cheerful'], ['good', 'nice', 'not bad'],
   ['very', 'really'], ['to want to', 'to want', 'would like'], ['home', 'at home'], ['to say', 'to tell'], ['still', 'also'], ['then', 'later'],
   ['and', 'with', 'and also'], ['in', 'at', 'inside'], ['to make', 'to do', 'to finish making'], ['weekend', 'at the weekend'], ['saturday', 'on saturday'],
@@ -9079,7 +9082,8 @@ function storyChecks(s) {
     const opts = shuffle([w.en, ...wrong]);
     return { h: w.h, p: w.p, en: w.en, opts, ok: opts.indexOf(w.en) };
   };
-  return storyNewWords(s).map(ask).filter(Boolean);
+  const Qs = storyNewWords(s).map(ask).filter(Boolean), n = Qs.length;
+  return n <= RC_MAX ? Qs : Array.from({ length: RC_MAX }, (_, i) => Qs[Math.round(i * (n - 1) / (RC_MAX - 1))]);
 }
 /* finishing, in two steps on one pop-up: the quick check, then the new words you learned: tick them and they go into
    the word bank, and the story is filed on your shelf */
@@ -15153,7 +15157,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.127';
+const APP_VERSION = '3.45.128';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
