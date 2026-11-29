@@ -2155,6 +2155,16 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .story-brk{display:flex;align-items:center;gap:12px;margin:6px 8px 14px;color:var(--muted)}
 .story-brk i{flex:1;height:1px;background:var(--line-2)}
 .story-brk b{font-size:13px;font-weight:400;opacity:.7}
+/* 3.45.129 Listen: a quiet button at the head of each paragraph. While it reads it is the same yellow as the word being said */
+.rd-say{position:relative;display:flex;align-items:center;gap:6px;width:fit-content;height:32px;margin:0 0 9px -1px;padding:0 12px 0 9px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--line-2);font-size:13.5px;font-weight:600;color:var(--ink)}
+.rd-say::after{content:"";position:absolute;inset:-6px -4px}   /* 44px to tap */
+.rd-say svg.i{width:17px;height:17px;color:var(--seal)}
+.rd-say b{display:none;width:10px;height:10px;margin:0 4px 0 3px;border-radius:2.5px;background:var(--ink)}
+.rd-say.on{background:rgba(255,209,92,.6);box-shadow:none}
+.rd-say.on svg.i{display:none}
+.rd-say.on b{display:block}
+.rd-say:active{opacity:.6}
+.rd-say:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
 .rd-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;margin:0 0 26px}
 .bk{display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;color:inherit}
 .bk:disabled{opacity:1}
@@ -2248,7 +2258,7 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .rw{border-radius:6px;padding:0 1px;font:inherit;line-height:inherit;transition:background .2s}
 .rg{display:inline-flex;align-items:flex-start}
 .rw.new{background:radial-gradient(circle,color-mix(in srgb,var(--seal) 80%,transparent) 0.8px,transparent 1.1px) left calc(100% - 2px)/4px 4px repeat-x}
-.rw.hl{background:rgba(255,209,92,.6);transition:none}
+.rw.hl,.rw.rd{background:rgba(255,209,92,.6);transition:none}   /* .rd: the word being read aloud */
 .ry{display:none;font-family:var(--ui);font-size:calc(8px + var(--rd-fs,28px)*.22);font-weight:500;color:var(--seal);line-height:1.1;margin:-3px 0 5px;white-space:nowrap}
 .story.st-py .ry{display:block}   /* not .py: the app's .py style (red, 14px top margin) would move the card down */
 .rpop{position:absolute;z-index:6;min-width:128px;max-width:250px;background:var(--ink);color:var(--paper);border-radius:13px;padding:9px 14px 10px;
@@ -4279,7 +4289,7 @@ function parse() {
   return { view: 'home', deckId: null };
 }
 function route() {
-  closeSheet(true); closeDlg(true); $('#cheer')?.remove(); closeDrawer();
+  closeSheet(true); closeDlg(true); $('#cheer')?.remove(); closeDrawer(); rdStop();
   const fromCity = S.view === 'map' && S.mapLv;   // leaving a temple for the map: the map pulls out of that city
   const r = parse(); S.view = r.view; S.deckId = r.deckId;
   S.mapLv = r.view === 'map' ? r.city || null : null; if (S.view === 'map' && !S.mapLv && fromCity) S.mapFrom = fromCity;
@@ -8851,9 +8861,11 @@ function StoryCard(s, foot) {
   const word = (t, li, wi) => READ_PUNCT.test(t.h) ? `<span class="rp">${esc(t.h)}</span>`
     : `<button class="rw${fresh.has(t.h) ? ' new' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${esc(PY(t.h, t.p))}</span></button>`;
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
+  let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
+  const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
   return `<article class="story${on ? ' st-py' : ''}" style="--rd-fs:${sz}px">
       <div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>
-      ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
+      ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}${!li || s.br?.includes(li) ? say() : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
       ${foot || ''}
     </article>`;
 }
@@ -9253,6 +9265,7 @@ function sayStop() {
   sayN++; saySrc.forEach(s => { try { s.stop(); } catch (_) {} }); saySrc = [];
   if (yueEl) { try { yueEl.pause(); } catch (_) {} yueEl = null; }
   try { speechSynthesis.cancel(); } catch (_) {}
+  rdOff();
 }
 const PY_TONE = { '̄': 1, '́': 2, '̌': 3, '̀': 4 };
 const pySyls = p => (p || '').toLowerCase().normalize('NFD').split(/[^a-z̀-ͯ]+/).filter(Boolean).map(x => {
@@ -9271,7 +9284,7 @@ function sylSay(text, p, n) {
     return Promise.all(sy.map(([s, t]) => sylBuf(s, t)));
   }).then(bufs => { if (n === sayN) acPlay(bufs, .02); }, () => { if (n === sayN) toast('The sounds need the internet the first time'); });
 }
-function ttsSay(text, k, n, fail) {   // the phone's own voice; fail() when it has no Chinese voice, errors or stays silent
+function ttsSay(text, k, n, fail, ev) {   // the phone's own voice; fail() when it has no Chinese voice, errors or stays silent. ev: { start, bound, end } to follow it as it speaks
   if (!('speechSynthesis' in window)) return fail();
   try {
     const u = new SpeechSynthesisUtterance(zhT(text)); u.lang = SYS[k].lang; u.rate = .85;   // v4.68: a Taiwan or Cantonese voice when you learn those
@@ -9282,10 +9295,12 @@ function ttsSay(text, k, n, fail) {   // the phone's own voice; fail() when it h
     const v = k === 'hk' ? vs.find(v => /^(zh[-_]HK|yue)/i.test(v.lang)) : k === 'tw' ? vs.find(v => /^zh[-_](TW|Hant)/i.test(v.lang)) || cn() : cn();
     if (!v && vs.length) return fail();   // the phone lists its voices and none speaks Chinese
     if (v) u.voice = v;
-    let on = false, out = false; const no = () => { if (!out) { out = true; fail(); } }; u.onstart = () => { on = true; };
-    u.onerror = e => { if (!on && n === sayN && !/interrupted|canceled/.test(e.error || '')) no(); };
+    let on = false, out = false; const no = () => { if (!out) { out = true; fail(); } }; u.onstart = () => { on = true; ev?.start(); };
+    if (ev) { u.onboundary = ev.bound; u.onend = ev.end; }
+    u.onerror = e => { if (on) ev?.end(); else if (n === sayN && !/interrupted|canceled/.test(e.error || '')) no(); };
     speechSynthesis.speak(u);
     setTimeout(() => { if (!on && n === sayN && !speechSynthesis.speaking) { speechSynthesis.cancel(); no(); } }, 1600);
+    return u;
   } catch (_) { fail(); }
 }
 /* 3.45.59 (ilkem's phone, Android Chrome, has no Cantonese voice: "add a cantonese voice"): when the phone can't speak
@@ -9306,6 +9321,111 @@ function sayZh(text, p) {
   if (!AWS?.has(text)) return tts();
   acLoad(AW_AUDIO + encodeURIComponent(text) + '.mp3').then(b => { if (n === sayN) acPlay([b], 0); }, () => { if (n === sayN) tts(); });
 }
+/* 3.45.129 (ilkem: "u click on it, and it reads the story for u, marking each word as it reads ... it should only read one
+   at a time"): the Listen button at the head of a paragraph (the parts between the ❖ lines) reads that paragraph aloud and
+   stops; the word being said is marked yellow. A tap while it reads stops it. It goes sentence by sentence, with the first of
+   these that works: the phone's Chinese voice (its word events mark the words; a voice that sends none is timed by its own
+   speed, learned from each sentence it says), else Google Translate's voice over the internet (marked by how far the sound
+   is), else, for Mandarin, the recorded words one after another. */
+const RD = { par: -1, at: '', cps: 3.7, skip: {}, evs: {}, met: false, u: null };   // par: the paragraph being read; cps: characters a second of the phone's voice
+const rdPars = s => s.lines.reduce((o, _, i) => { if (i && s.br?.includes(i)) o.push([]); o[o.length - 1].push(i); return o; }, [[]]);
+function webVoice(text, k) {   // Google Translate's voice saying a sentence (it answers only requests without a Referer: see yueSay)
+  if (!document.querySelector('meta[name="referrer"]')) { const m = document.createElement('meta'); m.name = 'referrer'; m.content = 'no-referrer'; document.head.append(m); }
+  const a = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${k === 'hk' ? 'yue' : SYS[k].lang}&q=${encodeURIComponent(zhT(text).slice(0, 180))}`);
+  a.preload = 'auto'; return a;
+}
+function rdBtns() { $$('.rd-say').forEach(b => { const on = +b.dataset.i === RD.par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = on ? 'Stop' : 'Listen'; }); }
+function rdMark(li, wi) {
+  const k = li == null ? '' : li + '.' + wi; if (k === RD.at) return; RD.at = k;
+  $$('.rw.rd').forEach(x => x.classList.remove('rd'));
+  const w = k && $(`.rw[data-k="${k}"]`); if (!w) return;
+  w.classList.add('rd');
+  const r = w.getBoundingClientRect();   // the word stays on the page, clear of the top bar and the button at the bottom
+  if (r.top < 64 || r.bottom > innerHeight - 170) w.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
+}
+function rdOff() { if (RD.par < 0) return; RD.par = -1; RD.u = null; rdMark(); rdBtns(); }
+const rdStop = () => { if (RD.par >= 0) sayStop(); };   // leaving the story
+function rdPlay(pi) {
+  const s = readStory(), was = RD.par; sayStop();
+  const lines = s && rdPars(s)[pi]; if (!lines || was === pi) return;   // a tap on the paragraph that is reading stops it
+  const n = sayN, k = ZH.t ? ZH.k : 'cn', toks = storyTokens(s), auds = new Map();
+  const textOf = i => toks[lines[i]].map(t => t.h).join(''), aud = t => auds.get(t) || auds.set(t, webVoice(t, k)).get(t);
+  let eng = RD.skip[k] ? 1 : 0, by = '';
+  const said = b => { if (!by) LOG.add('read-listen', { par: pi, by: by = b }); };
+  const fail = () => { if (n !== sayN) return; toast(navigator.onLine ? 'The voice didn’t answer. Try again' : 'Reading aloud needs the internet'); sayStop(); };
+  RD.par = pi; rdBtns();
+  const line = i => {
+    if (n !== sayN) return;
+    if (i >= lines.length) return sayStop();
+    // the words of this sentence: where each sits in the text (for the voice's word events) and in time (a character
+    // is 1, a comma's breath 1.6: the internet voice rests .45 s there)
+    const li = lines[i], L = toks[li], text = textOf(i), W = []; let c = 0, u = 0;
+    L.forEach((t, wi) => {
+      if (READ_PUNCT.test(t.h)) u += /[，、：…]/.test(t.h) ? 1.6 : 0; else W.push({ wi, c0: c, c1: c + t.h.length, u0: u, u1: u += [...t.h].length });
+      c += t.h.length;
+    });
+    if (!W.length) return line(i + 1);
+    const U = W[W.length - 1].u1;
+    const mark = f => { let w = W[0]; for (const y of W) if (y.u0 <= f * U) w = y; rdMark(li, w.wi); };
+    const voice = () => {
+      let t0 = 0, tick = 0, dog = 0, ev = false, sync = false, fin = false, subs = [];
+      const end = () => {
+        if (fin) return; fin = true; clearInterval(tick); clearTimeout(dog); subs.forEach(clearTimeout); if (n !== sayN) return;
+        const d = (performance.now() - t0) / 1000;
+        if (t0 && !ev && d < .15 + U * .09) { RD.skip[k] = eng = 1; by = ''; return web(); }   // "said" in no time: a voice without a sound (a phone with no Chinese voice installed)
+        if (t0 && (!ev || sync) && d > .5) RD.cps = Math.min(7, Math.max(2, (RD.cps + U / d) / 2));
+        setTimeout(() => line(i + 1), 120);
+      };
+      RD.u = ttsSay(text, k, n, () => { RD.skip[k] = eng = 1; if (n === sayN) web(); }, {   // RD.u keeps the utterance alive: Chrome drops the events of one nobody holds
+        start() {
+          if (n !== sayN || t0) return; t0 = performance.now(); said('voice'); mark(0);
+          // the first sentence from an internet voice: its sound starts late, so the clock waits 2 s for the first event
+          const late = !RD.met && RD.u?.voice?.localService === false; RD.met = true;
+          tick = setInterval(() => { if (n !== sayN || fin || RD.evs[k]) return clearInterval(tick); if (late && !sync && performance.now() - t0 < 2000) return; mark((performance.now() - t0) / 1000 * RD.cps / U); }, 50);
+          dog = setTimeout(end, (U / RD.cps * 3 + 4) * 1000);   // a voice that never says it has finished
+        },
+        /* the voice says where it is. Its first event is the moment the sound starts (an internet voice starts late). Only a
+           voice that has sent an event from inside a sentence is trusted to send them all (RD.evs): the clock stops for good.
+           The voice cuts the sentence its own way (都是 in one go), so a piece with two of our words marks the second in time */
+        bound(e) {
+          if (n !== sayN || fin || e.name === 'sentence') return;
+          const ci = e.charIndex, to = ci + (e.charLength || 1);
+          if (ci) ev = RD.evs[k] = true; else if (!ev) { t0 = performance.now(); sync = true; }
+          if (!RD.evs[k]) return;
+          subs.forEach(clearTimeout); subs = [];
+          W.filter(y => y.c1 > ci && y.c0 < to).forEach((y, j) => j ? subs.push(setTimeout(() => { if (n === sayN && !fin) rdMark(li, y.wi); }, (y.c0 - ci) / RD.cps * 1000)) : rdMark(li, y.wi));
+        },
+        end });
+    };
+    const web = () => {
+      const a = aud(text); let tick = 0, fin = false;
+      const bad = () => { if (fin || n !== sayN) return; fin = true; clearInterval(tick); if (k === 'hk') return fail(); eng = 2; words(); };
+      yueEl = a; if (i + 1 < lines.length) aud(textOf(i + 1));   // the next sentence loads while this one plays
+      a.onplaying = () => {
+        if (n !== sayN || tick) return; said('web'); mark(0);
+        tick = setInterval(() => { if (n !== sayN || fin) return clearInterval(tick); if (a.duration > 0) mark((a.currentTime - WEB_LEAD) / Math.max(.2, a.duration - WEB_LEAD - WEB_TAIL)); }, 50);
+      };
+      a.onended = () => { fin = true; clearInterval(tick); if (n === sayN) line(i + 1); };   // each sentence ends with its own quiet
+      a.onerror = bad; a.play().catch(e => { if (e?.name !== 'AbortError') bad(); });
+    };
+    const words = () => {
+      const syl = t => Promise.resolve(t.p || pyFor(t.h)).then(p => Promise.all(pySyls(p).map(([x, tone]) => sylBuf(x, tone))));
+      Promise.all(W.map(w => { const t = L[w.wi]; return (AWS?.has(t.h) ? acLoad(AW_AUDIO + encodeURIComponent(t.h) + '.mp3').then(b => [b], () => syl(t)) : syl(t)).catch(() => []); })).then(B => {
+        if (n !== sayN) return; if (!B.some(b => b.length)) return fail();
+        said('words'); const ctx = acx(), t0 = ctx.currentTime + .05; let t = t0;
+        W.forEach((w, j) => {
+          setTimeout(() => { if (n === sayN) rdMark(li, w.wi); }, (t - t0 + .05) * 1000);
+          for (const b of B[j]) { const [o, d] = acTrim(b), src = ctx.createBufferSource(); src.buffer = b; src.connect(ctx.destination); src.start(t, o, d); saySrc.push(src); t += d + .02; }
+          t += (B[j].length ? 0 : .3) + (W[j + 1]?.u0 > w.u1 ? .32 : .06);   // a breath at a comma
+        });
+        setTimeout(() => line(i + 1), (t - t0 + .4) * 1000);
+      });
+    };
+    [voice, web, words][eng]();
+  };
+  line(0);
+}
+const WEB_LEAD = .13, WEB_TAIL = .45;   // the quiet before and after the words in a sentence from the internet voice, in seconds (measured on five sentences)
 function addReadWord(t) {   // "Add to my words" in the word bubble
   const [li, wi] = t.dataset.k.split('.').map(Number), s = readStory(), w = s && storyTokens(s)[li]?.[wi]; if (!w || bankHas(w.h)) return;
   db.bank.unshift({ id: uid(), hanzi: w.h, pinyin: w.p, en: readMeaning(w.h), added: Date.now(), hsk: S.H ? S.H.byHz.get(w.h)?.lv || 0 : undefined }); save();
@@ -15157,7 +15277,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.128';
+const APP_VERSION = '3.45.129';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16562,16 +16682,17 @@ const A = {
   'say': t => sayZh(t.dataset.h, t.dataset.p),
   'hotd-open': () => hotdOpen(),
   'rpop-add': t => addReadWord(t),
+  'read-say': t => rdPlay(+t.dataset.i),
   'read-aa': () => { const i = ((db.prefs.readSize ?? 1) + 1) % READ_SIZES.length; db.prefs.readSize = i; save(); closeReadPop();   // each tap: the next size, after the biggest back to the smallest
     $('.story')?.style.setProperty('--rd-fs', READ_SIZES[i] + 'px'); },
   'read-py': t => { db.prefs.readPy = !db.prefs.readPy; save(); closeReadPop(); t.querySelector('.switch')?.classList.toggle('on', db.prefs.readPy); t.setAttribute('aria-checked', db.prefs.readPy); $('.story')?.classList.toggle('st-py', db.prefs.readPy); },
   'read-len': t => { const n = +t.dataset.n; if (n === readLen() && db.readCur?.len === n) return;   // 2, 5 or 10 minutes: the same story, with fewer or more scenes
     db.prefs.readMin = n; const was = db.readCur; if (was?.opened) { save(); return; }
     db.readCur = makeStory(undefined, { len: n, first: was?.zh }) || was; save(); haptic(); LOG.add('read-len', { len: n }); S.instant = true; render(); },
-  'read-new': () => { const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
+  'read-new': () => { rdStop(); const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
   'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); },
-  'read-shut': () => { if (!db.readCur) return; closeReadPop(); db.readCur.opened = 0; save(); LOG.add('read-shut', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },   // 3.45.121: back from the story to the Stories page
-  'read-finish': () => finishSheet(),
+  'read-shut': () => { if (!db.readCur) return; rdStop(); closeReadPop(); db.readCur.opened = 0; save(); LOG.add('read-shut', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },   // 3.45.121: back from the story to the Stories page
+  'read-finish': () => { rdStop(); finishSheet(); },
   'read-open': t => nav('#/read/' + t.dataset.id),
   'read-back': () => goBack('#/read'),
   'shelf-open': t => shelfOpen(t.dataset.zh),
