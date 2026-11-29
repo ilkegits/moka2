@@ -722,7 +722,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 @keyframes libIn{from{opacity:0;translate:22px 0}}
 @keyframes libInL{from{opacity:0;translate:-22px 0}}
 .bar-title.lib-bt{text-align:left;font-size:16px;padding-left:2px}
-.lib-face .lib-en{position:absolute;bottom:18px;left:12px;right:12px;font-family:var(--display);font-weight:500;font-size:calc(16px * var(--fcs,1));line-height:1.2;color:var(--muted)}
+.lib-face .lib-en{position:absolute;bottom:34px;left:12px;right:12px;font-family:var(--display);font-weight:500;font-size:calc(19px * var(--fcs,1));line-height:1.2;color:var(--muted)}
 .lib-li{display:flex;align-items:center}
 .lib-li .crow{flex:1;min-width:0}
 .lib-plus{flex:none;width:40px;height:40px;margin-right:8px;border-radius:50%;display:grid;place-items:center;color:var(--seal);background:var(--seal-soft)}
@@ -14549,11 +14549,11 @@ function deckPicker(sel, onChange, has = new Set(), single = false) {   // singl
   const list = wrap.querySelector('#pkList'), sh = wrap.querySelector('.sheet'), scrim = wrap.querySelector('.scrim');
   const paint = () => {
     list.innerHTML = db.decks.map(d => has.has(d.id)
-      ? `<div class="row has" style="--sep:40px"><span class="pk-dot" style="background:${d.accent}"></span>
+      ? `<div class="row has">
         <span class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">already in this deck</span></span><span class="tick">${I.check}</span></div>`
-      : `<button class="row ${sel.has(d.id) ? 'on' : ''}" data-id="${d.id}" style="--sep:40px"><span class="pk-dot" style="background:${d.accent}"></span>
+      : `<button class="row ${sel.has(d.id) ? 'on' : ''}" data-id="${d.id}">
         <span class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">${plural(d.cards.length, 'card')}</span></span><span class="tick">${I.check}</span></button>`).join('')
-      + `<button class="row pk-new" data-new="1" style="--sep:40px">${I.plus}<span class="row-main"><span class="row-t">New deck</span></span></button>`;
+      + `<button class="row pk-new" data-new="1">${I.plus}<span class="row-main"><span class="row-t">New deck</span></span></button>`;
   };
   const close = () => {
     if (!wrap.isConnected || !wrap.classList.contains('on')) return;
@@ -15427,7 +15427,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.134';
+const APP_VERSION = '3.45.135';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
