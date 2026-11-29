@@ -170,13 +170,17 @@ EXTRA = {   # longer lists for two of the first topics
   奇怪 qíguài = strange | 对 duì = right | 错 cuò = wrong | 甜 tián = sweet | 辣 là = spicy | 酸 suān = sour | 苦 kǔ = bitter
   亮 liàng = bright | 干 gān = dry""",
 }
-REGROUP = {'city': 'Out and about'}
-GROUPS = ['Everyday', 'Out and about', 'People', 'Life', 'The world', 'Kinds of words']
+sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from more_topics import MORE   # v3.45.138: about fifty more topics, first words to HSK 7-9
+TOPICS += MORE
+REGROUP = {'city': 'Out and about', 'shopping': 'Out and about', 'food': 'Food and drink', 'school': 'Work and study', 'hobbies': 'Free time'}
+GROUPS = ['Everyday', 'Food and drink', 'Out and about', 'People', 'Work and study', 'Free time', 'The world', 'Society and culture', 'Kinds of words']
+FAMILY = [('verbs', 'verbs2', 'verbs3'), ('adj', 'adj2')]   # no word twice inside one of these sets
 TOPICS = [(REGROUP.get(k, g), k, zh, en, hz, c, raw + ('\n|' + EXTRA[k] if k in EXTRA else '')) for g, k, zh, en, hz, c, raw in TOPICS]
 TOPICS.sort(key=lambda x: GROUPS.index(x[0]))
 
 def norm(p):  # compare readings without spaces, apostrophes or case
-    return unicodedata.normalize('NFC', re.sub(r"[\s'’·]", '', p.lower()))
+    return unicodedata.normalize('NFC', re.sub(r"[\s'’·-]", '', p.lower()))
 
 hsk = {}
 for line in (ROOT / 'dict' / 'hsk.tsv').read_text(encoding='utf-8').splitlines():
@@ -184,23 +188,56 @@ for line in (ROOT / 'dict' / 'hsk.tsv').read_text(encoding='utf-8').splitlines()
     lv, h, p, *_ = line.split('\t')
     hsk.setdefault(h, []).append((int(lv), p))
 
+HAND = set('您好 晚上好 好的 好久不见 麻烦你 真的吗 做作业 看电视 换衣服 洗衣服 倒垃圾 多少钱 水电费 还钱'.split())   # phrases, read by hand
+cedict = {}   # readings of words outside HSK, to check those too
+for line in (ROOT / 'dict' / 'zh-en.tsv').read_text(encoding='utf-8').splitlines():
+    if not line or line[0] == '#': continue
+    h, p, *_ = line.split('	'); cedict.setdefault(h, set()).add(norm(p))
+
+def band(levels):   # the topic's level: the middle HSK level of its words that are on the HSK lists
+    lv = sorted(l for l in levels if l < 9)
+    if not lv: return 1
+    m = lv[(len(lv) - 1) // 2]
+    return 1 if m <= 2 else 3 if m <= 4 else 5 if m <= 6 else 7
+
 out, problems, total = [], [], 0
 for g, key, zh, en, hz, col, raw in TOPICS:
     words = []
     for i, item in enumerate(x.strip() for x in raw.replace('\n', '|').split('|')):
         if not item: continue
-        m = re.match(r'^(\S+) (.+?) = (.+)$', item)
+        m = re.match(r'^(\S+) (.+?) = (.+)$', item) or re.match(r'^(\S+)() = (.+)$', item)
         if not m: problems.append(f'{key}: cannot read "{item}"'); continue
         h, p, e = m.groups()
+        if not p:   # no reading written: take the HSK list's, a four-character idiom as two pairs
+            if h not in hsk: problems.append(f'{key}: {h} has no reading and is not on the HSK lists'); continue
+            sy = hsk[h][0][1].split()
+            join = lambda xs: ''.join(x if i == 0 or x[0] not in 'aāáǎàeēéěèoōóǒò' else "'" + x for i, x in enumerate(xs))   # xī'ān, not xīan
+            p = ' '.join([join(sy[:2]), join(sy[2:])]) if len(sy) == 4 else join(sy)
         lv = 9
         if h in hsk:
             lvls = hsk[h]; lv = min(l for l, _ in lvls)
             if not any(norm(q) == norm(p) for _, q in lvls): problems.append(f'{key}: {h} {p} but HSK list says {", ".join(q for _, q in lvls)}')
+        elif h in HAND: pass
+        elif h in cedict:
+            if norm(p) not in cedict[h]: problems.append(f'{key}: {h} {p} (not HSK) but CC-CEDICT says {", ".join(sorted(cedict[h]))}')
+        else: problems.append(f'{key}: {h} {p} (not HSK) is not in CC-CEDICT either: check by hand')
         if any(x[2] == h for x in words): problems.append(f'{key}: {h} is in the list twice')
         words.append((lv, i, h, p, e))
     words.sort()
     total += len(words)
-    out.append({'g': g, 'k': key, 'zh': zh, 'en': en, 'hz': hz, 'c': col, 'w': [[h, p, e, lv] for lv, _, h, p, e in words]})
+    out.append({'g': g, 'k': key, 'zh': zh, 'en': en, 'hz': hz, 'c': col, 'b': band([w[0] for w in words]), 'w': [[h, p, e, lv] for lv, _, h, p, e in words]})
+
+keys = [t['k'] for t in out]
+if len(set(keys)) != len(keys): problems.append('a topic key is used twice')
+for fam in FAMILY:
+    seen = {}
+    for t in out:
+        if t['k'] not in fam: continue
+        for w in t['w']:
+            if w[0] in seen: problems.append(f"{t['k']}: {w[0]} is already in {seen[w[0]]}")
+            else: seen[w[0]] = t['k']
+from collections import Counter
+print('levels:', dict(sorted(Counter(t['b'] for t in out).items())))
 
 for p in problems: print('CHECK', p)
 js = 'const TOPICS = ' + json.dumps(out, ensure_ascii=False, separators=(',', ':')) + ';'
