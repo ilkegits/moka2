@@ -718,11 +718,16 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
    drawn by the same Faces() with the pile behind it, the Aa size and tap to flip; the arrows sit on the card's left and right
    edges, halfway down. Not pinned (it hid most of the list): tapping a word in the list scrolls back up to it */
 .stage.lib-stage{min-height:0;flex:none;padding:30px 0 34px;scroll-margin-top:52px}
-.lib-stage .wrap{cursor:pointer}
 .lib-stage .wrap.in-r{animation:libIn .26s ease-out}.lib-stage .wrap.in-l{animation:libInL .26s ease-out}
 @keyframes libIn{from{opacity:0;translate:22px 0}}
 @keyframes libInL{from{opacity:0;translate:-22px 0}}
-.lib-stage .card3d{transition:transform .5s cubic-bezier(.3,.7,.25,1)}
+.bar-title.lib-bt{text-align:left;font-size:16px;padding-left:2px}
+.lib-face .lib-en{position:absolute;bottom:18px;left:12px;right:12px;font-family:var(--display);font-weight:500;font-size:calc(16px * var(--fcs,1));line-height:1.2;color:var(--muted)}
+.lib-li{display:flex;align-items:center}
+.lib-li .crow{flex:1;min-width:0}
+.lib-plus{flex:none;width:40px;height:40px;margin-right:8px;border-radius:50%;display:grid;place-items:center;color:var(--seal);background:var(--seal-soft)}
+.lib-plus svg{width:18px;height:18px}
+.lib-plus.in{color:var(--jade);background:var(--jade-soft)}
 .lib-arr{position:absolute;top:calc(50% - 2px);z-index:3;width:42px;height:42px;margin-top:-21px;border-radius:50%;display:grid;place-items:center;
   background:var(--card);color:var(--ink-2);box-shadow:var(--shadow-sm)}
 .lib-arr.prev{left:calc(50% - min(50%, 170px) - 14px)}.lib-arr.next{right:calc(50% - min(50%, 170px) - 14px)}
@@ -735,7 +740,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-one.in{color:var(--jade)}
 .lib-key{font-size:13px;font-weight:600;color:var(--muted);margin:10px 4px 10px}
 /* 3.45.132 (ilkem): the words as a list, the same rows as inside a deck; the one on the card has a light fill */
-.lib-list .crow.on{background:rgba(120,95,60,.08)}
+.lib-list li.on{background:rgba(120,95,60,.08)}
 .lib-kn{flex:none;font-size:12.5px;font-weight:600;color:var(--jade);background:var(--jade-soft);padding:3px 8px;border-radius:7px}
 #frame.tabs .dock.lib-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}
 /* v3.62 Create deck / Create group: a small card in the middle, above the keyboard: a floating Name label, a colour, Cancel and Create */
@@ -15239,23 +15244,28 @@ function LibView() {
   </div>`;
   const bank = new Set(db.bank.map(w => w.hanzi)), k = topicKnown(t), n = t.w.length, i = Math.min(S.libI || 0, n - 1);
   const mine = db.decks.find(d => d.topic === t.k);
-  return `<div class="screen fade-in lib" style="--c:${t.c}">${head}
-    <section class="deck-hero" style="padding-bottom:12px"><h1 class="deck-title">${t.en} <span class="c1-zh">${t.zh}</span></h1>
-      <div class="muted">${plural(n, 'word')}${k ? ` · ${k} you know` : ''}</div></section>
+  return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar"><button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div></header>
     <div class="stage lib-stage" id="libStage" style="--fcs:${cardScale()}">${LibCard(t, i)}</div>
     <div class="lib-under" id="libUnder">${LibOne(t, i)}</div>
     <div class="lib-key">All ${plural(n, 'word')}</div>
-    <ul class="cards lib-list" id="libChars">${t.w.map(([h, p, e], j) => `<li><button class="crow${j === i ? ' on' : ''}" data-i="${j}" aria-label="${h}">
-      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span>${bank.has(h) ? '<span class="lib-kn">Known</span>' : ''}</button></li>`).join('')}</ul>
+    <ul class="cards lib-list" id="libChars">${t.w.map(([h, p, e], j) => `<li class="lib-li${j === i ? ' on' : ''}" data-i="${j}"><button class="crow" data-i="${j}" aria-label="${h}">
+      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span>${bank.has(h) ? '<span class="lib-kn">Known</span>' : ''}</button>${LibPlus(h, j)}</li>`).join('')}</ul>
     <div class="dock lib-dock"><button class="btn btn-seal wide" data-act="lib-add">${mine ? `Open your ${esc(mine.name)} deck` : 'Add deck'}</button></div>
   </div>`;
 }
-function LibCard(t, i, from) {   // a deck flashcard for word i: the count above, the pile, the card, an arrow on each side
-  const [hanzi, pinyin, en] = t.w[i], n = t.w.length;
+function LibCard(t, i, from) {   // 3.45.134: a deck flashcard with one side: the character, its pinyin, the English small at the foot
+  const [hanzi, pinyin, en] = t.w[i], n = t.w.length, nc = [...hanzi].length;
   return `<p class="st-count">${i + 1} / ${n}</p><div class="fc-pile" aria-hidden="true"><i></i><i></i></div>
-    <div class="wrap${from ? ' in-' + from : ''}" id="libWrap"><div class="card3d" id="libFlip" style="transform:rotateY(${startAngle()}deg)">${Faces({ hanzi, pinyin, en }, { id: 'lib', name: t.en })}</div></div>
+    <div class="wrap${from ? ' in-' + from : ''}" id="libWrap"><div class="face lib-face"><div class="face-in">
+      <div class="fc-ch" lang="zh" style="font-size:min(calc(${hzSize(nc)}px * var(--fcs,1)),${Math.floor(290 / nc)}px)">${esc(hanzi)}</div>
+      <span class="fc-py">${esc(PY(hanzi, pinyin))}<button class="icon-btn" data-act="say" data-h="${esc(hanzi)}" data-p="${esc(pinyin)}" aria-label="Hear it">${I.sound}</button></span>
+      <span class="lib-en">${esc(en)}</span></div></div></div>
     <button class="lib-arr prev" data-act="lib-step" data-d="-1" aria-label="Previous word"${i ? '' : ' disabled'}>${I.chev}</button>
     <button class="lib-arr next" data-act="lib-step" data-d="1" aria-label="Next word"${i < n - 1 ? '' : ' disabled'}>${I.chev}</button>`;
+}
+function LibPlus(h, j) {   // the + on each word in the list (a tick once the word is in one of your decks)
+  const inD = db.decks.some(d => d.cards.some(c => c.hanzi === h));
+  return `<button class="lib-plus${inD ? ' in' : ''}" data-act="lib-one" data-i="${j}" aria-label="Add ${h} to a deck">${inD ? I.check : I.plus}</button>`;
 }
 function LibOne(t, i) {   // under the card: put just this word into decks you pick
   const h = t.w[i][0], inDecks = db.decks.filter(d => d.cards.some(c => c.hanzi === h));
@@ -15264,29 +15274,23 @@ function LibOne(t, i) {   // under the card: put just this word into decks you p
 function libShow(i, from) {   // put word i on the card, front side up; its row in the list gets the light fill
   const t = topicByKey(S.topic); if (!t) return;
   i = Math.max(0, Math.min(t.w.length - 1, i)); if (from && i === (S.libI || 0)) return;
-  S.libI = i; S.libFlipped = false;
+  S.libI = i;
   $('#libStage').innerHTML = LibCard(t, i, from); $('#libUnder').innerHTML = LibOne(t, i);
-  $$('#libChars button').forEach(b => b.classList.toggle('on', +b.dataset.i === i));
+  $$('#libChars li').forEach(li => li.classList.toggle('on', +li.dataset.i === i));
 }
 function mountLib() {
   const stage = $('#libStage'), chars = $('#libChars'); if (!stage) return;
-  S.libFlipped = false;
-  chars.onclick = e => { const b = e.target.closest('button'); if (!b) return; const i = +b.dataset.i, was = S.libI || 0;
+  chars.onclick = e => { const b = e.target.closest('button'); if (!b || b.classList.contains('lib-plus')) return; const i = +b.dataset.i, was = S.libI || 0;
     libShow(i, i < was ? 'l' : 'r'); LOG.add('lib-pick', { topic: S.topic, word: topicByKey(S.topic).w[i][0] });
     if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }); };
-  stage.addEventListener('click', e => {   // tap the card to turn it over, as in a deck
-    if (!e.target.closest('#libWrap') || e.target.closest('[data-act]') || Date.now() - (S.libSwiped || 0) < 400) return;
-    S.libFlipped = !S.libFlipped; $('#libFlip').style.transform = `rotateY(${startAngle() + (S.libFlipped ? 180 : 0)}deg)`;
-    LOG.add('lib-flip', { topic: S.topic });
-  });
   let x0 = null, y0 = 0;   // swipe the card: left for the next word, right for the one before
   stage.addEventListener('pointerdown', e => { if (e.target.closest('.lib-arr')) return; x0 = e.clientX; y0 = e.clientY; });
   stage.addEventListener('pointerup', e => { if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy) * 1.5) { S.libSwiped = Date.now(); libShow((S.libI || 0) + (dx < 0 ? 1 : -1), dx < 0 ? 'r' : 'l'); } });
   stage.addEventListener('pointercancel', () => { x0 = null; });
 }
-function libAddOne() {
-  const t = topicByKey(S.topic), w = t?.w[S.libI || 0]; if (!w) return;
+function libAddOne(j = S.libI || 0) {
+  const t = topicByKey(S.topic), w = t?.w[j]; if (!w) return;
   const [hanzi, pinyin, en] = w, sel = new Set();
   const has = new Set(db.decks.filter(d => d.cards.some(c => c.hanzi === hanzi)).map(d => d.id));
   deckPicker(sel, () => {
@@ -15295,6 +15299,7 @@ function libAddOne() {
     save(); LOG.add('lib-one', { topic: t.k, word: hanzi, decks: into.length });
     toast(`Added ${hanzi} to ${into.length === 1 ? into[0].name : plural(into.length, 'deck')}`);
     $('#libUnder') && ($('#libUnder').innerHTML = LibOne(t, S.libI || 0));
+    const pl = $(`#libChars .lib-plus[data-i="${j}"]`); if (pl) pl.outerHTML = LibPlus(hanzi, j);
   }, has);
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
 }
@@ -15422,7 +15427,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.133';
+const APP_VERSION = '3.45.134';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16783,7 +16788,7 @@ const A = {
   'lib-topic': t => { S.libI = 0; nav('#/lib/' + t.dataset.k); },
   'lib-back': () => goBack(S.topic ? '#/lib' : '#/'),
   'lib-step': t => libShow((S.libI || 0) + +t.dataset.d, +t.dataset.d < 0 ? 'l' : 'r'),
-  'lib-one': () => libAddOne(),
+  'lib-one': t => libAddOne(t.dataset.i != null ? +t.dataset.i : undefined),
   'lib-add': () => libAddDeck(),
   'hsk-level': t => nav('#/hsk/' + t.dataset.lv),
   'c1-open': t => nav('#/course/' + (lvHas(+t?.dataset?.lv) ? +t.dataset.lv : 1)),
