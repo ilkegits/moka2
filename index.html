@@ -711,8 +711,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-s{font-size:13.5px;color:var(--muted);margin-top:1px}
 .lib-shelf .chev{color:var(--muted)}
 .lib-sec{font-size:13px;font-weight:600;color:var(--muted);margin:2px 4px 10px}
-.seg.lib-lv{margin:0 0 20px}.seg.lib-lv button{flex:1 1 0;min-width:max-content;padding:0 7px;white-space:nowrap}   /* 3.45.141: five equal segments (All took twice the room before), never narrower than the label */
-@media (max-width:374px){.seg.lib-lv button{padding:0 4px;font-size:12.5px;letter-spacing:-.01em}}   /* 3.45.141: small phones: still one row */
+.lib-lv{display:flex;justify-content:space-between;margin:0 0 20px;border-bottom:1px solid var(--line)}   /* 3.45.142: ilkem picked underline tabs (option C): no grey track, the topic list stays the star */
+.lib-lv button{position:relative;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--muted);white-space:nowrap;transition:color .2s}
+.lib-lv button.on{color:var(--ink)}
+.lib-lv button.on::after{content:"";position:absolute;left:4px;right:4px;bottom:-1px;height:2.5px;border-radius:2px;background:var(--seal)}
+@media (max-width:359px){.lib-lv button{font-size:13px;padding:0 2px}.lib-lv button.on::after{left:2px;right:2px}}   /* small phones: still one row */
 .lib .ring-s b{font-family:var(--hanzi);font-weight:600;font-size:17px}
 .lib .ring-s .rf{stroke:var(--c)}
 .lib-zh{font-family:var(--hanzi);font-weight:600;font-size:14px;color:var(--muted);margin-left:2px}
@@ -15234,7 +15237,7 @@ function LibView() {
   if (!t) return `<div class="screen fade-in lib">${head}
     <section class="deck-hero"><h1 class="deck-title">Ready-made decks <span class="c1-zh">现成卡片</span></h1>
       <div class="muted">Pick a topic. The ring shows how much of it you have added.</div></section>
-    <div class="seg lib-lv" role="group" aria-label="Level">${[[0, 'All'], ...LIB_BANDS.map(b => [b, LIB_BAND(b)])].map(([b, l]) => `<button class="${(db.prefs.libLv || 0) === b ? 'on' : ''}" data-act="lib-lv" data-b="${b}">${l}</button>`).join('')}</div>
+    <div class="lib-lv" role="group" aria-label="Level">${[[0, 'All'], ...LIB_BANDS.map(b => [b, LIB_BAND(b)])].map(([b, l]) => `<button class="${(db.prefs.libLv || 0) === b ? 'on' : ''}" aria-pressed="${(db.prefs.libLv || 0) === b}" data-act="lib-lv" data-b="${b}">${l}</button>`).join('')}</div>
     ${[...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
       const k = topicKnown(x), n = x.w.length;
       return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
@@ -15431,7 +15434,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.141';
+const APP_VERSION = '3.45.142';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
