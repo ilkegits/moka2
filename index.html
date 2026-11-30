@@ -711,7 +711,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-s{font-size:13.5px;color:var(--muted);margin-top:1px}
 .lib-shelf .chev{color:var(--muted)}
 .lib-sec{font-size:13px;font-weight:600;color:var(--muted);margin:2px 4px 10px}
-.seg.lib-lv{margin:0 0 20px}.seg.lib-lv button{flex:1;padding:0 4px;white-space:nowrap}
+.seg.lib-lv{margin:0 0 20px}.seg.lib-lv button{flex:1 1 0;min-width:max-content;padding:0 7px;white-space:nowrap}   /* 3.45.141: five equal segments (All took twice the room before), never narrower than the label */
+@media (max-width:374px){.seg.lib-lv button{padding:0 4px;font-size:12.5px;letter-spacing:-.01em}}   /* 3.45.141: small phones: still one row */
 .lib .ring-s b{font-family:var(--hanzi);font-weight:600;font-size:17px}
 .lib .ring-s .rf{stroke:var(--c)}
 .lib-zh{font-family:var(--hanzi);font-weight:600;font-size:14px;color:var(--muted);margin-left:2px}
@@ -15221,7 +15222,7 @@ function HskView() {
 const topicByKey = k => TOPICS.find(t => t.k === k);
 const libAdded = h => !!bankHas(h) || db.decks.some(d => d.cards.some(c => c.hanzi === h));   // 3.45.139: in the word bank or any deck = added
 const topicKnown = t => t.w.filter(w => libAdded(w[0])).length;
-const LIB_BANDS = [1, 3, 5, 7], LIB_BAND = b => `HSK ${b === 7 ? '7–9' : `${b}–${b + 1}`}`;   // 3.45.138: each topic's level, from the middle HSK level of its words
+const LIB_BANDS = [1, 3, 5, 7], LIB_BAND = b => `HSK ${b === 7 ? '7-9' : `${b}-${b + 1}`}`;   // 3.45.138: each topic's level, from the middle HSK level of its words. 3.45.141: a short hyphen, as on the onboarding pages (Satoshi's en dash reads as a long dash)
 function LibShelf() {
   const fan = ['animals', 'jobs', 'verbs'].map(topicByKey).filter(Boolean);
   return `<button class="lib-shelf" data-act="open-lib"><span class="lib-fan" aria-hidden="true">${fan.map(t => `<span style="color:${t.c}">${t.hz}</span>`).join('')}</span>
@@ -15430,7 +15431,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.140';
+const APP_VERSION = '3.45.141';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
