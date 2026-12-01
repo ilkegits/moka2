@@ -2549,29 +2549,49 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-lv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#35A877,#5CC48F)}
 .pf-lv-end{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;padding:2px 7px;border-radius:7px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .pf-go{height:52px;font-size:16.5px}
-/* 3.45.146 Study days: a sheet of 稿纸 (Chinese manuscript paper). A box is a day, a strip of seven touching boxes is a week
-   with a gap before the next, as the columns on the real paper; a day you studied is stamped in seal red */
+/* 3.45.148 Study days is a whole year (ilkem, from mockups A and C: "as days too, 365 days"). Days: 365 plain squares, a column is
+   a week, in two rows of weeks so the boxes stay big enough to see on a phone. Weeks: 52 boxes, a deeper red for more days.
+   Both views share one grid cell, so switching never moves the page */
 .pf-sd{padding:14px 16px 16px;margin-bottom:18px}
-.pf-sd-n{margin:0;font-size:15.5px;font-weight:600;color:var(--ink-2)}
+.pf-sd-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.pf-sd-v{display:grid}
+.pf-sd-v>*{grid-area:1/1;min-width:0;transition:opacity .2s,visibility .2s}
+.pf-sd[data-v="d"] .sd-w,.pf-sd[data-v="w"] .sd-d{opacity:0;visibility:hidden}
+.pf-sd-n{margin:0;font-size:15.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .pf-sd-n b{font:600 24px/1.1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .pf-sd-s{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
-.pf-sd-g{display:grid;grid-template-columns:16px repeat(var(--w),minmax(0,1fr));column-gap:4px;margin-top:12px}
-.pf-sd-m{grid-row:1;height:20px;font-size:12px;font-weight:600;line-height:16px;color:var(--muted);white-space:nowrap}
-.pf-sd-m.end{justify-self:end}
-.pf-sd-d,.pf-sd-w{grid-row:2;display:grid;grid-template-rows:repeat(7,1fr)}
-.pf-sd-d{grid-column:1}
-.pf-sd-d span{display:grid;place-items:center start;font:600 11px/1 var(--hanzi);color:var(--muted)}
-.pf-sd-w{--ln:#E6C3B9;row-gap:1px;border:1px solid var(--ln);border-radius:3px;background:var(--ln)}
-.pf-sd-w>*{position:relative;display:block;width:100%;height:auto;min-width:0;aspect-ratio:1;padding:0;border:0;border-radius:0;background:var(--card);line-height:0}
-.pf-sd-w>.miss{background:linear-gradient(var(--fill),var(--fill)),var(--card)}
-.pf-sd-w>.on::before,.pf-sd-w>.today::before{content:"";position:absolute;inset:1.5px;border-radius:3px}
-.pf-sd-w>.on::before{background:var(--seal)}
-.pf-sd-w>.today:not(.on)::before{box-shadow:inset 0 0 0 1.5px var(--seal)}
-.pf-sd-w>.today.on::before{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--seal)}
-.pf-sd-w>.today{z-index:1}
-.pf-sd-w>button:active::before{opacity:.6}
-.pf-sd-w>button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
-.pf-sd-w.later{opacity:.5}
+.pf-sd-b{margin-top:12px}
+.pf-sd-m,.pf-sd-y,.pf-sd-k{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--g)}
+.sd-d{--c:27;--g:2px} .sd-w{--c:13;--g:4px}
+.pf-sd-m{height:19px}
+.pf-sd-m span{grid-row:1;font-size:12px;font-weight:600;line-height:15px;color:var(--muted);white-space:nowrap}
+.pf-sd-m .end{justify-self:end}
+.pf-sd-y{grid-auto-flow:column;grid-template-rows:repeat(7,auto)}
+.pf-sd-y+.pf-sd-m{margin-top:11px}
+.pf-sd-y>*,.pf-sd-k>*{position:relative;display:block;min-width:0;aspect-ratio:1;line-height:0}
+.pf-sd-y>*{border-radius:2.5px}
+.pf-sd-y>i{background:rgba(120,95,60,.085)}
+.pf-sd-y>.miss{background:rgba(120,95,60,.23)}
+.pf-sd-y>.on{background:var(--seal)}
+.pf-sd-y>.today{z-index:1;box-shadow:0 0 0 1px var(--card),0 0 0 2.5px var(--ink)}
+.pf-sd-y>.today:not(.on){background:var(--card)}
+.pf-sd-y>button:active{opacity:.6}
+.pf-sd-y>button:focus-visible,.pf-sd-k>button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;z-index:2}
+.pf-sd-b.sd-w{display:flex;flex-direction:column;justify-content:space-between}
+.pf-sd .s0{background:rgba(120,95,60,.17)} .pf-sd .s1{background:#E6AFA2} .pf-sd .s2{background:#CF7564} .pf-sd .s3{background:var(--seal)} .pf-sd .s4{background:#75190F}
+.pf-sd-k>*{border-radius:5.5px}
+.pf-sd-k>i{box-shadow:inset 0 0 0 1.25px var(--line)}
+.pf-sd-k>.today{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
+.pf-sd-k em{position:absolute;z-index:3;left:50%;bottom:100%;translate:-50% -8px;padding:6px 9px;border-radius:8px;background:var(--ink);font:700 12px/1.2 var(--ui);color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
+.pf-sd-k>:nth-child(-n+3) em{left:0;translate:0 -8px}
+.pf-sd-k>:nth-child(n+11) em{left:auto;right:0;translate:0 -8px}
+.pf-sd-b>:first-child em{bottom:auto;top:calc(100% + 16px)}   /* the top row's label opens below, clear of the Days / Weeks switch */
+.pf-sd-k>button:focus em,.pf-sd-k>button:hover em{opacity:1}
+.pf-sd-l{display:flex;align-items:center;margin-top:12px;font-size:12px;font-weight:600;line-height:13px;color:var(--muted);white-space:nowrap}
+.pf-sd-l>span{margin-right:auto}
+.pf-sd-l i{flex:none;width:13px;height:13px;margin:0 4px 0 9px;border-radius:4px}
+@media (max-width:359px){.sd-d{--g:1.5px}.pf-sd-y>*{border-radius:2px}}
+@media (min-width:900px){.sd-d{--g:3px}.sd-w{--g:6px}.pf-sd-y>*{border-radius:4.5px}.pf-sd-k>*{border-radius:9px}}
 /* 3.45.85 Profile overview, after Duolingo's: four tiles, icon beside a big number with its name under it. The streak tile turns gold once today counts */
 .pf-ovs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .pf-ov{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:76px;padding:12px 12px 12px 12px;
@@ -8682,32 +8702,57 @@ function pfXpWeek() {
     <div class="pf-xc-p">${ticks}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts('last')}" class="last"/><polyline points="${pts('x')}" class="now"/></svg>${cols}</div>
     <div class="pf-xc-x" aria-hidden="true">${D.map((d, i) => `<span class="${d.today ? 'today' : ''}" style="left:${X(i)}%">${d.zh}</span>`).join('')}</div></section>`;
 }
-/* 3.45.146 (ilkem: "a habit tracker, with little boxes which shows the days or weeks where u learned Chinese").
-   The sheet starts at your first week and fills to the right, so a new learner sees boxes to fill, not months of missed
-   ones; once it is full (13 weeks, 20 on a computer) it moves along and ends at this week. Tap a stamped day to see it. */
+/* 3.45.148 (ilkem: "a habit tracker, with little boxes", then "365 days"): a year of study. It starts on your first study day and
+   fills to the right, so a new learner sees a year to fill, not months of missed days; after a year it moves along and
+   ends today. Days: 365 boxes. Weeks: 52, deeper red for more days. A tap opens the nearest day you studied. */
 function pfStudyDays() {
-  const on = studyDays(), now = new Date(dayStart()), tk = dayKey(now), W = WIDE() ? 20 : 13;
-  const mon = t => { const d = new Date(t); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }, plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; };
-  const all = [...on].map(k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m, d); }).filter(d => d <= now);
-  const weeks = new Set(all.map(d => dayKey(mon(d)))).size, n = all.length, done = on.has(tk);
-  const start = all.reduce((a, d) => d < a ? d : a, now), first = mon(start), full = plus(mon(now), -7 * (W - 1)), from = first > full ? first : full;
-  let months = '', strips = '', lastLabel = -9;
-  for (let w = 0; w < W; w++) {
-    const days = [...Array(7)].map((_, i) => plus(from, w * 7 + i)), one = days.find(d => d.getDate() === 1) || (w === 0 && days[0]);
-    if (one) {   // a month is named over the week it starts in; the first week's name gives way when the next one is too close
-      if (w - lastLabel < 2) months = '';
-      months += `<span class="pf-sd-m${w === W - 1 ? ' end' : ''}" style="grid-column:${w + 2}">${one.toLocaleDateString('en-GB', { month: 'short' })}</span>`; lastLabel = w;
-    }
-    strips += `<div class="pf-sd-w${days[0] > now ? ' later' : ''}" style="grid-column:${w + 2}">${days.map(d => {
-      const k = dayKey(d), hit = d <= now && on.has(k), cls = `${hit ? 'on' : d < now && d >= start ? 'miss' : ''}${k === tk ? ' today' : ''}`.trim();
-      return hit || k === tk ? `<button class="${cls}" data-act="cal-day" data-d="${d.getDate()}" data-m="${d.getMonth()}" data-y="${d.getFullYear()}" aria-label="${k === tk ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}: ${hit ? 'studied' : 'not studied yet'}"></button>`
-        : `<i${cls ? ` class="${cls}"` : ''} aria-hidden="true"></i>`; }).join('')}</div>`;
-  }
-  return `<section class="pf-card pf-sd" aria-label="Studied on ${plural(n, 'day')} in ${plural(weeks, 'week')}">
-    <p class="pf-sd-n">${n ? `<b>${n.toLocaleString('en')}</b> ${n === 1 ? 'day' : 'days'} in <b>${weeks}</b> ${weeks === 1 ? 'week' : 'weeks'}` : 'Your first box is waiting'}</p>
-    ${done ? '' : `<p class="pf-sd-s">Study today to fill ${n ? 'today’s box' : 'it'}</p>`}
-    <div class="pf-sd-g" style="--w:${W}">${months}<div class="pf-sd-d" aria-hidden="true">${[...'一二三四五六日'].map(c => `<span>${c}</span>`).join('')}</div>${strips}</div></section>`;
+  const on = studyDays(), now = new Date(dayStart()), tk = dayKey(now), todayOn = on.has(tk), COLS = 27;
+  const plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; }, mon = t => plus(t, -((t.getDay() + 6) % 7));
+  const first = [...on].map(k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m, d); }).reduce((a, d) => d < a ? d : a, now);
+  const M = d => d.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3);
+  // month names over a run of week columns: over the week a month starts in, and over the first column when there is room
+  const names = (cols, room) => {
+    const L = cols.map((ds, c) => ({ c, d: ds.find(d => d.getDate() === 1) })).filter(x => x.d);
+    if (!L.length || L[0].c >= room) L.unshift({ c: 0, d: cols[0][0] });
+    return `<div class="pf-sd-m" aria-hidden="true">${L.map(({ c, d }) => `<span${c > cols.length - room ? ' class="end"' : ''} style="grid-column:${c + 1}">${M(d)}</span>`).join('')}</div>`;
+  };
+  // days
+  const back = plus(now, -364), from = first > back ? first : back, lead = (from.getDay() + 6) % 7, days = [...Array(365)].map((_, i) => plus(from, i));
+  const hit = d => d <= now && on.has(dayKey(d)), n = days.filter(hit).length;
+  const cell = d => {
+    const k = dayKey(d), h = hit(d), t = k === tk;
+    return h || t ? `<button class="${h ? 'on' : ''}${t ? ' today' : ''}" tabindex="${t ? 0 : -1}" data-act="cal-day" data-d="${d.getDate()}" data-m="${d.getMonth()}" data-y="${d.getFullYear()}" aria-label="${t ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}: ${h ? 'studied' : 'not studied yet'}"></button>`
+      : d < now ? '<i class="miss"></i>' : '<i></i>';
+  };
+  const cut = COLS * 7 - lead, half = (ds, pad) => {
+    const cols = []; ds.forEach((d, i) => (cols[Math.floor((i + pad) / 7)] ||= []).push(d));
+    return `${names(cols, 3)}<div class="pf-sd-y" data-act="sd-tap">${'<s></s>'.repeat(pad)}${ds.map(cell).join('')}</div>`;
+  };
+  // weeks
+  const wBack = plus(mon(now), -51 * 7), wFrom = mon(first) > wBack ? mon(first) : wBack, weeks = [...Array(52)].map((_, w) => [...Array(7)].map((_, i) => plus(wFrom, w * 7 + i)));
+  const wn = weeks.filter(w => w.some(hit)).length;
+  const box = w => {
+    const a = w[0], z = w[6], c = w.filter(hit).length, t = w.some(d => dayKey(d) === tk);
+    if (a > now) return '<i></i>';
+    const say = `${a.getDate()}${a.getMonth() === z.getMonth() ? '' : ' ' + M(a)} to ${z.getDate()} ${M(z)}: ${plural(c, 'day')}`;
+    return `<button class="s${Math.ceil(c / 2)}${t ? ' today' : ''}" aria-label="${t ? 'This week, ' : ''}${say}"><em aria-hidden="true">${say}</em></button>`;
+  };
+  const v = n && db.prefs.sdView === 'w' ? 'w' : 'd', sw = (k, l) => `<button class="${v === k ? 'on' : ''}" data-act="sd-view" data-v="${k}" aria-pressed="${v === k}">${l}</button>`;
+  return `<section class="pf-card pf-sd" data-v="${v}" aria-label="Studied on ${n} of 365 days, in ${wn} of 52 weeks">
+    <div class="pf-sd-h"><div class="pf-sd-v"><p class="pf-sd-n sd-d">${n ? `<b>${n}</b> of 365 days` : 'Your first box is waiting'}</p><p class="pf-sd-n sd-w"><b>${wn}</b> of 52 weeks</p></div>
+      ${n ? `<div class="dk-side" role="group" aria-label="Show">${sw('d', 'Days')}<i>·</i>${sw('w', 'Weeks')}</div>` : ''}</div>
+    ${todayOn ? '' : `<p class="pf-sd-s pf-sd-v"><span class="sd-d">Study today to fill ${n ? 'today’s box' : 'it'}</span><span class="sd-w">Study today to add to this week</span></p>`}
+    <div class="pf-sd-v"><div class="pf-sd-b sd-d">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div>
+      <div class="pf-sd-b sd-w">${[0, 13, 26, 39].map(i => { const r = weeks.slice(i, i + 13); return `<div>${names(r, 2)}<div class="pf-sd-k">${r.map(box).join('')}</div></div>`; }).join('')}
+        <div class="pf-sd-l"><span>Days a week</span>${['1-2', '3-4', '5-6', '7'].map((l, i) => `<i class="s${i + 1}"></i>${l}`).join('')}</div></div></div></section>`;
 }
+/* the day boxes are one stop for the Tab key; the arrow keys move between the days you studied */
+document.addEventListener('keydown', e => {
+  const b = e.target.closest?.('.pf-sd-y button'), step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
+  if (!b || !step) return;
+  const all = [...b.closest('.pf-sd').querySelectorAll('.pf-sd-y button')], to = all[all.indexOf(b) + step];
+  if (to) { e.preventDefault(); b.tabIndex = -1; to.tabIndex = 0; to.focus(); }
+});
 const PF_SPARK = '<svg class="pf-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.2 13.8 9.2 20 10 13.8 10.8 10.8 13.8 10 20 9.2 13.8 6.2 10.8 0 10 6.2 9.2 9.2 6.2 10 0Z"/></svg>';
 function pfOverview() {
   const { n, today } = practiceStreak(), best = Math.max(n, bestStreak()), pv = provenCount(), xp = xpTotal(), k = sysK(), { lv } = goalLevel();
@@ -15509,7 +15554,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.147';
+const APP_VERSION = '3.45.148';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16907,6 +16952,15 @@ const A = {
   'edit-card': t => cardSheet(t.dataset.id),
   'settings': () => settingsSheet(),
   'set-name': () => nameSheet(),
+  'sd-view': t => {   // 3.45.148: Study days as 365 days or 52 weeks; switches in place
+    const c = t.closest('.pf-sd'), v = t.dataset.v; db.prefs.sdView = v; save(); LOG.add('study-days', { view: v });
+    c.dataset.v = v; c.querySelectorAll('[data-act="sd-view"]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+  },
+  'sd-tap': (t, e) => {   // a day box is about 10px, smaller than a fingertip: the nearest studied day opens
+    let best = null, near = 20;
+    t.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (d < near) { near = d; best = b; } });
+    if (best) A['cal-day'](best);
+  },
   'cal-day': t => calDaySheet(+t.dataset.d, t.dataset.y && +t.dataset.y, t.dataset.m && +t.dataset.m),
   'day-word': t => wordSheet(t.dataset.id),
   'day-deck': t => { closeSheet(true); nav('#/deck/' + t.dataset.id); },
