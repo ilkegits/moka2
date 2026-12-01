@@ -2,10 +2,11 @@ import AuthenticationServices
 import Capacitor
 import CryptoKit
 
-/// The app's own screen: Capacitor's, plus the sign-in plugin below.
+/// The app's own screen: Capacitor's, plus the sign-in plugin below and SystemPlugin.swift.
 class AppViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(SignInPlugin())
+        bridge?.registerPluginInstance(SystemPlugin())
     }
 }
 

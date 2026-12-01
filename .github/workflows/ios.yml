@@ -14,7 +14,7 @@ concurrency:
 jobs:
   build:
     runs-on: macos-15-intel   # the Apple-chip Macs (macos-26) were full on 2026-12-01: two builds never started; Intel ones started at once
-    timeout-minutes: 45
+    timeout-minutes: 75
     defaults:
       run:
         working-directory: ios-app
@@ -43,7 +43,10 @@ jobs:
           npm run sync
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build -quiet
       - name: Run it in an iPhone simulator
-        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result"
+        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result/iphone" iphone
+      - name: Run it in an iPad simulator
+        if: success() || failure()
+        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result/ipad" ipad
       - uses: actions/upload-artifact@v4
         if: always()
         with:

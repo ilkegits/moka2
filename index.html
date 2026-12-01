@@ -1273,6 +1273,9 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .acct-link{display:block;margin:6px auto 0;height:44px;padding:0 12px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .acct-form{display:grid;gap:10px;margin-top:10px}
 .acct-link[hidden]{display:none}
+.acct-del{color:var(--seal)}
+.rep-mail{margin:12px 2px 0;text-align:center;font-size:13.5px}
+.rep-mail b{font-weight:600;color:var(--ink-2);-webkit-user-select:text;user-select:text}
 .acct-small{height:36px;margin-top:0;font-size:14px;font-weight:500;color:var(--muted)}
 .acct-code{text-align:center;font-size:22px;letter-spacing:.3em}
 .acct-code::placeholder{font-size:16px;letter-spacing:0}
@@ -1962,6 +1965,8 @@ svg.sil{filter:brightness(0);opacity:.28}
 .list-btn:active{background:var(--paper-deep);transition:none}
 .list-btn + .list-btn::before{content:"";position:absolute;top:0;right:0;left:16px;height:1px;transform:scaleY(.5);transform-origin:top;background:var(--line-2)}
 .list-btn small{color:var(--muted);font-size:13px}
+#sDel .dr-t,#sDel>span:first-child{color:var(--seal)}
+#sDel small{color:var(--muted)}
 .switch{width:51px;height:31px;border-radius:99px;background:var(--fill);position:relative;transition:background .25s;flex:none}
 .switch::after{content:"";position:absolute;top:2px;left:2px;width:27px;height:27px;border-radius:50%;background:#fff;box-shadow:0 3px 8px rgba(0,0,0,.15),0 1px 1px rgba(0,0,0,.12);transition:transform .25s cubic-bezier(.3,.7,.3,1)}
 .switch.on{background:var(--jade)} .switch.on::after{transform:translateX(20px)}
@@ -3552,6 +3557,9 @@ button.scene-tile:active svg{opacity:.92}
 .ob-dock .btn{width:100%;height:54px;font-size:17px}
 .ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted)}
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
+.ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
+.ob-legal button{height:44px;padding:0 10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
+#ob.obs-pay .ob-legal button{color:#fff}
 /* welcome */
 .ob-hi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:20px}
 .ob-hi .ob-big{width:min(220px,56vw);aspect-ratio:1;animation:donePop .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -4047,6 +4055,8 @@ const I = {
   sort: ic('<path d="M7.5 4v16M4 16.5l3.5 3.5 3.5-3.5M16.5 20V4M13 7.5 16.5 4 20 7.5"/>'),
   bulb: ic('<path d="M9.5 18h5M10.5 21h3"/><path d="M12 3a6 6 0 0 0-3.6 10.8c.7.6 1.1 1.3 1.1 2.1V16h5v-.1c0-.8.4-1.5 1.1-2.1A6 6 0 0 0 12 3z"/>'),
   search: ic('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.8-4.8"/>'),
+  help: ic('<circle cx="12" cy="12" r="9"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8"/><path d="M12 16.6v.1"/>'),
+  flag: ic('<path d="M6 21V4"/><path d="M6 4.5h11.5l-2.6 4 2.6 4H6"/>'),
   eye: ic('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>'),
   swap: ic('<path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/>'),
   swapV: ic('<path d="M8 20V4M4 8l4-4 4 4M16 4v16M12 16l4 4 4-4"/>'),
@@ -8606,7 +8616,7 @@ async function remindSet(on, hour) {
   const r = remP() || {};
   hour = hour || r.hour || 19;
   if (NAT) {
-    if (on && !await NAT.askNotify()) { toast('Notifications are off. Switch them on in the iPhone’s Settings, under ShiHanzi'); return false; }
+    if (on && !await NAT.askNotify()) { toast('Notifications are off. Switch them on in Settings, under ShiHanzi'); return false; }
     NAT.setRem(on, hour); await natPlan(); LOG.add('reminder', { on, hour });
     toast(on ? `Shi Shi will remind you at ${hour}:00` : 'Reminder off'); return true;
   }
@@ -9130,7 +9140,7 @@ function ReadView() {
   if (S.readId) return `<div class="screen fade-in">
     ${s ? StoryBar('read-back') : `<header class="bar"><button class="icon-btn" data-act="read-back" aria-label="Back">${I.back}</button><div class="bar-title">Finished story</div><div style="width:42px"></div></header>`}
     ${s ? `${StoryCard(s, `<div class="story-stamp" aria-label="Finished, ${s.hsk ? HSK_NAME(s.hsk) : 'not on the HSK lists'}"><b>读完</b><span>${s.hsk ? HSK_NAME(s.hsk) : 'HSK —'}</span></div>
-        <p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p>`)}`
+        <p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p><button class="link-btn rd-other" data-act="report-story">Report a problem</button>`)}`
       : '<div class="empty"><p>This story is no longer saved.</p></div>'}
   </div>`;
   const st = practiceStreak(), tk = dayKey(Date.now()), readToday = db.readDone.some(x => dayKey(x.done) === tk);
@@ -9138,7 +9148,7 @@ function ReadView() {
   // 3.45.121: an open story is a quiet page of its own: no Stories heading, no reading card; the back arrow closes the book again
   if (s?.opened) return `<div class="screen fade-in">
     ${StoryBar('read-shut')}
-    ${StoryCard(s, `${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="link-btn rd-other" data-act="read-new">Different story</button>`)}
+    ${StoryCard(s, `${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="link-btn rd-other" data-act="read-new">Different story</button><button class="link-btn rd-other" data-act="report-story">Report a problem</button>`)}
     <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
   </div>`;
   return `<div class="screen fade-in">
@@ -15782,7 +15792,7 @@ const CLOUD = (() => {
   }
   // bring this device and the cloud together; first = this account just signed in here
   async function sync(first) {
-    if (!st.user || !navigator.onLine) return;
+    if (!st.user || !navigator.onLine || cloudLock) return;
     if (busy) return busy;
     busy = (async () => {
       try {
@@ -15854,9 +15864,8 @@ const CLOUD = (() => {
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       if (error) throw error;
     },
-    // the iPhone app: 'apple' or 'google' in a pop-up over the app. before() runs once it worked, ahead of the first sync.
-    // false: the person closed the pop-up
-    async native(how, before) {
+    // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
+    async native(how) {
       await lib();
       let r, name = '';
       if (how === 'apple') {
@@ -15872,7 +15881,6 @@ const CLOUD = (() => {
       if (r.error) throw r.error;
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
-      before?.();
       await signedIn(user, true);
       return true;
     },
@@ -15898,19 +15906,33 @@ const CLOUD = (() => {
       await lib(); await sb.auth.signOut({ scope: 'local' }).catch(() => {});
       LOG.add('cloud-out'); st.user = null; st.err = ''; keep();
     },
-    async remove() {   // deletes the account and its online save; this device keeps its copy
+    /* Deletes the account, its online saves and everything on this device, then starts the app afresh. Nothing may stay here:
+       the next account made on this device would upload it again. If the online part fails, nothing is deleted. */
+    async remove() {
       await lib();
-      const { error } = await sb.rpc('delete_me'); if (error) throw error;
-      await sb.auth.signOut({ scope: 'local' }).catch(() => {});
-      LOG.add('cloud-deleted'); Object.assign(st, { user: null, owner: null, rev: 0, err: '' }); keep();
+      clearTimeout(timer); if (busy) await busy;
+      if (cloudLock) throw new Error('restarting');   // that sync brought a newer save and is restarting the app
+      cloudLock = true;   // from here on nothing is saved or synced
+      try { const { error } = await sb.rpc('delete_me'); if (error) throw error; }
+      catch (e) { cloudLock = false; save(); throw e; }
+      // reminders must not go on for a deleted account
+      try { if (NAT) { NAT.setRem(false, 19); await NAT.planReminders(); } else await (await (await navigator.serviceWorker?.getRegistration())?.pushManager?.getSubscription())?.unsubscribe(); } catch (_) {}
+      await Promise.race([sb.auth.signOut({ scope: 'local' }).catch(() => {}), new Promise(ok => setTimeout(ok, 3000))]);
+      LOG.clear();
+      try {
+        for (const k of Object.keys(localStorage)) if (k.startsWith('moka2-auth') || k === KEYC || k === 'shicards2.remindNote') localStorage.removeItem(k);
+        localStorage.setItem(KEY, JSON.stringify(seed()));   // a fresh start, not an empty place: that would bring over ShiHanzi2's progress again
+        sessionStorage.setItem('shicards2.cloudNote', 'Your account and data are deleted');
+      } catch (_) {}
+      location.replace(location.pathname);
     },
   };
 })();
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
 const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
-async function natSignIn(how, before) {
-  try { return await CLOUD.native(how, before); }
+async function natSignIn(how) {
+  try { return await CLOUD.native(how); }
   catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
 }
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
@@ -15922,11 +15944,9 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       <div class="acct-who"><div class="acct-face">${esc((u.name || u.email || '?')[0].toUpperCase())}</div><div><b>${esc(u.name || u.email)}</b><small id="acctSync">${esc(CLOUD.status())}</small></div></div>
       <p class="muted acct-p">Your words, decks, streak and XP are saved online and follow you to every phone and computer you sign in on.</p>
       <button class="btn btn-ghost wide" id="acOut">Sign out</button>
-      <button class="acct-link" id="acDel">Delete account</button>`, sh => {
+      <button class="acct-link acct-del" id="acDel">Delete account</button>`, sh => {
       sh.querySelector('#acOut').onclick = async () => { await CLOUD.signOut(); closeSheet(); paintAcct(); toast('Signed out. Your progress stays on this device'); };
-      sh.querySelector('#acDel').onclick = () => confirmSheet('Delete your account?',
-        'ShiHanzi and ShiHanzi2 share accounts, so this deletes your account and its online saves in both apps, for good. Your progress stays on this device, but you need an account to open ShiHanzi.', 'Delete account',
-        async () => { try { await CLOUD.remove(); paintAcct(); toast('Account deleted'); } catch (_) { toast('Couldn’t delete the account. Are you online?'); } });
+      sh.querySelector('#acDel').onclick = deleteSheet;
     });
     return;
   }
@@ -16019,6 +16039,74 @@ function resetSheet(email) {
     };
   });
 }
+/* Delete account, from the menu or from Your account. It finishes right here: Apple doesn't allow sending people to an email
+   or a website for it. */
+function deleteSheet() {
+  openSheet(`<h3>Delete your account?</h3>
+    <p class="muted" style="margin:-6px 0 12px">This deletes your account and your words, decks, streak and XP, online and on this device. It can’t be undone.</p>
+    <p class="muted" style="margin:0 0 22px">ShiHanzi2 uses the same account, so its online save is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
+    <p class="acct-err" id="delErr" role="alert"></p>
+    <div class="row-btns"><button class="btn btn-ghost" data-act="close-sheet">Cancel</button><button class="btn btn-seal" id="delYes">Delete account</button></div>`, sh => {
+    const yes = sh.querySelector('#delYes'), err = sh.querySelector('#delErr');
+    yes.onclick = async () => {
+      yes.disabled = true; yes.textContent = 'Deleting…'; err.textContent = '';
+      try { await CLOUD.remove(); }
+      catch (e) {
+        LOG.add('cloud-error', { what: 'delete', msg: String(e?.message || e).slice(0, 120) });
+        yes.disabled = false; yes.textContent = 'Delete account';
+        err.textContent = navigator.onLine ? 'That didn’t work and nothing was deleted. Try again.' : 'You’re offline, so nothing was deleted. Connect and try again.';
+      }
+    };
+  });
+}
+/* ---------- support, privacy and reports ----------
+   Also reachable from the sign-in page: someone who can't get in needs them most. In the iPhone and iPad app a web page
+   opens in Safari's own page over the app (ios-app/native.js). */
+const SITE = 'https://ilkegits.github.io/moka2/', SUPPORT_MAIL = 'shihanzi.app@gmail.com';
+const webPage = page => open(SITE + page, '_blank', 'noopener');
+const LEGAL = `<div class="ob-legal"><button data-act="support">Support</button><button data-act="privacy">Privacy</button><button data-act="report">Report a problem</button></div>`;
+const REPORT_KINDS = ['Wrong word or meaning', 'Offensive or harmful', 'Copyright', 'Something is broken', 'Something else'];
+/* The report is an email the person sees and sends, so nothing is collected behind their back and they can get an answer.
+   about: what it is about, when it was opened from there (a story) */
+function reportSheet(about = '') {
+  openSheet(`<h3>Report a problem</h3>
+    <p class="muted" style="margin:-6px 0 16px;text-align:center">${about ? `About ${esc(about)}. ` : ''}What is wrong?</p>
+    <div class="chips" id="rpK">${REPORT_KINDS.map((k, i) => `<button class="chip" data-k="${i}" aria-pressed="false">${k}</button>`).join('')}</div>
+    <textarea class="note-input" id="rpT" aria-label="What happened" placeholder="Tell us what you saw and where" maxlength="1200" style="margin-top:14px"></textarea>
+    <button class="btn btn-primary wide" id="rpGo" style="margin-top:12px" disabled>Write email</button>
+    <button class="acct-link" id="rpCopy" hidden>No email app? Copy the report</button>
+    <p class="muted rep-mail">Goes to <b>${SUPPORT_MAIL}</b></p>`, sh => {
+    const go = sh.querySelector('#rpGo'), copy = sh.querySelector('#rpCopy'), kinds = sh.querySelector('#rpK');
+    const parts = () => {
+      const k = REPORT_KINDS[kinds.querySelector('.on').dataset.k];
+      return { subject: 'ShiHanzi report: ' + k,
+        body: [sh.querySelector('#rpT').value.trim(), '', '---', ...(about ? ['About: ' + about] : []), `ShiHanzi ${APP_VERSION}, ${deviceInfo().os}`].join('\n') };
+    };
+    kinds.onclick = e => {
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      for (const c of kinds.children) { c.classList.toggle('on', c === b); c.setAttribute('aria-pressed', c === b); }
+      go.disabled = false;
+    };
+    go.onclick = () => {
+      const { subject, body } = parts(); LOG.add('report', subject);
+      location.href = `mailto:${SUPPORT_MAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      copy.hidden = false;   // without an email app the phone does nothing at all
+    };
+    copy.onclick = async () => {
+      const { subject, body } = parts();
+      try { await navigator.clipboard.writeText(`${subject}\n\n${body}`); toast(`Copied. Send it to ${SUPPORT_MAIL}`); } catch (_) { toast('Couldn’t copy the report'); }
+    };
+  });
+}
+/* Apple's own restore. Nothing is sold yet, so it finds nothing; when ShiHanzi Plus exists, these ids unlock it here */
+async function restorePurchases(btn) {
+  if (btn.disabled) return; btn.disabled = true; toast('Checking with the App Store…');
+  try {
+    const ids = await NAT.restore();
+    if (ids) toast(ids.length ? `Found ${plural(ids.length, 'purchase')}` : 'No purchases found for this Apple Account');
+  } catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast('Couldn’t reach the App Store. Try again'); }
+  btn.disabled = false;
+}
 function paintAcct() { const e = $('#acctSub'); if (e) e.textContent = CLOUD.line(); const r = $('#sAcct .acct-t'); if (r) r.textContent = CLOUD.user ? 'Your account' : 'Sign in'; paintSide(); acctGate(); }
 /* ---------- settings ----------
    The same rows sit in the side menu (tap the menu button on the Decks page) and in the sheet behind Profile's menu button. */
@@ -16035,9 +16123,13 @@ function settingsRows(dr) {
     NAT ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>'),
     row('', I.upload, 'Import backup', '<small>Replaces everything on this device</small>', undefined, 'label', '<input type="file" id="sImp" accept="application/json,.json" hidden>'),
+    NAT ? row('sRest', I.refresh, 'Restore purchases', '<small class="opt">Get back what you bought with this Apple Account</small>') : '',
+    row('sHelp', I.help, 'Support', '<small class="opt">Answers, and how to reach us</small>'),
+    row('sRep', I.flag, 'Report a problem', '<small class="opt">A mistake, or something that shouldn’t be here</small>'),
     row('sPriv', I.eye, 'Privacy', `<small class="opt">What ShiHanzi stores${NAT ? ` · version ${APP_VERSION}` : ' and how to delete it'}</small>`),
     NAT ? '' : row('sDev', I.code, 'Developer', '<small class="opt">Replay the daily cards and their animations</small>'),
     NAT ? '' : row('sLog', I.log, 'Activity log', `<small class="log-count">${logSummary()}</small>`, `<span class="side with-dot">${LOG.on ? '<span class="rec-dot"></span>' : ''}${chev}</span>`),
+    CLOUD.user ? row('sDel', I.trash, 'Delete account', '<small class="opt">Deletes your account and everything in it</small>') : '',
   ].join('');
 }
 function bindSettings(sh, dr) {
@@ -16052,7 +16144,11 @@ function bindSettings(sh, dr) {
   };
   let latest = null;
   const sub = sh.querySelector('#sUpdSub'), side = sh.querySelector('#sUpdR');
-  sh.querySelector('#sPriv').onclick = () => open('https://ilkegits.github.io/moka2/privacy.html', '_blank', 'noopener');
+  sh.querySelector('#sPriv').onclick = () => webPage('privacy.html');
+  sh.querySelector('#sHelp').onclick = () => webPage('support.html');
+  sh.querySelector('#sRep').onclick = leave(() => reportSheet());
+  if (NAT) sh.querySelector('#sRest').onclick = e => restorePurchases(e.currentTarget);
+  const del = sh.querySelector('#sDel'); if (del) del.onclick = leave(deleteSheet);
   if (!NAT) sh.querySelector('#sUpd').onclick = async () => {
     if (latest && isNewer(latest.version, APP_VERSION)) { applyUpdate(); return; }
     sub.textContent = 'Checking…'; side.className = 'side'; side.innerHTML = '<span class="spin"></span>';
@@ -16082,7 +16178,7 @@ function bindSettings(sh, dr) {
 }
 function settingsSheet() {
   openSheet(`<h3>Menu</h3><div class="list-group">${settingsRows(false)}</div>
-    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${CLOUD.user ? 'Your progress is saved online and on this device.' : `Decks are stored only ${NAT ? 'on this phone' : 'in this browser'} until you sign in.`} Pinyin lookup uses Google Input Tools, so typing pinyin needs internet.</p>`,
+    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${CLOUD.user ? 'Your progress is saved online and on this device.' : `Decks are stored only ${NAT ? 'on this device' : 'in this browser'} until you sign in.`} Pinyin lookup uses Google Input Tools, so typing pinyin needs internet.</p>`,
     sh => bindSettings(sh, false));
 }
 
@@ -16445,7 +16541,7 @@ function obShow() {
       ${O.gate === 'open' ? '<h2 class="mo-title">Sign up or log in</h2><p class="mo-text">You need a free account to use ShiHanzi. Your words, decks and streak on this device are kept.</p>'
         : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
       <div class="ob-dock">${NAT ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
-        <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button></div>`;
+        <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;
   else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><span style="width:42px"></span></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
@@ -16453,7 +16549,8 @@ function obShow() {
         `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
       <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
       <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${O.plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button></div>`;
+        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button>
+        <div class="ob-legal"><button data-ob="restore">Restore purchases</button><button data-act="privacy">Privacy</button></div></div>`;
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
@@ -16744,17 +16841,17 @@ async function obClick(e) {
   }
   const a = b.dataset.ob;
   if (a === 'skip') { if (CLOUD.user) { obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
+  if (a === 'restore') { toast('Preview only. There is nothing to restore'); return; }   // the real one is in the iPhone app's menu
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall preview ends the pages
     if (a === 'buy') toast('Preview only. Nothing was bought');
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
-  if (NAT && (a === 'google' || a === 'apple')) {   // the sign-in opens over this page and comes back to it; the pages are over once it worked
-    LOG.add('onboarding-save', { pick: a }); b.disabled = true;
-    let over = false;   // signed in and set up: even if the first sync then fails, the pages are done (it tries again by itself)
-    const ok = await natSignIn(a, () => { over = true; obFinish(O.how || 'done', true); });
-    if (ok || over) closeLayer(() => { S.instant = true; render(); }); else b.disabled = false;
+  if (NAT && (a === 'google' || a === 'apple')) {   // the sign-in opens over this page; acctGate takes the page away once it worked
+    LOG.add('onboarding-save', { pick: a });
+    if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
+    b.disabled = true; await natSignIn(a); acctGate(); b.disabled = false;
     return;
   }
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
@@ -17100,6 +17197,10 @@ const A = {
   'side-join': () => { LOG.add('side-account', { pick: 'create' }); acctSheet(false, true); },
   'side-in': () => { LOG.add('side-account', { pick: 'sign-in' }); acctSheet(true); },
   'side-acct': () => acctSheet(),
+  'support': () => webPage('support.html'),
+  'privacy': () => webPage('privacy.html'),
+  'report': () => $('#ob') ? obUnder(() => reportSheet()) : reportSheet(),
+  'report-story': () => { const s = readStory(); reportSheet(s ? `the story “${s.zh}”` : ''); },
   'rec-note': () => noteSheet(),
   'close-sheet': () => closeSheet(),
   'tab': t => { haptic(8); if (location.hash === t.dataset.h || (t.dataset.h === '#/' && S.view === 'home')) { $('#app').scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); return; } S.instant = true; nav(t.dataset.h); },
