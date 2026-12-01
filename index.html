@@ -2549,6 +2549,29 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-lv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#35A877,#5CC48F)}
 .pf-lv-end{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;padding:2px 7px;border-radius:7px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .pf-go{height:52px;font-size:16.5px}
+/* 3.45.146 Study days: a sheet of 稿纸 (Chinese manuscript paper). A box is a day, a strip of seven touching boxes is a week
+   with a gap before the next, as the columns on the real paper; a day you studied is stamped in seal red */
+.pf-sd{padding:14px 16px 16px;margin-bottom:18px}
+.pf-sd-n{margin:0;font-size:15.5px;font-weight:600;color:var(--ink-2)}
+.pf-sd-n b{font:600 24px/1.1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.pf-sd-s{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
+.pf-sd-g{display:grid;grid-template-columns:16px repeat(var(--w),minmax(0,1fr));column-gap:4px;margin-top:12px}
+.pf-sd-m{grid-row:1;height:20px;font-size:12px;font-weight:600;line-height:16px;color:var(--muted);white-space:nowrap}
+.pf-sd-m.end{justify-self:end}
+.pf-sd-d,.pf-sd-w{grid-row:2;display:grid;grid-template-rows:repeat(7,1fr)}
+.pf-sd-d{grid-column:1}
+.pf-sd-d span{display:grid;place-items:center start;font:600 11px/1 var(--hanzi);color:var(--muted)}
+.pf-sd-w{--ln:#E6C3B9;row-gap:1px;border:1px solid var(--ln);border-radius:3px;background:var(--ln)}
+.pf-sd-w>*{position:relative;display:block;width:100%;height:auto;min-width:0;aspect-ratio:1;padding:0;border:0;border-radius:0;background:var(--card);line-height:0}
+.pf-sd-w>.miss{background:linear-gradient(var(--fill),var(--fill)),var(--card)}
+.pf-sd-w>.on::before,.pf-sd-w>.today::before{content:"";position:absolute;inset:1.5px;border-radius:3px}
+.pf-sd-w>.on::before{background:var(--seal)}
+.pf-sd-w>.today:not(.on)::before{box-shadow:inset 0 0 0 1.5px var(--seal)}
+.pf-sd-w>.today.on::before{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--seal)}
+.pf-sd-w>.today{z-index:1}
+.pf-sd-w>button:active::before{opacity:.6}
+.pf-sd-w>button:focus-visible{outline:2px solid var(--ink);outline-offset:1px;z-index:2}
+.pf-sd-w.later{opacity:.5}
 /* 3.45.85 Profile overview, after Duolingo's: four tiles, icon beside a big number with its name under it. The streak tile turns gold once today counts */
 .pf-ovs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .pf-ov{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:76px;padding:12px 12px 12px 12px;
@@ -8216,6 +8239,13 @@ function practiceDays() {
   for (const [k, v] of Object.entries(db.days)) if (v?.round || old(k) && (Object.keys(v?.decks || {}).length || v?.les?.length || v?.fb)) days.add(k);
   return days;
 }
+/* 3.45.146: every day you studied at all, for the boxes on Profile: streak days, and also a story, a lesson, any card gone
+   through or a minute of practice. Adding words is not studying (setup and ready-made decks add many in one tap). */
+function studyDays() {
+  const days = new Set([...practiceDays(), ...db.readDone.map(s => dayKey(s.done))]);
+  for (const [k, v] of Object.entries(db.days)) if (v && (v.les?.length || v.fb || v.sec >= 60 || Object.keys(v.decks || {}).length)) days.add(k);
+  return days;
+}
 function noteRound(d) {   // you went through this deck to the end today: the day counts for the streak
   const day = db.days[dayKey(Date.now())] ||= { decks: {} }; day.round = (day.round || 0) + 1; save();
   LOG.add('deck-round', { deck: d?.name });
@@ -8303,7 +8333,7 @@ function calDaySheet(d, y = new Date().getFullYear(), m = new Date().getMonth())
       <div class="group">${stories.map(s => `<button class="row" data-act="read-open" data-id="${s.id}">
         <span class="row-main"><span class="row-t"><span class="read-row-zh">${esc(s.zh)}</span> ${esc(s.en)}</span>
         <span class="row-s">finished at ${clock(s.done)}${s.learned?.length ? ` · +${plural(s.learned.length, 'word')}` : ''}</span></span><span class="chev">${I.chev}</span></button>`).join('')}</div>` : ''}
-    ${words.length || decks.length || stories.length ? '' : '<p class="muted" style="text-align:center;margin:18px 0 8px">Nothing on this day yet.</p>'}`);
+    ${words.length || decks.length || stories.length ? '' : `<p class="muted" style="text-align:center;margin:18px 0 8px">${studyDays().has(dayKey(date)) ? 'You studied on this day.' : 'Nothing on this day yet.'}</p>`}`);
 }
 /* ---------- Streak page (tap the flame on Decks) ----------
    Big day count and flame on top, your streak freezes under it, then a month calendar you can page back through.
@@ -8652,6 +8682,32 @@ function pfXpWeek() {
     <div class="pf-xc-p">${ticks}<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><polyline points="${pts('last')}" class="last"/><polyline points="${pts('x')}" class="now"/></svg>${cols}</div>
     <div class="pf-xc-x" aria-hidden="true">${D.map((d, i) => `<span class="${d.today ? 'today' : ''}" style="left:${X(i)}%">${d.zh}</span>`).join('')}</div></section>`;
 }
+/* 3.45.146 (ilkem: "a habit tracker, with little boxes which shows the days or weeks where u learned Chinese").
+   The sheet starts at your first week and fills to the right, so a new learner sees boxes to fill, not months of missed
+   ones; once it is full (13 weeks, 20 on a computer) it moves along and ends at this week. Tap a stamped day to see it. */
+function pfStudyDays() {
+  const on = studyDays(), now = new Date(dayStart()), tk = dayKey(now), W = WIDE() ? 20 : 13;
+  const mon = t => { const d = new Date(t); d.setDate(d.getDate() - (d.getDay() + 6) % 7); return d; }, plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; };
+  const all = [...on].map(k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m, d); }).filter(d => d <= now);
+  const weeks = new Set(all.map(d => dayKey(mon(d)))).size, n = all.length, done = on.has(tk);
+  const start = all.reduce((a, d) => d < a ? d : a, now), first = mon(start), full = plus(mon(now), -7 * (W - 1)), from = first > full ? first : full;
+  let months = '', strips = '', lastLabel = -9;
+  for (let w = 0; w < W; w++) {
+    const days = [...Array(7)].map((_, i) => plus(from, w * 7 + i)), one = days.find(d => d.getDate() === 1) || (w === 0 && days[0]);
+    if (one) {   // a month is named over the week it starts in; the first week's name gives way when the next one is too close
+      if (w - lastLabel < 2) months = '';
+      months += `<span class="pf-sd-m${w === W - 1 ? ' end' : ''}" style="grid-column:${w + 2}">${one.toLocaleDateString('en-GB', { month: 'short' })}</span>`; lastLabel = w;
+    }
+    strips += `<div class="pf-sd-w${days[0] > now ? ' later' : ''}" style="grid-column:${w + 2}">${days.map(d => {
+      const k = dayKey(d), hit = d <= now && on.has(k), cls = `${hit ? 'on' : d < now && d >= start ? 'miss' : ''}${k === tk ? ' today' : ''}`.trim();
+      return hit || k === tk ? `<button class="${cls}" data-act="cal-day" data-d="${d.getDate()}" data-m="${d.getMonth()}" data-y="${d.getFullYear()}" aria-label="${k === tk ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}: ${hit ? 'studied' : 'not studied yet'}"></button>`
+        : `<i${cls ? ` class="${cls}"` : ''} aria-hidden="true"></i>`; }).join('')}</div>`;
+  }
+  return `<section class="pf-card pf-sd" aria-label="Studied on ${plural(n, 'day')} in ${plural(weeks, 'week')}">
+    <p class="pf-sd-n">${n ? `<b>${n.toLocaleString('en')}</b> ${n === 1 ? 'day' : 'days'} in <b>${weeks}</b> ${weeks === 1 ? 'week' : 'weeks'}` : 'Your first box is waiting'}</p>
+    ${done ? '' : `<p class="pf-sd-s">Study today to fill ${n ? 'today’s box' : 'it'}</p>`}
+    <div class="pf-sd-g" style="--w:${W}">${months}<div class="pf-sd-d" aria-hidden="true">${[...'一二三四五六日'].map(c => `<span>${c}</span>`).join('')}</div>${strips}</div></section>`;
+}
 const PF_SPARK = '<svg class="pf-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.2 13.8 9.2 20 10 13.8 10.8 10.8 13.8 10 20 9.2 13.8 6.2 10.8 0 10 6.2 9.2 9.2 6.2 10 0Z"/></svg>';
 function pfOverview() {
   const { n, today } = practiceStreak(), best = Math.max(n, bestStreak()), pv = provenCount(), xp = xpTotal(), k = sysK(), { lv } = goalLevel();
@@ -8678,6 +8734,8 @@ function ProfileView() {
       <div class="pf-lv"><div class="pf-lv-t"><b>${HSK_NAME(lv)}</b><span>${left ? `${plural(left, 'word')} to go` : 'All words known'}</span></div>
         <div class="pf-lv-bar"><i style="width:${gBar(f)}%"></i><span class="pf-lv-end">${lv < 7 ? HSK_NAME(lv + 1) : '🏆'}</span></div></div>
     </section>
+    <div class="section-head"><h2>Study days <span class="cal-zh">打卡</span></h2></div>
+    ${pfStudyDays()}
     <div class="section-head"><h2>XP this week <span class="cal-zh">本周</span></h2></div>
     ${pfXpWeek()}
     <div class="section-head"><h2>Overview <span class="cal-zh">概况</span></h2></div>
@@ -15451,7 +15509,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.145';
+const APP_VERSION = '3.45.147';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
