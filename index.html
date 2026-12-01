@@ -722,21 +722,16 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .bar-title.lib-bt{text-align:left;font-size:16px;padding-left:2px}
 .lib-li{display:flex;align-items:center}
 .lib-li .crow{flex:1;min-width:0}
-.lib-plus{flex:none;width:40px;height:40px;margin-right:8px;border-radius:50%;display:grid;place-items:center;color:var(--seal);background:var(--seal-soft)}
-.lib-plus svg{width:18px;height:18px}
-.lib-plus.in{color:var(--jade);background:var(--jade-soft)}
 .lib-key{font-size:13px;font-weight:600;color:var(--muted);margin:10px 4px 10px}
 /* 3.45.139 (ilkem): no card on a topic page, only the list; tap a word to hear it */
-.lib-snd{flex:none;display:grid;place-items:center;color:var(--muted)}.lib-snd svg{width:18px;height:18px}
-/* 3.45.140: hold a word to pick several; picked rows get a red tick circle in place of the + */
-.lib-li .sel.lib-ck{display:none;margin:0 16px 0 8px}
-.lib-list.selecting .sel.lib-ck{display:grid}
-.lib-list.selecting .lib-plus,.lib-list.selecting .lib-snd{display:none}
-/* 3.45.144 (ilkem: rows looked blocky and separate): one soft rounded highlight behind the whole row, circle included. Rows picked next to
+.lib-snd{flex:none;width:44px;height:44px;margin:-12px -13px -12px 0;display:grid;place-items:center;color:var(--muted)}.lib-snd svg{width:18px;height:18px}
+/* 3.45.140: hold a word to pick one or more. 3.45.147 (ilkem): no + and no ticks, a row has only its loudspeaker. The highlight alone
+   shows a picked word, so it is a step deeper than --seal-soft */
+/* 3.45.144 (ilkem: rows looked blocky and separate): one soft rounded highlight behind the whole row. Rows picked next to
    each other join into one shape and the lines round them fade out. The first press is a lighter version of the same shape; while
-   picking, a tap is one fade with no press colour. Solid colour (--seal-soft on --card) so joined rows can overlap by 1px without a seam */
+   picking, a tap is one fade with no press colour. Solid colour so joined rows can overlap by 1px without a seam */
 .lib-li{isolation:isolate}
-.lib-li::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border-radius:18px;corner-shape:squircle;background:#F5E8E1;opacity:0;pointer-events:none;
+.lib-li::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border-radius:18px;corner-shape:squircle;background:#F1DCD5;opacity:0;pointer-events:none;
   transition:opacity .2s,inset .2s,border-radius .2s}
 .lib-li.on::after{opacity:1}
 .lib-li.on:has(+ .on)::after{bottom:-1px;border-bottom-left-radius:0;border-bottom-right-radius:0}
@@ -746,7 +741,6 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-list:not(.selecting) .lib-li:has(.crow:active)::before,.lib-list:not(.selecting) .lib-li:has(.crow:active) + .lib-li::before{opacity:0}
 .lib-li .crow,.lib-li .crow:active{background:none}
 .lib-list:not(.selecting) .lib-li:has(.crow:active)::after{opacity:.6}
-.lib-li.on .sel{background:var(--seal);border-color:var(--seal)}.lib-li.on .sel svg.i{opacity:1}
 .lib-li{-webkit-touch-callout:none;user-select:none}
 .bar .lib-all{margin-left:auto;padding-right:4px}
 #frame.tabs .dock.lib-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}
@@ -15264,9 +15258,9 @@ function LibView() {
   </div>`;
   const n = t.w.length, sel = S.libSel;
   return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar" id="libBar">${LibBar(t)}</header>
-    <div class="lib-key">${plural(n, 'word')} · tap to hear, hold to pick several</div>
+    <div class="lib-key">${plural(n, 'word')} · tap to hear, hold to add</div>
     <ul class="cards lib-list${sel ? ' selecting' : ''}" id="libChars">${t.w.map(([h, p, e], j) => `<li class="lib-li${sel?.has(j) ? ' on' : ''}" data-i="${j}"><button class="crow" data-act="say" data-h="${esc(h)}" data-p="${esc(p)}" aria-label="Hear ${h}">
-      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button>${LibPlus(h, j)}<span class="sel lib-ck" aria-hidden="true">${I.check}</span></li>`).join('')}</ul>
+      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button></li>`).join('')}</ul>
     <div class="dock lib-dock" id="libDock">${LibDock(t)}</div>
   </div>`;
 }
@@ -15284,7 +15278,7 @@ function LibBar(t) {   // the top bar: the topic's name, or "3 selected" while p
     : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div>`;
 }
 function LibDock(t) {
-  if (S.libSel) return `<button class="btn btn-seal wide" data-act="lib-add-sel">Add ${plural(S.libSel.size, 'word')}</button>`;
+  if (S.libSel) return `<button class="btn btn-seal wide" data-act="lib-add-sel">Add to</button>`;
   const mine = db.decks.find(d => d.topic === t.k);
   return `<button class="btn btn-seal wide" data-act="lib-add">${mine ? `Open your ${esc(mine.name)} deck` : 'Add deck'}</button>`;
 }
@@ -15292,10 +15286,13 @@ function libSelPaint() {   // after picking or unpicking a word: rows, top bar a
   const t = topicByKey(S.topic), list = $('#libChars'); if (!t || !list) return;
   if (S.libSel && !S.libSel.size) S.libSel = null;
   list.classList.toggle('selecting', !!S.libSel);
-  $$('li[data-i]', list).forEach(li => li.classList.toggle('on', !!S.libSel?.has(+li.dataset.i)));
+  $$('li[data-i]', list).forEach(li => {
+    const on = !!S.libSel?.has(+li.dataset.i), b = $('.crow', li); li.classList.toggle('on', on);
+    if (S.libSel) b.setAttribute('aria-pressed', on); else b.removeAttribute('aria-pressed');   // screen readers: picked or not, now there is no tick
+  });
   $('#libBar').innerHTML = LibBar(t); $('#libDock').innerHTML = LibDock(t);
 }
-function mountLib() {   // 3.45.140: hold a word to start picking several; while picking, a tap ticks a word instead of playing it
+function mountLib() {   // 3.45.140: hold a word to start picking; while picking, a tap picks a word and only its loudspeaker plays it
   const list = $('#libChars'); if (!list) return;
   let tm = 0, x0 = 0, y0 = 0, lift = false;   // lift: the click that comes as the finger lets go after the hold, eaten
   const stop = () => { clearTimeout(tm); tm = 0; };
@@ -15309,14 +15306,10 @@ function mountLib() {   // 3.45.140: hold a word to start picking several; while
   list.addEventListener('click', e => {
     const li = e.target.closest('li[data-i]'); if (!li) return;
     if (lift) { lift = false; e.stopPropagation(); e.preventDefault(); return; }
-    if (!S.libSel) return;
+    if (!S.libSel || e.target.closest('.lib-snd')) return;
     e.stopPropagation(); e.preventDefault();
     const i = +li.dataset.i; S.libSel.has(i) ? S.libSel.delete(i) : S.libSel.add(i); libSelPaint();
   }, true);
-}
-function LibPlus(h, j) {   // the + on each word in the list; a tick once the word is added (word bank or any deck)
-  const inD = libAdded(h);
-  return `<button class="lib-plus${inD ? ' in' : ''}" data-act="lib-one" data-i="${j}" aria-label="Add ${h} to a deck">${inD ? I.check : I.plus}</button>`;
 }
 function libAddWords(js) {   // the words at these places in the list: into the word bank and the decks you pick (3.45.140: one or several)
   const t = topicByKey(S.topic), ws = js.map(j => t?.w[j]).filter(Boolean); if (!ws.length) return;
@@ -15330,7 +15323,6 @@ function libAddWords(js) {   // the words at these places in the list: into the 
     save(); LOG.add('lib-one', { topic: t.k, words: ws.length, decks: into.length, bank: nb });
     const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
     toast(`Added ${ws.length === 1 ? ws[0][0] : plural(ws.length, 'word')} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
-    js.forEach(j => { const pl = $(`#libChars .lib-plus[data-i="${j}"]`); if (pl) pl.outerHTML = LibPlus(t.w[j][0], j); });
     if (S.libSel) { S.libSel = null; libSelPaint(); }
   }, has, false, allBank ? 'has' : 'pick');
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
@@ -16824,7 +16816,6 @@ const A = {
   },
   'lib-topic': t => nav('#/lib/' + t.dataset.k),
   'lib-back': () => goBack(S.topic ? '#/lib' : '#/'),
-  'lib-one': t => libAddWords([+t.dataset.i]),
   'lib-add-sel': () => S.libSel && libAddWords([...S.libSel].sort((a, b) => a - b)),
   'lib-sel-x': () => { S.libSel = null; libSelPaint(); },
   'lib-sel-all': () => { const n = topicByKey(S.topic)?.w.length || 0; S.libSel = S.libSel?.size === n ? null : new Set([...Array(n).keys()]); libSelPaint(); },
