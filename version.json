@@ -1,1 +1,1 @@
-{"version": "3.45.145", "notes": "Computer: the menu on the left and the account and progress column on the right no longer redraw on every page change, so switching pages no longer blinks like a reload"}
+{"version": "3.45.146", "notes": "Profile: Study days, a sheet of little boxes. Each box is a day, each column a week, and days you studied are stamped red"}
