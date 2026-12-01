@@ -3903,6 +3903,7 @@ button.scene-tile:active svg{opacity:.92}
   .sn-item.on i{color:var(--seal)}
   .sn-item:focus-visible,.sn-brand:focus-visible,.sr-me:focus-visible,.sr-stat:focus-visible,.sr-join .btn:focus-visible,.sr-link:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
   .sn-foot{margin-top:auto}
+  .sr-part{display:contents}   /* 3.45.144: the right column's two parts, each drawn again only when it changed */
 
   /* the account, in either column: signed out, a red card with Shi Shi and one button; signed in, who you are */
   .sr-join{position:relative;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:#C4432E;color:var(--seal-ink);corner-shape:squircle;
@@ -4629,12 +4630,20 @@ function sideAcct() {
 function paintSide(on) {
   const nv = $('#side-nav'), rl = $('#side-rail'); if (!nv || !WIDE()) return;
   if (on == null) on = +(nv.dataset.on ?? -1); nv.dataset.on = on;
-  nv.innerHTML = `<button class="sn-brand" data-act="tab" data-h="#/" aria-label="ShiHanzi, go to Decks"><img src="icons/seal.svg" alt=""><b>Shi<span>Hanzi</span></b></button>`
-    + TABS.map(([k, label, h], j) => `<button class="sn-item${j === on ? ' on' : ''}" data-act="tab" data-h="${h}"${j === on ? ' aria-current="page"' : ''}>${I[k].replace('class="i"', 'class="i i-off"')}${IF[k]}<span>${label}</span><i lang="zh">${SIDE_ZH[k]}</i></button>`).join('')
-    + `<div class="sn-foot">${sideAcct()}</div>`;
+  // 3.45.144: both side columns were rebuilt on every page change, so on a computer they blinked as if the app reloaded.
+  // Now a part is drawn again only when its content changed; the menu just moves its red highlight
+  const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
+  put(nv, `<button class="sn-brand" data-act="tab" data-h="#/" aria-label="ShiHanzi, go to Decks"><img src="icons/seal.svg" alt=""><b>Shi<span>Hanzi</span></b></button>`
+    + TABS.map(([k, label, h]) => `<button class="sn-item" data-act="tab" data-h="${h}">${I[k].replace('class="i"', 'class="i i-off"')}${IF[k]}<span>${label}</span><i lang="zh">${SIDE_ZH[k]}</i></button>`).join('')
+    + `<div class="sn-foot"></div>`);
+  $$('.sn-item', nv).forEach((b, j) => { b.classList.toggle('on', j === on); if (j === on) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
+  put($('.sn-foot', nv), sideAcct());
   const { n, today } = practiceStreak(), pv = provenCount(), xp = xpTotal();
   const stat = (act, icon, big, sub) => `<button class="sr-stat" data-act="${act}"><span class="sr-ic">${icon}</span><span><b>${big}</b><small>${sub}</small></span></button>`;
-  rl.innerHTML = sideAcct() + (TABS[on]?.[0] === 'profile' ? '' : `<section class="sr-stats" aria-label="Your progress">
+  put(rl, '<div class="sr-part"></div><div class="sr-part"></div>');
+  const [ra, rs] = rl.children;
+  put(ra, sideAcct());
+  put(rs, TABS[on]?.[0] === 'profile' ? '' : `<section class="sr-stats" aria-label="Your progress">
     ${stat('streak', FLAME, n + ' day streak', n && !today ? 'Finish a deck today to keep it' : n ? 'Done for today' : 'Finish a deck to start one')}
     ${stat('open-bank', '<span class="pf-zh">字</span>', plural(pv, 'word') + ' proven', db.bank.length ? `${plural(db.bank.length, 'word')} in your bank` : 'Learn words to prove them')}
     ${stat('pf-xp', xpSvg(), xp + ' XP', `${xpOn(dayKey(Date.now()))} today`)}</section>`);   // Profile shows these itself
@@ -15437,7 +15446,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.143';
+const APP_VERSION = '3.45.144';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
