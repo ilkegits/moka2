@@ -15596,7 +15596,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.151';
+const APP_VERSION = '3.45.152';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -15719,7 +15719,8 @@ function devSheet() {
    - A check asks for the cloud's rev only (a few bytes); the save itself is downloaded only when the cloud has a newer one.
      It is then written to this device and the app restarts on it (at start-up, or on coming back to a quiet page).
    - Uploads go 5 s after the last change, and at once when you leave the app.
-   - The Supabase library loads only when you sign in, or were signed in before. Nothing changes for guests.
+   - The Supabase library loads only on the sign-in page, or when you were signed in before.
+   - 3.45.152: no guests any more. Until you are signed in, the sign-in page (acctGate) covers the app.
    - Signing out keeps everything on this device. Another account signing in here gets its own save, never a mix. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
@@ -15825,19 +15826,22 @@ const CLOUD = (() => {
     if (!db.prefs.name && name) { db.prefs.name = name.split(' ')[0]; save(); }
     LOG.add('cloud-in', { first, via: user.app_metadata?.provider });
     await sync(first);
-    paint();
+    paint(); acctGate();
   }
   const status = () => st.err || (st.dirty ? 'Syncing…' : st.syncedAt ? `Synced ${clock(st.syncedAt)}` : 'Synced');
   const line = () => st.user ? `${st.user.email} · ${status().toLowerCase()}` : 'Sign in to keep your progress on every device';
   return {
-    get user() { return st.user; }, back, line, status, warm: () => lib().catch(() => {}),
+    get user() { return st.user; }, get used() { return used(db) > 0; }, back, line, status, warm: () => lib().catch(() => {}),
     // at start-up: pick up a sign-in that just finished, or carry on one from before
     async start() {
       try { const n = sessionStorage.getItem('shicards2.cloudNote'); if (n) { sessionStorage.removeItem('shicards2.cloudNote'); setTimeout(() => toast(n), 700); } } catch (_) {}
       if (!st.user && !back) return;
       try {
         await lib();
-        const { data: { session } } = await sb.auth.getSession();
+        const { data: { session }, error } = await sb.auth.getSession();
+        // 3.45.152: the sign-in is still stored, it just couldn't be renewed (no internet): you are still signed in. Being
+        // signed out now means being locked out, so opening the app offline must not do it
+        if (!session && st.user && localStorage.getItem('moka2-auth')) { fail(error, 'session'); return; }
         if (back) history.replaceState(history.state, '', location.pathname + (location.hash || '#/'));
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
@@ -15850,9 +15854,8 @@ const CLOUD = (() => {
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       if (error) throw error;
     },
-    // the iPhone app: 'apple' or 'google' in a pop-up over the app. before() runs once it worked, ahead of the first sync.
-    // false: the person closed the pop-up
-    async native(how, before) {
+    // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
+    async native(how) {
       await lib();
       let r, name = '';
       if (how === 'apple') {
@@ -15868,7 +15871,6 @@ const CLOUD = (() => {
       if (r.error) throw r.error;
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
-      before?.();
       await signedIn(user, true);
       return true;
     },
@@ -15905,8 +15907,8 @@ const CLOUD = (() => {
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
 const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
-async function natSignIn(how, before) {
-  try { return await CLOUD.native(how, before); }
+async function natSignIn(how) {
+  try { return await CLOUD.native(how); }
   catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
 }
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
@@ -15921,7 +15923,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       <button class="acct-link" id="acDel">Delete account</button>`, sh => {
       sh.querySelector('#acOut').onclick = async () => { await CLOUD.signOut(); closeSheet(); paintAcct(); toast('Signed out. Your progress stays on this device'); };
       sh.querySelector('#acDel').onclick = () => confirmSheet('Delete your account?',
-        'ShiHanzi and ShiHanzi2 share accounts, so this deletes your account and its online saves in both apps, for good. Everything stays on this device, but it no longer syncs.', 'Delete account',
+        'ShiHanzi and ShiHanzi2 share accounts, so this deletes your account and its online saves in both apps, for good. Your progress stays on this device, but you need an account to open ShiHanzi.', 'Delete account',
         async () => { try { await CLOUD.remove(); paintAcct(); toast('Account deleted'); } catch (_) { toast('Couldn’t delete the account. Are you online?'); } });
     });
     return;
@@ -16015,7 +16017,7 @@ function resetSheet(email) {
     };
   });
 }
-function paintAcct() { const e = $('#acctSub'); if (e) e.textContent = CLOUD.line(); const r = $('#sAcct .acct-t'); if (r) r.textContent = CLOUD.user ? 'Your account' : 'Sign in'; paintSide(); }
+function paintAcct() { const e = $('#acctSub'); if (e) e.textContent = CLOUD.line(); const r = $('#sAcct .acct-t'); if (r) r.textContent = CLOUD.user ? 'Your account' : 'Sign in'; paintSide(); acctGate(); }
 /* ---------- settings ----------
    The same rows sit in the side menu (tap the menu button on the Decks page) and in the sheet behind Profile's menu button. */
 function settingsRows(dr) {
@@ -16367,6 +16369,8 @@ function obCheckHTML() {
 }
 
 function obShow() {
+  // 3.45.152: your answers are saved before the sign-in page, so a reload comes back to it and not to the first page
+  if (OB_STEPS[S.ob.i] === 'save' && !S.ob.gate && !S.ob.replay) { obFinish(S.ob.how || 'done', true); acctGate(true); return; }
   const O = S.ob, step = OB_STEPS[O.i];
   let html = '';
   const inn = i => `class="ob2-in" style="--i:${i}"`;
@@ -16435,10 +16439,11 @@ function obShow() {
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
-  else if (step === 'save') html = obTop(false) + `<div class="ob-art">${shiFace('happy')}</div>
-      <h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>
+  else if (step === 'save') html = (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-art">${shiFace('happy')}</div>
+      ${O.gate === 'open' ? '<h2 class="mo-title">Sign up or log in</h2><p class="mo-text">You need a free account to use ShiHanzi. Your words, decks and streak on this device are kept.</p>'
+        : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
       <div class="ob-dock">${NAT ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
-        <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="nosave">Not now</button></div>`;
+        <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button></div>`;
   else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><span style="width:42px"></span></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
@@ -16647,9 +16652,22 @@ function obUnder(open) {   // moka2 3.45.22: a pop-up opens over the last page a
   const root = $('#sheet-root'); root.style.zIndex = 61; open();
   setTimeout(() => { if (!$('#ob')) root.style.zIndex = ''; else { const t = setInterval(() => { if (!$('#ob')) { root.style.zIndex = ''; clearInterval(t); } }, 100); } }, 300);
 }
+/* 3.45.152 (ilkem: no way in without signing up or logging in): the account page covers the app until you are signed in, and
+   nothing on it leads past it. It shows at start-up, at the end of the welcome pages (end), and after you sign out or delete
+   the account. Called again after every account change, it takes itself away once you are signed in. */
+function acctGate(end) {
+  const O = S.ob, out = !CLOUD.user;
+  if (out && !O) {
+    S.ob = { i: OB_STEPS.indexOf('save'), hist: [], why: [], gate: end ? 'end' : 'open', prog: end ? OB_PROG.chart : 0 };
+    LOG.add('account-page', { end: !!end }); obShow();
+  } else if (!out && (O?.gate || O?.join) && !cloudLock) obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
+  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out;   // the Tab key can't reach the app behind the page either
+}
+addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
 const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re already signed in as ' + (CLOUD.user.email || CLOUD.user.name)); return true; };
-function obFinish(how, keep) {   // keep: leave the last page on screen (Google is about to take over)
+function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
+  if (S.ob?.gate) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page has no answers of its own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
     LOG.add('onboarding-done', { how, demo: true, for: S.ob.for, exam_days: obExamDays() || null, goal: S.ob.goal });
@@ -16669,7 +16687,7 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (Google 
       db.bank.push({ id: uid(), hanzi: r.h, pinyin: r.p, en: meanOf(r), added: now - 60000 - i, hsk: r.lv,
         srs: { first: now, seen: now, iv: 30, n: 1, miss: 0, due: dayStart(now, 3 + Math.floor(i / 6)) } }); });
   }
-  if (!O.replay) { db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
+  if (!O.replay) { db.prefs.ob2Seen = Date.now(); db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
     if (obExamDays() > 0) db.prefs.exam = { day: dayKey(+O.exam), lv: lv || 1 };
     if (lv && db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }   // today's character was picked before your level was known
     save(); }
@@ -16723,26 +16741,24 @@ async function obClick(e) {
     $('#ob [data-ob="next"]').disabled = false; return;
   }
   const a = b.dataset.ob;
-  if (a === 'skip') { if (!CLOUD.user) obUnder(() => acctSheet(true)); obFinish('skipped'); return; }   // v4.47: bring your progress back
+  if (a === 'skip') { if (CLOUD.user) { obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall preview ends the pages
     if (a === 'buy') toast('Preview only. Nothing was bought');
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
-  if (NAT && (a === 'google' || a === 'apple')) {   // the sign-in opens over this page and comes back to it; the pages are over once it worked
+  if (NAT && (a === 'google' || a === 'apple')) {   // the sign-in opens over this page; once it worked, acctGate takes the page away
     LOG.add('onboarding-save', { pick: a }); b.disabled = true;
-    let over = false;   // signed in and set up: even if the first sync then fails, the pages are done (it tries again by itself)
-    const ok = await natSignIn(a, () => { over = true; obFinish(O.how || 'done', true); });
-    if (ok || over) closeLayer(() => { S.instant = true; render(); }); else b.disabled = false;
+    if (!await natSignIn(a)) b.disabled = false;
     return;
   }
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
     // 3.45.23: the page stays put (no home page in between) until Google's own page takes over
-    b.disabled = true; b.classList.add('busy'); b.querySelector('span').textContent = 'Opening Google…'; obFinish(O.how || 'done', true);
-    try { await CLOUD.google(); } catch (_) { toast('Couldn’t reach Google. Are you online?'); closeLayer(() => { S.instant = true; render(); }); } return; }   // Google takes over the page and comes back signed in
-  if (a === 'email') { LOG.add('onboarding-save', { pick: 'email' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(false, true)); obFinish(O.how || 'done'); return; }
-  if (a === 'nosave') { LOG.add('onboarding-save', { pick: 'not-now' }); const how = O.how || 'done'; obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return; }
+    b.disabled = true; b.classList.add('busy'); b.querySelector('span').textContent = 'Opening Google…';
+    try { await CLOUD.google(); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
+  if (a === 'email') { LOG.add('onboarding-save', { pick: 'email' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(false, true)); return; }   // 3.45.152: the page stays behind the pop-up, so closing it leads back here
+  if (a === 'signin') { LOG.add('onboarding-save', { pick: 'sign-in' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(true)); return; }
   if (a === 'nodate') { O.exam = null; obGo(obNext()); return; }
   if (a === 'quit') { LOG.add('onboarding-done', { how: 'closed', replay: O.replay, demo: O.demo }); if (O.demo) { db.prefs.ob2Seen = Date.now(); save(); } S.ob = null; closeLayer(); return; }
   if (a === 'back') {   // one page (or one round, one card) back; your answers there stay picked
@@ -17345,10 +17361,21 @@ history.replaceState({ d: 0 }, '', location.hash || '#/');
 LOG.add('open', deviceInfo()); paintRec();
 takePairLink();
 route();
-CLOUD.start();
 natPlan();
-if (FRESH && !CLOUD.back) obStart();
-else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
+/* 3.45.152: new here: the welcome pages, which end on the sign-in page (also after a reload halfway through them). Not signed
+   in: the sign-in page. Signed in: the app opens at once, with or without internet */
+function begin() {
+  if (cloudLock || S.ob && !S.ob.gate) return;
+  if (!db.prefs.ob && (FRESH || !CLOUD.used)) obStart();
+  else if (!CLOUD.user) acctGate();
+  else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
+}
+if (CLOUD.back && !CLOUD.user) {   // back from Google: the page waits, its buttons off, until the sign-in is through (15 s at most)
+  acctGate(); $$('#ob button').forEach(b => { b.disabled = true; }); $('#ob [data-ob="google"] span').textContent = 'Signing you in…';
+  const through = CLOUD.start();
+  Promise.race([through, new Promise(ok => setTimeout(ok, 15000))]).then(() => { acctGate(); begin(); if (S.ob?.gate && !cloudLock) obShow(); });
+  through.then(() => acctGate());
+} else { begin(); CLOUD.start().then(() => acctGate()); }
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

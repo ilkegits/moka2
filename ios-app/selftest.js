@@ -27,7 +27,9 @@
 
   await shot('1-first-run');
   await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the paywall preview shows')); });
-  await shot('3-home', () => document.querySelector('#ob [data-ob="nosave"]').click());
+  await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
+  // nobody can sign in here, so from this point the test takes the sign-in page away itself
+  await shot('3-home', async () => { window.acctGate = () => {}; S.ob = null; closeLayer(() => { S.instant = true; render(); }); await wait(600); for (const e of $('#frame').children) e.inert = false; });
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && document.querySelector('#sPriv'), 'wrong rows')); });
   await shot('5-sign-in', async () => { closeSheet(); await wait(700); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
   await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
