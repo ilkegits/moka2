@@ -3,7 +3,7 @@
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {};
   const check = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = 'FAILED ' + (e?.message || e); } console.log('SELFTEST ' + JSON.stringify({ [k]: res[k] })); };
-  const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(6000); };
+  const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(25000); };   // a screenshot can take 15 seconds on GitHub's Macs
   const must = (ok, why) => { if (!ok) throw new Error(why); return true; };
   addEventListener('error', e => console.log('SELFTEST ' + JSON.stringify({ error: 'FAILED ' + e.message + ' line ' + e.lineno })));
   addEventListener('unhandledrejection', e => console.log('SELFTEST ' + JSON.stringify({ promise: 'FAILED ' + (e.reason?.message || e.reason) })));
@@ -15,7 +15,7 @@
   await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '600 20px "Noto Serif SC"', '600 20px "Noto Serif TC"'])
     { if (f.includes('TC')) { sysFont('tw'); await wait(1500); } must((await document.fonts.load(f, f.includes('Noto') ? '你' : 'a')).length, f + ' missing'); } return true; });
   await check('strokes', async () => { const n = (await HanziWriter.loadCharacterData('好')).strokes.length; return must(n === 6, 'got ' + n); });
-  await check('strokesRare', async () => must((await HanziWriter.loadCharacterData('龘')).strokes.length > 40, 'too few'));
+  await check('strokesRare', async () => must((await HanziWriter.loadCharacterData('爨')).strokes.length === 30, 'wrong count'));
   await check('pinyin', () => must(autoPinyin('你好') === 'nǐ hǎo', autoPinyin('你好')));
   await check('dictionary', async () => must((await (await fetch('dict/zh-en.tsv')).text()).length > 1e6, 'too short'));
   await check('accountsLibrary', async () => must(typeof (await import('./vendor/supabase.js')).createClient === 'function', 'no createClient'));
