@@ -1,1 +1,1 @@
-{"version": "3.45.142", "notes": "Ready-made decks: the level filter is now underline tabs (All, HSK 1-2, 3-4, 5-6, 7-9) with a red line under the one you picked"}
+{"version": "3.45.143", "notes": "Topic decks (was Ready-made decks): the HSK level tabs now switch the list in place, without the page flashing as if it reloaded"}

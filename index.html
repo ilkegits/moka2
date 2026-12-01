@@ -15229,20 +15229,16 @@ const LIB_BANDS = [1, 3, 5, 7], LIB_BAND = b => `HSK ${b === 7 ? '7-9' : `${b}-$
 function LibShelf() {
   const fan = ['animals', 'jobs', 'verbs'].map(topicByKey).filter(Boolean);
   return `<button class="lib-shelf" data-act="open-lib"><span class="lib-fan" aria-hidden="true">${fan.map(t => `<span style="color:${t.c}">${t.hz}</span>`).join('')}</span>
-    <span class="lib-m"><span class="lib-t">Ready-made decks</span><span class="lib-s">Animals, jobs, verbs and ${TOPICS.length - 3} more</span></span><span class="chev">${I.chev}</span></button>`;
+    <span class="lib-m"><span class="lib-t">Topic decks</span><span class="lib-s">Animals, jobs, verbs and ${TOPICS.length - 3} more</span></span><span class="chev">${I.chev}</span></button>`;
 }
 function LibView() {
   const head = `<header class="bar"><button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title"></div><div style="width:42px"></div></header>`;
   const t = S.topic && topicByKey(S.topic);
   if (!t) return `<div class="screen fade-in lib">${head}
-    <section class="deck-hero"><h1 class="deck-title">Ready-made decks <span class="c1-zh">现成卡片</span></h1>
+    <section class="deck-hero"><h1 class="deck-title">Topic decks <span class="c1-zh">主题卡片</span></h1>
       <div class="muted">Pick a topic. The ring shows how much of it you have added.</div></section>
     <div class="lib-lv" role="group" aria-label="Level">${[[0, 'All'], ...LIB_BANDS.map(b => [b, LIB_BAND(b)])].map(([b, l]) => `<button class="${(db.prefs.libLv || 0) === b ? 'on' : ''}" aria-pressed="${(db.prefs.libLv || 0) === b}" data-act="lib-lv" data-b="${b}">${l}</button>`).join('')}</div>
-    ${[...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
-      const k = topicKnown(x), n = x.w.length;
-      return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
-        <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
-    }).join('')}</div>`; }).join('')}
+    <div id="libTopics">${LibTopics()}</div>
   </div>`;
   const n = t.w.length, sel = S.libSel;
   return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar" id="libBar">${LibBar(t)}</header>
@@ -15251,6 +15247,13 @@ function LibView() {
       <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button>${LibPlus(h, j)}<span class="sel lib-ck" aria-hidden="true">${I.check}</span></li>`).join('')}</ul>
     <div class="dock lib-dock" id="libDock">${LibDock(t)}</div>
   </div>`;
+}
+function LibTopics() {   // 3.45.143: the topic list under the level tabs, on its own so a tab repaints just this, not the page
+  return [...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
+    const k = topicKnown(x), n = x.w.length;
+    return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
+      <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
+  }).join('')}</div>`; }).join('');
 }
 function LibBar(t) {   // the top bar: the topic's name, or "3 selected" while picking several words
   const sel = S.libSel;
@@ -15434,7 +15437,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.142';
+const APP_VERSION = '3.45.143';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16792,7 +16795,11 @@ const A = {
   'fb-quit': () => goBack('#/map'),
   'open-hsk': () => nav('#/hsk'),
   'open-lib': () => nav('#/lib'),
-  'lib-lv': t => { db.prefs.libLv = +t.dataset.b || 0; save(); LOG.add('lib-level', { b: db.prefs.libLv }); render(); },
+  'lib-lv': t => {   // 3.45.143: the tabs and the list change in place; a full render() faded the whole page in again, like a reload
+    db.prefs.libLv = +t.dataset.b || 0; save(); LOG.add('lib-level', { b: db.prefs.libLv });
+    $$('.lib-lv button').forEach(b => { const on = +b.dataset.b === db.prefs.libLv; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
+    const box = $('#libTopics'); if (box) box.innerHTML = LibTopics(); else render();
+  },
   'lib-topic': t => nav('#/lib/' + t.dataset.k),
   'lib-back': () => goBack(S.topic ? '#/lib' : '#/'),
   'lib-one': t => libAddWords([+t.dataset.i]),
