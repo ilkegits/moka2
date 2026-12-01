@@ -8511,7 +8511,7 @@ const SC_TO = {
   link: ['Copy link', ic('<path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/>')],
   more: ['More', I.share]
 };
-const scLine = n => `I’m on a ${n} day streak learning Chinese with ShiHanzi 🔥`, SC_URL = 'https://ilkegits.github.io/moka/';
+const scLine = n => `I’m on a ${n} day streak learning Chinese with ShiHanzi 🔥`, SC_URL = 'https://ilkegits.github.io/moka2/';
 function scStudio(n) {
   return `<div class="scs" data-n="${n}">
     <div class="scs-rail">${Object.entries(SC_FMT).map(([f, [l, r]]) => `<button type="button" class="scs-slide" data-fmt="${f}" style="--r:${r}" aria-label="${l} card"><span class="scs-ph">${FLAME}</span></button>`).join('')}</div>
@@ -15606,7 +15606,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.152';
+const APP_VERSION = '3.45.153';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17466,6 +17466,7 @@ history.replaceState({ d: 0 }, '', location.hash || '#/');
 LOG.add('open', deviceInfo()); paintRec();
 takePairLink();
 route();
+natPlan();
 /* 3.45.152: new here: the welcome pages, which end on the sign-in page (also after a reload halfway through them). Not signed
    in: the sign-in page. Signed in: the app opens at once, with or without internet */
 function begin() {
@@ -17480,7 +17481,6 @@ if (CLOUD.back && !CLOUD.user) {   // back from Google: the page waits, its butt
   Promise.race([through, new Promise(ok => setTimeout(ok, 15000))]).then(() => { acctGate(); begin(); if (S.ob?.gate && !cloudLock) obShow(); });
   through.then(() => acctGate());
 } else { begin(); CLOUD.start().then(() => acctGate()); }
-natPlan();
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

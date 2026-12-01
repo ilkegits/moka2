@@ -25,4 +25,5 @@ After a website change that should reach the iPhone app, run the workflow by han
 2. Supabase, Authentication: add `com.shihanzi.app://auth` to the redirect addresses (Google), and switch on Apple with the client ID `com.shihanzi.app`. Until then both sign-ins fail in the iPhone app. Email works.
 3. Deleting an account made with Apple must also cancel Apple's sign-in token (Apple's rule). That needs a key from the developer account and a small server function. `delete_me()` doesn't do it yet.
 4. Handwriting checks, pinyin typing and the backup voice use Google addresses that aren't official services for apps. They can stop working or be questioned in review: replace them or get permission before the App Store.
-5. Apple's privacy questions, the store texts and screenshots.
+5. The required account (v3.45.152) is a review risk: guideline 5.1.1(v) says apps without "significant account-based features" must work without a login, and Apple's pages don't say whether syncing progress counts. ilkem decides whether the iPhone app lets people in without one.
+6. Apple's privacy questions, the store texts and screenshots.

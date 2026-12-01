@@ -28,6 +28,7 @@
 
   await shot('1-first-run');
   await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the paywall preview shows')); });
+  await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
   // the app needs an account (3.45.152): look as if signed in, without making one
   await shot('3-home', async () => {
@@ -42,7 +43,7 @@
   await shot('4e-write', async () => { nav('#/'); await wait(800); nav(`#/deck/${db.decks[0].id}/write`); });
   await check('fitsWidth', () => must(document.documentElement.scrollWidth <= innerWidth, `${document.documentElement.scrollWidth} > ${innerWidth}`));
   nav('#/'); await wait(1000);
-  await shot('5-sign-in', async () => { Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
+  await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
   await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
   await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
   await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
