@@ -732,7 +732,20 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .lib-li .sel.lib-ck{display:none;margin:0 16px 0 8px}
 .lib-list.selecting .sel.lib-ck{display:grid}
 .lib-list.selecting .lib-plus,.lib-list.selecting .lib-snd{display:none}
-.lib-li.on{background:var(--seal-soft)}
+/* 3.45.144 (ilkem: rows looked blocky and separate): one soft rounded highlight behind the whole row, circle included. Rows picked next to
+   each other join into one shape and the lines round them fade out. The first press is a lighter version of the same shape; while
+   picking, a tap is one fade with no press colour. Solid colour (--seal-soft on --card) so joined rows can overlap by 1px without a seam */
+.lib-li{isolation:isolate}
+.lib-li::after{content:"";position:absolute;z-index:-1;inset:3px 5px;border-radius:18px;corner-shape:squircle;background:#F5E8E1;opacity:0;pointer-events:none;
+  transition:opacity .2s,inset .2s,border-radius .2s}
+.lib-li.on::after{opacity:1}
+.lib-li.on:has(+ .on)::after{bottom:-1px;border-bottom-left-radius:0;border-bottom-right-radius:0}
+.lib-li.on + .on::after{top:0;border-top-left-radius:0;border-top-right-radius:0}
+.cards .lib-li::before{transition:opacity .2s}
+.cards .lib-li.on::before,.cards .lib-li.on + .lib-li::before{opacity:0}
+.lib-list:not(.selecting) .lib-li:has(.crow:active)::before,.lib-list:not(.selecting) .lib-li:has(.crow:active) + .lib-li::before{opacity:0}
+.lib-li .crow,.lib-li .crow:active{background:none}
+.lib-list:not(.selecting) .lib-li:has(.crow:active)::after{opacity:.6}
 .lib-li.on .sel{background:var(--seal);border-color:var(--seal)}.lib-li.on .sel svg.i{opacity:1}
 .lib-li{-webkit-touch-callout:none;user-select:none}
 .bar .lib-all{margin-left:auto;padding-right:4px}
@@ -3903,7 +3916,7 @@ button.scene-tile:active svg{opacity:.92}
   .sn-item.on i{color:var(--seal)}
   .sn-item:focus-visible,.sn-brand:focus-visible,.sr-me:focus-visible,.sr-stat:focus-visible,.sr-join .btn:focus-visible,.sr-link:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
   .sn-foot{margin-top:auto}
-  .sr-part{display:contents}   /* 3.45.144: the right column's two parts, each drawn again only when it changed */
+  .sr-part{display:contents}   /* 3.45.145: the right column's two parts, each drawn again only when it changed */
 
   /* the account, in either column: signed out, a red card with Shi Shi and one button; signed in, who you are */
   .sr-join{position:relative;overflow:hidden;padding:18px 18px 16px;border-radius:22px;background:#C4432E;color:var(--seal-ink);corner-shape:squircle;
@@ -4630,7 +4643,7 @@ function sideAcct() {
 function paintSide(on) {
   const nv = $('#side-nav'), rl = $('#side-rail'); if (!nv || !WIDE()) return;
   if (on == null) on = +(nv.dataset.on ?? -1); nv.dataset.on = on;
-  // 3.45.144: both side columns were rebuilt on every page change, so on a computer they blinked as if the app reloaded.
+  // 3.45.145: both side columns were rebuilt on every page change, so on a computer they blinked as if the app reloaded.
   // Now a part is drawn again only when its content changed; the menu just moves its red highlight
   const put = (el, html) => { if (el._h !== html) { el.innerHTML = html; el._h = html; } };
   put(nv, `<button class="sn-brand" data-act="tab" data-h="#/" aria-label="ShiHanzi, go to Decks"><img src="icons/seal.svg" alt=""><b>Shi<span>Hanzi</span></b></button>`
@@ -15446,7 +15459,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.144';
+const APP_VERSION = '3.45.145';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
