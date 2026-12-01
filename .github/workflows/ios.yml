@@ -1,0 +1,47 @@
+# Builds the iPhone app (ios-app/) on a Mac, starts it in an iPhone simulator, runs ios-app/selftest.js and takes
+# screenshots. Nothing is signed or sent to Apple. The app itself is never uploaded: Fontshare's licence allows its fonts
+# inside the app, but not offered as a download. Only screenshots and the log are kept.
+name: iPhone app
+on:
+  workflow_dispatch:
+  push:
+    paths: ['ios-app/**', '.github/workflows/ios.yml']
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: macos-26
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: ios-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: xcodebuild -version && node -v
+      - run: npm ci
+      - name: Version people will get builds for a real iPhone (unsigned)
+        run: |
+          npm run sync
+          ! grep -q selftest www/index.html
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build -quiet
+          du -sh "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app
+      - name: Test version builds for the simulator
+        env:
+          SHI_SELFTEST: '1'
+        run: |
+          npm run sync
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build -quiet
+      - name: Run it in an iPhone simulator
+        run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: iphone-check
+          path: ${{ runner.temp }}/result
+          retention-days: 14

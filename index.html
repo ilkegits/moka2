@@ -1264,6 +1264,8 @@ html.kb-up .sheet{max-height:calc(100% - var(--kb) - 8px)}
 .acct-hero svg{width:100%;height:100%}
 .sheet h3.acct-h{font-size:21px;margin:0 0 6px}
 .acct-p{text-align:center;margin:0 8px 18px;font-size:14.5px;line-height:1.45}
+.acct-apple{background:#000;color:#fff;--edge:#000;--drop:rgba(0,0,0,.3);gap:10px;margin-bottom:10px}
+.acct-apple i{font:400 21px/1 -apple-system,system-ui;margin-top:-3px}
 .acct-g{background:var(--card);color:var(--ink);--edge:rgba(90,60,25,.22);--drop:rgba(60,35,10,.3);gap:12px}
 .acct-link{display:block;margin:6px auto 0;height:44px;padding:0 12px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .acct-form{display:grid;gap:10px;margin-top:10px}
@@ -4081,6 +4083,7 @@ const TZG = `<svg class="tzg-bg" viewBox="0 0 100 100" preserveAspectRatio="none
 const miniTZG = ch => `<div class="tzg" style="--s:44px;box-shadow:none;border-radius:4px">${TZG}<div style="position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);font-size:28px;color:var(--ink)">${ch}</div></div>`;
 
 /* ---------- storage ---------- */
+const NAT = window.SHI_NATIVE || null;   // the iPhone app's own features (ios-app/native.js); null on the web
 const KEY = 'moka2.v1';   // moka2 test copy: its own saved data, never the real app's 'moka.v1'
 try {   // first open: start from a copy of the real app's progress (read only), without its reminder sign-up
   if (!localStorage.getItem(KEY)) { const real = JSON.parse(localStorage.getItem('moka.v1')); if (real && Array.isArray(real.decks)) { if (real.prefs) delete real.prefs.remind; localStorage.setItem(KEY, JSON.stringify(real)); } }
@@ -8593,9 +8596,17 @@ function showRemindHelp() {
 document.addEventListener('visibilitychange', () => {   // back from the phone settings: hide the steps once it's allowed
   const h = $('#rHelp'); if (document.visibilityState === 'visible' && h && !notifBlocked()) h.hidden = true;
 });
+const remP = () => NAT ? NAT.rem : db.prefs.remind;   // the iPhone app keeps its own reminder on the phone; the web's goes through the log repo
+const natPlan = () => NAT?.planReminders(practiceStreak().today).catch(e => LOG.add('reminder-error', String(e?.message || e)));
+if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: today's is dropped once you practised, and the next two weeks are planned
 async function remindSet(on, hour) {
-  const r = db.prefs.remind || {};
+  const r = remP() || {};
   hour = hour || r.hour || 19;
+  if (NAT) {
+    if (on && !await NAT.askNotify()) { toast('Notifications are off. Switch them on in the iPhone’s Settings, under ShiHanzi'); return false; }
+    NAT.setRem(on, hour); await natPlan(); LOG.add('reminder', { on, hour });
+    toast(on ? `Shi Shi will remind you at ${hour}:00` : 'Reminder off'); return true;
+  }
   if (on && !r.sub) {
     if (!('PushManager' in window) || !('Notification' in window)) { toast('This phone can’t show reminders from the app'); return false; }
     const reg = await navigator.serviceWorker?.getRegistration();
@@ -8614,34 +8625,34 @@ async function remindSet(on, hour) {
   return true;
 }
 function remindLine() {
-  const r = db.prefs.remind;
+  const r = remP();
   return r?.on ? `Every day at ${r.hour}:00 if you haven’t practised` : 'Off · Shi Shi can nudge you once a day';
 }
 function remindSheet() {
-  const r = db.prefs.remind || {}, hour = r.hour || 19;
+  const r = remP() || {}, hour = r.hour || 19;
   openSheet(`<h3>Daily reminder</h3><p class="muted" style="margin:-6px 0 16px;text-align:center">One notification from Shi Shi at the time you pick. Skipped on days you already practised.</p>
     <div class="group"><button class="list-btn" id="rOn"><span>Remind me<br><small id="rSub">${remindLine()}</small></span><span class="switch ${r.on ? 'on' : ''}"></span></button></div>
     <div class="day-h" style="margin-top:18px">Time</div>
     <div class="chips" id="rHr">${REMIND_HOURS.map(h => `<button class="chip${h === hour ? ' on' : ''}" data-h="${h}">${h}:00</button>`).join('')}</div>
-    ${remindHelp()}
-    ${SYNC.on ? '' : '<p class="remind-warn">First switch on “Send to Claude automatically” in Menu › Activity log. The reminder uses the same key to reach Shi Shi’s server.</p>'}
-    <p class="muted" style="font-size:12.5px;margin:16px 2px 0">It can arrive up to about half an hour late. Turn it off here any time.</p>`,
+    ${NAT ? '' : remindHelp()}
+    ${NAT || SYNC.on ? '' : '<p class="remind-warn">First switch on “Send to Claude automatically” in Menu › Activity log. The reminder uses the same key to reach Shi Shi’s server.</p>'}
+    <p class="muted" style="font-size:12.5px;margin:16px 2px 0">${NAT ? '' : 'It can arrive up to about half an hour late. '}Turn it off here any time.</p>`,
   sh => {
     const sw = sh.querySelector('#rOn .switch'), sub = sh.querySelector('#rSub'), hrs = sh.querySelector('#rHr');
     let busy = false;
     sh.querySelector('#rOn').onclick = async () => {
       if (busy) return; busy = true;
-      const want = !db.prefs.remind?.on, sel = +hrs.querySelector('.on')?.dataset.h || 19;
-      if (want && !SYNC.on) { toast('Switch on “Send to Claude automatically” first'); busy = false; return; }
+      const want = !remP()?.on, sel = +hrs.querySelector('.on')?.dataset.h || 19;
+      if (want && !NAT && !SYNC.on) { toast('Switch on “Send to Claude automatically” first'); busy = false; return; }
       await remindSet(want, sel);
-      sw.classList.toggle('on', !!db.prefs.remind?.on); sub.textContent = remindLine(); busy = false;
+      sw.classList.toggle('on', !!remP()?.on); sub.textContent = remindLine(); busy = false;
       const row = $('#remSub'); if (row) row.textContent = remindLine();
     };
     hrs.onclick = async e => {
       const b = e.target.closest('[data-h]'); if (!b) return;
       hrs.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c === b));
-      if (db.prefs.remind?.on) { await remindSet(true, +b.dataset.h); sub.textContent = remindLine(); const row = $('#remSub'); if (row) row.textContent = remindLine(); }
-      else if (db.prefs.remind) { db.prefs.remind.hour = +b.dataset.h; save(); }
+      if (remP()?.on) { await remindSet(true, +b.dataset.h); sub.textContent = remindLine(); const row = $('#remSub'); if (row) row.textContent = remindLine(); }
+      else if (!NAT && db.prefs.remind) { db.prefs.remind.hour = +b.dataset.h; save(); }
     };
   });
 }
@@ -15513,7 +15524,7 @@ const APP_VERSION = '3.45.147';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
-const isInstalled = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const isInstalled = () => !!NAT || matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
 const isNewer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number);
   for (let i = 0; i < Math.max(x.length, y.length); i++) { const d = (x[i] || 0) - (y[i] || 0); if (d) return d > 0; } return false; };
 async function fetchLatest() { const r = await fetch('version.json?t=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status); return r.json(); }
@@ -15763,6 +15774,28 @@ const CLOUD = (() => {
       const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
       if (error) throw error;
     },
+    // the iPhone app: 'apple' or 'google' in a pop-up over the app. before() runs once it worked, ahead of the first sync.
+    // false: the person closed the pop-up
+    async native(how, before) {
+      await lib();
+      let r, name = '';
+      if (how === 'apple') {
+        const a = await NAT.apple(); if (!a) return false;
+        name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
+      } else {
+        const o = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: NAT.back, skipBrowserRedirect: true } });
+        if (o.error) throw o.error;
+        const url = await NAT.web(o.data.url); if (!url) return false;
+        const code = new URL(url).searchParams.get('code'); if (!code) throw new Error('no code came back');
+        r = await sb.auth.exchangeCodeForSession(code);
+      }
+      if (r.error) throw r.error;
+      let user = r.data.user;
+      if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
+      before?.();
+      await signedIn(user, true);
+      return true;
+    },
     async email(email, password, create) {
       await lib();
       const r = create ? await sb.auth.signUp({ email, password }) : await sb.auth.signInWithPassword({ email, password });
@@ -15794,6 +15827,12 @@ const CLOUD = (() => {
   };
 })();
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
+// Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
+const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
+async function natSignIn(how, before) {
+  try { return await CLOUD.native(how, before); }
+  catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
+}
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
    when it last synced, Sign out; deleting the account sits small at the bottom. welcome = opened from "I've used ShiHanzi before". */
 function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, set to create an account
@@ -15814,6 +15853,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
   openSheet(`<div class="acct-hero">${shiFace(welcome ? 'happy' : 'cheer')}</div>
     <h3 class="acct-h">${welcome ? 'Welcome back' : 'Keep your progress safe'}</h3>
     <p class="muted acct-p">${welcome ? 'Sign in to bring back your words, decks, streak and XP.' : 'Sign in and your words, decks, streak and XP are saved online. They follow you to every phone and computer.'}</p>
+    ${NAT ? APPLE_BTN('id="acA"') : ''}
     <button class="btn btn-ghost acct-g wide" id="acG">${GOOGLE_G}<span>Continue with Google</span></button>
     <button class="acct-link" id="acMail">Use email instead</button>
     <form class="acct-form" id="acForm" hidden novalidate>
@@ -15826,7 +15866,11 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     </form>`, sh => {
     const f = sh.querySelector('#acForm'), err = sh.querySelector('#acErr'), go = sh.querySelector('#acGo'), pw = sh.querySelector('#acPw');
     let create = false;
-    sh.querySelector('#acG').onclick = async e => {
+    if (NAT) for (const [id, how] of [['#acA', 'apple'], ['#acG', 'google']]) sh.querySelector(id).onclick = async e => {
+      const btn = e.currentTarget; btn.disabled = true; save();
+      if (await natSignIn(how)) { closeSheet(); paintAcct(); if (!cloudLock) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
+    };
+    else sh.querySelector('#acG').onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
       try { await CLOUD.google(); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
     };
@@ -15908,11 +15952,12 @@ function settingsRows(dr) {
     row('sName', I.pen, 'Your name', db.prefs.name ? `<small>${esc(db.prefs.name)}</small>` : '<small class="opt">Shown in the menu and on your profile</small>'),
     row('sRem', I.bell, 'Daily reminder', `<small id="remSub">${remindLine()}</small>`),   // v2.91: moved here from Profile
     isInstalled() ? '' : row('sInst', I.install, 'Install app', '<small class="opt">Put ShiHanzi on your home screen</small>'),
-    row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
+    NAT ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>'),
     row('', I.upload, 'Import backup', '<small>Replaces everything on this device</small>', undefined, 'label', '<input type="file" id="sImp" accept="application/json,.json" hidden>'),
-    row('sDev', I.code, 'Developer', '<small class="opt">Replay the daily cards and their animations</small>'),
-    row('sLog', I.log, 'Activity log', `<small class="log-count">${logSummary()}</small>`, `<span class="side with-dot">${LOG.on ? '<span class="rec-dot"></span>' : ''}${chev}</span>`),
+    row('sPriv', I.eye, 'Privacy', `<small class="opt">What ShiHanzi stores and how to delete it${NAT ? ` · version ${APP_VERSION}` : ''}</small>`),
+    NAT ? '' : row('sDev', I.code, 'Developer', '<small class="opt">Replay the daily cards and their animations</small>'),
+    NAT ? '' : row('sLog', I.log, 'Activity log', `<small class="log-count">${logSummary()}</small>`, `<span class="side with-dot">${LOG.on ? '<span class="rec-dot"></span>' : ''}${chev}</span>`),
   ].join('');
 }
 function bindSettings(sh, dr) {
@@ -15927,7 +15972,8 @@ function bindSettings(sh, dr) {
   };
   let latest = null;
   const sub = sh.querySelector('#sUpdSub'), side = sh.querySelector('#sUpdR');
-  sh.querySelector('#sUpd').onclick = async () => {
+  sh.querySelector('#sPriv').onclick = () => open('https://ilkegits.github.io/moka2/privacy.html', '_blank', 'noopener');
+  if (!NAT) sh.querySelector('#sUpd').onclick = async () => {
     if (latest && isNewer(latest.version, APP_VERSION)) { applyUpdate(); return; }
     sub.textContent = 'Checking…'; side.className = 'side'; side.innerHTML = '<span class="spin"></span>';
     try {
@@ -15938,8 +15984,7 @@ function bindSettings(sh, dr) {
       } else { sub.textContent = `Up to date · version ${APP_VERSION}`; side.className = 'side ok'; side.innerHTML = I.check; }
     } catch (_) { sub.textContent = 'Couldn’t check. Are you online?'; side.innerHTML = chev; }
   };
-  sh.querySelector('#sLog').onclick = leave(logSheet);
-  sh.querySelector('#sDev').onclick = leave(devSheet);
+  if (!NAT) { sh.querySelector('#sLog').onclick = leave(logSheet); sh.querySelector('#sDev').onclick = leave(devSheet); }   // developer tools stay out of the iPhone app
   sh.querySelector('#sName').onclick = leave(nameSheet);
   sh.querySelector('#sSys').onclick = leave(() => sysPick());
   sh.querySelector('#sAcct').onclick = leave(() => acctSheet());
@@ -15957,7 +16002,7 @@ function bindSettings(sh, dr) {
 }
 function settingsSheet() {
   openSheet(`<h3>Menu</h3><div class="list-group">${settingsRows(false)}</div>
-    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${CLOUD.user ? 'Your progress is saved online and on this device.' : 'Decks are stored only in this browser until you sign in.'} Pinyin lookup uses Google Input Tools, so typing pinyin needs internet.</p>`,
+    <p class="muted" style="font-size:12.5px;margin:8px 16px 0">${CLOUD.user ? 'Your progress is saved online and on this device.' : `Decks are stored only ${NAT ? 'on this phone' : 'in this browser'} until you sign in.`} Pinyin lookup uses Google Input Tools, so typing pinyin needs internet.</p>`,
     sh => bindSettings(sh, false));
 }
 
@@ -16086,14 +16131,16 @@ const OB_READ = {
       { zh: '中国古人讲究“因材施教”，意思是老师应当根据每个学生的特点，采用不同的教学方法。这一理念放在今天依然不过时：与其让所有人按照同一个标准成长，不如帮助每个人发现并发挥自己的长处。',
         q: 'What does 因材施教 mean here?', a: ['Teaching each student in the way that suits them', 'Using one method for everyone', 'Students teaching each other', 'Studying old books first'] }],
 };
-const canRemind = () => 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
+const canRemind = () => NAT ? !NAT.rem.on : 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
 function obStart(replay, demo) {   // demo: shown once on moka2 to try the new pages; it changes nothing
   S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, hour: 19, prog: 0, sys: replay || demo || db.prefs.sys ? sysK() : null };
   loadHsk().catch(() => {});
   LOG.add('onboarding', { step: 'hi', replay: !!replay });
   obShow();
 }
-function obGo(step) { S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
+function obGo(step) {
+  if (NAT && step === 'pay') { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in the iPhone app: Apple turns down prices for things that aren't sold
+  S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
 /* the word cards: a word of the level asked, with its meaning and three other meanings from the same level */
@@ -16314,7 +16361,7 @@ function obShow() {
   }
   else if (step === 'save') html = obTop(false) + `<div class="ob-art">${shiFace('happy')}</div>
       <h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>
-      <div class="ob-dock"><button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
+      <div class="ob-dock">${NAT ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="nosave">Not now</button></div>`;
   else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><span style="width:42px"></span></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
@@ -16606,6 +16653,13 @@ async function obClick(e) {
     if (a === 'buy') toast('Preview only. Nothing was bought');
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
+  }
+  if (NAT && (a === 'google' || a === 'apple')) {   // the sign-in opens over this page and comes back to it; the pages are over once it worked
+    LOG.add('onboarding-save', { pick: a }); b.disabled = true;
+    let over = false;   // signed in and set up: even if the first sync then fails, the pages are done (it tries again by itself)
+    const ok = await natSignIn(a, () => { over = true; obFinish(O.how || 'done', true); });
+    if (ok || over) closeLayer(() => { S.instant = true; render(); }); else b.disabled = false;
+    return;
   }
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
     // 3.45.23: the page stays put (no home page in between) until Google's own page takes over
@@ -17216,6 +17270,7 @@ LOG.add('open', deviceInfo()); paintRec();
 takePairLink();
 route();
 CLOUD.start();
+natPlan();
 if (FRESH && !CLOUD.back) obStart();
 else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
