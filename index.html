@@ -13102,6 +13102,7 @@ const JUDGE = {
   looseInkAll: .7, // ...or this much when you drew all its strokes, or all but one (a small 口 in 店 is short of ink, not wrong)
   twin: { shape: .12, off: .34, len: 2, most: 3, ink: .55 },  // a stroke written in the wrong spot still counts when one of your strokes is plainly it (see strokeCheck)
   part: { tol: .11, ink: .6, joined: .3 },  // each part lined up on its own (see strokeCheck)
+  join: { most: 3, fit: .11, each: .12, clean: .08, gain: .03, ratio: 1.4 },  // fewer strokes than the character: joined, or left out? (see joinedOrLeft)
 }
 function polyNorm(lines) {
   const all = lines.flat(); if (!all.length) return [];
@@ -13183,6 +13184,66 @@ function partsInBox(userStrokes, ref, s, parts) {
   const Ua = U.flat(), cov = R.map(l => l.length ? l.filter(p => nearest(p, Ua) <= JUDGE.tol).length / l.length : 1);
   return parts.map(pt => { const n = pt.ix.reduce((a, i) => a + R[i].length, 0) || 1; return pt.ix.reduce((a, i) => a + cov[i] * R[i].length, 0) / n; });
 }
+/* Best one-to-one pairing: the rows of cost (as many as the columns, or fewer) each get their own column, with the
+   smallest total. Pairing the closest two first goes wrong: 意's 心 dot was taken for the bottom line of 日 just above
+   it, which left the real dot with no partner. Returns the column of each row. */
+function pairUp(cost) {
+  const n = cost.length, m = n && cost[0].length, u = Array(n + 1).fill(0), v = Array(m + 1).fill(0), p = Array(m + 1).fill(0), way = Array(m + 1).fill(0);
+  for (let i = 1; i <= n; i++) {
+    const low = Array(m + 1).fill(Infinity), used = Array(m + 1).fill(false); let j0 = 0; p[0] = i;
+    do {
+      const i0 = p[j0]; let d = Infinity, j1 = 0; used[j0] = true;
+      for (let j = 1; j <= m; j++) if (!used[j]) {
+        const c = cost[i0 - 1][j - 1] - u[i0] - v[j]; if (c < low[j]) { low[j] = c; way[j] = j0; }
+        if (low[j] < d) { d = low[j]; j1 = j; }
+      }
+      for (let j = 0; j <= m; j++) if (used[j]) { u[p[j]] += d; v[j] -= d; } else low[j] -= d;
+      j0 = j1;
+    } while (p[j0]);
+    while (j0) { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; }
+  }
+  const out = Array(n).fill(-1); for (let j = 1; j <= m; j++) if (p[j]) out[p[j] - 1] = j - 1;
+  return out;
+}
+/* You made fewer strokes than the character has: did you join some (right), or leave some out (wrong)? How much ink lies
+   near a stroke can't tell: 望 without the two lines inside 月 passed, since 月's own sides run close by. So explain the
+   drawing both ways. `full`: every stroke is there, some of yours running through up to four in a row (广 in one go).
+   `skip`: at least one stroke isn't there. Each is the average distance between your lines and the lines they stand for. */
+function joinedOrLeft(U, R) {
+  const nU = U.length, nR = R.length, d = nR - nU, J = JUDGE.join, n = 24;
+  if (d < 1 || d > J.most || !nU || R.some(l => !l.length)) return null;
+  const len = l => l.reduce((t, q, i) => i ? t + Math.hypot(q.x - l[i - 1].x, q.y - l[i - 1].y) : 0, 0);
+  const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
+  const Us = U.map(l => alongLine(l, n)), Ub = Us.map(l => [...l].reverse()), Ul = U.map(len), rows = new Map();
+  const row = (from, k) => {   // each of your strokes against the strokes from..from+k-1 written as one, each in either direction
+    const key = from * 8 + k; if (rows.has(key)) return rows.get(key);
+    let runs = [[]]; for (let q = from; q < from + k; q++) runs = runs.flatMap(r => k > 1 ? [r.concat(R[q]), r.concat([...R[q]].reverse())] : [r.concat(R[q])]);
+    const L = Math.min(...runs.map(len)), lines = runs.map(r => alongLine(r, n));
+    const fit = Us.map((u, i) => Math.min(...lines.map(l => Math.min(gap(u, l), gap(Ub[i], l)))));
+    const cost = fit.map((f, i) => f * Math.max(L, Ul[i], .15)), r = { fit, cost, low: Math.min(...cost) };
+    rows.set(key, r); return r;
+  };
+  const best = { full: { t: Infinity }, skip: { t: Infinity } };
+  const walk = (j, runs, left, skipped) => {   // skipped: how many strokes aren't there
+    if (j === nR) {
+      if (left || runs.length !== nU) return;
+      const rs = runs.map(([a, k]) => row(a, k)), b = skipped ? best.skip : best.full;
+      if (rs.reduce((t, r) => t + r.low, 0) >= b.t) return;
+      const to = pairUp(rs.map(r => r.cost)), t = to.reduce((a, i, q) => a + rs[q].cost[i], 0);
+      if (t < b.t) { b.t = t; b.gone = skipped; b.worst = Math.max(0, ...to.map((i, q) => runs[q][1] > 1 ? rs[q].fit[i] : 0)); }
+      return;
+    }
+    if (runs.length < nU) walk(j + 1, [...runs, [j, 1]], left, skipped);
+    if (!left) return;
+    const last = runs[runs.length - 1];
+    if (last && last[0] + last[1] === j && last[1] < 4) walk(j + 1, [...runs.slice(0, -1), [last[0], last[1] + 1]], left - 1, skipped);
+    walk(j + 1, runs, left - 1, skipped + 1);
+  };
+  walk(0, [], d, 0);
+  const ink = Ul.reduce((a, b) => a + b, 0) || 1, full = best.full.t / ink, skip = best.skip.t / ink;
+  return { full, skip, joined: full <= J.fit && full < skip && best.full.worst <= J.each,
+    left: skip <= J.clean && full - skip >= J.gain && full >= J.ratio * skip ? best.skip.gone : 0 };
+}
 function strokeCheck(userStrokes, ref, s) {
   let U = resampleLines(polyNorm(userStrokes.map(st => st.map(p => ({ x: p.x, y: p.y })))), JUDGE.step).filter(l => l.length);
   const R = resampleLines(polyNorm(ref.medians.map(m => m.map(([x, y]) => ({ x, y: 900 - y })))), JUDGE.step);
@@ -13228,12 +13289,16 @@ function strokeCheck(userStrokes, ref, s) {
   const drawn = U.reduce((a, l, i) => { const c = R.map(() => 0); owner[i].forEach(j => c[j]++); return a + Math.max(1, c.filter((k, j) => R[j].length && k >= JUDGE.part.joined * R[j].length).length); }, 0);
   const n = 16, Us = U.map(l => alongLine(l, n)), Rs = R.map(l => l.length ? alongLine(l, n) : null);
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
-  const pairs = []; Us.forEach((u, i) => Rs.forEach((r, j) => { if (r) pairs.push([Math.min(gap(u, r), gap([...u].reverse(), r)), i, j]); }));
-  pairs.sort((a, b) => a[0] - b[0]);
+  const apart = Us.map(u => Rs.map(r => r ? Math.min(gap(u, r), gap([...u].reverse(), r)) : 9));
+  const mates = skip => {   // for each stroke of the character: which of your strokes is its partner (-1: none)
+    const mine = U.map((_, i) => i).filter(i => i !== skip), out = R.map(() => -1); if (!mine.length) return out;
+    if (mine.length <= R.length) pairUp(mine.map(i => apart[i])).forEach((j, k) => { if (Rs[j]) out[j] = mine[k]; });
+    else pairUp(R.map((_, j) => mine.map(i => apart[i][j]))).forEach((k, j) => { if (Rs[j]) out[j] = mine[k]; });
+    return out;
+  };
   const coverWithout = (skip, tol = JUDGE.looseTol) => {
-    const mine = R.map(() => []), mate = R.map(() => null), usedU = new Set();
+    const mine = R.map(() => []), mate = mates(skip).map(i => i < 0 ? null : U[i]);
     U.forEach((l, i) => { if (i !== skip) l.forEach((q, k) => mine[owner[i][k]].push(q)); });
-    for (const [, i, j] of pairs) if (i !== skip && !usedU.has(i) && !mate[j]) { usedU.add(i); mate[j] = U[i]; }
     // a stroke with no partner gets no extra room: your other ink must cover it as closely as the normal check asks
     return R.map((l, j) => mate[j] ? Math.max(frac(l, mine[j], tol), frac(l, mate[j], tol)) : frac(l, mine[j], JUDGE.tol));
   };
@@ -13242,12 +13307,12 @@ function strokeCheck(userStrokes, ref, s) {
   const extra = U.length > R.length && U.some((l, i) => l.length * JUDGE.step >= .15 && coverWithout(i).every(c => c >= JUDGE.strokeCov));
   const totalL = onL.reduce((a, f, i) => a + f * U[i].length, 0) / Ua.length;
   const partL = parts.map(pt => pt.ix.reduce((a, i) => a + refL[i] * R[i].length, 0) / (pt.ix.reduce((a, i) => a + R[i].length, 0) || 1));
-  const looseOk = !extra && refL.every(c => c >= JUDGE.strokeCov) && onL.every(c => c >= JUDGE.inkOn) && partL.every(c => c >= JUDGE.partCov) && totalL >= JUDGE.looseTotal && Ua.length >= (U.length >= R.length - 1 ? JUDGE.looseInkAll : JUDGE.looseInk) * Ra.length;
+  const looseOk = !extra && refL.every(c => c >= JUDGE.strokeCov) && onL.every(c => c >= JUDGE.inkOn) && partL.every(c => c >= JUDGE.partCov) && totalL >= JUDGE.looseTotal && Ua.length >= (U.length === R.length ? JUDGE.twin.ink : U.length >= R.length - 1 ? JUDGE.looseInkAll : JUDGE.looseInk) * Ra.length;
   // Written fast is not written wrong. A stroke that misses its spot still counts when one of your strokes is plainly that
   // stroke, only shifted (a 辶 dot drawn low, a squeezed 讠, a tall 田): the same shape and size, on the same part of the
   // character, not too far off, and not needed for any other stroke. A stroke you left out has no such twin (氵 with two
   // marks: the nearest spare stroke belongs to the other part, or is far longer than a dot). Only used when the reader is sure.
-  const T = JUDGE.twin, offRef = R.map((_, j) => j).filter(j => refL[j] < JUDGE.strokeCov), twinOf = new Map();
+  const way = joinedOrLeft(U, R), partner = mates(-1), T = JUDGE.twin, offRef = R.map((_, j) => j).filter(j => refL[j] < JUDGE.strokeCov), twinOf = new Map();
   if (!looseOk && !extra && offRef.length && offRef.length <= Math.min(T.most, R.length / 2)) {
     const partOf = j => parts.findIndex(pt => pt.ix.includes(j));
     const userPart = i => { const c = parts.map(() => 0); owner[i].forEach(j => c[partOf(j)]++); return c.indexOf(Math.max(...c)); };
@@ -13257,6 +13322,7 @@ function strokeCheck(userStrokes, ref, s) {
       if (!Rs[j]) break;
       const mr = mid(Rs[j]), r0 = lift(Rs[j], mr); let best = null;
       Us.forEach((u, i) => {
+        if (U.length < R.length && !(way && way.full < way.skip) && partner.some((x, k) => x === i && k !== j)) return;   // fewer strokes than the character: one of yours can't be two of them, unless a join explains the drawing better (洗 without 先's 丿 passed)
         if ([...twinOf.values()].includes(i) || (parts.length > 1 && userPart(i) !== partOf(j))) return;
         if ((U[i].length + 1.3) > T.len * (R[j].length + 1.3)) return;              // a long stroke can't be a dot (lengths in steps)
         const mu = mid(u), d = Math.hypot(mu.x - mr.x, mu.y - mr.y); if (d > T.off) return;
@@ -13304,10 +13370,11 @@ function strokeCheck(userStrokes, ref, s) {
   // still covered by its own stroke at the normal distance (雨 with three dots a side, 头 with three dots). A stroke drawn in
   // two pieces is not extra: each piece is needed, and a piece that starts where another ends (a hook lifted off) is let be.
   const ends = U.map(l => [l[0], l[l.length - 1]]);
-  const touches = i => U.some((_, k) => k !== i && ends[i].some(p => ends[k].some(q => Math.hypot(p.x - q.x, p.y - q.y) < .08)));
+  const beside = (i, k) => frac(U[i], U[k], .12) >= .6 && frac(U[k], U[i], .12) >= .6;   // pieces follow on from each other; an added line runs along its neighbour (候)
+  const touches = i => U.some((_, k) => k !== i && !beside(i, k) && ends[i].some(p => ends[k].some(q => Math.hypot(p.x - q.x, p.y - q.y) < .08)));
   // the stroke it lies on must already be drawn in full by another of your strokes (its one-to-one partner), so a piece of
   // a stroke, or a stroke whose ink only sits near a neighbour, never counts as a second copy
-  const mateOf = R.map(() => -1); { const used = new Set(); for (const [, i, j] of pairs) if (!used.has(i) && mateOf[j] < 0) { used.add(i); mateOf[j] = i; } }
+  const mateOf = mates(-1);
   const copyOf = i => { const c = R.map(() => 0); owner[i].forEach(j => c[j]++); const j = c.indexOf(Math.max(...c)), k = mateOf[j]; return k >= 0 && k !== i && frac(R[j], U[k]) >= JUDGE.strokeCov; };
   const spare = U.length > R.length ? U.filter((_, i) => !touches(i) && copyOf(i) && coverWithout(i, JUDGE.tol).every(c => c >= JUDGE.strokeCov)).length : 0;
   const tooMany = spare && Math.min(spare, U.length - R.length);
@@ -13316,7 +13383,7 @@ function strokeCheck(userStrokes, ref, s) {
   // 日 (9 strokes of 13) is short of ink, though everything you drew sits on the character.
   const fewer = R.length - U.length, thin = fewer >= 2 && Ua.length < Math.min(.95, .6 + .1 * fewer) * Ra.length;
   const avg = (A, B) => A.reduce((a, p) => a + nearest(p, B), 0) / A.length;
-  return { ok, owned, thin, tooMany, misplaced: own.filter(c => c < JUDGE.strokeCov).length, strong, looseOk, twinOk, partOk, extra, missing, stray, total, badPart: badPart && { pos: badPart.pos, radical: !!badPart.radical }, fit: (avg(Ua, Ra) + avg(Ra, Ua)) / 2 };
+  return { ok, owned, way, joined: !!way?.joined && !extra && !stray, leftOut: way?.left || 0, thin, tooMany, misplaced: own.filter(c => c < JUDGE.strokeCov).length, strong, looseOk, twinOk, partOk, extra, missing, stray, total, badPart: badPart && { pos: badPart.pos, radical: !!badPart.radical }, fit: (avg(Ua, Ra) + avg(Ra, Ua)) / 2 };
 }
 async function recognize(strokes, s, lang = hwLang()) {
   const t0 = strokes[0]?.[0]?.t || 0;
@@ -13372,6 +13439,8 @@ async function judgeChar(ch, strokes, s) {
 function verdict(shape, rank) {
   if (!shape && rank === null) return null;                    // offline and no stroke data: the learner decides
   if (!shape) return rank === 0;
+  if (shape.leftOut) return false;                             // strokes left out, and the rest fits closely (see joinedOrLeft)
+  if (rank === 0 && shape.joined) return true;                // the reader is sure and every stroke is there, some joined (a small, fast 店)
   if (shape.thin) return false;                                // strokes left out (see strokeCheck)
   if (shape.tooMany) return false;                             // strokes added: extra dots or lines (see strokeCheck)
   if (rank === null) return shape.ok && shape.owned;                          // offline: stroke placement only
@@ -13395,6 +13464,7 @@ function judgeNote(chars) {
   const sh = j.shape;
   const why = j.empty ? `${where} is empty`
     : sh && sh.badPart ? `${where}: the ${sh.badPart.pos === 'outside' ? 'outer frame' : sh.badPart.pos === 'inside' ? 'inner part' : sh.badPart.pos + ' part'}${sh.badPart.radical ? ' (radical)' : ''} is missing or wrong`
+    : sh?.leftOut ? `${where}: ${sh.leftOut === 1 ? 'a stroke is' : sh.leftOut + ' strokes are'} missing`
     : sh?.tooMany ? `${where}: ${sh.tooMany === 1 ? 'there’s one stroke too many' : sh.tooMany + ' strokes too many'}`
     : sh && sh.missing ? `${where}: ${sh.missing === 1 ? 'a stroke is' : sh.missing + ' strokes are'} missing or in the wrong place`
     : sh && sh.stray ? `${where}: ${sh.stray === 1 ? 'there’s an extra stroke' : sh.stray + ' extra strokes'}`
@@ -15512,7 +15582,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.150';
+const APP_VERSION = '3.45.151';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17050,7 +17120,7 @@ const A = {
     W.checking = false;
     W.judge = { chars: res, ok: res.some(r => r.ok === null) ? null : res.every(r => r.ok) };
     LOG.add('write-check', { hz: chars.join(''), ok: W.judge.ok, wrote_for: Math.round((t0 - W.shownAt) / 1000) + 's', check_took: (Date.now() - t0) + 'ms',
-      boxes: res.map((r, i) => ({ ok: r.ok, strokes: (boxes[i]._strokes || []).length, rank: r.rank, top: r.cands?.[0], fit: r.shape?.fit != null ? +r.shape.fit.toFixed(2) : undefined, missing: r.shape?.missing || undefined, stray: r.shape?.stray || undefined, many: r.shape?.tooMany || undefined, part: r.shape?.badPart?.pos,
+      boxes: res.map((r, i) => ({ ok: r.ok, strokes: (boxes[i]._strokes || []).length, rank: r.rank, top: r.cands?.[0], fit: r.shape?.fit != null ? +r.shape.fit.toFixed(2) : undefined, missing: r.shape?.missing || undefined, stray: r.shape?.stray || undefined, many: r.shape?.tooMany || undefined, left: r.shape?.leftOut || undefined, joined: r.shape?.joined || undefined, part: r.shape?.badPart?.pos,
         ink: !r.empty ? { s: boxes[i]._s, strokes: (boxes[i]._strokes || []).map(st => st.filter((_, k) => k % 2 === 0 || k === st.length - 1).map(p => [Math.round(p.x), Math.round(p.y)])) } : undefined })),   // every drawing, so a wrong "wrong" and a wrong "right" (Count as wrong) can both be replayed and fixed
       said: judgeNote(chars).replace(/<[^>]+>/g, '') });
     showVerdict();
