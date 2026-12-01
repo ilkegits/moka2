@@ -2549,42 +2549,28 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-lv-bar i{display:block;height:100%;border-radius:6px;background:linear-gradient(90deg,#35A877,#5CC48F)}
 .pf-lv-end{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:8px;padding:2px 7px;border-radius:7px;background:var(--fill);font-size:11.5px;font-weight:700;color:var(--ink-2);white-space:nowrap}
 .pf-go{height:52px;font-size:16.5px}
-/* 3.45.148 Study days is a whole year (ilkem, from mockups A and C: "as days too, 365 days"). Days: 365 plain squares, a column is
-   a week, in two rows of weeks so the boxes stay big enough to see on a phone. Weeks: 52 boxes, a deeper red for more days.
-   Both views share one grid cell, so switching never moves the page */
-.pf-sd{padding:14px 16px 16px;margin-bottom:18px}
-.pf-sd-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
-.pf-sd-v{display:grid}
-.pf-sd-v>*{grid-area:1/1;min-width:0;transition:opacity .2s,visibility .2s}
-.pf-sd[data-v="d"] .sd-w,.pf-sd[data-v="w"] .sd-d{opacity:0;visibility:hidden}
+/* Study days is a whole year (ilkem, from mockup A: "365 days"; 3.45.150: no weeks view): 365 plain squares, a column is a week,
+   in two rows of weeks so the boxes stay big enough to see on a phone */
+.pf-sd{--g:2px;padding:14px 16px 16px;margin-bottom:18px}
 .pf-sd-n{margin:0;font-size:15.5px;font-weight:600;color:var(--ink-2);white-space:nowrap}
 .pf-sd-n b{font:600 24px/1.1 var(--display);color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
 .pf-sd-s{margin:2px 0 0;font-size:13px;color:var(--ink-2)}
 .pf-sd-b{margin-top:12px}
-.pf-sd-m,.pf-sd-y,.pf-sd-k{display:grid;grid-template-columns:repeat(var(--c),minmax(0,1fr));gap:var(--g)}
-.sd-d{--c:27;--g:2px} .sd-w{--c:13;--g:4px}
+.pf-sd-m,.pf-sd-y{display:grid;grid-template-columns:repeat(27,minmax(0,1fr));gap:var(--g)}
 .pf-sd-m{height:19px}
 .pf-sd-m span{grid-row:1;font-size:12px;font-weight:600;line-height:15px;color:var(--muted);white-space:nowrap}
 .pf-sd-m .end{justify-self:end}
 .pf-sd-y{grid-auto-flow:column;grid-template-rows:repeat(7,auto)}
 .pf-sd-y+.pf-sd-m{margin-top:11px}
-.pf-sd-y>*,.pf-sd-k>*{position:relative;display:block;min-width:0;aspect-ratio:1;line-height:0}
+.pf-sd-y>*{position:relative;display:block;min-width:0;aspect-ratio:1;line-height:0}
 .pf-sd-y>*{border-radius:2.5px}
 .pf-sd-y>i{background:rgba(120,95,60,.085)}
 .pf-sd-y>.miss{background:rgba(120,95,60,.23)}
 .pf-sd-y>.on{background:var(--seal)}
 .pf-sd-y>.today{z-index:1;box-shadow:0 0 0 1px var(--card),0 0 0 2.5px var(--ink)}
 .pf-sd-y>.today:not(.on){background:var(--card)}
-.pf-sd-b.sd-w{display:flex;flex-direction:column;justify-content:space-between}
-.pf-sd .s0{background:rgba(120,95,60,.17)} .pf-sd .s1{background:#E6AFA2} .pf-sd .s2{background:#CF7564} .pf-sd .s3{background:var(--seal)} .pf-sd .s4{background:#75190F}
-.pf-sd-k>*{border-radius:5.5px}
-.pf-sd-k>.ahead{box-shadow:inset 0 0 0 1.25px var(--line)}
-.pf-sd-k>.today{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
-.pf-sd-l{display:flex;align-items:center;margin-top:12px;font-size:12px;font-weight:600;line-height:13px;color:var(--muted);white-space:nowrap}
-.pf-sd-l>span{margin-right:auto}
-.pf-sd-l i{flex:none;width:13px;height:13px;margin:0 4px 0 9px;border-radius:4px}
-@media (max-width:359px){.sd-d{--g:1.5px}.pf-sd-y>*{border-radius:2px}}
-@media (min-width:900px){.sd-d{--g:3px}.sd-w{--g:6px}.pf-sd-y>*{border-radius:4.5px}.pf-sd-k>*{border-radius:9px}}
+@media (max-width:359px){.pf-sd{--g:1.5px}.pf-sd-y>*{border-radius:2px}}
+@media (min-width:900px){.pf-sd{--g:3px}.pf-sd-y>*{border-radius:4.5px}}
 /* 3.45.85 Profile overview, after Duolingo's: four tiles, icon beside a big number with its name under it. The streak tile turns gold once today counts */
 .pf-ovs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
 .pf-ov{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:76px;padding:12px 12px 12px 12px;
@@ -4123,6 +4109,7 @@ db.bank = Array.isArray(db.bank) ? db.bank : [];   // word bank: [{ id, hanzi, p
 db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {};   // HSK 1 lessons you finished: { n: { done, last, best } }
 db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {};   // HSK 1 unit tests: { unit: { pass, best, last } }
 db.readDone = Array.isArray(db.readDone) ? db.readDone : [];   // finished stories: [{ id, zh, en, lines, hsk, done, learned }], newest first
+delete db.prefs?.sdView;   // 3.45.150: the old Days / Weeks choice
 db.days = db.days && typeof db.days === 'object' ? db.days : {};   // per day ("2026-10-17", month from 0): { decks: { deckId: { name, n, cards } } }: the different cards you practised
 // streak freezes: have = how many are saved up (at most 2), days = the days a freeze covered, run/given = the 7-day rewards of the current streak
 db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze);
@@ -8697,20 +8684,18 @@ function pfXpWeek() {
 }
 /* 3.45.148 (ilkem: "a habit tracker, with little boxes", then "365 days"): a year of study. It starts on your first study day and
    fills to the right, so a new learner sees a year to fill, not months of missed days; after a year it moves along and
-   ends today. Days: 365 boxes. Weeks: 52, deeper red for more days. 3.45.149: the boxes are
-   only for looking at (ilkem): tapping one does nothing. */
+   ends today. 3.45.149: the boxes are only for looking at, tapping one does nothing. 3.45.150: days only, no weeks (both ilkem) */
 function pfStudyDays() {
   const on = studyDays(), now = new Date(dayStart()), tk = dayKey(now), todayOn = on.has(tk), COLS = 27;
-  const plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; }, mon = t => plus(t, -((t.getDay() + 6) % 7));
+  const plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; };
   const first = [...on].map(k => { const [y, m, d] = k.split('-').map(Number); return new Date(y, m, d); }).reduce((a, d) => d < a ? d : a, now);
   const M = d => d.toLocaleDateString('en-GB', { month: 'short' }).slice(0, 3);
   // month names over a run of week columns: over the week a month starts in, and over the first column when there is room
-  const names = (cols, room) => {
-    const L = cols.map((ds, c) => ({ c, d: ds.find(d => d.getDate() === 1) })).filter(x => x.d);
+  const names = cols => {
+    const room = 3, L = cols.map((ds, c) => ({ c, d: ds.find(d => d.getDate() === 1) })).filter(x => x.d);
     if (!L.length || L[0].c >= room) L.unshift({ c: 0, d: cols[0][0] });
     return `<div class="pf-sd-m" aria-hidden="true">${L.map(({ c, d }) => `<span${c > cols.length - room ? ' class="end"' : ''} style="grid-column:${c + 1}">${M(d)}</span>`).join('')}</div>`;
   };
-  // days
   const back = plus(now, -364), from = first > back ? first : back, lead = (from.getDay() + 6) % 7, days = [...Array(365)].map((_, i) => plus(from, i));
   const hit = d => d <= now && on.has(dayKey(d)), n = days.filter(hit).length;
   const cell = d => {
@@ -8719,24 +8704,12 @@ function pfStudyDays() {
   };
   const cut = COLS * 7 - lead, half = (ds, pad) => {
     const cols = []; ds.forEach((d, i) => (cols[Math.floor((i + pad) / 7)] ||= []).push(d));
-    return `${names(cols, 3)}<div class="pf-sd-y" aria-hidden="true">${'<s></s>'.repeat(pad)}${ds.map(cell).join('')}</div>`;
+    return `${names(cols)}<div class="pf-sd-y" aria-hidden="true">${'<s></s>'.repeat(pad)}${ds.map(cell).join('')}</div>`;
   };
-  // weeks
-  const wBack = plus(mon(now), -51 * 7), wFrom = mon(first) > wBack ? mon(first) : wBack, weeks = [...Array(52)].map((_, w) => [...Array(7)].map((_, i) => plus(wFrom, w * 7 + i)));
-  const wn = weeks.filter(w => w.some(hit)).length;
-  const box = w => {
-    const c = w.filter(hit).length, t = w.some(d => dayKey(d) === tk);
-    if (w[0] > now) return '<i class="ahead"></i>';
-    return `<i class="s${Math.ceil(c / 2)}${t ? ' today' : ''}"></i>`;
-  };
-  const v = n && db.prefs.sdView === 'w' ? 'w' : 'd', sw = (k, l) => `<button class="${v === k ? 'on' : ''}" data-act="sd-view" data-v="${k}" aria-pressed="${v === k}">${l}</button>`;
-  return `<section class="pf-card pf-sd" data-v="${v}" aria-label="Studied on ${n} of 365 days, in ${wn} of 52 weeks">
-    <div class="pf-sd-h"><div class="pf-sd-v"><p class="pf-sd-n sd-d">${n ? `<b>${n}</b> of 365 days` : 'Your first box is waiting'}</p><p class="pf-sd-n sd-w"><b>${wn}</b> of 52 weeks</p></div>
-      ${n ? `<div class="dk-side" role="group" aria-label="Show">${sw('d', 'Days')}<i>·</i>${sw('w', 'Weeks')}</div>` : ''}</div>
-    ${todayOn ? '' : `<p class="pf-sd-s pf-sd-v"><span class="sd-d">Study today to fill ${n ? 'today’s box' : 'it'}</span><span class="sd-w">Study today to add to this week</span></p>`}
-    <div class="pf-sd-v"><div class="pf-sd-b sd-d">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div>
-      <div class="pf-sd-b sd-w">${[0, 13, 26, 39].map(i => { const r = weeks.slice(i, i + 13); return `<div>${names(r, 2)}<div class="pf-sd-k" aria-hidden="true">${r.map(box).join('')}</div></div>`; }).join('')}
-        <div class="pf-sd-l"><span>Days a week</span>${['1-2', '3-4', '5-6', '7'].map((l, i) => `<i class="s${i + 1}"></i>${l}`).join('')}</div></div></div></section>`;
+  return `<section class="pf-card pf-sd" aria-label="Studied on ${n} of 365 days">
+    <p class="pf-sd-n">${n ? `<b>${n}</b> of 365 days` : 'Your first box is waiting'}</p>
+    ${todayOn ? '' : `<p class="pf-sd-s">Study today to fill ${n ? 'today’s box' : 'it'}</p>`}
+    <div class="pf-sd-b">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div></section>`;
 }
 const PF_SPARK = '<svg class="pf-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.2 13.8 9.2 20 10 13.8 10.8 10.8 13.8 10 20 9.2 13.8 6.2 10.8 0 10 6.2 9.2 9.2 6.2 10 0Z"/></svg>';
 function pfOverview() {
@@ -15539,7 +15512,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.149';
+const APP_VERSION = '3.45.150';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16937,10 +16910,6 @@ const A = {
   'edit-card': t => cardSheet(t.dataset.id),
   'settings': () => settingsSheet(),
   'set-name': () => nameSheet(),
-  'sd-view': t => {   // 3.45.148: Study days as 365 days or 52 weeks; switches in place
-    const c = t.closest('.pf-sd'), v = t.dataset.v; db.prefs.sdView = v; save(); LOG.add('study-days', { view: v });
-    c.dataset.v = v; c.querySelectorAll('[data-act="sd-view"]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  },
   'cal-day': t => calDaySheet(+t.dataset.d, t.dataset.y && +t.dataset.y, t.dataset.m && +t.dataset.m),
   'day-word': t => wordSheet(t.dataset.id),
   'day-deck': t => { closeSheet(true); nav('#/deck/' + t.dataset.id); },
