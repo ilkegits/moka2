@@ -16619,7 +16619,7 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (Google 
       db.bank.push({ id: uid(), hanzi: r.h, pinyin: r.p, en: meanOf(r), added: now - 60000 - i, hsk: r.lv,
         srs: { first: now, seen: now, iv: 30, n: 1, miss: 0, due: dayStart(now, 3 + Math.floor(i / 6)) } }); });
   }
-  if (!O.replay) { db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
+  if (!O.replay) { db.prefs.ob2Seen = Date.now(); db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
     if (obExamDays() > 0) db.prefs.exam = { day: dayKey(+O.exam), lv: lv || 1 };
     if (lv && db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }   // today's character was picked before your level was known
     save(); }
