@@ -2575,18 +2575,11 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-sd-y>.on{background:var(--seal)}
 .pf-sd-y>.today{z-index:1;box-shadow:0 0 0 1px var(--card),0 0 0 2.5px var(--ink)}
 .pf-sd-y>.today:not(.on){background:var(--card)}
-.pf-sd-y>button:active{opacity:.6}
-.pf-sd-y>button:focus-visible,.pf-sd-k>button:focus-visible{outline:2px solid var(--ink);outline-offset:2px;z-index:2}
 .pf-sd-b.sd-w{display:flex;flex-direction:column;justify-content:space-between}
 .pf-sd .s0{background:rgba(120,95,60,.17)} .pf-sd .s1{background:#E6AFA2} .pf-sd .s2{background:#CF7564} .pf-sd .s3{background:var(--seal)} .pf-sd .s4{background:#75190F}
 .pf-sd-k>*{border-radius:5.5px}
-.pf-sd-k>i{box-shadow:inset 0 0 0 1.25px var(--line)}
+.pf-sd-k>.ahead{box-shadow:inset 0 0 0 1.25px var(--line)}
 .pf-sd-k>.today{box-shadow:0 0 0 1.5px var(--card),0 0 0 3px var(--ink)}
-.pf-sd-k em{position:absolute;z-index:3;left:50%;bottom:100%;translate:-50% -8px;padding:6px 9px;border-radius:8px;background:var(--ink);font:700 12px/1.2 var(--ui);color:#fff;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .15s}
-.pf-sd-k>:nth-child(-n+3) em{left:0;translate:0 -8px}
-.pf-sd-k>:nth-child(n+11) em{left:auto;right:0;translate:0 -8px}
-.pf-sd-b>:first-child em{bottom:auto;top:calc(100% + 16px)}   /* the top row's label opens below, clear of the Days / Weeks switch */
-.pf-sd-k>button:focus em,.pf-sd-k>button:hover em{opacity:1}
 .pf-sd-l{display:flex;align-items:center;margin-top:12px;font-size:12px;font-weight:600;line-height:13px;color:var(--muted);white-space:nowrap}
 .pf-sd-l>span{margin-right:auto}
 .pf-sd-l i{flex:none;width:13px;height:13px;margin:0 4px 0 9px;border-radius:4px}
@@ -8704,7 +8697,8 @@ function pfXpWeek() {
 }
 /* 3.45.148 (ilkem: "a habit tracker, with little boxes", then "365 days"): a year of study. It starts on your first study day and
    fills to the right, so a new learner sees a year to fill, not months of missed days; after a year it moves along and
-   ends today. Days: 365 boxes. Weeks: 52, deeper red for more days. A tap opens the nearest day you studied. */
+   ends today. Days: 365 boxes. Weeks: 52, deeper red for more days. 3.45.149: the boxes are
+   only for looking at (ilkem): tapping one does nothing. */
 function pfStudyDays() {
   const on = studyDays(), now = new Date(dayStart()), tk = dayKey(now), todayOn = on.has(tk), COLS = 27;
   const plus = (t, n) => { const d = new Date(t); d.setDate(d.getDate() + n); return d; }, mon = t => plus(t, -((t.getDay() + 6) % 7));
@@ -8721,21 +8715,19 @@ function pfStudyDays() {
   const hit = d => d <= now && on.has(dayKey(d)), n = days.filter(hit).length;
   const cell = d => {
     const k = dayKey(d), h = hit(d), t = k === tk;
-    return h || t ? `<button class="${h ? 'on' : ''}${t ? ' today' : ''}" tabindex="${t ? 0 : -1}" data-act="cal-day" data-d="${d.getDate()}" data-m="${d.getMonth()}" data-y="${d.getFullYear()}" aria-label="${t ? 'Today' : d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}: ${h ? 'studied' : 'not studied yet'}"></button>`
-      : d < now ? '<i class="miss"></i>' : '<i></i>';
+    return `<i class="${h ? 'on' : d < now && !t ? 'miss' : ''}${t ? ' today' : ''}"></i>`;
   };
   const cut = COLS * 7 - lead, half = (ds, pad) => {
     const cols = []; ds.forEach((d, i) => (cols[Math.floor((i + pad) / 7)] ||= []).push(d));
-    return `${names(cols, 3)}<div class="pf-sd-y" data-act="sd-tap">${'<s></s>'.repeat(pad)}${ds.map(cell).join('')}</div>`;
+    return `${names(cols, 3)}<div class="pf-sd-y" aria-hidden="true">${'<s></s>'.repeat(pad)}${ds.map(cell).join('')}</div>`;
   };
   // weeks
   const wBack = plus(mon(now), -51 * 7), wFrom = mon(first) > wBack ? mon(first) : wBack, weeks = [...Array(52)].map((_, w) => [...Array(7)].map((_, i) => plus(wFrom, w * 7 + i)));
   const wn = weeks.filter(w => w.some(hit)).length;
   const box = w => {
-    const a = w[0], z = w[6], c = w.filter(hit).length, t = w.some(d => dayKey(d) === tk);
-    if (a > now) return '<i></i>';
-    const say = `${a.getDate()}${a.getMonth() === z.getMonth() ? '' : ' ' + M(a)} to ${z.getDate()} ${M(z)}: ${plural(c, 'day')}`;
-    return `<button class="s${Math.ceil(c / 2)}${t ? ' today' : ''}" aria-label="${t ? 'This week, ' : ''}${say}"><em aria-hidden="true">${say}</em></button>`;
+    const c = w.filter(hit).length, t = w.some(d => dayKey(d) === tk);
+    if (w[0] > now) return '<i class="ahead"></i>';
+    return `<i class="s${Math.ceil(c / 2)}${t ? ' today' : ''}"></i>`;
   };
   const v = n && db.prefs.sdView === 'w' ? 'w' : 'd', sw = (k, l) => `<button class="${v === k ? 'on' : ''}" data-act="sd-view" data-v="${k}" aria-pressed="${v === k}">${l}</button>`;
   return `<section class="pf-card pf-sd" data-v="${v}" aria-label="Studied on ${n} of 365 days, in ${wn} of 52 weeks">
@@ -8743,16 +8735,9 @@ function pfStudyDays() {
       ${n ? `<div class="dk-side" role="group" aria-label="Show">${sw('d', 'Days')}<i>·</i>${sw('w', 'Weeks')}</div>` : ''}</div>
     ${todayOn ? '' : `<p class="pf-sd-s pf-sd-v"><span class="sd-d">Study today to fill ${n ? 'today’s box' : 'it'}</span><span class="sd-w">Study today to add to this week</span></p>`}
     <div class="pf-sd-v"><div class="pf-sd-b sd-d">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div>
-      <div class="pf-sd-b sd-w">${[0, 13, 26, 39].map(i => { const r = weeks.slice(i, i + 13); return `<div>${names(r, 2)}<div class="pf-sd-k">${r.map(box).join('')}</div></div>`; }).join('')}
+      <div class="pf-sd-b sd-w">${[0, 13, 26, 39].map(i => { const r = weeks.slice(i, i + 13); return `<div>${names(r, 2)}<div class="pf-sd-k" aria-hidden="true">${r.map(box).join('')}</div></div>`; }).join('')}
         <div class="pf-sd-l"><span>Days a week</span>${['1-2', '3-4', '5-6', '7'].map((l, i) => `<i class="s${i + 1}"></i>${l}`).join('')}</div></div></div></section>`;
 }
-/* the day boxes are one stop for the Tab key; the arrow keys move between the days you studied */
-document.addEventListener('keydown', e => {
-  const b = e.target.closest?.('.pf-sd-y button'), step = { ArrowLeft: -1, ArrowRight: 1 }[e.key];
-  if (!b || !step) return;
-  const all = [...b.closest('.pf-sd').querySelectorAll('.pf-sd-y button')], to = all[all.indexOf(b) + step];
-  if (to) { e.preventDefault(); b.tabIndex = -1; to.tabIndex = 0; to.focus(); }
-});
 const PF_SPARK = '<svg class="pf-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.2 13.8 9.2 20 10 13.8 10.8 10.8 13.8 10 20 9.2 13.8 6.2 10.8 0 10 6.2 9.2 9.2 6.2 10 0Z"/></svg>';
 function pfOverview() {
   const { n, today } = practiceStreak(), best = Math.max(n, bestStreak()), pv = provenCount(), xp = xpTotal(), k = sysK(), { lv } = goalLevel();
@@ -15554,7 +15539,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.148';
+const APP_VERSION = '3.45.149';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16955,11 +16940,6 @@ const A = {
   'sd-view': t => {   // 3.45.148: Study days as 365 days or 52 weeks; switches in place
     const c = t.closest('.pf-sd'), v = t.dataset.v; db.prefs.sdView = v; save(); LOG.add('study-days', { view: v });
     c.dataset.v = v; c.querySelectorAll('[data-act="sd-view"]').forEach(b => { const on = b.dataset.v === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-  },
-  'sd-tap': (t, e) => {   // a day box is about 10px, smaller than a fingertip: the nearest studied day opens
-    let best = null, near = 20;
-    t.querySelectorAll('button').forEach(b => { const r = b.getBoundingClientRect(), d = Math.hypot(r.x + r.width / 2 - e.clientX, r.y + r.height / 2 - e.clientY); if (d < near) { near = d; best = b; } });
-    if (best) A['cal-day'](best);
   },
   'cal-day': t => calDaySheet(+t.dataset.d, t.dataset.y && +t.dataset.y, t.dataset.m && +t.dataset.m),
   'day-word': t => wordSheet(t.dataset.id),
