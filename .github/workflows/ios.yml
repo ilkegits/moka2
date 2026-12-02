@@ -5,7 +5,7 @@ name: iPhone app
 on:
   workflow_dispatch:
   push:
-    paths: ['ios-app/**', '.github/workflows/ios.yml']
+    paths: ['ios-app/**', 'tools/fonts.mjs', '.github/workflows/ios.yml']
 permissions:
   contents: read
 concurrency:
@@ -36,6 +36,17 @@ jobs:
           ! grep -q selftest www/index.html
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build -quiet
           du -sh "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app
+      - name: Crash-report symbols (dSYM) match the app, privacy manifest is inside
+        run: |
+          P="$RUNNER_TEMP/device/Build/Products/Release-iphoneos"
+          test -d "$P/App.app.dSYM" || { echo "no App.app.dSYM: Apple could not turn crash reports into readable lines"; exit 1; }
+          A=$(dwarfdump --uuid "$P/App.app/App" | awk '{print $2}' | sort)
+          D=$(dwarfdump --uuid "$P/App.app.dSYM" | awk '{print $2}' | sort)
+          echo "app $A"; echo "dSYM $D"
+          [ -n "$A" ] && [ "$A" = "$D" ]
+          plutil -lint ios/App/ExportOptions.plist
+          test -f "$P/App.app/PrivacyInfo.xcprivacy" && plutil -lint "$P/App.app/PrivacyInfo.xcprivacy"
+          [ "$(plutil -extract uploadSymbols raw ios/App/ExportOptions.plist)" = "true" ]
       - name: Test version builds for the simulator
         env:
           SHI_SELFTEST: '1'
