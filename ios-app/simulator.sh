@@ -1,18 +1,19 @@
 #!/bin/bash
-# simulator.sh <App.app> <result folder>: runs the self-test build in a new iPhone simulator. Fails unless every check
-# passed and the test got to its end.
+# simulator.sh <App.app> <result folder> [iphone|ipad]: runs the self-test build in a new simulator. Fails unless every
+# check passed and the test got to its end.
 set -euo pipefail
-APP=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log
+APP=$1; OUT=$2; KIND=${3:-iphone}; ID=com.shihanzi.app; LOG=$OUT/console.log
 mkdir -p "$OUT"; : > "$LOG"
-# the newest iOS on this Mac, and the newest plain Pro iPhone it supports
-read -r TYPE RUNTIME < <(xcrun simctl list runtimes -j | python3 -c "
-import json, re, sys
+# the newest iOS on this Mac, and the newest plain Pro iPhone or 11-inch iPad Pro it supports
+read -r TYPE RUNTIME < <(xcrun simctl list runtimes -j | KIND=$KIND python3 -c "
+import json, os, re, sys
+name = r'iPad Pro 11-inch \(M(\d+)\).*' if os.environ['KIND'] == 'ipad' else r'iPhone (\d+) Pro'
 rs = [r for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and '.iOS-' in r['identifier']]
 r = max(rs, key=lambda r: [int(n) for n in r['version'].split('.')])
-ps = [(int(m[1]), d['identifier']) for d in r['supportedDeviceTypes'] if (m := re.fullmatch(r'iPhone (\d+) Pro', d['name']))]
+ps = [(int(m[1]), d['identifier']) for d in r['supportedDeviceTypes'] if (m := re.fullmatch(name, d['name']))]
 print(max(ps)[1], r['identifier'])")
 echo "$TYPE on $RUNTIME"
-SIM=$(xcrun simctl create shihanzi "$TYPE" "$RUNTIME")
+SIM=$(xcrun simctl create "shihanzi-$KIND" "$TYPE" "$RUNTIME")
 xcrun simctl bootstatus "$SIM" -b > /dev/null
 xcrun simctl install "$SIM" "$APP"
 xcrun simctl launch --console-pty --terminate-running-process "$SIM" "$ID" > "$LOG" 2>&1 &

@@ -7,7 +7,7 @@ import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 
-const SignIn = registerPlugin('SignIn');
+const SignIn = registerPlugin('SignIn'), System = registerPlugin('System');
 const SCHEME = 'com.shihanzi.app';
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
@@ -39,6 +39,22 @@ HTMLAnchorElement.prototype.click = function () {
     await Share.share({ files: [uri] });
   })().catch(e => { if (!/cancel/i.test(e?.message || '')) console.error('save file', e); });
 };
+
+/* ---------- web pages: any link out of the app opens in Safari's own page over it, with Done to come back (Capacitor would
+   leave the app and open the Safari app). Email links still go to the email app ---------- */
+const isWeb = url => /^https?:$/.test(url.protocol) && url.origin !== location.origin;
+const openOut = window.open.bind(window);
+const safari = url => System.safari({ url }).catch(() => { openOut(url, '_blank'); });
+window.open = (to, ...rest) => {
+  let url; try { url = new URL(to, location.href); } catch (_) { return openOut(to, ...rest); }
+  if (!isWeb(url)) return openOut(to, ...rest);
+  safari(url.href); return null;
+};
+document.addEventListener('click', e => {
+  const a = e.target.closest?.('a[href]');
+  if (!a || a.download || !isWeb(a)) return;
+  e.preventDefault(); safari(a.href);
+}, true);
 
 /* ---------- stroke data: every character is inside the app, named by its code (4e2d.json) ---------- */
 const strokes = (ch, ok, no) => {
@@ -74,6 +90,7 @@ window.SHI_NATIVE = {
   askNotify: async () => await allowed() || (await LocalNotifications.requestPermissions()).display === 'granted',
   planReminders: doneToday => queue = queue.catch(() => {}).then(() => plan(doneToday)),
   pending: async () => (await LocalNotifications.getPending()).notifications.length,
+  restore: () => System.restore().then(r => r.ids, cancelled),   // what this Apple Account bought; null when the person closes Apple's sign-in
   // both give null when the person closes the pop-up
   apple: () => SignIn.apple().catch(cancelled),
   back: `${SCHEME}://auth`,

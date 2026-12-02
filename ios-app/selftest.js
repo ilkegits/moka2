@@ -11,6 +11,7 @@
 
   await check('native', () => must(NAT && isInstalled(), 'no native part'));
   await check('signInPlugin', () => must(Capacitor.isPluginAvailable('SignIn'), 'not registered'));
+  await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
   await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '600 20px "Noto Serif SC"', '600 20px "Noto Serif TC"'])
     { if (f.includes('TC')) { sysFont('tw'); await wait(1500); } must((await document.fonts.load(f, f.includes('Noto') ? '你' : 'a')).length, f + ' missing'); } return true; });
@@ -28,11 +29,23 @@
   await shot('1-first-run');
   await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the paywall preview shows')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
-  // nobody can sign in here, so from this point the test takes the sign-in page away itself
-  await shot('3-home', async () => { window.acctGate = () => {}; S.ob = null; closeLayer(() => { S.instant = true; render(); }); await wait(600); for (const e of $('#frame').children) e.inert = false; });
-  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && document.querySelector('#sPriv'), 'wrong rows')); });
-  await shot('5-sign-in', async () => { closeSheet(); await wait(700); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
+  await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
+  // the app needs an account (3.45.152): look as if signed in, without making one
+  await shot('3-home', async () => {
+    Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
+    acctGate(); await wait(800);
+    await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
+  });
+  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && ['sRest', 'sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
+  await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
+  await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
+  await shot('4d-story', async () => { closeSheet(); await wait(700); nav('#/read'); await wait(1500); document.querySelector('[data-act="read-start"]')?.click(); });
+  await shot('4e-write', async () => { nav('#/'); await wait(800); nav(`#/deck/${db.decks[0].id}/write`); });
+  await check('fitsWidth', () => must(document.documentElement.scrollWidth <= innerWidth, `${document.documentElement.scrollWidth} > ${innerWidth}`));
+  nav('#/'); await wait(1000);
+  await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
   await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
-  await shot('7-notification-question', () => { closeSheet(); remindSet(true, 19); });   // the phone's own question comes up
+  await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
+  await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
   console.log('SELFTEST ' + JSON.stringify({ done: true }));
 })();

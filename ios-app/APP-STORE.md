@@ -68,6 +68,6 @@ ShiHanzi has no Android app yet (only `ios-app/`). When there is one:
   `keytool -genkeypair -v -keystore shihanzi-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`
 - For builds on GitHub: store the key file (as base64) and its passwords as repository secrets, not as files.
 - Play's **Data safety** form asks the same things as Apple's label above: the same answers apply (data is encrypted in
-  transit; people can ask for deletion: in the app, Your account → Delete account).
+  transit; people can ask for deletion: in the app, Menu → Delete account).
 - The Android build would need its own debug symbols uploaded (`ndk.debugSymbolLevel = 'FULL'`) if it contains native
   code, and its own deobfuscation file if code shrinking is switched on.
