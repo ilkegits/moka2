@@ -2167,6 +2167,7 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 .story-en{font-size:14.5px;color:var(--muted)}
 .story>.read-note,.story>.story-meta{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line-2);font-size:13.5px}
 .story>.rd-other{display:inline-block;margin:2px 0 0;padding-left:0}
+.story>.rd-other+.rd-other{margin-left:16px}
 .story .story-stamp{top:0;right:0}
 .story-cover{padding:24px 18px 18px;text-align:center}
 .cover-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:.04em;color:var(--ink)}
@@ -3559,7 +3560,8 @@ button.scene-tile:active svg{opacity:.92}
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
 .ob-legal button{height:44px;padding:0 10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
-#ob.obs-pay .ob-legal button{color:#fff}
+.ob2-rest{min-width:42px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:#fff}   /* Restore purchases sits top right, where shoppers look for it */
+@media (max-height:620px){#ob .ob-art{width:min(120px,32vw);margin-top:4px}}   /* small phones: the sign-in page's text stays clear of its buttons */
 /* welcome */
 .ob-hi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:20px}
 .ob-hi .ob-big{width:min(220px,56vw);aspect-ratio:1;animation:donePop .7s cubic-bezier(.2,.9,.3,1.3) both}
@@ -3928,7 +3930,7 @@ button.scene-tile:active svg{opacity:.92}
   .hint .kb{display:inline}.hint .touch{display:none}
 
   body:has(#frame.tabs) #side-nav{display:flex}
-  #side-nav{position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--navw);flex-direction:column;gap:4px;padding:22px 14px 18px;
+  #side-nav{position:fixed;z-index:6;top:0;bottom:0;left:0;width:var(--navw);flex-direction:column;gap:4px;padding:calc(22px + env(safe-area-inset-top)) 14px calc(18px + env(safe-area-inset-bottom)) calc(14px + env(safe-area-inset-left));
     border-right:1px solid var(--line);background:color-mix(in srgb,var(--paper) 70%,var(--card))}
   .sn-brand{display:flex;align-items:center;gap:10px;height:48px;padding:0 10px;margin-bottom:18px;color:var(--ink);text-decoration:none;border-radius:14px}
   .sn-brand img{width:38px;height:38px}
@@ -3979,7 +3981,7 @@ button.scene-tile:active svg{opacity:.92}
   body:has(#frame.tabs) #side-rail{display:flex}
   .sn-foot{display:none}
   #side-rail{position:fixed;z-index:6;top:0;bottom:0;left:calc(50% + var(--colw) / 2 + 32px);width:min(310px,calc(50% - var(--colw) / 2 - 56px));
-    flex-direction:column;gap:16px;padding:26px 0 18px;overflow-y:auto;scrollbar-width:none}
+    flex-direction:column;gap:16px;padding:calc(26px + env(safe-area-inset-top)) 0 calc(18px + env(safe-area-inset-bottom));overflow-y:auto;scrollbar-width:none}
   .sr-stats{display:flex;flex-direction:column;padding:6px;border-radius:20px;background:var(--card);box-shadow:var(--ring);corner-shape:squircle}
   .sr-stat{display:flex;align-items:center;gap:12px;padding:10px 10px;border-radius:14px;text-align:left;transition:background .15s}
   .sr-stat:hover{background:var(--fill)}
@@ -3992,6 +3994,20 @@ button.scene-tile:active svg{opacity:.92}
   .sr-stat small{display:block;font-size:13px;color:var(--muted)}
 }
 @media (min-width:900px) and (prefers-reduced-motion:reduce){.sn-item,.sr-me,.sr-stat{transition:none}}
+/* ---------- iPad ----------
+   Upright iPads (700 to 899px) keep the tab bar, with the desktop's wider column. Wider ones get the desktop's left menu.
+   Windows narrower than 700px (two apps side by side) look like a phone. */
+@media (min-width:700px) and (max-width:899px){
+  #app{max-width:640px}
+  .sheet,#cheer{max-width:560px}
+  .fab,.fab-menu{right:calc(50% - 302px)}
+}
+@media (min-width:700px) and (min-height:1000px){   /* tall screens: bigger cards; welcome and sign-in pages stay together in the middle */
+  .wrap,.fc-pile{width:min(100%,460px)}
+  .fc-pile i:first-child{transform:translateY(32px) scale(.9)} .fc-pile i:last-child{transform:translateY(16px) scale(.95)}   /* the pile still peeks out */
+  #ob[class*="obs-"] .ob-in{flex:none;max-width:520px;min-height:min(100%,760px);margin:auto}
+}
+@media (min-width:900px) and (any-pointer:coarse){.hint .kb{display:none}.hint .touch{display:inline}}   /* a touch screen: no keyboard tips */
 </style>
 </head>
 <body>
@@ -12889,6 +12905,7 @@ function boxSize(n, availW, availH = Infinity) {
   const byW = (availW - gap * (cols - 1)) / cols, byH = (availH - gap * (rows - 1)) / rows;
   return { s: Math.floor(Math.max(120, Math.min(178, byW, byH))), gap, cols, rows };
 }
+const boxMax = () => matchMedia('(min-width:700px) and (any-pointer:coarse)').matches ? 560 : 440;   // iPads have room for bigger boxes
 function writeRoom(grid) {
   // height left for the boxes: from the top of the grid down to the note, tools and buttons beneath it.
   // 3.45.108: positions from offsetTop, which leaves out transforms; the screen's fade-in and the next word's slide used to
@@ -12942,6 +12959,22 @@ function writeEndShow() {
       { duration: 1500 + Math.random() * 700, delay: 380 + Math.random() * 160, easing: 'cubic-bezier(.2,.6,.4,1)', fill: 'forwards' }).onfinish = () => bit.remove();
   }
 }
+/* Draws the writing part again in its new layout or size (the one box / all boxes button, a turned iPad). Free keeps your
+   ink, scaled to the new box size; Guided starts the word over. false: nothing to draw again now */
+function writeAgain() {
+  const W = S.write, dock = $('#wdock');
+  if (S.view !== 'write' || !dock || !W || W.done || W.revealed || W.checking || W.guidedDone) return false;
+  const free = db.prefs.writeMode !== 'guided', ink = free ? $$('#grid .tzg').map(b => ({ st: b._strokes || [], s: b._s || 1, fin: !!b._fin })) : null;
+  free ? Object.assign(W, { history: [], hg: [] }) : resetCardState();
+  $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
+  dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i])));
+  if (ink) { const last = ink.reduce((a, x, i) => x.st.length ? i : a, -1), k = ink.findIndex((x, i) => !x.fin && i >= last); W.pg = k < 0 ? ink.length - 1 : k; }   // one per page: the first box still to write
+  dock.innerHTML = writeDock(); mountWrite();
+  if (ink) { $$('#grid .tzg').forEach((b, i) => { const x = ink[i]; if (!x) return; const k = b._s / x.s;
+    b._strokes = x.st.map(st => st.map(p => ({ ...p, x: p.x * k, y: p.y * k }))); b._fin = x.fin; redraw(b); b._strokes.forEach(() => W.history.push(b)); });
+    if (pager()) pgGo(W.pg, false); else pgDots(); }
+  return true;
+}
 function mountWrite() {
   const W = S.write; if (W.done) return writeEndShow();
   const d = curDeck(), c = cardById(d, W.order[W.i]), chars = wChars(c);
@@ -12950,7 +12983,7 @@ function mountWrite() {
   // 3.45.109: render() hides the tab bar only after this runs, and with it on, the button row has 76px of padding for the
   // bar under it, so a round opened from a deck got a smaller box than after a Free/Guided switch. No tabs on this screen.
   $('#frame')?.classList.remove('tabs');
-  const grid = $('#grid'), gap = 14, cw = grid.clientWidth + 16, room = writeRoom(grid); let s = Math.floor(Math.max(150, Math.min(440, cw, room)));   // 3.45.107: wider, into the page margins
+  const grid = $('#grid'), gap = 14, cw = grid.clientWidth + 16, room = writeRoom(grid); let s = Math.floor(Math.max(150, Math.min(boxMax(), cw, room)));   // 3.45.107: wider, into the page margins
   grid.style.setProperty('--s', s + 'px'); grid.style.setProperty('--gap', gap + 'px');
   grid.style.maxWidth = s + 'px';
   const boxes = $$('.tzg', grid);
@@ -12969,7 +13002,7 @@ function mountWrite() {
 /* All on one page: the number of columns that gives the biggest boxes; a wider row wins when its boxes are nearly as big,
    so a word reads left to right */
 function fitAll(n, W, H, gap) {
-  const at = cols => { const rows = Math.ceil(n / cols); return Math.floor(Math.min(440, (W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows)); };
+  const at = cols => { const rows = Math.ceil(n / cols); return Math.floor(Math.min(boxMax(), (W - gap * (cols - 1)) / cols, (H - gap * (rows - 1)) / rows)); };
   let best = 1; for (let c = 2; c <= n; c++) if (at(c) > at(best)) best = c;
   for (let c = n; c > best; c--) if (at(c) >= at(best) * .85) { best = c; break; }
   const s = Math.max(64, at(best)), cols = Math.min(best, n);
@@ -15606,7 +15639,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.153';
+const APP_VERSION = '3.45.154';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16542,15 +16575,14 @@ function obShow() {
         : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
       <div class="ob-dock">${NAT ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;
-  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><span style="width:42px"></span></div>
+  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><button class="ob2-rest" data-ob="restore">Restore</button></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
       <div class="ob2-plans ob2-in" style="--i:4">${[['year', 'Yearly', '7 days free, then $29.99 a year', '$2.50', 'a month', 'SAVE 50%'], ['month', 'Monthly', 'No free trial', '$4.99', 'a month', '']].map(([k, t, s, pr, per, sv]) =>
         `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
       <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
       <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${O.plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button>
-        <div class="ob-legal"><button data-ob="restore">Restore purchases</button><button data-act="privacy">Privacy</button></div></div>`;
+        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button></div>`;
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
@@ -17267,18 +17299,7 @@ const A = {
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i]))); dock.innerHTML = writeDock();
     mountWrite(); },
   'wlay': () => { db.prefs.writeAll = !layAll(); save(); LOG.add('write-layout', layAll() ? 'all' : 'one');
-    const W = S.write, dock = $('#wdock');
-    if (S.view !== 'write' || !dock || !W || W.done || W.revealed || W.checking || W.guidedDone) return;
-    // the writing part is drawn again in the new layout; Free keeps your ink (scaled to the new box size), Guided starts the word over
-    const free = db.prefs.writeMode !== 'guided', ink = free ? $$('#grid .tzg').map(b => ({ st: b._strokes || [], s: b._s || 1, fin: !!b._fin })) : null;
-    free ? Object.assign(W, { history: [], hg: [] }) : resetCardState();
-    $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
-    dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i])));
-    if (ink) { const last = ink.reduce((a, x, i) => x.st.length ? i : a, -1), k = ink.findIndex((x, i) => !x.fin && i >= last); W.pg = k < 0 ? ink.length - 1 : k; }   // one per page: the first box still to write
-    dock.innerHTML = writeDock(); mountWrite();
-    if (ink) { $$('#grid .tzg').forEach((b, i) => { const x = ink[i]; if (!x) return; const k = b._s / x.s;
-      b._strokes = x.st.map(st => st.map(p => ({ ...p, x: p.x * k, y: p.y * k }))); b._fin = x.fin; redraw(b); b._strokes.forEach(() => W.history.push(b)); });
-      if (pager()) pgGo(W.pg, false); else pgDots(); }
+    if (!writeAgain()) return;
     const g = $('#grid'), z = layAll();   // a zoom: the boxes come in from bigger (zoomed out) or smaller (zoomed in)
     if (g && !matchMedia('(prefers-reduced-motion: reduce)').matches) g.animate([{ transform: `scale(${z ? 1.18 : .82})`, opacity: .35 }, { transform: 'none', opacity: 1 }], { duration: 300, easing: 'cubic-bezier(.2,.8,.3,1)' }); },
   'py-hint': () => { const W = S.write; W.pyShown = true; $('#wprompt').innerHTML = promptHtml(cardById(curDeck(), W.order[W.i])); },
@@ -17459,8 +17480,17 @@ if (window.visualViewport) {
   vv.addEventListener('resize', upd); vv.addEventListener('scroll', upd);
   document.addEventListener('focusout', () => setTimeout(upd, 400));
 }
-/* re-layout tianzige on rotation */
-let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (S.view === 'write' && !S.write?.done && !S.write?.revealed && !S.write?.history?.length) render(); }, 200); });
+/* re-layout tianzige on rotation; with ink on the page, only when the width changed (a turned or resized iPad window): a
+   browser's bars sliding in and out only change the height. Never while a finger is drawing: it waits for the stroke's end */
+let rz, rzW = innerWidth;
+function writeFit() {
+  if (S.view !== 'write' || S.write?.done || S.write?.revealed) { rzW = innerWidth; return; }
+  if ($$('#grid .tzg').some(b => b._down)) { rz = setTimeout(writeFit, 300); return; }
+  const turned = rzW !== innerWidth; rzW = innerWidth;
+  if (!S.write?.history?.length && !(db.prefs.writeMode === 'guided' && S.write?.gNext?.some(n => n))) render();
+  else if (turned) writeAgain();
+}
+addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(writeFit, 200); });
 
 history.replaceState({ d: 0 }, '', location.hash || '#/');
 LOG.add('open', deviceInfo()); paintRec();
