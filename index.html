@@ -10075,7 +10075,7 @@ function hdxReveal(el, H, box, how) {
   hdxPages(el, H);
 }
 /* the Write it page: a tianzige with the character in light grey; trace it stroke by stroke. A right stroke turns
-   to clean ink, a wrong one fades; after two slips on a stroke Shi Shi flashes where it goes. */
+   to clean ink, a wrong one fades; after two slips on a stroke Shi Shi flashes where it goes, and the third try counts. */
 function hdxTrace(el, H) {
   const box = el.querySelector('#trBox'), q = box.querySelector('.quiz'), cap = el.querySelector('#trCap'), again = el.querySelector('#trAgain');
   const bub = el.querySelector('#trBub'), shi = el.querySelector('#trShi'), S3 = box.offsetWidth || 260;
@@ -10093,6 +10093,7 @@ function hdxTrace(el, H) {
       drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
       charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
     writer.quiz({
+      leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) miss++; },
       onCorrectStroke: d => { cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
       onComplete: () => {
@@ -15596,7 +15597,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.154';
+const APP_VERSION = '3.45.155';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
