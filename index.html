@@ -2557,14 +2557,15 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-tl .pf-av{width:56px;height:56px;border-radius:14px;box-shadow:none}
 .pf-tl .pf-av svg{width:50px;height:50px;margin-top:7px}
 .pf-lvt,.pf-stk{display:flex;flex-direction:column;align-items:flex-start;min-height:156px;padding:14px;border-radius:16px;text-align:left;line-height:1.2}
-.pf-lvt{background:#E9F3EC}
+.pf-lvt{border:0;background:#E9F3EC;color:var(--ink);font:inherit;line-height:1.2;transition:transform .15s}
 .pf-stk{border:0;background:var(--card);box-shadow:var(--ring);color:var(--ink);font:inherit;line-height:1.2;transition:transform .15s}
-.pf-stk:active{transform:scale(.97);transition:none}
+.pf-stk:active,.pf-lvt:active{transform:scale(.97);transition:none}
 .pf-tl-n{font:600 34px/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
 .pf-tl-l{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2)}
-.pf-lvt-bar{display:block;width:100%;height:8px;margin-top:auto;border-radius:4px;background:rgba(53,168,119,.18);overflow:hidden}
+.pf-lvt-ic{display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:10px;background:#35A877;color:#fff;font:700 19px/1 var(--hanzi)}
+.pf-lvt-to{margin-top:auto;padding-top:10px;font-size:12px;font-weight:700;color:#2E7D59}
+.pf-lvt-bar{display:block;width:100%;height:8px;margin-top:6px;border-radius:4px;background:rgba(53,168,119,.18);overflow:hidden}
 .pf-lvt-bar i{display:block;height:100%;border-radius:4px;background:#35A877}
-.pf-lvt-end{display:flex;justify-content:space-between;width:100%;margin-top:6px;font-size:11.5px;font-weight:700;color:#2E7D59}
 .pf-stk-fl{display:block;height:34px;margin-bottom:10px}
 .pf-stk-fl .flame{width:34px;height:34px}
 .pf-wk{display:flex;gap:4px;width:100%;margin-top:auto;padding-top:10px}
@@ -8730,15 +8731,15 @@ function pfStudyDays() {
     <div class="pf-sd-b">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div></section>`;
 }
 /* 3.45.158 (ilkem picked J of 10 mockups in HANZI/profile-top-options): under you, two tiles side by side.
-   Green: the words left in your level, with a bar that shows where it ends. Gold: your streak and this week's days, Monday first */
+   Green: your words (see 3.45.161). Gold: your streak and this week's days, Monday first */
+/* 3.45.161 (ilkem): the green tile leads with all the words you have learned (proven), the level's words left sit small over the bar; tap it for the word bank */
 function pfLevelTile(lv, left, known, f) {
-  const next = lv < 7 ? HSK_NAME(lv + 1) : '';
-  const big = left ? left.toLocaleString('en') : known.toLocaleString('en');
-  const say = left ? `${left === 1 ? 'word' : 'words'} to ${next || 'go'}` : `All ${HSK_NAME(lv)} words known`;
-  return `<section class="pf-lvt" aria-label="${big} ${say}">
-      <b class="pf-tl-n">${big}</b><span class="pf-tl-l">${say}</span>
-      <span class="pf-lvt-bar" aria-hidden="true"><i style="width:${gBar(f)}%"></i></span>
-      <span class="pf-lvt-end" aria-hidden="true"><span>${HSK_NAME(lv)}</span><span>${next}</span></span></section>`;
+  const next = lv < 7 ? HSK_NAME(lv + 1) : '', pv = provenCount();
+  const to = left ? `${left.toLocaleString('en')} ${left === 1 ? 'word' : 'words'} to ${next || 'go'}` : `All ${HSK_NAME(lv)} words known`;
+  return `<button class="pf-lvt" data-act="open-bank" aria-label="${plural(pv, 'word')} learned, ${to}. Open your word bank">
+      <span class="pf-lvt-ic" aria-hidden="true">字</span><b class="pf-tl-n">${pv.toLocaleString('en')}</b><span class="pf-tl-l">${pv === 1 ? 'word' : 'words'} learned</span>
+      <span class="pf-lvt-to" aria-hidden="true">${to}</span>
+      <span class="pf-lvt-bar" aria-hidden="true"><i style="width:${gBar(f)}%"></i></span></button>`;
 }
 function pfStreakTile() {
   const { n, today } = practiceStreak(), act = practiceDays(), now = new Date(dayStart()), mon = dayStart(now, -((now.getDay() + 6) % 7));
@@ -15622,7 +15623,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.160';
+const APP_VERSION = '3.45.161';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
