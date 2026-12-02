@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#F4EEE3">
+<meta name="theme-color" content="#F6F1E8">
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,7 +36,7 @@
 /* ǖ ǘ ǚ ǜ (lǜ, nǚ) from a system font: Satoshi has no ü with tone marks and would show the mark beside the letter */
 @font-face{font-family:"PyMarks";src:local("Segoe UI"),local("SegoeUI"),local("Helvetica Neue"),local("HelveticaNeue"),local("Roboto"),local("Arial");unicode-range:U+01D5-01DC}
 :root{
-  --paper:#F4EEE3; --paper-deep:#EAE1D0; --card:#FCF9F3; --card-2:#F7F1E6;
+  --paper:#F6F1E8; --paper-deep:#EAE1D0; --card:#FCF9F3; --card-2:#F7F1E6;
   --ink:#1E1A15; --ink-2:#4A433A; --muted:#978C7C; --line:#E3D8C6; --line-2:#D2C4AD;
   --seal:#B23A2C; --seal-btn:#FF3040; --seal-btn-top:#FF5C69; --seal-ink:#FFF8F2; --seal-soft:rgba(178,58,44,.09);
   --jade:#3F7A5F; --jade-soft:rgba(63,122,95,.12);
@@ -15622,7 +15622,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.159';
+const APP_VERSION = '3.45.160';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
