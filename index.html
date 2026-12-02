@@ -67,7 +67,7 @@ p,li,.muted,.row-s,.group-foot{text-wrap:pretty}
    corner-shape; other browsers keep the plain rounded corner. Round buttons and pill shapes are left out on purpose:
    a squircle at full radius would square off their ends */
 .group,.sheet,.dlg,.btn,.pill,.input,.search,.mode,.mode-ic,.deck-face,.decks,.cards,.shelf-tile,.scene-tile,.crs,.wbp-face,.bk-f,.cl,
-.rd-scene,.rd-len button,.pf-card,.pf-ov,.bdg,.st-cal,.st-fz,.goal-row,.face,.hd-card,.un-hud,.icon-sq,#toast{corner-shape:squircle}
+.rd-scene,.rd-len button,.pf-card,.bdg,.st-cal,.st-fz,.goal-row,.face,.hd-card,.un-hud,.icon-sq,#toast{corner-shape:squircle}
 img,svg{-webkit-user-drag:none;user-drag:none;-webkit-touch-callout:none}
 body{
   background:var(--paper); color:var(--ink); font-family:var(--ui); font-size:15px; line-height:1.45;
@@ -2594,41 +2594,7 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-sd-y>.today:not(.on){background:var(--card)}
 @media (max-width:359px){.pf-sd{--g:1.5px}.pf-sd-y>*{border-radius:2px}}
 @media (min-width:900px){.pf-sd{--g:3px}.pf-sd-y>*{border-radius:4.5px}}
-/* 3.45.85 Profile overview, after Duolingo's: four tiles, icon beside a big number with its name under it. The streak tile turns gold once today counts */
-.pf-ovs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
-.pf-ov{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto;column-gap:10px;align-items:center;min-height:76px;padding:12px 12px 12px 12px;
-  border-radius:16px;background:var(--card);box-shadow:var(--ring);text-align:left;transition:transform .15s}
-.pf-ov:active{transform:scale(.97);transition:none}
-.pf-ov-ic{grid-row:1 / 3;width:34px;height:34px;display:grid;place-items:center}
-.pf-ov-ic .flame,.pf-ov-ic .coin{width:32px;height:32px}
-.pf-ov-fl{display:contents}
 .pf-zh{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 16px var(--hanzi);background:var(--jade-soft);color:var(--jade)}
-.pf-ov .pf-zh{width:30px;height:30px;font-size:17px}
-.pf-ov.lang .pf-ov-ic{width:38px}
-.pf-ov.lang .flag{width:38px;height:27px;border-radius:7px}
-.pf-ov b{align-self:end;min-width:0;font:600 24px/1.05 var(--display);font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.pf-ov>span:last-child{align-self:start;min-width:0;margin-top:2px;font-size:13px;font-weight:600;line-height:1.2;color:var(--muted)}
-@media (max-width:360px){   /* small phones: the icon goes above the number so nothing is cut off */
-  .pf-ov{grid-template-columns:1fr;grid-template-rows:auto auto auto;row-gap:6px;padding:12px}
-  .pf-ov-ic{grid-row:auto;justify-content:start;width:auto;height:30px}
-  .pf-ov-ic .flame,.pf-ov-ic .coin{width:28px;height:28px}
-  .pf-ov.lang .flag{width:36px;height:25px}}
-.pf-ov.gold{background:linear-gradient(135deg,#F7B32B,#EC8E1A);box-shadow:0 3px 0 #C9700E}
-.pf-ov.gold::before{content:"";position:absolute;inset:0;background:linear-gradient(118deg,transparent 46%,rgba(255,255,255,.11) 46% 58%,transparent 60%);pointer-events:none}
-.pf-ov.gold b,.pf-ov.gold>span:last-child{color:#fff;text-shadow:0 1px 1px rgba(140,60,0,.35)}
-/* the yellow streak box: every few seconds a band of light swooshes across it, and its sparkles twinkle as it passes */
-.pf-ov.gold::after{content:"";position:absolute;top:-20%;bottom:-20%;left:0;width:55%;background:linear-gradient(100deg,transparent,rgba(255,250,225,.18) 30%,rgba(255,255,240,.62) 50%,rgba(255,250,225,.18) 70%,transparent);transform:translateX(-120%) skewX(-18deg);pointer-events:none;animation:pfSwoosh 5.5s cubic-bezier(.45,.05,.35,1) 1.2s infinite}
-.pf-ov.gold .pf-spark{animation:pfTwinkle 5.5s ease-in-out 1.2s infinite}
-.pf-ov.gold .pf-spark:nth-child(2){animation-delay:1.38s}
-.pf-ov.gold .pf-ov-ic .flame{animation:pfFlare 5.5s ease-in-out 1.2s infinite}
-@keyframes pfSwoosh{0%{transform:translateX(-120%) skewX(-18deg)}16%,100%{transform:translateX(260%) skewX(-18deg)}}
-@keyframes pfTwinkle{0%,6%,24%,100%{transform:none}13%{transform:scale(1.45) rotate(45deg)}}
-@keyframes pfFlare{0%,2%,20%,100%{transform:none}9%{transform:scale(1.14) rotate(-5deg)}}
-@media (prefers-reduced-motion:reduce){.pf-ov.gold::after,.pf-ov.gold .pf-spark,.pf-ov.gold .pf-ov-ic .flame{animation:none}.pf-ov.gold::after{display:none}}
-.pf-spark{position:absolute;fill:#FFF3C9;pointer-events:none;filter:drop-shadow(0 1px 1px rgba(160,80,0,.25))}
-.pf-spark:nth-child(1){width:18px;height:18px;right:12px;top:10px}
-.pf-spark:nth-child(2){width:11px;height:11px;right:30px;bottom:12px}
-.pf-ov.gold .pf-ov-ic .flame{filter:drop-shadow(0 1px 1px rgba(140,60,0,.3))}
 /* XP this week: a key with both totals, then the chart; the lines are a stretched SVG (strokes kept even), the dots sit in
    seven tappable columns over it, and the scale's lines and numbers are placed by the same percentages */
 .pf-xc{padding:14px 16px 8px;margin-bottom:18px}
@@ -8713,7 +8679,7 @@ function pfSince() {   // the first day ShiHanzi saw you practise or add a word
 /* 3.45.85: Profile after Duolingo's (ilkem sent its profile: "XP chart. Streak overview. Words proven. Languages").
    XP this week: the last seven days up to today against the seven before, two lines on a chart with its scale on the left,
    the two totals in a key above it like Duolingo's "you and your friend". Tap a day for its numbers.
-   Overview: four tiles, the streak (gold once today counts), total XP, words proven, and the Chinese you learn with its flag */
+   3.45.159: the Overview tiles at the bottom are gone (ilkem); the streak sits in the tiles at the top since 3.45.158 */
 const pfTick = top => { const raw = top / 4, p = 10 ** Math.floor(Math.log10(raw)); return [1, 2, 2.5, 3, 5, 10].map(m => m * p).find(s => s >= raw); };
 function pfXpWeek() {
   const now = new Date();
@@ -8763,19 +8729,6 @@ function pfStudyDays() {
     ${todayOn ? '' : `<p class="pf-sd-s">Study today to fill ${n ? 'today’s box' : 'it'}</p>`}
     <div class="pf-sd-b">${half(days.slice(0, cut), lead)}${half(days.slice(cut), 0)}</div></section>`;
 }
-const PF_SPARK = '<svg class="pf-spark" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 0C10.8 6.2 13.8 9.2 20 10 13.8 10.8 10.8 13.8 10 20 9.2 13.8 6.2 10.8 0 10 6.2 9.2 9.2 6.2 10 0Z"/></svg>';
-function pfOverview() {
-  const { n, today } = practiceStreak(), best = Math.max(n, bestStreak()), pv = provenCount(), xp = xpTotal(), k = sysK(), { lv } = goalLevel();
-  const wk = dayStart(Date.now(), -6), week = db.bank.reduce((a, w) => a + (w.pf?.at >= wk ? 1 : 0), 0);
-  const tile = (act, cls, icon, big, label, aria) => `<button class="pf-ov${cls}" data-act="${act}" aria-label="${aria}">${cls === ' gold' ? PF_SPARK + PF_SPARK : ''}<span class="pf-ov-ic">${icon}</span><b>${big}</b><span>${label}</span></button>`;
-  return `<div class="pf-ovs">
-    ${tile('streak', today ? ' gold' : '', `<span class="pf-ov-fl${n ? ' on' : ''}">${FLAME}</span>`, n.toLocaleString('en'), 'Day streak',
-      `${n} day streak${n && !today ? ', finish a deck today to keep it' : ''}${best ? `, best ${best}` : ''}. Open your calendar`)}
-    ${tile('pf-xp', '', xpSvg(), xp.toLocaleString('en'), 'Total XP', `${xp} XP in total, ${xpOn(dayKey(Date.now()))} today. Open Read`)}
-    ${tile('open-bank', '', '<span class="pf-zh">字</span>', pv.toLocaleString('en'), 'Words proven', `${pv} words proven, ${week} this week. Open your word bank`)}
-    ${tile('pf-sys', ' lang', flagSvg(k), HSK_NAME(lv), SYS[k].name, `Learning ${SYS[k].long} at ${HSK_NAME(lv)}. Change`)}
-  </div>`;
-}
 /* 3.45.158 (ilkem picked J of 10 mockups in HANZI/profile-top-options): under you, two tiles side by side.
    Green: the words left in your level, with a bar that shows where it ends. Gold: your streak and this week's days, Monday first */
 function pfLevelTile(lv, left, known, f) {
@@ -8812,8 +8765,6 @@ function ProfileView() {
     ${pfStudyDays()}
     <div class="section-head"><h2>XP this week <span class="cal-zh">本周</span></h2></div>
     ${pfXpWeek()}
-    <div class="section-head"><h2>Overview <span class="cal-zh">概况</span></h2></div>
-    ${pfOverview()}
   </div>`;
 }
 
@@ -15671,7 +15622,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.158';
+const APP_VERSION = '3.45.159';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17316,7 +17267,6 @@ const A = {
   'rc-open': () => { const st = rcState(); if (st.ready) rcOpen(moments); else { const left = RC_N - 1 - st.n; toast(`${plural(left, 'more story').replace('storys', 'stories')} to open your 利是`); } },
   'rc-all': () => storiesSheet(),
   'pf-xp': () => nav('#/read'),
-  'pf-sys': () => sysPick(),   // 3.45.85: the language tile on Profile; the picker opens at the top, not under the tile
   'hm-xp': () => { if (S.view !== 'profile') nav('#/profile'); },
   'side-join': () => { LOG.add('side-account', { pick: 'create' }); acctSheet(false, true); },
   'side-in': () => { LOG.add('side-account', { pick: 'sign-in' }); acctSheet(true); },
