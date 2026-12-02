@@ -10101,7 +10101,7 @@ function hdxReveal(el, H, box, how) {
   hdxPages(el, H);
 }
 /* the Write it page: a tianzige with the character in light grey; trace it stroke by stroke. A right stroke turns
-   to clean ink, a wrong one fades; after two slips on a stroke Shi Shi flashes where it goes. */
+   to clean ink, a wrong one fades; after two slips on a stroke Shi Shi flashes where it goes, and the third try counts. */
 function hdxTrace(el, H) {
   const box = el.querySelector('#trBox'), q = box.querySelector('.quiz'), cap = el.querySelector('#trCap'), again = el.querySelector('#trAgain');
   const bub = el.querySelector('#trBub'), shi = el.querySelector('#trShi'), S3 = box.offsetWidth || 260;
@@ -10119,6 +10119,7 @@ function hdxTrace(el, H) {
       drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
       charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
     writer.quiz({
+      leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) miss++; },
       onCorrectStroke: d => { cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
       onComplete: () => {
@@ -15639,7 +15640,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.154';
+const APP_VERSION = '3.45.156';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -15764,14 +15765,29 @@ function devSheet() {
    - Uploads go 5 s after the last change, and at once when you leave the app.
    - The Supabase library loads only on the sign-in page, or when you were signed in before.
    - 3.45.152: no guests any more. Until you are signed in, the sign-in page (acctGate) covers the app.
-   - Signing out keeps everything on this device. Another account signing in here gets its own save, never a mix. */
+   - Signing out keeps everything on this device. Another account signing in here gets its own save, never a mix.
+   - 3.45.154: that was not true: the second account got the first one's progress, and then the first one got the second's.
+     Now st.owner always names the account this device's save belongs to, and swap() changes the whole save when another
+     account signs in, before anything syncs. A save that never belonged to an account joins the first one that signs in. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
 const CLOUD = (() => {
   const KEYC = 'shicards2.cloud';   // moka2: its own sync state
   let st = {};   // { user: { id, email, name }, owner: the account this device's save belongs to, rev, dirty, at: last change here, syncedAt, err }
   try { st = JSON.parse(localStorage.getItem(KEYC)) || {}; } catch (_) {}
-  const keep = () => { try { localStorage.setItem(KEYC, JSON.stringify(st)); } catch (_) {} };
+  let stale = false;   // this page still holds another account's progress and is reloading: it must not write anything
+  const keep = () => { if (!stale) try { localStorage.setItem(KEYC, JSON.stringify(st)); } catch (_) {} };
+  const KEYA = 'shicards2.aside';   // saves put aside for other accounts, with changes that are not online yet: { account id: { data, at, rev } }
+  const GONE = 'deleted';   // st.owner after Delete account: the save is nobody's
+  if (st.user && st.owner !== st.user.id) { st.owner = st.user.id; keep(); }   // versions before 3.45.154 only noted it after a download
+  // the device changed to another account in another tab, or while this page was kept for the Back button: this page must not
+  // write the old account's progress back, so it starts again on the new one
+  const moved = () => {
+    let o; try { o = JSON.parse(localStorage.getItem(KEYC))?.owner; } catch (_) { return; }
+    if (o && o !== st.owner && !cloudLock) { stale = cloudLock = true; clearTimeout(timer); location.reload(); }
+  };
+  addEventListener('storage', e => { if (e.key === KEYC && st.owner) moved(); });
+  addEventListener('pageshow', e => { if (e.persisted) moved(); });
   const back = /[?&](code|error)=/.test(location.search);   // just came back from Google's sign-in page
   let sb = null, busy = null, timer = 0, sent = null;
   if (!st.dirty) sent = JSON.stringify(db);   // what start-up made of the last synced save (filled-in defaults) is not a change of yours
@@ -15806,18 +15822,19 @@ const CLOUD = (() => {
   }
   // put a save from the cloud on this device and restart the app on it
   function take(data, rev, note) {
+    localStorage.setItem(KEY, JSON.stringify(data));   // 3.45.154: no room for it: this stops here, and the sync says it failed (it used to carry on with the old save as if it were the new one)
     cloudLock = true; clearTimeout(timer);
-    try { localStorage.setItem(KEY, JSON.stringify(data)); } catch (_) {}
     Object.assign(st, { rev, dirty: false, syncedAt: Date.now(), err: '' }); keep();
     try { sessionStorage.setItem('shicards2.cloudNote', note); } catch (_) {}
     LOG.add('cloud-take', { rev }); location.reload();
   }
   // upload this device's save, built on st.rev; true when it landed
   async function push() {
-    const s = JSON.stringify(db), base = st.rev || 0;
+    const s = JSON.stringify(db), base = st.rev || 0, me = st.user.id;
     const r = base
-      ? await sb.from('saves2').update({ data: db, rev: base + 1, device: deviceInfo().os || '' }).eq('user_id', st.user.id).eq('rev', base).select('rev')
-      : await sb.from('saves2').insert({ user_id: st.user.id, data: db, rev: 1, device: deviceInfo().os || '' }).select('rev');
+      ? await sb.from('saves2').update({ data: db, rev: base + 1, device: deviceInfo().os || '' }).eq('user_id', me).eq('rev', base).select('rev')
+      : await sb.from('saves2').insert({ user_id: me, data: db, rev: 1, device: deviceInfo().os || '' }).select('rev');
+    if (st.user?.id !== me) throw new Error('another account');
     if (r.error && r.error.code !== '23505') throw r.error;   // 23505: a save already exists (another device was first)
     if (r.error || !r.data?.length) return false;
     Object.assign(st, { rev: r.data[0].rev, dirty: false, syncedAt: Date.now(), err: '' }); sent = s; keep(); paint();
@@ -15825,21 +15842,23 @@ const CLOUD = (() => {
   }
   // bring this device and the cloud together; first = this account just signed in here
   async function sync(first) {
-    if (!st.user || !navigator.onLine || cloudLock) return;
+    // cloudLock: the app is restarting on another save, while db is still the old one. Leaving the page uploads, and that
+    // put the old account's progress into the new account (found by the test for 3.45.154)
+    if (!st.user || cloudLock || !navigator.onLine) return;
     if (busy) return busy;
+    const me = st.user.id, same = () => { if (cloudLock || st.user?.id !== me) throw new Error('another account'); };   // signed out or changed meanwhile: what came back is not for this save
     busy = (async () => {
       try {
         for (let tries = 0; tries < 3; tries++) {
-          const head = await sb.from('saves2').select('rev, updated_at').eq('user_id', st.user.id).maybeSingle();
-          if (head.error) throw head.error;
+          const head = await sb.from('saves2').select('rev, updated_at').eq('user_id', me).maybeSingle();
+          same(); if (head.error) throw head.error;
           const cloud = head.data;
           if (!cloud) { st.rev = 0; if (await push()) return; continue; }   // nothing online yet: this device's save goes up
           if (!first && cloud.rev === st.rev) { if (st.dirty) { if (await push()) return; continue; } st.syncedAt = Date.now(); st.err = ''; keep(); paint(); return; }
           // the cloud has something this device hasn't seen
-          const full = await sb.from('saves2').select('data, rev, updated_at').eq('user_id', st.user.id).single();
-          if (full.error) throw full.error;
-          const mine = first ? used(db) && (!st.owner || st.owner === st.user.id) : st.dirty;
-          st.owner = st.user.id;
+          const full = await sb.from('saves2').select('data, rev, updated_at').eq('user_id', me).single();
+          same(); if (full.error) throw full.error;
+          const mine = first ? used(db) : st.dirty;   // (swap() has already made sure this save is this account's)
           if (!mine) { if (calm() || first) take(full.data.data, full.data.rev, 'Your progress is here from your other device'); else keep(); return; }
           // single values (coins, settings): the side changed last wins; on a first sign-in, the side with more progress
           const both = merge(db, full.data.data, first ? used(db) >= used(full.data.data) : (st.at || 0) > Date.parse(full.data.updated_at));
@@ -15863,7 +15882,49 @@ const CLOUD = (() => {
   document.addEventListener('visibilitychange', () => { if (!st.user || !sb) return; document.visibilityState === 'hidden' ? (st.dirty && sync()) : sync(); });
   addEventListener('online', () => { if (st.user && sb) sync(); });
 
+  /* 3.45.154: is the save on this device another account's? c: the online save of the account signing in, if it has one */
+  const ids = d => [...(d.decks || []), ...(d.bank || [])].map(x => x.id);
+  function foreign(c) {
+    if (st.owner === GONE) return !!c;   // its account was deleted: only a new account may carry on with it
+    if (st.owner) return true;
+    if (!st.rev) return false;   // never online: yours, whichever account you sign in to
+    if (!c) return true;   // synced by a version that didn't note the owner, but not by this account
+    const mine = new Set(ids(db)); return c.rev < st.rev || !ids(c.data).some(x => mine.has(x));   // every deck and word has its own id: the owner's two saves share some
+  }
+  /* Another account signs in here: its own save takes this one's place and the app restarts on it. Changes of the old account
+     that never got online are put aside until it signs in again. All or nothing: if the new save can't be read or doesn't fit,
+     nothing changes and the sign-in stops. true: the app is restarting */
+  async function swap(user) {
+    if (st.owner === user.id || !st.owner && !st.rev) return false;
+    const r = await sb.from('saves2').select('data, rev, updated_at').eq('user_id', user.id).maybeSingle();
+    if (r.error) throw r.error;
+    const c = r.data; if (!foreign(c)) return false;
+    const was = [KEYA, KEY, KEYC].map(k => [k, localStorage.getItem(k)]), aside = JSON.parse(was[0][1] || '{}'), mine = aside[user.id];
+    const data = mine ? c && c.rev !== mine.rev ? merge(mine.data, c.data, mine.at > Date.parse(c.updated_at)) : mine.data : c ? c.data : seed();
+    delete aside[user.id];
+    if (st.dirty || st.owner === GONE) aside[st.owner || 'unknown'] = { data: db, at: st.at || Date.now(), rev: st.rev || 0 };
+    const next = { owner: user.id, rev: c ? c.rev : 0, dirty: !!mine, at: mine?.at || 0, syncedAt: c && !mine ? Date.now() : 0, err: '' };
+    next.user = { id: user.id, email: user.email || '', name: user.user_metadata?.full_name || user.user_metadata?.name || '' };
+    cloudLock = true; clearTimeout(timer);
+    try {
+      localStorage.setItem(KEYA, JSON.stringify(aside)); localStorage.setItem(KEY, JSON.stringify(data)); localStorage.setItem(KEYC, JSON.stringify(next));
+    } catch (e) {
+      for (const [k] of was) localStorage.removeItem(k);   // room first, then everything back as it was
+      for (const [k, v] of was) if (v != null) localStorage.setItem(k, v);
+      cloudLock = false; throw e;
+    }
+    st = next;
+    try { sessionStorage.setItem('shicards2.cloudNote', c || mine ? 'Signed in. Your own progress is here' : 'Signed in. This account starts fresh'); } catch (_) {}
+    LOG.add('cloud-swap', { online: !!c, back: !!mine, put_aside: Object.keys(aside).length }); location.reload();
+    return true;
+  }
   async function signedIn(user, first) {
+    if (first) {
+      if (busy) await busy;   // a sync of the account before finishes first
+      try { if (await swap(user)) return; }
+      catch (e) { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); st.user = null; keep(); throw e; }
+      st.owner = user.id;
+    }
     const name = user.user_metadata?.full_name || user.user_metadata?.name || '';
     st.user = { id: user.id, email: user.email || '', name }; st.err = ''; keep();
     if (!db.prefs.name && name) { db.prefs.name = name.split(' ')[0]; save(); }
@@ -15890,7 +15951,7 @@ const CLOUD = (() => {
         const first = !st.user || st.user.id !== session.user.id;
         await signedIn(session.user, first);
         if (back && !cloudLock) toast('Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
-      } catch (e) { fail(e, 'start'); }
+      } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
     async google() {
       await lib();
