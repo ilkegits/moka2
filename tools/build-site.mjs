@@ -12,7 +12,9 @@ const OUT = path.resolve(process.argv[2] || '_site');
 const SKIP = new Set(['.git', '.github', 'node_modules', 'www', '_site']);   // www: the iPhone app's build, never published
 
 await rm(OUT, { recursive: true, force: true });
-await cp(SITE, OUT, { recursive: true, filter: src => !SKIP.has(path.basename(src)) || src === SITE });
+await mkdir(OUT, { recursive: true });
+for (const f of await readdir(SITE)) if (!SKIP.has(f) && path.join(SITE, f) !== OUT)   // one by one: the out folder may sit inside the repo
+  await cp(path.join(SITE, f), path.join(OUT, f), { recursive: true, filter: src => !SKIP.has(path.basename(src)) });
 
 const fonts = new Fonts(path.join(OUT, 'fonts'));
 const pages = (await readdir(OUT, { recursive: true })).filter(f => f.endsWith('.html') && !f.startsWith('brand' + path.sep));   // brand/: e-mail templates, which need full addresses
