@@ -1190,7 +1190,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tzg.judged-ok{box-shadow:0 0 0 calc(4px / var(--z,1)) var(--jade), var(--shadow-sm)}   /* 3.45.165 (ilkem picked G of 8, HANZI/correct-box-options): a thicker ring in the same old jade (3.45.115), and the character turns jade */
 .tzg.judged-ok .ans svg path{fill:var(--jade)!important;stroke:var(--jade)!important}
 .tzg.judged-ok .ans-fallback{color:var(--jade)}
-.tzg.judged-no{box-shadow:0 0 0 2.5px var(--seal), var(--shadow-sm)}
+.tzg.judged-no{box-shadow:0 0 0 calc(4px / var(--z,1)) var(--seal), var(--shadow-sm)}   /* 3.45.167 (ilkem: "make the wrong written hanzi red, the way the correct ones turn green"): same thick ring in red, and the character turns red */
+.tzg.judged-no .ans svg path{fill:var(--seal)!important;stroke:var(--seal)!important}
+.tzg.judged-no .ans-fallback{color:var(--seal)}
 .tzg .mark{position:absolute;top:-9px;right:-7px;z-index:3;min-width:30px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;
   font:600 12.5px/1 var(--ui);color:#fff;background:var(--jade);box-shadow:0 3px 8px -3px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,.9,.3,1.4) both}
 .tzg .mark.no{background:var(--seal)}
@@ -15646,7 +15648,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.166';
+const APP_VERSION = '3.45.167';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
