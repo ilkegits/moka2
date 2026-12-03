@@ -414,26 +414,32 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .hd-review.done .rv-lns{bottom:auto;top:4px}   /* no button: the lanterns hang beside the title, clear of the line under it */
 @media (max-width:389px){.hd-review .hd-go{padding:0 12px 3px}.rv-lns{right:6px;width:150px}}
 @media (max-width:359px){.rv-lns{right:4px;width:136px}}
-/* Story time (3.45.163, ilkem: "it should be in the same shape as the others ... it doesnt have to be a scroll"): no more
-   handscroll with rods standing out past the deck. It is a thread-bound book (线装书) the size and shape of the Word of the day
-   ticket: a rounded card of the same rice paper, a lacquer-red spine down the left stitched with pale thread, and on the page the
-   story's first line with the pinyin over each word and your own words in red, then the title and a red Read now */
-.hd-book{--hd:#FCF8EF;--sp:30px;display:flex;flex-direction:column;min-height:154px;color:var(--ink);border-radius:18px;padding:14px 16px 15px calc(var(--sp) + 16px);
-  background:linear-gradient(90deg,transparent var(--sp),rgba(110,45,20,.1) var(--sp),transparent calc(var(--sp) + 14px)),
-    repeating-linear-gradient(83deg,rgba(150,120,80,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-71deg,rgba(150,120,80,.03) 0 1px,transparent 1px 13px),#FCF8EF}   /* a soft gutter where the page meets the spine */
-.hd-stack>.hd-book.front{box-shadow:0 14px 28px -6px rgba(110,45,20,.24),0 1px 2px rgba(70,45,20,.18)}   /* the ticket's shadow */
-.bk-spine{position:absolute;left:0;top:0;bottom:0;width:var(--sp);display:flex;flex-direction:column;justify-content:space-evenly;padding:10px 0;pointer-events:none;
-  background:linear-gradient(90deg,#7A231D,#9C342A 62%,#82271F);box-shadow:inset -1px 0 0 rgba(60,10,5,.35)}
-.bk-spine::before{content:"";position:absolute;left:19px;top:0;bottom:0;width:1.5px;background:rgba(255,236,214,.8)}   /* the thread runs down from hole to hole */
-.bk-spine i{position:relative;height:6px}
-.bk-spine i::before{content:"";position:absolute;left:0;width:20px;top:2.25px;height:1.5px;background:rgba(255,236,214,.8)}   /* and wraps round the edge at each one */
-.bk-spine i::after{content:"";position:absolute;left:17px;top:0;width:6px;height:6px;border-radius:50%;background:#55160F;box-shadow:0 0 0 1.5px rgba(255,236,214,.8)}
-.hd-book .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
-.hd-book .hd-zh{font-size:12.5px;opacity:.75}
-.hd-book .hd-meta{margin:0}
-.hd-book .hd-meta span{background:rgba(178,58,44,.09);color:var(--seal)}
-.hd-book .sc-foot{margin-top:auto;padding-top:10px}
-@media (max-width:359px){.hd-book{--sp:26px;padding:12px 12px 13px calc(var(--sp) + 12px)}.bk-spine::before{left:16px}.bk-spine i::before{width:17px}.bk-spine i::after{left:14px}}
+/* Story time (3.45.164, ilkem picked E of eight in HANZI/story-card-redesigns): the same rounded card as the Word of the day
+   ticket, as a lacquer-red book cover. A paper title slip (题签) down the left holds the story's Chinese title, written top to
+   bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
+   cream Read now. The deck now has three colours: the cream ticket, this red book and the night-blue Review card.
+   (3.45.163 was a stitched book on cream paper; 3.45.49-162 a handscroll whose rods stuck out past the deck) */
+.hd-cover{--hd:#8E2A24;display:flex;flex-direction:column;min-height:154px;border-radius:18px;padding:14px 16px 15px 70px;color:#FFF3E4;
+  background:radial-gradient(130% 120% at 80% 0%,#B8392C,#8E2A24 70%),#8E2A24}
+.hd-cover::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}   /* a faint cloth weave */
+.cv-slip{position:absolute;left:16px;top:14px;bottom:15px;width:38px;display:grid;place-items:center;border-radius:3px;background:#F5EAD4;
+  box-shadow:inset 0 0 0 1.5px rgba(142,42,36,.35),inset 0 0 0 4px #F5EAD4,inset 0 0 0 5px rgba(142,42,36,.25),0 2px 4px rgba(40,6,4,.35)}
+.cv-slip b{writing-mode:vertical-rl;font:600 17px/1 var(--hanzi);letter-spacing:.18em;color:#2A140D}
+.cv-slip.long b{font-size:14px;letter-spacing:.08em}
+.hd-cover .hd-lbl{color:#FFD9A0;font-size:13.5px;font-weight:700;opacity:1}
+.hd-cover .hd-zh{font-size:12.5px;opacity:.8}
+.hd-cover .hd-meta{margin:0}
+.hd-cover .hd-meta span{background:rgba(255,248,242,.16);color:#FFF3E4}
+.hd-cover .sc-w small{color:rgba(255,236,214,.7)}
+.hd-cover .sc-w.sc-me,.hd-cover .sc-w.sc-me small{color:#FFD27A}
+.hd-cover .sc-none{color:rgba(255,243,228,.88)}
+.hd-cover .sc-foot{margin-top:auto;padding-top:10px}
+.hd-cover .sc-t{font:600 14px/1.2 var(--ui);color:#FFF3E4}
+.hd-cover .sc-t span{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.hd-cover .tk-go{color:#B23A2C;background:linear-gradient(#FFFBF5,#FBEFDF 60%);box-shadow:inset 0 -3px 0 rgba(120,40,20,.18),0 10px 16px -10px rgba(40,6,4,.8)}
+.hd-cover .tk-go:active{box-shadow:inset 0 -1px 0 rgba(120,40,20,.18),0 6px 10px -8px rgba(40,6,4,.8)}
+@media (max-width:359px){.hd-cover{padding:12px 12px 13px 62px}.cv-slip{left:12px;top:12px;bottom:13px;width:36px}}
 .sc-line{position:relative;display:flex;align-items:flex-end;margin-top:7px;white-space:nowrap;overflow:hidden;font:600 21px/1.05 var(--hanzi);letter-spacing:.02em;
   -webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
 .sc-w{flex:none;display:inline-flex;flex-direction:column;align-items:center;padding:0 1px}
@@ -445,7 +451,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .sc-t{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;line-height:1.1;color:var(--muted)}
 .sc-t b{font:600 15px/1.1 var(--hanzi);color:var(--ink);letter-spacing:.03em}
 .sc-t b,.sc-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd-book .tk-go{flex:none;align-self:auto}
+.hd-cover .tk-go{flex:none;align-self:auto}
 @media (max-width:359px){.hd-card.rev.hd-story .hd-shi{width:88px;height:88px}.hd-card.rev.hd-story .hd-txt{padding-right:76px}.hd-story .hd-go{padding:0 14px;font-size:15px}}   /* small phones: the button keeps one line and stays clear of the book */
 @media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *,.rv-ln.new *{animation:none!important;transition:none!important}}
 /* the Hanzi of the day pop-up: meaning, stroke order step by step, write it yourself, add to the word bank */
@@ -9753,15 +9759,15 @@ function hdSinkReview() {   // back from a review round with nothing left: the d
   if (hdOrder()[0] === 'review') setTimeout(() => { if ($('#hdStack .front.hd-review')) hdRotate(1); }, 1400 + hdRvNew * 220);
 }
 function HotdStoryCard() {
-  const s = db.readCur, H = db.hotd, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now';
+  const s = db.readCur, H = db.hotd, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now', zh = s ? s.zh : '狮狮的故事';
   let line = '<div class="sc-none">A short story with your words</div>';
   if (s?.lines?.length) { let L = null; try { L = storyTokens(s)[0]; } catch (_) {}
     if (L?.length) line = `<div class="sc-line" aria-hidden="true">${L.map(t => READ_PUNCT.test(t.h) ? `<span class="sc-p">${esc(t.h)}</span>`
       : `<span class="sc-w${t.h !== '狮狮' && bankHas(t.h) ? ' sc-me' : ''}"><small>${esc(PY(t.h, t.p))}</small>${esc(t.h)}</span>`).join('')}</div>`; }
-  return `<section class="hd-card rev hd-book${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
-    <span class="bk-spine" aria-hidden="true"><i></i><i></i><i></i><i></i></span><div class="hd-lbl">Story time <span class="hd-zh">读故事</span>${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
+  return `<section class="hd-card rev hd-cover${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
+    <span class="cv-slip${[...zh].length > 5 ? ' long' : ''}" aria-hidden="true"><b>${esc(zh)}</b></span><div class="hd-lbl">Story time <span class="hd-zh">读故事</span>${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
     ${line}
-    <div class="sc-foot"><span class="sc-t"><b>${s ? esc(s.zh) : '狮狮的故事'}</b>${s ? `<span>${esc(s.en)}</span>` : ''}</span><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
+    <div class="sc-foot"><span class="sc-t"><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></span><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
@@ -15628,7 +15634,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.163';
+const APP_VERSION = '3.45.164';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
