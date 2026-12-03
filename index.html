@@ -1183,7 +1183,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tzg.morphing canvas{opacity:1}
 .tzg.dim{opacity:.45;transform:scale(.96)}
 .tzg.done-ok{box-shadow:0 0 0 2px var(--jade), var(--shadow-sm)}
-.tzg.judged-ok{box-shadow:0 0 0 2.5px var(--jade), var(--shadow-sm)}   /* 3.45.115 (ilkem: "i want the old green color pls. and the old way of showing its correct on the box"): back to 3.45.110's ring */
+.tzg.judged-ok{box-shadow:0 0 0 calc(4px / var(--z,1)) var(--jade), var(--shadow-sm)}   /* 3.45.165 (ilkem picked G of 8, HANZI/correct-box-options): a thicker ring in the same old jade (3.45.115), and the character turns jade */
+.tzg.judged-ok .ans svg path{fill:var(--jade)!important;stroke:var(--jade)!important}
+.tzg.judged-ok .ans-fallback{color:var(--jade)}
 .tzg.judged-no{box-shadow:0 0 0 2.5px var(--seal), var(--shadow-sm)}
 .tzg .mark{position:absolute;top:-9px;right:-7px;z-index:3;min-width:30px;height:24px;padding:0 8px;border-radius:12px;display:grid;place-items:center;
   font:600 12.5px/1 var(--ui);color:#fff;background:var(--jade);box-shadow:0 3px 8px -3px rgba(0,0,0,.35);animation:pop .35s cubic-bezier(.2,.9,.3,1.4) both}
@@ -15634,7 +15636,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.164';
+const APP_VERSION = '3.45.165';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
