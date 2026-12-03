@@ -820,6 +820,10 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .ac-add{position:absolute;right:20px;top:8px;height:34px;padding:0 16px;border-radius:10px;background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);font-size:15px;font-weight:700;transition:background .2s,color .2s}
 .ac-add::after{content:"";position:absolute;inset:-6px}
 .ac-add:disabled{background:var(--fill);color:var(--muted)}
+/* 3.45.166 (ilkem: "when im in a deck, and i click on one card, i want to be able to just write that one"): Edit card's Write,
+   black like the deck's Write button, with the same little 写 square */
+.ac-write{display:flex;align-items:center;gap:7px;padding:0 13px 0 4px;background:linear-gradient(#3A302B,#1E1916 60%);color:#FBF6EE}
+.ac-write .dk-tz{width:26px;height:26px;border-radius:7px;font-size:17px}
 .ac-add:not(:disabled):active{opacity:.75}
 .means.ac-sugs{margin:8px -20px 0;padding:0 20px;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;height:44px;scrollbar-width:none}
 .means.ac-sugs::-webkit-scrollbar{display:none}
@@ -12749,8 +12753,9 @@ function stepCard(dir) {
    last new word, and once more if you miss it again. The score counts first tries. */
 function startWrite(ids) {
   const d = curDeck();
+  const one = !!(ids && S.write?.deckId === d.id && S.write.one);   // 3.45.166: Again / the missed one after writing one card stays one card
   if (ids || !S.write || S.write.deckId !== d.id || !S.write.order.every(id => cardById(d, id)))
-    S.write = { deckId: d.id, order: ids || writePick(d), i: 0, results: {}, tries: {}, last: {}, done: false };
+    S.write = { deckId: d.id, order: ids || writePick(d), i: 0, results: {}, tries: {}, last: {}, done: false, one };
   S.write.main ??= S.write.order.length;
   resetCardState();
   if (!S.H) loadHsk().then(() => { const W = S.write; if (S.view === 'write' && W && !W.done && $('#wprompt')) $('#wprompt').innerHTML = promptHtml(cardById(curDeck(), W.order[W.i])); }, () => {});
@@ -13757,7 +13762,7 @@ function trickyCard() {
 function WriteSummary(d) {
   const W = S.write, ids = W.order.slice(0, W.main), ok = ids.filter(id => W.results[id]).length, n = ids.length, pct = Math.round(ok / n * 100);
   const missed = ids.filter(id => !W.results[id]).map(id => cardById(d, id)).filter(Boolean), fixed = missed.filter(c => W.last[c.id]).length;
-  const more = d.id === 'bank' && (db.prefs.writeN ?? 10) && d.cards.length > n;   // the word bank has more words than this round
+  const more = !W.one && d.id === 'bank' && (db.prefs.writeN ?? 10) && d.cards.length > n;   // not after writing one card on its own   // the word bank has more words than this round
   const [hz, py, en] = pct === 100 ? ['太棒了', 'tài bàng le', 'Perfect round'] : pct >= 70 ? ['很好', 'hěn hǎo', 'Well done'] : ['加油', 'jiā yóu', 'Keep going'];
   if (!('pay' in W)) W.pay = takePay(); const P = W.pay;
   return `<div class="screen fade-in" style="--accent:${d.accent}">
@@ -13916,7 +13921,7 @@ function cardSheet(cardId) {
   let d = curDeck(); const c = cardId ? cardById(d, cardId) : null;
   const E = { hanzi: c?.hanzi || '', py: c?.pinyin || '', reading: 0, enDirty: !!c, pyDirty: !!c, autoEn: false, seq: 0, D: null, added: [], into: new Set(), ex: acExPick() };
   const exZh = () => `e.g. ${AC_EX[E.ex][0]} or ${AC_EX[E.ex][1]}`, exEn = () => `e.g. ${AC_EX[E.ex][2]}`;
-  openSheet(`<div class="ac-head">${c ? '' : `<button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">${I.close}</button>`}<h3>${c ? 'Edit card' : 'Add card'}</h3>${c ? '' : `<button class="ac-add" id="csave">Add</button>`}</div>
+  openSheet(`<div class="ac-head"><button type="button" class="sheet-x" data-act="close-sheet" aria-label="Close">${I.close}</button><h3>${c ? 'Edit card' : 'Add card'}</h3>${c ? `<button type="button" class="ac-add ac-write" id="cwrite" aria-label="Write this card"><span class="dk-tz" aria-hidden="true">写</span>Write</button>` : `<button class="ac-add" id="csave">Add</button>`}</div>
     <div class="ac-sides" id="acSides">
     <div class="field ac-fz"><span class="lbl"><span><span class="ac-side">Front</span><span id="hzcount"></span></span></span>
       <div class="ac-box" id="fbox"><div class="ac-word" id="fword" hidden><span class="hz" id="fhz"></span><span class="py" id="fpyout"></span></div>
@@ -14114,6 +14119,11 @@ function cardSheet(cardId) {
         save(); return true;
       };
       if (c) btn.onclick = () => { if (commit()) { closeSheet(); render(); toast('Saved'); } };
+      const wr = $q('#cwrite');   // 3.45.166: write only this card (changes made here are saved first)
+      if (wr) wr.onclick = () => {
+        if ((fen.value.trim() !== c.en || E.hanzi.trim() !== c.hanzi || curPy() !== c.pinyin) && !commit()) return;
+        closeSheet(); S.write = null; startWrite([c.id]); S.write.one = true; nav(`#/deck/${S.deckId}/write`);
+      };
       else btn.onclick = () => {   // Anki's Add: save, clear, cursor back on the front, keyboard still up
         if (!commit()) return;
         E.added.unshift(E.hanzi); E.into.add(d); render();
@@ -15636,7 +15646,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.165';
+const APP_VERSION = '3.45.166';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
