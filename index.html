@@ -25,7 +25,9 @@
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
-<script>/* v4.68 Traditional (Taiwan) or Cantonese (Hong Kong): the character converter (and Jyutping) load before the app starts */
+<script>/* 3.45.168 Font: Standard (the phone's plain fonts) is set before the first paint, so the page doesn't flash ShiHanzi's own */
+try { if (localStorage.getItem('moka2.font') === 'std') document.documentElement.classList.add('font-std'); } catch (_) {}
+/* v4.68 Traditional (Taiwan) or Cantonese (Hong Kong): the character converter (and Jyutping) load before the app starts */
 (() => { let k = null; try { k = localStorage.getItem('moka2.sys'); } catch (_) {}
   if (k !== 'tw' && k !== 'hk') return;
   document.write('<script src="lib/opencc-1.4.2.js"><\/script>' + (k === 'hk' ? '<script src="lib/to-jyutping-3.1.1.js"><\/script>' : ''));
@@ -43,7 +45,9 @@
   --grid:rgba(178,58,44,.55);
   --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 36px -18px rgba(70,45,20,.35), 0 3px 8px -4px rgba(70,45,20,.18);
   --shadow-sm:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 16px -10px rgba(70,45,20,.35);
-  --hanzi:"Noto Serif SC","Songti SC","STSong",serif;
+  --hz-serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --hz-sans:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --hanzi:var(--hz-serif);
   --display:"Chillax",var(--ui);
   --ui:"PyMarks","Satoshi",system-ui,-apple-system,sans-serif;   /* PyMarks: only ǖ ǘ ǚ ǜ, which Satoshi lacks */
   --r:16px;
@@ -136,8 +140,19 @@ html{overscroll-behavior-y:none}
 .bar-head{flex:1;margin:0;padding-left:10px;font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .bar-zh{font-family:var(--hanzi);font-weight:600;font-size:27px;color:var(--seal);letter-spacing:.04em;margin-left:4px}
 /* v4.68 which Chinese: Traditional and Cantonese draw characters in their own fonts; the flag beside the streak flame opens the picker */
-:root.zh-tw{--hanzi:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif}
-:root.zh-hk{--hanzi:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif}
+:root.zh-tw{--hz-serif:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif;--hz-sans:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
+:root.zh-hk{--hz-serif:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif;--hz-sans:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
+/* 3.45.168 Font (ilkem: "another font to choose from in the settings ... a more standard font"): Standard swaps Satoshi,
+   Chillax and Noto Serif for the phone's own plain fonts (San Francisco and PingFang on iPhone, Roboto and Noto Sans on
+   Android, Segoe UI and Microsoft YaHei on Windows). Nothing to download. The ShiHanzi name, the streak and XP numbers and
+   the drawn pictures keep their own letters */
+:root.font-std{--ui:"PyMarks",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:var(--ui);--hanzi:var(--hz-sans)}
+.font-pv{display:flex;align-items:baseline;justify-content:center;gap:6px;white-space:nowrap;height:44px;font-size:27px;line-height:1;color:var(--ink)}
+.font-pv .l{font-family:"Chillax","Satoshi",sans-serif;font-weight:600}
+.font-pv .h{font-family:var(--hz-serif);font-weight:600}
+.font-pv.std .l{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif}
+.font-pv.std .h{font-family:var(--hz-sans)}
+.sys-row.font-row{grid-template-columns:repeat(2,1fr)}
 .flag{position:relative;display:block;flex:none;width:30px;height:21px;border-radius:6px;overflow:hidden}
 .flag svg{display:block;width:100%;height:100%}
 .flag::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1.5px rgba(30,26,21,.13);pointer-events:none}   /* 3.45.33: flat like Duolingo's, a thin edge and no shine */
@@ -2057,6 +2072,9 @@ svg.sil{filter:brightness(0);opacity:.28}
 .dc-cn{--hanzi:"Noto Serif SC","Songti SC","STSong",serif}
 .dc-tw{--hanzi:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif}
 .dc-hk{--hanzi:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif}
+.font-std .dc-cn{--hanzi:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}   /* 3.45.168 Standard font */
+.font-std .dc-tw{--hanzi:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
+.font-std .dc-hk{--hanzi:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
 .screen.dc{position:relative;height:100dvh;min-height:0;overflow:hidden;margin:0 -20px;padding-left:20px;padding-right:20px}   /* full width, so the pad reaches both edges */
 /* 3.45.70 (ilkem: "the writing field shouldnt be shrinking"): this app lets the keyboard shrink the page; while you type here
    the page keeps its full height, so the pad stays the same size under the keyboard, and the tab bar steps out of the way */
@@ -4077,6 +4095,7 @@ const I = {
   bksp: ic('<path d="M21 5H9l-6 7 6 7h12a1 1 0 0 0 1-1V6a1 1 0 0 0-1-1z"/><path d="M12 9l6 6M18 9l-6 6"/>'),
   play: ic('<path d="M7 5l12 7-12 7z"/>'),
   folder: ic('<path d="M3 7.5A2.5 2.5 0 0 1 5.5 5h3.6l2.2 2.4h7.2A2.5 2.5 0 0 1 21 9.9v7.6a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5z"/>'),
+  font: ic('<path d="M3 19L8.6 5h1.3L15.5 19"/><path d="M5.2 14h8.1"/><circle cx="18.2" cy="16.3" r="2.7"/><path d="M20.9 13.2V19"/>'),   // 3.45.168 Font
   pen: ic('<path d="M4 20l1.2-4.6L15.8 4.8a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M14 6.6l3.4 3.4"/>'),
   decks: ic('<rect x="8" y="3.5" width="11.5" height="14.5" rx="2"/><path d="M4.5 7.5v10a3 3 0 0 0 3 3h8"/>'),
   learn: ic('<path d="M12 6.5C10.5 5 8 4.5 4 4.5v13c4 0 6.5.5 8 2 1.5-1.5 4-2 8-2v-13c-4 0-6.5.5-8 2z"/><path d="M12 6.5v13"/>'),
@@ -4311,6 +4330,44 @@ function sysPick(from) {
   };
   addEventListener('popstate', close);
   LOG.add('system-picker', { now: k });
+}
+/* ---------- Font (3.45.168) ----------
+   ilkem: "give me another font to choose from in the settings of the app. A more standard font". ShiHanzi's own fonts
+   (Satoshi and Chillax for letters, Noto Serif for characters) or Standard: the phone's plain fonts (see :root.font-std).
+   Kept in db.prefs.font, and in moka2.font on this phone so the page's head can set it before anything shows */
+const FONTS = {
+  shi: { name: 'ShiHanzi', sub: 'Rounded letters, classic characters' },
+  std: { name: 'Standard', sub: 'Your phone’s own plain fonts' },
+};
+const fontK = () => db.prefs.font === 'std' ? 'std' : 'shi';
+function fontApply() {
+  const std = fontK() === 'std', h = document.documentElement;
+  if (h.classList.contains('font-std') === std) return;
+  h.classList.toggle('font-std', std);
+  try { localStorage.setItem('moka2.font', std ? 'std' : 'shi'); } catch (_) {}
+}
+function fontPick() {
+  $('#sysPop')?.remove();
+  const k = fontK(), el = document.createElement('div'); el.className = 'sys-pop'; el.id = 'sysPop';
+  el.innerHTML = `<div class="sys-card" role="dialog" aria-modal="true" aria-label="Font" style="top:70px">
+    <p class="sys-h">Font</p>
+    <div class="sys-row font-row">${Object.keys(FONTS).map(x => `<button class="sys-opt" data-font="${x}" aria-pressed="${x === k}"><span class="font-pv ${x}" aria-hidden="true"><span class="l">Aa</span><span class="h">汉字</span></span><b>${FONTS[x].name}</b><small>${FONTS[x].sub}</small></button>`).join('')}</div>
+    <p class="sys-note">Changes the letters and characters all through the app.</p></div>`;
+  document.body.append(el);
+  const close = () => { el.remove(); removeEventListener('popstate', close); };
+  el.onclick = e => {
+    const b = e.target.closest('[data-font]');
+    if (!b) { if (!e.target.closest('.sys-card')) close(); return; }
+    const to = b.dataset.font;
+    if (to !== fontK()) {
+      db.prefs.font = to; save(); fontApply(); LOG.add('font', to);
+      el.querySelectorAll('.sys-opt').forEach(x => x.setAttribute('aria-pressed', x === b));
+      const sub = $('#fontSub'); if (sub) sub.textContent = FONTS[to].name;
+      render();
+    }
+    setTimeout(close, 180);
+  };
+  addEventListener('popstate', close);
 }
 /* the first time you switch, ShiHanzi asks before it changes anything: keep your progress (every deck, the word bank and
    the streak come along and turn into the new characters, on all your devices) or start fresh. There is no X, no tap
@@ -4725,6 +4782,7 @@ addEventListener('keydown', e => {
 /* ---------- render ---------- */
 function render() {
   if (ZH.k !== sysK()) sysBoot();   // v4.68: a backup or your account brought another system
+  fontApply();   // 3.45.168: and another font
   const app = $('#app'); const d = curDeck();
   if (S.view === 'home') { app.innerHTML = Home(); mountHotd(); hdSinkReview();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
@@ -15648,7 +15706,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.167';
+const APP_VERSION = '3.45.168';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16219,6 +16277,7 @@ function settingsRows(dr) {
   return [
     row('sAcct', I.profile, `<span class="acct-t">${CLOUD.user ? 'Your account' : 'Sign in'}</span>`, `<small id="acctSub"${CLOUD.user ? '' : ' class="opt"'}>${esc(CLOUD.line())}</small>`),   // v4.47
     row('sSys', `<span class="dr-flag">${flagSvg(sysK())}</span>`, 'Chinese', `<small>${SYS[sysK()].long} · ${SYS[sysK()].where}</small>`),   // v4.68
+    row('sFont', I.font, 'Font', `<small id="fontSub">${FONTS[fontK()].name}</small>`),   // 3.45.168
     row('sName', I.pen, 'Your name', db.prefs.name ? `<small>${esc(db.prefs.name)}</small>` : '<small class="opt">Shown in the menu and on your profile</small>'),
     row('sRem', I.bell, 'Daily reminder', `<small id="remSub">${remindLine()}</small>`),   // v2.91: moved here from Profile
     isInstalled() ? '' : row('sInst', I.install, 'Install app', '<small class="opt">Put ShiHanzi on your home screen</small>'),
@@ -16265,6 +16324,7 @@ function bindSettings(sh, dr) {
   if (!NAT) { sh.querySelector('#sLog').onclick = leave(logSheet); sh.querySelector('#sDev').onclick = leave(devSheet); }   // developer tools stay out of the iPhone app
   sh.querySelector('#sName').onclick = leave(nameSheet);
   sh.querySelector('#sSys').onclick = leave(() => sysPick());
+  sh.querySelector('#sFont').onclick = leave(() => fontPick());
   sh.querySelector('#sAcct').onclick = leave(() => acctSheet());
   sh.querySelector('#sRem').onclick = leave(remindSheet);
   sh.querySelector('#sExp').onclick = () => {
