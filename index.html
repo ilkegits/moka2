@@ -2708,6 +2708,114 @@ button.st-d:active{transform:scale(.9);transition:none}
 #ob.mo-scs .ob-top{height:2vh}
 .mo-scs .mo-text{font-size:15px}
 .mo-scs .scs{margin-top:6px}
+/* ---------- ShiHanzi Wrapped (3.45.170, ilkem: "make a spotify wrapped, just for chinese w shihanzi wrapped") ----------
+   Your year in Chinese as a story you tap through: one big number a page, each page its own colour, then one card to share.
+   The pages lie on top of each other and the one you are on is .on; its parts rise in one after the other. */
+#ob.wr{padding:0;background:#110E22;overflow:hidden;color:#fff;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;
+  --wrg:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='90' height='90' fill='none' stroke='%23fff'%3E%3Crect x='7.5' y='7.5' width='75' height='75' stroke-opacity='.09' stroke-width='1.5'/%3E%3Cpath d='M45 7.5V82.5M7.5 45H82.5' stroke-opacity='.08' stroke-dasharray='5 6'/%3E%3C/svg%3E")}
+#ob.wr .ob-in{position:relative;padding:0;height:100%;min-height:0;max-width:none}
+.wr-bars{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 12px);left:14px;right:14px;display:flex;gap:4px;max-width:452px;margin:0 auto}
+.wr-bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.wr-bars b{display:block;height:100%;width:0;border-radius:2px;background:#fff}
+.wr-bars i.done b{width:100%}
+.wr-bars i.on b{animation:wrBar var(--dur,6s) linear forwards}
+#ob.wr.still .wr-bars i.on b{animation:none;width:100%}
+#ob.wr.hold .wr-bars i.on b{animation-play-state:paused}
+@keyframes wrBar{to{width:100%}}
+.wr-top{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 22px);left:14px;right:6px;display:flex;align-items:center;gap:8px;max-width:460px;margin:0 auto;pointer-events:none}
+.wr-top img{width:28px;height:28px;border-radius:7px}
+.wr-top b{flex:1;font-size:14.5px;font-weight:700;letter-spacing:.01em}
+.wr-x{pointer-events:auto;width:44px;height:44px;display:grid;place-items:center;color:inherit}
+.wr-x .i{width:24px;height:24px}
+.wr-s{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;text-align:center;
+  padding:calc(env(safe-area-inset-top) + 76px) 28px calc(env(safe-area-inset-bottom) + 40px);opacity:0;visibility:hidden;transition:opacity .35s,visibility 0s .35s;
+  background:var(--wrg),linear-gradient(var(--a),var(--b) 60%,var(--d))}
+.wr-s.on{opacity:1;visibility:visible;transition:opacity .35s}
+.wr-s>*{width:100%;max-width:424px;margin-left:auto;margin-right:auto}
+.wr-s.on>*{animation:wrUp .6s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--i,0) * 120ms + 140ms)}
+.wr-s>:nth-child(2){--i:1}.wr-s>:nth-child(3){--i:2}.wr-s>:nth-child(4){--i:3}.wr-s>:nth-child(5){--i:4}.wr-s>:nth-child(6){--i:5}.wr-s>:nth-child(7){--i:6}
+@keyframes wrUp{from{opacity:0;transform:translateY(22px)}}
+.wr-red{--a:#E8432F;--b:#C8241E;--d:#A51A15}.wr-jade{--a:#30A47B;--b:#1E8461;--d:#10583A}.wr-night{--a:#3A3360;--b:#221E3D;--d:#110E22}
+.wr-gold{--a:#F0A22E;--b:#DE7F1B;--d:#B25A0E}.wr-blue{--a:#3A78C2;--b:#1F5394;--d:#123466}.wr-ember{--a:#FF8A1A;--b:#EE4A26;--d:#B5240F}
+.wr-plum{--a:#B5487F;--b:#8A2B62;--d:#5C1740}.wr-teal{--a:#2FA3A0;--b:#1B7F84;--d:#0E5560}.wr-ink{--a:#3A332B;--b:#221D18;--d:#0F0D0A}
+.wr-k{margin:0 auto 10px;font-size:13.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.82)}
+.wr-n{font:600 clamp(92px,31vw,148px)/.92 var(--display);letter-spacing:-.03em;font-variant-numeric:lining-nums tabular-nums;text-shadow:0 6px 0 rgba(0,0,0,.14)}
+.wr-n.l5{font-size:clamp(72px,24vw,116px)}
+.wr-h{margin:10px auto 0;font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;text-wrap:balance}
+.wr-zh{margin:8px auto 0;font:900 22px/1.3 var(--hanzi);color:#FFD15C}
+.wr-t{margin:14px auto 0;max-width:19em;font-size:17px;line-height:1.45;color:rgba(255,255,255,.9);text-wrap:pretty}
+.wr-t b{color:#FFD15C;font-weight:700}
+.wr-hint{margin-top:26px;font-size:14px;font-weight:600;color:rgba(255,255,255,.7)}
+.wr-shi{width:132px;height:132px;margin-bottom:6px}
+.wr-shi svg{display:block;width:100%;height:100%;filter:drop-shadow(0 8px 0 rgba(0,0,0,.14))}
+/* the twelve months of the year, the biggest one in gold */
+.wr-mo{display:grid;grid-template-columns:repeat(12,1fr);gap:5px;height:112px;margin-top:22px}
+.wr-mo span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px;font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72)}
+.wr-mo i{width:100%;height:calc(var(--f) * 86px);min-height:3px;border-radius:5px 5px 2px 2px;background:rgba(255,255,255,.36);transform-origin:bottom}
+.wr-mo .top{color:#FFD15C}.wr-mo .top i{background:#FFD15C}
+.wr-s.on .wr-mo i{animation:wrGrow .7s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--k) * 40ms + 520ms)}
+@keyframes wrGrow{from{transform:scaleY(0)}}
+/* some of the year's new words, on paper tiles */
+.wr-tiles{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin-top:22px}
+.wr-tiles span{padding:6px 12px 9px;border-radius:12px;background:#FCF9F3;color:#1E1A15;font:600 26px/1.15 var(--hanzi);box-shadow:0 5px 0 rgba(0,0,0,.16);transform:rotate(var(--r))}
+.wr-s.on .wr-tiles span{animation:wrPop .5s cubic-bezier(.3,1.5,.5,1) both;animation-delay:calc(var(--k) * 70ms + 560ms)}
+@keyframes wrPop{from{opacity:0;transform:scale(.4) rotate(var(--r))}}
+/* a top three (decks, stories): the first on paper */
+.wr-rank{display:flex;flex-direction:column;gap:10px;margin-top:20px;padding:0;list-style:none;text-align:left}
+.wr-rank li{display:flex;align-items:center;gap:14px;min-height:60px;padding:10px 16px;border-radius:16px;background:rgba(255,255,255,.15)}
+.wr-rank li:first-child{background:#FCF9F3;color:#1E1A15;box-shadow:0 6px 0 rgba(0,0,0,.16)}
+.wr-rank b{flex:none;width:24px;text-align:center;font:600 30px/1 var(--display);color:#FFD15C}
+.wr-rank li:first-child b{color:var(--seal)}
+.wr-rank span{flex:1;min-width:0;font-size:18px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wr-rank span em{font:600 19px/1.2 var(--hanzi);font-style:normal;margin-right:8px}
+.wr-rank small{flex:none;font-size:13.5px;font-weight:600;opacity:.75}
+.wr-s.on .wr-rank li{animation:wrUp .5s cubic-bezier(.2,.8,.3,1) both;animation-delay:calc(var(--k) * 130ms + 420ms)}
+/* the longest streak: the flame beside the number */
+.wr-fl{display:flex;align-items:center;justify-content:center;gap:2px}
+.wr-fl .flame{flex:none;width:clamp(84px,26vw,118px);height:clamp(84px,26vw,118px);filter:drop-shadow(0 6px 0 rgba(0,0,0,.14))}
+.wr-fl .flame .f-out{stroke:#7E1D19}
+/* the word you missed most, on a paper card */
+.wr-word{position:relative;max-width:290px;margin-top:22px;padding:20px 18px 20px;border-radius:24px;background:#FCF9F3;color:#1E1A15;box-shadow:0 10px 0 rgba(0,0,0,.16);transform:rotate(-2deg)}
+.wr-word b{display:block;font:900 clamp(60px,21vw,92px)/1.12 var(--hanzi)}
+.wr-word b.l3{font-size:clamp(46px,15vw,66px)}
+.wr-word em{display:block;margin-top:4px;font-style:normal;font-weight:700;font-size:20px;color:var(--seal)}
+.wr-word small{display:block;margin-top:2px;font-size:16px;color:#4A433A}
+.wr-word i{position:absolute;top:-16px;right:-12px;display:grid;place-items:center;min-width:58px;height:58px;padding:0 10px;border-radius:29px;background:#FFD15C;color:#7E1D19;font:600 24px/1 var(--display);font-style:normal;box-shadow:0 4px 0 rgba(0,0,0,.18);transform:rotate(10deg)}
+.wr-s.on .wr-word{animation-name:wrCard}
+@keyframes wrCard{from{opacity:0;transform:translateY(30px) rotate(6deg)}}
+/* your learner type, stamped like a seal */
+.wr-seal{width:auto;max-width:none;align-self:center;margin-top:8px;padding:16px 22px 20px;border-radius:24px;background:#D63A2B;color:#FFF3DC;font:900 clamp(54px,17vw,74px)/1.12 var(--hanzi);
+  box-shadow:inset 0 0 0 5px #D63A2B,inset 0 0 0 8px rgba(255,243,220,.85),0 14px 30px -10px rgba(0,0,0,.6);transform:rotate(-4deg)}
+.wr-seal.l4{width:2.9em;line-height:1.18;word-break:break-all}
+.wr-s.on .wr-seal{animation:wrStamp .5s cubic-bezier(.2,1.4,.4,1) .45s both}
+@keyframes wrStamp{from{opacity:0;transform:scale(1.9) rotate(-16deg)}}
+.wr-py{margin:18px auto 0;font-size:17px;font-weight:700;color:#FFD15C}
+/* the last page: the card to share, on paper like the rest of the app */
+#ob.wr.end{color:var(--ink)}
+#ob.wr.end .wr-bars i{background:rgba(120,95,60,.2)}
+#ob.wr.end .wr-bars b{background:var(--ink)}
+.wr-s.wr-end{justify-content:flex-start;padding:calc(env(safe-area-inset-top) + 72px) 20px calc(env(safe-area-inset-bottom) + 14px);background:var(--paper);color:var(--ink);overflow-y:auto;user-select:auto}
+.wr-end .mo-title{margin-top:0}
+.wr-end .scs{--h:clamp(200px,37vh,360px);margin:8px -20px 0;width:auto;max-width:none}
+.wr-end-b{display:flex;flex-direction:column;gap:4px;margin-top:auto;padding-top:14px}
+.wr-end-b .btn{width:100%;height:54px;font-size:17px}
+@media (prefers-reduced-motion:reduce){.wr-s,.wr-s.on{transition:none}.wr-s.on>*,.wr-s.on .wr-mo i,.wr-s.on .wr-tiles span,.wr-s.on .wr-rank li,.wr-s.on .wr-seal{animation:none!important}}
+/* where it opens from: a card at the top of Decks until you have watched it, and on Profile all through December and January */
+.wr-ban{position:relative;margin:2px 0 16px;border-radius:20px;color:#fff;background:var(--wrb),linear-gradient(135deg,#E8432F,#B9221B 60%,#8C1611);box-shadow:0 12px 22px -14px rgba(140,22,17,.9);overflow:hidden;
+  --wrb:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' fill='none' stroke='%23fff'%3E%3Crect x='5' y='5' width='50' height='50' stroke-opacity='.1'/%3E%3Cpath d='M30 5V55M5 30H55' stroke-opacity='.09' stroke-dasharray='4 5'/%3E%3C/svg%3E")}
+.wr-ban-go{display:flex;align-items:center;gap:14px;width:100%;padding:15px 46px 15px 16px;text-align:left;color:inherit}
+.wr-ban-go:active{opacity:.85}
+.wr-ban-y{flex:none;display:flex;flex-direction:column;align-items:center;gap:3px;font:600 34px/1 var(--display);letter-spacing:-.02em;color:#FFD15C;font-variant-numeric:lining-nums}
+.wr-ban-y small{font:900 12.5px/1 var(--hanzi);letter-spacing:.08em}
+.wr-ban-t{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.wr-ban-t b{font-size:17px;font-weight:800;line-height:1.2}
+.wr-ban-t small{font-size:13.5px;line-height:1.3;color:rgba(255,255,255,.9)}
+.wr-ban-x{position:absolute;top:2px;right:2px;width:40px;height:40px;display:grid;place-items:center;color:rgba(255,255,255,.85)}
+.wr-ban-x .i{width:18px;height:18px}
+.wr-ban.pf{margin:0 0 18px}
+.wr-ban.pf .wr-ban-go{padding-right:14px}
+.wr-ban.pf .chev{flex:none;color:rgba(255,255,255,.85)}
+.wr-ban + .hd-stack{margin-top:0}
 @media (prefers-reduced-motion:reduce){.scs-slide,.scs-slide img,.scs-ph .flame{animation:none;transition:none}}
 /* ---------- HSK 1 course: hub, tones, pinyin chart, radicals, stroke order ---------- */
 :root{--c1:#35A877;--c1-soft:color-mix(in srgb,#35A877 13%,var(--card))}   /* HSK 1 green; also used in its pop-ups */
@@ -8595,13 +8703,14 @@ function scStudio(n) {
 }
 function scMount(root, o) {   // o: the card's options (n, and a Developer preview's lit days)
   const n = o.n, st = { fmt: 'story', th: 'red' }, posts = {}, made = {}, rail = root.querySelector('.scs-rail');
-  const post = th => posts[th] ||= streakCard({ ...o, th });
+  const line = o.line || scLine(n), what = o.alt || `Your ${n} day streak card`;   // 3.45.170: the Wrapped card is shared from here too (o.make paints it)
+  const post = th => posts[th] ||= (o.make || streakCard)({ ...o, th });
   const get = (fmt, th) => made[fmt + th] ||= post(th).then(cv => fmt === 'story' ? storyCard(cv, th) : cv).then(cv => new Promise(r => cv.toBlob(r, 'image/png'))).then(blob =>
-    ({ blob, src: URL.createObjectURL(blob), file: new File([blob], `shihanzi-streak-${n}-${fmt}.png`, { type: 'image/png' }) }));
+    ({ blob, src: URL.createObjectURL(blob), file: new File([blob], `${o.file || `shihanzi-streak-${n}`}-${fmt}.png`, { type: 'image/png' }) }));
   const paint = () => {
     const th = st.th;
     for (const sl of rail.children) get(sl.dataset.fmt, th).then(P => { if (st.th !== th) return; let im = sl.querySelector('img');
-      if (!im) { sl.innerHTML = '<img alt="">'; im = sl.firstChild; } im.src = P.src; im.alt = `Your ${n} day streak card, ${sl.dataset.fmt === 'story' ? 'story' : 'post'} size`; }).catch(() => {});
+      if (!im) { sl.innerHTML = '<img alt="">'; im = sl.firstChild; } im.src = P.src; im.alt = `${what}, ${sl.dataset.fmt === 'story' ? 'story' : 'post'} size`; }).catch(() => {});
   };
   const pick = (fmt, go) => {
     st.fmt = fmt; root.querySelectorAll('.scs-seg button').forEach(b => b.setAttribute('aria-pressed', b.dataset.fmt === fmt));
@@ -8619,15 +8728,15 @@ function scMount(root, o) {   // o: the card's options (n, and a Developer previ
     st.th = b.dataset.th; root.querySelectorAll('.scs-sw button').forEach(x => x.setAttribute('aria-pressed', x === b)); paint(); };
   root.querySelector('.scs-to').onclick = async e => {
     const b = e.target.closest('[data-to]'); if (!b) return; const to = b.dataset.to;
-    LOG.add('streak-card', { n, to, fmt: st.fmt, th: st.th });
-    if (to === 'link') { try { await navigator.clipboard.writeText(`${scLine(n)} ${SC_URL}`); toast('Link copied'); } catch (_) { toast('Couldn’t copy on this browser'); } return; }
+    LOG.add(o.log || 'streak-card', { n, to, fmt: st.fmt, th: st.th });
+    if (to === 'link') { try { await navigator.clipboard.writeText(`${line} ${SC_URL}`); toast('Link copied'); } catch (_) { toast('Couldn’t copy on this browser'); } return; }
     let P; try { P = await get(st.fmt, st.th); } catch (_) { toast('Your card couldn’t be made'); return; }
     const save = () => { const a = document.createElement('a'); a.href = P.src; a.download = P.file.name; document.body.append(a); a.click(); a.remove(); };
     if (to === 'save') { save(); toast('Picture saved'); return; }
     if (!navigator.canShare?.({ files: [P.file] })) { save(); toast(to === 'more' ? 'Picture saved. Share it from your photos' : `Picture saved. Add it to ${SC_TO[to][0]} from your photos`); return; }
     if (to !== 'more') toast(to === 'ig' ? 'Pick Instagram Stories' : 'Pick WhatsApp, then My status');
     // to a story the picture goes alone: with words or a link attached, Instagram and WhatsApp open a chat instead
-    try { await navigator.share(to === 'more' ? { files: [P.file], text: scLine(n), url: SC_URL } : { files: [P.file] }); } catch (_) {}
+    try { await navigator.share(to === 'more' ? { files: [P.file], text: line, url: SC_URL } : { files: [P.file] }); } catch (_) {}
   };
   pick('story'); paint();
   requestAnimationFrame(() => pick('story', 1));
@@ -8638,6 +8747,194 @@ async function shareStreak() {
   if (n) { openSheet(`<h3>Share your streak</h3>${scStudio(n)}`, sh => scMount(sh.querySelector('.scs'), { n })); return; }   // a streak to show: the picture card
   if (navigator.share) { try { await navigator.share({ text, url: SC_URL }); } catch (_) {} return; }
   try { await navigator.clipboard.writeText(`${text} ${SC_URL}`); toast('Copied. Paste it anywhere to share'); } catch (_) { toast('Couldn’t share from this browser'); }
+}
+
+/* ---------- ShiHanzi Wrapped (3.45.170) ----------
+   ilkem: "make a spotify wrapped, just for chinese w shihanzi wrapped". Your year in Chinese as a story you tap through, the
+   way Spotify tells your year in music: one big number a page (the days you studied, minutes, new words, your top decks,
+   longest streak, the word you missed most, stories), then your learner type stamped as a seal, then one card with it all
+   that you share like the streak card (Story or Post, four colours, Instagram, WhatsApp, Save).
+   It is offered in December (this year) and January (the year before) once you studied at least one day of that year: a
+   card at the top of Decks until you have watched it, and on Profile for the whole two months. Every number comes from
+   what is saved on this phone; nothing is compared with other learners. Pages without anything to show are left out.
+   Tap right for the next page, left for the one before, hold to pause; with reduced motion the pages wait for your tap. */
+const wrSeason = (now = new Date()) => now.getMonth() === 11 ? now.getFullYear() : now.getMonth() === 0 ? now.getFullYear() - 1 : null;
+const WR_TYPES = {   // learner types: [the seal, pinyin, name, what it says about your year]
+  marathon: ['马拉松', 'mǎ lā sōng', 'Marathon Runner', st => `${st.streak.n} days in a row. You don’t stop.`],
+  owl: ['夜猫子', 'yè māo zi', 'Night Owl', () => 'Most of your Chinese happened after dark.'],
+  bird: ['早鸟', 'zǎo niǎo', 'Early Bird', () => 'Chinese before breakfast. Most days you studied in the morning.'],
+  bookworm: ['书虫', 'shū chóng', 'Bookworm', st => `${plural(st.stories, 'story')} this year. You learn by reading.`],
+  writer: ['书法家', 'shū fǎ jiā', 'Calligrapher', () => 'Stroke by stroke. You learn with your hand.'],
+  collector: ['收藏家', 'shōu cáng jiā', 'Collector', st => `${st.words.toLocaleString('en')} new words. Your word bank keeps growing.`],
+  starter: ['新手', 'xīn shǒu', 'Fresh Start', () => 'Every learner starts here. Next year’s numbers begin today.'],
+  steady: ['细水长流', 'xì shuǐ cháng liú', 'Slow and Steady', () => 'A thin stream flows far. Little and often, all year.'],
+};
+function wrStats(y) {
+  const inY = t => !!t && new Date(t).getFullYear() === y, pre = `${y}-`, kd = k => { const [a, m, d] = k.split('-').map(Number); return new Date(a, m, d); };
+  const top = a => a.reduce((b, v, i) => v > a[b] ? i : b, 0);
+  const months = Array(12).fill(0), wd = Array(7).fill(0);
+  let days = 0, first = null;
+  for (const k of studyDays()) { if (!k.startsWith(pre)) continue; const d = kd(k); days++; months[d.getMonth()]++; wd[d.getDay()]++; if (!first || d < first) first = d; }
+  // minutes, XP and the cards of each deck, from the day notes
+  let sec = 0, xp = 0, cards = 0; const dk = new Map();
+  for (const [k, v] of Object.entries(db.days)) {
+    if (!v || !k.startsWith(pre)) continue; sec += v.sec || 0; xp += v.xp || 0;
+    for (const [id, e] of Object.entries(v.decks || {})) { const x = dk.get(id) || { name: e.name, n: 0 }; x.n += e.n || 0; x.name = deckById(id)?.name || e.name || x.name; dk.set(id, x); cards += e.n || 0; }
+  }
+  xp += Object.values(db.rc?.open || {}).reduce((a, x) => a + (inY(x.t) ? x.xp || 0 : 0), 0);
+  // the longest run of practice days inside the year (a day a freeze covered keeps the run going but is not counted)
+  const act = practiceDays(), ice = new Set(db.freeze.days); let streak = { n: 0 }, run = 0, from = null;
+  for (const d = new Date(y, 0, 1); d.getFullYear() === y; d.setDate(d.getDate() + 1)) { const k = dayKey(d);
+    if (act.has(k)) { if (!run) from = new Date(d); run++; if (run > streak.n) streak = { n: run, from, to: new Date(d) }; } else if (!ice.has(k)) run = 0; }
+  // new words: what came into the word bank or onto your own cards this year, each word once
+  const hz = new Map(), hours = new Map(), hr = t => { if (inY(t)) { const k = dayKey(t); if (!hours.has(k)) hours.set(k, new Date(t).getHours()); } };
+  for (const w of db.bank) { if (w.hanzi && inY(w.added) && !hz.has(w.hanzi)) hz.set(w.hanzi, w); hr(w.pf?.at); hr(w.pf?.m); hr(w.srs?.seen); }
+  for (const c of db.decks.flatMap(d => d.cards)) { if (c.hanzi && inY(c.created) && !hz.has(c.hanzi)) hz.set(c.hanzi, c); hr(c.srs?.seen); }
+  const stories = db.readDone.filter(s => inY(s.done)); stories.forEach(s => hr(s.done));
+  const chars = new Set([...hz.keys()].flatMap(h => [...h].filter(c => HAN.test(c)))).size;
+  const proven = db.bank.filter(w => inY(w.pf?.at)).length;
+  const short = [...hz.values()].filter(w => [...w.hanzi].length <= 2), pick = [...short.filter(w => w.pf?.at), ...short.filter(w => !w.pf?.at)];
+  const sample = pick.filter((_, i) => i % Math.max(1, Math.floor(pick.length / 8)) === 0).slice(0, 8).map(w => w.hanzi);
+  // the word you missed most (a Forgot on a flip card, a wrong first try in writing), wherever it sits
+  const miss = new Map();
+  for (const c of allItems()) { if (!c.hanzi) continue; const n = (c.srs?.miss || 0) + (c.hist || []).filter(x => x === 0).length, m = miss.get(c.hanzi); if (m) m.n += n; else miss.set(c.hanzi, { hanzi: c.hanzi, pinyin: c.pinyin || '', en: c.en || '', n }); }
+  const tough = [...miss.values()].reduce((a, m) => m.n >= 2 && (!a || m.n > a.n) ? m : a, null);
+  const written = db.decks.flatMap(d => d.cards).filter(c => (c.hist || []).length).length;
+  const hs = [...hours.values()], late = hs.filter(h => h >= 21 || h < 5).length, early = hs.filter(h => h >= 5 && h < 9).length;
+  const st = { y, days, months, bestMonth: top(months), bestWd: top(wd), first, min: Math.round(sec / 60), xp, cards, decks: [...dk.values()].filter(d => d.n).sort((a, b) => b.n - a.n).slice(0, 3),
+    streak, words: hz.size, chars, proven, sample, stories: stories.length, storyList: stories.slice(0, 3).map(s => ({ zh: s.zh, en: s.en })), tough, lv: Math.min(7, db.prefs.level || 1), name: (db.prefs.name || '').trim() };
+  st.type = streak.n >= 30 ? 'marathon' : hs.length >= 10 && late / hs.length >= .55 ? 'owl' : hs.length >= 10 && early / hs.length >= .55 ? 'bird'
+    : st.stories >= 10 ? 'bookworm' : written >= 25 ? 'writer' : st.words >= 150 ? 'collector' : days < 7 ? 'starter' : 'steady';
+  return st;
+}
+/* a made-up year (Developer), to see every page whatever is on this phone */
+const wrDemo = y => ({ y, days: 214, months: [9, 12, 17, 15, 20, 18, 14, 19, 22, 26, 23, 19], bestMonth: 9, bestWd: 0, first: new Date(y, 0, 4), min: 3180, xp: 18640, cards: 6420,
+  decks: [{ name: 'Word bank', n: 2980 }, { name: 'Food and drink', n: 1240 }, { name: 'Travel', n: 860 }], streak: { n: 47, from: new Date(y, 8, 14), to: new Date(y, 9, 30) },
+  words: 642, chars: 511, proven: 388, sample: ['朋友', '咖啡', '火车', '漂亮', '已经', '便宜', '认识', '旅游'], stories: 31,
+  storyList: [{ zh: '狮狮去市场', en: 'Shi Shi goes to the market' }, { zh: '下雨天', en: 'A rainy day' }, { zh: '新朋友', en: 'A new friend' }],
+  tough: { hanzi: '尴尬', pinyin: 'gān gà', en: 'awkward', n: 14 }, lv: 3, name: (db.prefs.name || '').trim(), type: 'marathon' });
+const WR_MONTH = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+const WR_WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+const wrNum = n => `<div class="wr-n${n >= 10000 ? ' l5' : ''}" data-to="${n}">${n.toLocaleString('en')}</div>`;
+function wrSlides(st) {
+  const T = WR_TYPES[st.type], dm = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' }), mx = Math.max(1, ...st.months), L = [];
+  const add = (key, th, html, dur = 6500) => L.push({ key, th, html, dur });
+  add('intro', 'red', `<div class="wr-shi" aria-hidden="true">${shiFace('star')}</div><p class="wr-k">ShiHanzi Wrapped</p><div class="wr-n">${st.y}</div>
+    <h2 class="wr-h">${st.name ? `${esc(st.name)}, here’s your year in Chinese` : 'Your year in Chinese'}</h2><p class="wr-zh">你的${st.y}年度回顾</p><p class="wr-hint">Tap to go on</p>`, 5000);
+  add('days', 'jade', `<p class="wr-k">You showed up</p>${wrNum(st.days)}<h2 class="wr-h">${st.days === 1 ? 'day' : 'days'} of Chinese</h2><p class="wr-zh">学习了${st.days}天</p>
+    <div class="wr-mo" aria-hidden="true">${st.months.map((n, i) => `<span class="${n && i === st.bestMonth ? 'top' : ''}"><i style="--f:${(n / mx).toFixed(3)};--k:${i}"></i>${i + 1}</span>`).join('')}</div>
+    <p class="wr-t">${st.days >= 3 ? `<b>${WR_MONTH[st.bestMonth]}</b> was your biggest month, with ${plural(st.months[st.bestMonth], 'day')}. Your favourite day: <b>${WR_WD[st.bestWd]}</b>.` : st.first ? `It started on <b>${dm(st.first)}</b>.` : ''}</p>`, 7500);
+  if (st.min >= 10) { const h = st.min / 60, per = Math.max(1, Math.round(st.min / Math.max(1, st.days)));
+    add('min', 'night', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">练习了${st.min}分钟</p>
+      <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Chinese. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
+  if (st.words) add('words', 'gold', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">${st.words}个生词</p>
+    ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
+    <p class="wr-t">${st.chars ? `<b>${plural(st.chars, 'different character')}</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
+  if (st.decks.length && st.cards >= 10) add('decks', 'blue', `<p class="wr-k">Your top ${st.decks.length === 1 ? 'deck' : 'decks'}</p>
+    <ol class="wr-rank">${st.decks.map((d, i) => `<li style="--k:${i}"><b>${i + 1}</b><span>${esc(d.name)}</span><small>${plural(d.n, 'card')}</small></li>`).join('')}</ol>
+    <p class="wr-t">You went through <b>${st.cards.toLocaleString('en')} cards</b> this year.</p><p class="wr-zh">一共${st.cards}张卡片</p>`, 7000);
+  if (st.streak.n >= 3) add('streak', 'ember', `<p class="wr-k">Your longest streak</p><div class="wr-fl on">${FLAME}${wrNum(st.streak.n)}</div><h2 class="wr-h">days in a row</h2><p class="wr-zh">连续${st.streak.n}天</p>
+    <p class="wr-t">From <b>${dm(st.streak.from)}</b> to <b>${dm(st.streak.to)}</b>.${dayKey(st.streak.to) === dayKey(Date.now()) ? ' And it’s still going.' : ''}</p>`);
+  if (st.tough) { const len = [...st.tough.hanzi].length;
+    add('tough', 'plum', `<p class="wr-k">One word fought back</p><div class="wr-word"><i aria-hidden="true">×${st.tough.n}</i><b class="${len >= 3 ? 'l3' : ''}">${esc(st.tough.hanzi)}</b><em>${esc(PY(st.tough.hanzi, st.tough.pinyin))}</em><small>${esc(st.tough.en)}</small></div>
+      <p class="wr-t">You missed it <b>${st.tough.n} times</b>, and you kept coming back for it.</p><p class="wr-zh">失败是成功之母</p>`, 7000); }
+  if (st.stories) add('stories', 'teal', `<p class="wr-k">You read</p>${wrNum(st.stories)}<h2 class="wr-h">${st.stories === 1 ? 'story' : 'stories'} in Chinese</h2><p class="wr-zh">读了${st.stories}个故事</p>
+    <ol class="wr-rank">${st.storyList.map((s, i) => `<li style="--k:${i}"><span><em>${esc(s.zh)}</em>${esc(s.en)}</span></li>`).join('')}</ol>`, 7000);
+  add('type', 'ink', `<p class="wr-k">Your learner type</p><div class="wr-seal${[...T[0]].length === 4 ? ' l4' : ''}">${T[0]}</div><p class="wr-py">${esc(PY(T[0], T[1]))}</p>
+    <h2 class="wr-h">The ${T[2]}</h2><p class="wr-t">${esc(T[3](st))}</p>`, 7500);
+  L.push({ key: 'end', th: 'end', dur: 0, html: `<h2 class="mo-title">Your ${st.y} on one card</h2><p class="mo-text">Post it to your story or send it to a friend.</p>${scStudio(st.y)}
+    <div class="wr-end-b"><button class="btn btn-seal" data-act="wr-close">Done</button><button class="ob-link" data-act="wr-again">Watch again</button></div>` });
+  return L;
+}
+function wrOpen(o = {}) {   // o.demo: a made-up year (Developer); o.y: another year than the season's
+  const y = o.y || wrSeason() || new Date().getFullYear(), st = o.demo ? wrDemo(y) : wrStats(y), L = wrSlides(st), still = stillMotion();
+  if (!o.demo) { const W = db.wr ||= {}; W[y] = { ...W[y], seen: Date.now() }; save(); }
+  LOG.add('wrapped', { y, demo: !!o.demo, days: st.days, words: st.words, min: st.min, streak: st.streak.n, type: st.type, pages: L.length });
+  const el = layer(`<div class="wr-bars" aria-hidden="true">${L.map(() => '<i><b></b></i>').join('')}</div>
+    <div class="wr-top"><img src="icons/seal.svg" alt=""><b>ShiHanzi Wrapped ${y}</b><button class="wr-x" data-act="wr-close" aria-label="Close">${I.close}</button></div>
+    ${L.map(s => `<section class="wr-s wr-${s.th}" data-k="${s.key}" aria-hidden="true">${s.html}</section>`).join('')}`, 'wr' + (still ? ' still' : ''));
+  const secs = [...el.querySelectorAll('.wr-s')], bars = [...el.querySelectorAll('.wr-bars i')]; let i = -1, raf = 0;
+  const count = sec => {   // the page's big number runs up from zero
+    cancelAnimationFrame(raf); const ns = [...sec.querySelectorAll('.wr-n[data-to]')]; if (!ns.length) return;
+    const t0 = performance.now(), step = t => { const f = still ? 1 : Math.min(1, (t - t0 - 250) / 900), e = f <= 0 ? 0 : 1 - (1 - f) ** 3;
+      for (const n of ns) n.textContent = Math.round(+n.dataset.to * e).toLocaleString('en'); if (f < 1 && el.isConnected) raf = requestAnimationFrame(step); };
+    step(t0);
+  };
+  const show = k => {
+    k = Math.max(0, Math.min(L.length - 1, k)); if (k === i) return; i = k;
+    secs.forEach((s, j) => { s.classList.toggle('on', j === k); s.setAttribute('aria-hidden', j !== k); });
+    bars.forEach((b, j) => { b.classList.remove('on'); b.classList.toggle('done', j < k || j === k && !L[k].dur); if (j === k && L[k].dur) { b.style.setProperty('--dur', L[k].dur + 'ms'); b.offsetWidth; b.classList.add('on'); } });
+    el.classList.toggle('end', L[k].key === 'end'); count(secs[k]);
+    LOG.add('wrapped-page', L[k].key);
+  };
+  el.querySelector('.wr-bars').addEventListener('animationend', e => { if (e.animationName === 'wrBar') show(i + 1); });
+  // tap right: on; tap left: back; hold: the page waits
+  let down = 0, holdT = 0;
+  const free = e => !e.target.closest('button, a, .wr-end');
+  el.addEventListener('pointerdown', e => { if (!free(e)) return; down = performance.now(); clearTimeout(holdT); holdT = setTimeout(() => el.classList.add('hold'), 200); });
+  const up = () => { clearTimeout(holdT); el.classList.remove('hold'); };
+  el.addEventListener('pointerup', up); el.addEventListener('pointercancel', up); el.addEventListener('pointerleave', up);
+  el.addEventListener('click', e => { if (!free(e)) return; if (down && performance.now() - down > 350) return; const r = el.getBoundingClientRect(); haptic(8); show(i + ((e.clientX - r.left) < r.width * .3 ? -1 : 1)); });
+  const key = e => { if (!el.isConnected) { removeEventListener('keydown', key); return; }
+    if (e.key === 'ArrowRight' || e.key === ' ') show(i + 1); else if (e.key === 'ArrowLeft') show(i - 1); else if (e.key === 'Escape') A['wr-close'](); };
+  addEventListener('keydown', key);
+  S.wr = { show };
+  scMount(el.querySelector('.scs'), { n: y, st, make: wrCard, file: `shihanzi-wrapped-${y}`, alt: `Your ShiHanzi Wrapped ${y} card`, log: 'wrapped-card',
+    line: `My ${y} in Chinese: ${plural(st.days, 'day')} of practice${st.words ? ` and ${st.words.toLocaleString('en')} new words` : ''} with ShiHanzi` });
+  show(0);
+}
+/* the one card of the year, painted like the streak card (1080×1350, the same four grounds; storyCard() floats it for a Story) */
+async function wrCard(o = {}) {
+  const st = o.st, W = 1080, H = 1350, cv = document.createElement('canvas'); cv.width = W; cv.height = H; const c = cv.getContext('2d');
+  const T = WR_TYPES[st.type], seal = zhT(T[0]), zh = zhT(`我的${st.y}年度回顾`);
+  const cells = [[st.days, st.days === 1 ? 'day of Chinese' : 'days of Chinese', '学习天数'], [st.words, st.words === 1 ? 'new word' : 'new words', '生词'], [st.streak.n, st.streak.n === 1 ? 'day in a row' : 'days in a row', '最长连续'],
+    st.min >= 30 ? [st.min, 'minutes practised', '练习分钟'] : st.stories ? [st.stories, st.stories === 1 ? 'story read' : 'stories read', '读过的故事'] : [st.xp, 'XP earned', '经验']];
+  try { await Promise.all(['600 300px Chillax', '700 40px Satoshi', '500 40px Satoshi', '600 40px Satoshi', '900 60px "Noto Serif SC"', '600 30px "Noto Serif SC"'].map(f => document.fonts.load(f, zh + seal + cells.map(x => zhT(x[2])).join('') + '0123456789'))); } catch (_) {}
+  const [logo, shi] = await Promise.all([svgImg(shiFace('happy')), svgImg(shiFace('star'))]);
+  const rr = (x, y, w, h, r) => { c.beginPath(); c.roundRect(x, y, w, h, r); };
+  scGround(c, W, H, o.th);
+  const glow = c.createRadialGradient(W / 2, 330, 40, W / 2, 330, 480); glow.addColorStop(0, 'rgba(255,214,90,.5)'); glow.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = glow; c.fillRect(0, 0, W, 860);
+  // ShiHanzi, top left; your name, top right
+  c.drawImage(logo, 64, 58, 92, 92); c.fillStyle = '#fff'; c.textBaseline = 'middle'; c.font = '700 46px Satoshi, sans-serif'; c.fillText('ShiHanzi', 170, 106);
+  if (st.name) { c.textAlign = 'right'; c.font = '500 38px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.85)'; c.fillText(st.name.slice(0, 18), W - 64, 106); }
+  // the year, with Shi Shi beside it
+  c.textAlign = 'center'; c.textBaseline = 'alphabetic'; c.fillStyle = '#fff'; c.shadowColor = 'rgba(60,8,4,.3)'; c.shadowOffsetY = 10; c.shadowBlur = 0;
+  c.font = '600 250px Chillax, Satoshi, sans-serif'; c.fillText(String(st.y), W / 2 - 70, 400); c.shadowColor = 'transparent';
+  c.drawImage(shi, W / 2 + 250, 196, 220, 220);
+  c.font = '700 62px Satoshi, sans-serif'; c.fillText('Wrapped', W / 2, 482);
+  c.font = '900 48px "Noto Serif SC", serif'; c.fillStyle = '#FFD15C'; c.fillText(zh, W / 2, 552);
+  // the numbers, on a paper card
+  const px = 64, py = 600, pw = W - 128, ph = 644; c.shadowColor = 'rgba(40,6,4,.3)'; c.shadowOffsetY = 12; c.shadowBlur = 30; rr(px, py, pw, ph, 44); c.fillStyle = '#FCF9F3'; c.fill(); c.shadowColor = 'transparent';
+  const rowH = 214, cw = pw / 2;
+  cells.forEach(([n, en, z], k) => { const cx = px + cw * (k % 2 + .5), top = py + 10 + rowH * Math.floor(k / 2), s = n.toLocaleString('en');
+    c.font = `600 ${s.length > 5 ? 84 : 104}px Chillax, Satoshi, sans-serif`; c.fillStyle = '#1E1A15'; c.fillText(s, cx, top + 116);
+    c.font = '600 31px Satoshi, sans-serif'; c.fillStyle = '#4A433A'; c.fillText(en, cx, top + 160);
+    c.font = '600 27px "Noto Serif SC", serif'; c.fillStyle = '#B23A2C'; c.fillText(zhT(z), cx, top + 197); });
+  c.strokeStyle = '#E3D8C6'; c.lineWidth = 3; c.beginPath(); c.moveTo(W / 2, py + 34); c.lineTo(W / 2, py + 10 + rowH * 2 - 24); c.moveTo(px + 40, py + 10 + rowH); c.lineTo(px + pw - 40, py + 10 + rowH);
+  const by = py + 10 + rowH * 2; c.moveTo(px + 40, by); c.lineTo(px + pw - 40, by); c.stroke();
+  // your learner type: the seal, its name, and your level on the right
+  const sl = [...seal], ss = 156, sx = px + 44, sy = by + 28;
+  c.save(); c.translate(sx + ss / 2, sy + ss / 2); c.rotate(-4 * Math.PI / 180); rr(-ss / 2, -ss / 2, ss, ss, 28); c.fillStyle = '#D63A2B'; c.fill();
+  rr(-ss / 2 + 9, -ss / 2 + 9, ss - 18, ss - 18, 20); c.strokeStyle = 'rgba(255,243,220,.85)'; c.lineWidth = 4; c.stroke();
+  c.fillStyle = '#FFF3DC'; c.textBaseline = 'middle';
+  if (sl.length === 4) { c.font = '900 56px "Noto Serif SC", serif'; sl.forEach((ch, k) => c.fillText(ch, (k % 2 ? 31 : -31), (k < 2 ? -30 : 34))); }
+  else { c.font = `900 ${sl.length === 2 ? 62 : 42}px "Noto Serif SC", serif`; c.fillText(seal, 0, 3); }
+  c.restore(); c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+  const tx = sx + ss + 34; c.font = '700 25px Satoshi, sans-serif'; c.fillStyle = '#978C7C'; c.fillText('L E A R N E R   T Y P E', tx, by + 72);
+  c.font = '700 50px Satoshi, sans-serif'; c.fillStyle = '#1E1A15'; c.fillText(T[2], tx, by + 130);
+  c.font = '600 31px Satoshi, sans-serif'; c.fillStyle = '#B23A2C'; c.fillText(T[1], tx, by + 176);
+  const lvT = HSK_NAME(st.lv); c.font = '700 32px Satoshi, sans-serif'; const lw = c.measureText(lvT).width + 48; rr(px + pw - 44 - lw, by + 28, lw, 58, 29); c.fillStyle = 'rgba(178,58,44,.1)'; c.fill();
+  c.fillStyle = '#B23A2C'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText(lvT, px + pw - 44 - lw / 2, by + 58); c.textBaseline = 'alphabetic';
+  c.font = '500 34px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText('Learn Chinese with Shi Shi · ilkegits.github.io/moka2', W / 2, H - 38);
+  return cv;
+}
+/* the card that opens it: at the top of Decks until you have watched it or closed it, on Profile through the season */
+function WrBanner(pf) {
+  const y = wrSeason(); if (!y || ![...studyDays()].some(k => k.startsWith(`${y}-`))) return '';
+  if (!pf && (db.wr?.[y]?.seen || db.wr?.[y]?.hide)) return '';
+  return `<div class="wr-ban${pf ? ' pf' : ''}"><button class="wr-ban-go" data-act="wr-open" aria-label="Open your ShiHanzi Wrapped ${y}">
+      <span class="wr-ban-y" aria-hidden="true">${y}<small>年度回顾</small></span><span class="wr-ban-t"><b>ShiHanzi Wrapped</b><small>${pf ? 'Your year in Chinese' : 'Your year in Chinese is here'}</small></span>${pf ? `<span class="chev">${I.chev}</span>` : ''}</button>
+    ${pf ? '' : `<button class="wr-ban-x" data-act="wr-hide" aria-label="Hide. It stays on Profile">${I.close}</button>`}</div>`;
 }
 
 /* ---------- daily reminder ----------
@@ -8840,6 +9137,7 @@ function ProfileView() {
       </section>
       ${pfLevelTile(lv, left, known, f)}${pfStreakTile()}
     </div>
+    ${WrBanner(1)}
     <div class="section-head"><h2>Study days <span class="cal-zh">打卡</span></h2></div>
     ${pfStudyDays()}
     <div class="section-head"><h2>XP this week <span class="cal-zh">本周</span></h2></div>
@@ -9671,7 +9969,7 @@ function Home() {
   return `<div class="screen fade-in has-fab">
     <div class="section-head cal-head pg-head"><h2 class="pg-logo"><img src="icons/seal.svg" alt="ShiHanzi"><span class="pg-word">Decks <span class="cal-zh">卡片</span></span></h2>
       <span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
-    ${HotdStack()}
+    ${WrBanner()}${HotdStack()}
     ${BankPile()}
     <div class="section-head"><h2>Your decks</h2></div>
     ${groups.length || loose.length ? `<div class="decks">${groups.map(GroupTile).join('')}${loose.map(DeckTile).join('')}</div>` : '<p class="dk-none">Tap + to make your first deck.</p>'}
@@ -15714,7 +16012,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.169';
+const APP_VERSION = '3.45.170';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -15793,6 +16091,8 @@ function devSheet() {
       ${p('devBack', 'Play: welcome back', 'After 3 or more days away, with the win-back offer')}
       ${p('devPay', 'Show: paywall layout', 'Preview only. Nothing can be bought')}
       ${p('devLixi', 'Play: open the red envelope', 'The reading card’s 利是 opening. Preview only: no XP is added')}
+      ${p('devWr', 'Play: ShiHanzi Wrapped', 'Your own year so far, as the story and the card')}
+      ${p('devWrDemo', 'Play: ShiHanzi Wrapped, sample year', 'Every page with made-up numbers. Nothing is saved')}
     </div>
     <div class="day-h" style="margin-top:20px">Start over</div>
     <button class="btn btn-danger wide" id="devReset">${I.trash}Reset all progress</button>
@@ -15811,6 +16111,8 @@ function devSheet() {
     sh.querySelector('#devBack').onclick = play(function welcomeBack() { momentBack(4, 12); });
     sh.querySelector('#devPay').onclick = play(function paywallPreview() { paywall(); });
     sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('fu', RC_XP, null, () => render(), true); });   // 3.45.59
+    sh.querySelector('#devWr').onclick = play(function wrapped() { wrOpen({ y: wrSeason() || new Date().getFullYear() }); });   // 3.45.170
+    sh.querySelector('#devWrDemo').onclick = play(function wrappedSample() { wrOpen({ demo: 1 }); });
     const back = () => { const X = db.hotd; delete X.off; delete X.storyOff; delete X.done; delete X.top; delete X.deck; delete X.revSunk; };
     const go = (what, prep, then) => () => {
       LOG.add('dev', what); prep(); save(); closeSheet();
@@ -17237,6 +17539,10 @@ function paywall() {
 
 const A = {
   'mo-close': () => closeLayer(),
+  'wr-open': () => wrOpen(),   // 3.45.170 ShiHanzi Wrapped
+  'wr-close': () => { S.wr = null; closeLayer(() => { if (S.view === 'home' || S.view === 'profile') { S.instant = true; render(); } }); },   // the card on Decks goes once you have watched it
+  'wr-again': () => S.wr?.show(0),
+  'wr-hide': () => { const y = wrSeason(), W = db.wr ||= {}; W[y] = { ...W[y], hide: 1 }; save(); LOG.add('wrapped-hide', y); S.instant = true; render(); toast('It stays on Profile'); },
   'wm-go': () => closeLayer(() => { const f = S.wmThen; S.wmThen = null; if (f) f(); }),
   'mo-share': () => closeLayer(() => shareStreak()),   // the milestone page steps aside so the card's sheet shows
   'mo-card': () => momentCard(S.moCard || { n: practiceStreak().n }),
