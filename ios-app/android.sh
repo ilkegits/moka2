@@ -1,0 +1,37 @@
+#!/bin/bash
+# android.sh <app.apk> <result folder>: puts the self-test build on the Android emulator that is already running, starts it,
+# and does what the test asks for in the app's console: "SHOT name" = a screenshot, "ADB back" = the Back button,
+# "ADB link" = the address Google's sign-in comes back to, "ADB tap x y scale" = a tap on the page. Fails unless every
+# check passed and the test got to its end.
+set -uo pipefail
+APK=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log; ALL=$OUT/phone.log
+mkdir -p "$OUT"; : > "$LOG"
+adb shell settings put secure show_ime_with_hard_keyboard 1   # the emulator has a "real" keyboard and would hide the on-screen one
+adb install -r "$APK" > /dev/null || { echo "The app didn't install"; exit 1; }
+adb logcat -c
+adb logcat -v time > "$ALL" &
+adb shell am start -W -n "$ID/.MainActivity" > /dev/null
+adb shell getprop ro.build.version.release | sed 's/^/Android /'
+adb shell dumpsys package com.google.android.webview | grep -m1 versionName | sed 's/^ */web view /'
+seen=0
+for _ in $(seq 1 540); do   # at most 9 minutes
+  grep -a 'Capacitor/Console' "$ALL" | sed 's/.*Msg: //' > "$LOG" || true
+  while IFS= read -r line; do
+    seen=$((seen + 1)); set -- $line
+    case "$1 $2" in
+      "SHOT "*) adb exec-out screencap -p > "$OUT/$2.png"; echo "screenshot $2" ;;
+      "ADB back") adb shell input keyevent 4; echo "Back" ;;
+      "ADB link") adb shell am start -a android.intent.action.VIEW -d "$ID://auth?code=selftest" > /dev/null; echo "sign-in return address" ;;
+      "ADB tap")   # x y in page pixels and the page's scale; the page's top-left corner on the screen comes from the phone
+        read -r L T < <(adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -o 'class="android.webkit.WebView"[^>]*bounds="\[[0-9]*,[0-9]*\]' | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]/\1 \2/')
+        X=$(awk -v l="${L:-0}" -v x="$3" -v s="$5" 'BEGIN { printf "%d", l + x * s }'); Y=$(awk -v t="${T:-0}" -v y="$4" -v s="$5" 'BEGIN { printf "%d", t + y * s }')
+        adb shell input tap "$X" "$Y"; echo "tap $X $Y (page starts at ${L:-?},${T:-?})" ;;
+    esac
+  done < <(grep -aE '^(SHOT|ADB) ' "$LOG" | tail -n +$((seen + 1)))
+  grep -aq '"done":true' "$LOG" && break
+  sleep 1
+done
+adb exec-out screencap -p > "$OUT/last.png" || true
+grep -a 'SELFTEST {' "$LOG" || true
+grep -aq '"done":true' "$LOG" || { echo "The self-test didn't finish. Last lines:"; tail -40 "$LOG"; grep -a 'AndroidRuntime\|FATAL' "$ALL" | tail -20; exit 1; }
+! grep -aq 'SELFTEST.*FAILED' "$LOG" || { echo "Some checks failed"; exit 1; }

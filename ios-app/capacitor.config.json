@@ -5,6 +5,7 @@
   "backgroundColor": "#F4EEE3",
   "ios": { "contentInset": "never", "scrollEnabled": true },
   "plugins": {
-    "LocalNotifications": { "presentationOptions": ["banner", "list", "sound"] }
+    "LocalNotifications": { "presentationOptions": ["banner", "list", "sound"], "smallIcon": "ic_stat_seal", "iconColor": "#B23A2C" },
+    "SystemBars": { "style": "LIGHT", "initialViewportFitValueHint": "cover" }
   }
 }

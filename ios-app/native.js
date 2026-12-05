@@ -1,19 +1,21 @@
-/* ShiHanzi on iPhone: what the website can't do by itself. Bundled into www/native.js by build.mjs and loaded after
-   hanzi-writer and before the app, which sees it as window.SHI_NATIVE (and as nothing at all on the web). Vibration, saving a file and the
-   stroke data replace browser features under the same names, so the app's own code stays the same everywhere. */
-import { registerPlugin } from '@capacitor/core';
+/* ShiHanzi on iPhone and Android: what the website can't do by itself. Bundled into www/native.js by build.mjs and loaded after
+   hanzi-writer and before the app, which sees it as window.SHI_NATIVE (and as nothing at all on the web). Vibration, saving a file,
+   sharing, the voice and the stroke data replace browser features under the same names, so the app's own code stays the same everywhere. */
+import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
 
 const SignIn = registerPlugin('SignIn'), System = registerPlugin('System');
+const ANDROID = Capacitor.getPlatform() === 'android';
 const SCHEME = 'com.shihanzi.app';
 const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };   // closed by the person: not an error
 
-/* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps ---------- */
+/* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view
+   vibrates by itself, exactly as in Chrome ---------- */
 let buzz = [];
-navigator.vibrate = pat => {
+if (!ANDROID) navigator.vibrate = pat => {
   buzz.forEach(clearTimeout); buzz = [];
   let at = 0;
   [].concat(pat).forEach((ms, i) => {
@@ -27,21 +29,33 @@ navigator.vibrate = pat => {
 };
 
 /* ---------- saving a file: downloads do nothing inside an app, so a download link opens the share pop-up (Save to Files…) ---------- */
+const toCache = async (blob, name) => {   // a file in the app's own cache, the only place the share pop-up may read from
+  const data = await new Promise((ok, no) => {
+    const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+  return (await Filesystem.writeFile({ path: name.replace(/[\\/:]/g, '-'), data, directory: Directory.Cache })).uri;
+};
 const click = HTMLAnchorElement.prototype.click;
 HTMLAnchorElement.prototype.click = function () {
   if (!this.download) return click.call(this);
-  const name = this.download.replace(/[\\/:]/g, '-');
   (async () => {
-    const blob = await (await fetch(this.href)).blob();
-    const data = await new Promise((ok, no) => {
-      const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
-    const { uri } = await Filesystem.writeFile({ path: name, data, directory: Directory.Cache });
+    const uri = await toCache(await (await fetch(this.href)).blob(), this.download);
     await Share.share({ files: [uri] });
   })().catch(e => { if (!/cancel/i.test(e?.message || '')) console.error('save file', e); });
 };
 
-/* ---------- web pages: any link out of the app opens in Safari's own page over it, with Done to come back (Capacitor would
-   leave the app and open the Safari app). Email links still go to the email app ---------- */
+/* ---------- sharing: Android's web view has no navigator.share (iPhone's has), so the phone's share pop-up stands in for it ---------- */
+if (ANDROID && !navigator.share) {
+  navigator.canShare = d => !!(d && (d.files?.length || d.text || d.url || d.title));
+  navigator.share = async (d = {}) => {
+    const files = d.files?.length ? await Promise.all([...d.files].map(f => toCache(f, f.name || 'shihanzi'))) : undefined;
+    const o = files ? { files } : {}; for (const k of ['title', 'text', 'url']) if (d[k]) o[k] = d[k];
+    try { await Share.share(o); }
+    catch (e) { if (/cancel/i.test(e?.message || '')) throw new DOMException('Share cancelled', 'AbortError'); throw e; }
+  };
+}
+
+/* ---------- web pages: any link out of the app opens in the phone's browser as a page over it, with Done (iPhone, Safari) or
+   a close button (Android) to come back. Capacitor would leave the app for the browser app. Email links still go to the email app ---------- */
 const isWeb = url => /^https?:$/.test(url.protocol) && url.origin !== location.origin;
 const openOut = window.open.bind(window);
 const safari = url => System.safari({ url }).catch(() => { openOut(url, '_blank'); });
@@ -64,6 +78,48 @@ const HW = window.HanziWriter, { create, loadCharacterData } = HW;
 HW.create = (el, ch, o) => create.call(HW, el, ch, { charDataLoader: strokes, ...o });
 HW.loadCharacterData = (ch, o) => loadCharacterData.call(HW, ch, { charDataLoader: strokes, ...o });
 
+/* ---------- the voice: Android's web view has no speechSynthesis (iPhone's has), so this one talks to the phone's voice
+   engine (SpeechPlugin.java). It lists one voice for each language the phone can speak: the one chosen in the phone's
+   settings. One sentence at a time, the rest wait their turn, as in a browser ---------- */
+if (ANDROID && !('speechSynthesis' in window)) {
+  const Speech = registerPlugin('Speech'), waiting = [];
+  let voices = [], live = null, seq = 0;
+  const fire = (u, type, more) => { try { u['on' + type]?.({ type, utterance: u, charIndex: 0, ...more }); } catch (e) { console.error(e); } };
+  const next = () => {
+    if (live || !waiting.length) return;
+    const u = waiting.shift(), id = String(++seq); live = { id, u }; synth.pending = !!waiting.length;
+    Speech.speak({ id, text: String(u.text), lang: u.voice?.lang || u.lang || '', rate: u.rate || 1 }).catch(e => {
+      if (live?.id !== id) return;
+      live = null; synth.speaking = false; fire(u, 'error', { error: e?.code === 'NO_VOICE' ? 'language-unavailable' : 'synthesis-failed' }); next();
+    });
+  };
+  const synth = {
+    speaking: false, pending: false, paused: false, onvoiceschanged: null,
+    getVoices: () => voices,
+    speak(u) { waiting.push(u); next(); },
+    cancel() {
+      const was = live; waiting.length = 0; live = null; synth.speaking = synth.pending = false;
+      if (was) { Speech.cancel().catch(() => {}); fire(was.u, 'error', { error: 'interrupted' }); }
+    },
+    pause() {}, resume() {},
+  };
+  Speech.addListener('tts', e => {
+    if (!live || e.id !== live.id) return;   // an older sentence that was cut off
+    const u = live.u;
+    if (e.type === 'start') { synth.speaking = true; fire(u, 'start'); }
+    else if (e.type === 'boundary') fire(u, 'boundary', { name: 'word', charIndex: e.charIndex, charLength: e.charLength });
+    else { live = null; synth.speaking = false; fire(u, e.type, e.error ? { error: e.error } : {}); next(); }
+  });
+  window.SpeechSynthesisUtterance = class {
+    constructor(text = '') { Object.assign(this, { text, lang: '', voice: null, rate: 1, pitch: 1, volume: 1, onstart: null, onend: null, onerror: null, onboundary: null }); }
+  };
+  window.speechSynthesis = synth;
+  Speech.voices().then(r => {
+    voices = [...new Set(r.voices.map(v => v.lang))].sort().map(lang => ({ name: 'Android ' + lang, lang, voiceURI: lang, localService: r.voices.some(v => v.lang === lang && v.local), default: false }));
+    try { synth.onvoiceschanged?.(new Event('voiceschanged')); } catch (_) {}
+  }).catch(() => {});   // no voice engine: the app falls back to its recordings, as on a phone with no Chinese voice
+}
+
 /* ---------- daily reminder: kept by this phone, no server. The next 14 days are planned ahead, so after two weeks away it goes quiet ---------- */
 const DAYS = 14, KEY = 'shicards2.natRemind';
 let rem = {};
@@ -77,7 +133,8 @@ async function plan(doneToday) {
   for (let i = 0; i < DAYS; i++) {
     const at = new Date(); at.setDate(at.getDate() + i); at.setHours(rem.hour, 0, 0, 0);
     if (at <= new Date() || (i === 0 && doneToday)) continue;
-    notifications.push({ id: i + 1, title: 'Shi Shi is waiting for you 🦁', body: 'A quick round keeps your streak going.', schedule: { at } });
+    // allowWhileIdle (Android): a phone that has been lying still for hours shows it too
+    notifications.push({ id: i + 1, title: 'Shi Shi is waiting for you 🦁', body: 'A quick round keeps your streak going.', schedule: { at, allowWhileIdle: true } });
   }
   if (notifications.length) await LocalNotifications.schedule({ notifications });
   return notifications.length;
@@ -85,14 +142,17 @@ async function plan(doneToday) {
 let queue = Promise.resolve();   // one at a time: two plans at once could bring back a reminder the other one cancelled
 
 window.SHI_NATIVE = {
+  os: ANDROID ? 'android' : 'ios',
   get rem() { return rem; },
   setRem(on, hour) { rem = { on, hour }; localStorage.setItem(KEY, JSON.stringify(rem)); },
   askNotify: async () => await allowed() || (await LocalNotifications.requestPermissions()).display === 'granted',
   planReminders: doneToday => queue = queue.catch(() => {}).then(() => plan(doneToday)),
   pending: async () => (await LocalNotifications.getPending()).notifications.length,
-  restore: () => System.restore().then(r => r.ids, cancelled),   // what this Apple Account bought; null when the person closes Apple's sign-in
-  // both give null when the person closes the pop-up
-  apple: () => SignIn.apple().catch(cancelled),
+  // iPhone only (null on Android, and the app then leaves out their buttons). restore: what this Apple Account bought;
+  // null when the person closes Apple's sign-in. Google Play has nothing to restore until something is sold there
+  restore: ANDROID ? null : () => System.restore().then(r => r.ids, cancelled),
+  apple: ANDROID ? null : () => SignIn.apple().catch(cancelled),
+  // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,
   web: url => SignIn.web({ url, scheme: SCHEME }).then(r => r.url, cancelled),
 };

@@ -1,9 +1,12 @@
 /* Runs only in the simulator check (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
-   ready for its screenshot. tools: .github/workflows/ios.yml reads both from the app's console. */
+   ready for its screenshot. tools: .github/workflows/ios.yml and android.yml read both from the app's console. On Android
+   it also prints "ADB back", "ADB link" and "ADB tap x y scale": android.sh then presses Back, opens the sign-in return
+   address, or taps the page there. */
 (async () => {
-  const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {};
+  const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
+  const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
   const check = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = 'FAILED ' + (e?.message || e); } console.log('SELFTEST ' + JSON.stringify({ [k]: res[k] })); };
-  const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(25000); };   // a screenshot can take 15 seconds on GitHub's Macs
+  const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(AND ? 6000 : 25000); };   // a screenshot can take 15 seconds on GitHub's Macs
   const must = (ok, why) => { if (!ok) throw new Error(why); return true; };
   addEventListener('error', e => console.log('SELFTEST ' + JSON.stringify({ error: 'FAILED ' + e.message + ' line ' + e.lineno })));
   addEventListener('unhandledrejection', e => console.log('SELFTEST ' + JSON.stringify({ promise: 'FAILED ' + (e.reason?.message || e.reason) })));
@@ -22,8 +25,16 @@
   await check('accountsLibrary', async () => must(typeof (await import('./vendor/supabase.js')).createClient === 'function', 'no createClient'));
   await check('accountsReachable', async () => must((await fetch(SB_URL + '/auth/v1/settings', { headers: { apikey: SB_KEY } })).ok, 'no answer'));
   await check('handwritingReader', async () => { const s = 200, c = await recognize([[20, 60, 100, 140, 180].map((x, i) => ({ x, y: 100, t: i * 40 }))], s); return must(c?.includes('一'), JSON.stringify(c)); });
-  await check('vibrate', () => must(navigator.vibrate([10, 20, 10]) === true, 'no'));
-  await check('info', () => ({ voices: speechSynthesis.getVoices().filter(v => /^(zh|yue)/i.test(v.lang)).map(v => v.lang + ' ' + v.name), share: !!navigator.share, top: getComputedStyle(document.documentElement).getPropertyValue('--sat') || '' }));
+  await check('vibrate', () => AND ? must(typeof navigator.vibrate === 'function', 'no') : must(navigator.vibrate([10, 20, 10]) === true, 'no'));   // Android's own: it only buzzes after a first tap
+  if (AND) await check('voice', async () => {   // native.js's stand-in for speechSynthesis; whether the emulator has a Chinese voice is only reported
+    must(Capacitor.isPluginAvailable('Speech') && 'speechSynthesis' in window && window.SpeechSynthesisUtterance, 'no voice part');
+    for (let i = 0; i < 16 && !speechSynthesis.getVoices().length; i++) await wait(500);
+    const langs = speechSynthesis.getVoices().map(v => v.lang), u = new SpeechSynthesisUtterance('hello'); u.lang = 'en-US';
+    const said = await new Promise(ok => { u.onstart = () => ok('started'); u.onerror = e => ok('error ' + e.error); speechSynthesis.speak(u); setTimeout(() => ok('silent'), 6000); });
+    speechSynthesis.cancel();
+    return { languages: langs.length, chinese: langs.filter(l => /^(zh|yue|cmn)/i.test(l)), english: said };
+  });
+  await check('info', () => ({ voices: speechSynthesis.getVoices().filter(v => /^(zh|yue)/i.test(v.lang)).map(v => v.lang + ' ' + v.name), share: !!navigator.share, canShare: !!navigator.canShare?.({ text: 'a' }), browser: (navigator.userAgent.match(/(?:Chrome|Version)\/[\d.]+/) || [''])[0], screen: `${innerWidth}x${innerHeight} @${devicePixelRatio}`, top: getComputedStyle(document.documentElement).getPropertyValue('--sat') || '' }));
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
@@ -36,16 +47,37 @@
     acctGate(); await wait(800);
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
-  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && ['sRest', 'sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
+  await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !AND && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
   await shot('4d-story', async () => { closeSheet(); await wait(700); nav('#/read'); await wait(1500); document.querySelector('[data-act="read-start"]')?.click(); });
   await shot('4e-write', async () => { nav('#/'); await wait(800); nav(`#/deck/${db.decks[0].id}/write`); });
   await check('fitsWidth', () => must(document.documentElement.scrollWidth <= innerWidth, `${document.documentElement.scrollWidth} > ${innerWidth}`));
   nav('#/'); await wait(1000);
-  await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(document.querySelector('#acA'), 'missing')); });
-  await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
-  await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
-  await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
+  await shot('5-sign-in', async () => { window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true }); acctSheet(); await wait(600); await check('appleButton', () => must(!!document.querySelector('#acA') === !AND && document.querySelector('#acG'), AND ? 'Apple button shows, or no Google button' : 'missing')); });
+  if (AND) {
+    // typing: the keyboard must push the page up, not cover the field
+    await shot('5b-keyboard', async () => {
+      const tall = visualViewport.height, em = document.querySelector('#acEm');
+      document.querySelector('#acMail').click(); await wait(900); em.blur(); await wait(600);
+      const r = em.getBoundingClientRect(); console.log(`ADB tap ${Math.round(r.x + r.width / 2)} ${Math.round(r.y + r.height / 2)} ${devicePixelRatio}`);
+      await wait(4500);
+      await check('keyboard', () => { const b = em.getBoundingClientRect().bottom, v = visualViewport.height; return must(document.activeElement === em && v < tall - 150 && b <= v, `page ${tall} -> ${v}, field ends at ${Math.round(b)}`); });
+    });
+    await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
+    await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
+    console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
+    await check('backButton', async () => { nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
+    const page = 'https://ilkegits.github.io/moka2/privacy.html';   // stands in for Google's sign-in page
+    await check('signInReturn', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB link'); const u = await within(p, 20000, 'no answer'); return must(/^com\.shihanzi\.app:\/\/auth\?code=selftest/.test(u || ''), String(u)); });
+    await wait(2500);
+    await check('signInClosed', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB back'); return must(await within(p, 20000, 'no answer') === null, 'not null'); });
+    await wait(2500);
+    await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app
+  } else {
+    await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
+    await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
+    await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
+  }
   console.log('SELFTEST ' + JSON.stringify({ done: true }));
 })();
