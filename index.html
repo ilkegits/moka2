@@ -16198,7 +16198,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.183';
+const APP_VERSION = '3.45.184';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17210,7 +17210,7 @@ function obShow() {
   else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><button class="ob2-rest" data-ob="restore">Restore</button></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
-      <div class="ob2-plans ob2-in" style="--i:4">${[['year', 'Yearly', '7 days free, then $29.99 a year', '$2.50', 'a month', 'SAVE 50%'], ['month', 'Monthly', 'No free trial', '$4.99', 'a month', '']].map(([k, t, s, pr, per, sv]) =>
+      <div class="ob2-plans ob2-in" style="--i:4">${(LP => [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, 'a month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, 'a month', '']])(localPrices()).map(([k, t, s, pr, per, sv]) =>
         `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
       <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
       <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${O.plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
@@ -17705,10 +17705,57 @@ addEventListener('visibilitychange', () => { if (document.hidden) iconBadge(); }
 /* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
    The tested parts: a "how your free trial works" timeline with a reminder before any charge, the yearly plan picked
    first with its monthly price, a headline about your own goal, a close button and "Not now" in plain sight. */
+/* Prices in the buyer's own money (3.45.184). $5.99 a month, $39.99 a year. Like the app stores, each currency has its own
+   round price point, not a live conversion (₺249.99, not ₺251.37). The country comes from the phone's time zone (where you
+   are), then the language's region; a currency missing here shows US dollars. Each row: currency, a month, a year. */
+const PRICE_CUR = { USD: [5.99, 39.99], EUR: [5.99, 39.99], GBP: [4.99, 32.99], CAD: [7.99, 54.99], AUD: [8.99, 59.99], NZD: [9.99, 64.99],
+  CHF: [5.90, 39.00], SEK: [69, 449], NOK: [69, 449], DKK: [45, 299], PLN: [24.99, 169.99], CZK: [149, 999], HUF: [2390, 15990],
+  RON: [29.99, 199.99], TRY: [249.99, 1699.99], ILS: [22.90, 149.90], AED: [22.99, 149.99], SAR: [22.99, 149.99], ZAR: [109.99, 749.99],
+  JPY: [900, 5900], KRW: [8900, 59000], CNY: [38, 258], HKD: [46, 318], TWD: [190, 1290], SGD: [7.98, 54.98], MYR: [27.90, 179.90],
+  THB: [209, 1390], IDR: [99000, 649000], PHP: [349, 2290], VND: [149000, 999000], INR: [499, 3299], BRL: [32.90, 219.90],
+  MXN: [109, 749], CLP: [5900, 39900], COP: [24900, 164900], PEN: [22.90, 149.90], ARS: [5999, 39999], EGP: [299, 1999] };
+const CC_CUR = { US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', CH: 'CHF', LI: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK',
+  HU: 'HUF', RO: 'RON', TR: 'TRY', IL: 'ILS', AE: 'AED', SA: 'SAR', ZA: 'ZAR', JP: 'JPY', KR: 'KRW', CN: 'CNY', HK: 'HKD', TW: 'TWD',
+  SG: 'SGD', MY: 'MYR', TH: 'THB', ID: 'IDR', PH: 'PHP', VN: 'VND', IN: 'INR', BR: 'BRL', MX: 'MXN', CL: 'CLP', CO: 'COP', PE: 'PEN',
+  AR: 'ARS', EG: 'EGP', PR: 'USD', EC: 'USD', SV: 'USD', PA: 'USD' };
+'AT BE CY DE EE ES FI FR GR HR IE IT LT LU LV MT NL PT SI SK MC SM VA AD ME XK'.split(' ').forEach(c => CC_CUR[c] = 'EUR');
+const TZ_CC = { 'America/New_York': 'US', 'America/Chicago': 'US', 'America/Denver': 'US', 'America/Phoenix': 'US', 'America/Los_Angeles': 'US',
+  'America/Anchorage': 'US', 'Pacific/Honolulu': 'US', 'America/Detroit': 'US', 'America/Puerto_Rico': 'PR', 'America/Toronto': 'CA',
+  'America/Vancouver': 'CA', 'America/Edmonton': 'CA', 'America/Winnipeg': 'CA', 'America/Halifax': 'CA', 'America/St_Johns': 'CA',
+  'America/Mexico_City': 'MX', 'America/Cancun': 'MX', 'America/Tijuana': 'MX', 'America/Sao_Paulo': 'BR', 'America/Bogota': 'CO',
+  'America/Lima': 'PE', 'America/Santiago': 'CL', 'America/Argentina/Buenos_Aires': 'AR', 'America/Buenos_Aires': 'AR', 'America/Guayaquil': 'EC',
+  'America/El_Salvador': 'SV', 'America/Panama': 'PA', 'Europe/London': 'GB', 'Europe/Dublin': 'IE', 'Europe/Lisbon': 'PT', 'Europe/Madrid': 'ES',
+  'Europe/Paris': 'FR', 'Europe/Brussels': 'BE', 'Europe/Amsterdam': 'NL', 'Europe/Luxembourg': 'LU', 'Europe/Berlin': 'DE', 'Europe/Zurich': 'CH',
+  'Europe/Vienna': 'AT', 'Europe/Rome': 'IT', 'Europe/Malta': 'MT', 'Europe/Monaco': 'MC', 'Europe/Copenhagen': 'DK', 'Europe/Oslo': 'NO',
+  'Europe/Stockholm': 'SE', 'Europe/Helsinki': 'FI', 'Europe/Tallinn': 'EE', 'Europe/Riga': 'LV', 'Europe/Vilnius': 'LT', 'Europe/Warsaw': 'PL',
+  'Europe/Prague': 'CZ', 'Europe/Bratislava': 'SK', 'Europe/Budapest': 'HU', 'Europe/Ljubljana': 'SI', 'Europe/Zagreb': 'HR',
+  'Europe/Bucharest': 'RO', 'Europe/Athens': 'GR', 'Asia/Nicosia': 'CY', 'Europe/Istanbul': 'TR', 'Asia/Istanbul': 'TR', 'Asia/Jerusalem': 'IL',
+  'Asia/Tel_Aviv': 'IL', 'Asia/Dubai': 'AE', 'Asia/Riyadh': 'SA', 'Africa/Cairo': 'EG', 'Africa/Johannesburg': 'ZA', 'Asia/Tokyo': 'JP',
+  'Asia/Seoul': 'KR', 'Asia/Shanghai': 'CN', 'Asia/Chongqing': 'CN', 'Asia/Urumqi': 'CN', 'Asia/Hong_Kong': 'HK', 'Asia/Taipei': 'TW',
+  'Asia/Singapore': 'SG', 'Asia/Kuala_Lumpur': 'MY', 'Asia/Bangkok': 'TH', 'Asia/Jakarta': 'ID', 'Asia/Makassar': 'ID', 'Asia/Manila': 'PH',
+  'Asia/Ho_Chi_Minh': 'VN', 'Asia/Saigon': 'VN', 'Asia/Kolkata': 'IN', 'Asia/Calcutta': 'IN', 'Australia/Sydney': 'AU', 'Australia/Melbourne': 'AU',
+  'Australia/Brisbane': 'AU', 'Australia/Perth': 'AU', 'Australia/Adelaide': 'AU', 'Australia/Hobart': 'AU', 'Australia/Darwin': 'AU',
+  'Pacific/Auckland': 'NZ' };
+function priceCountry() {
+  try { if (S.payCC) return S.payCC; } catch (_) {}   // a test can set S.payCC to see another country's prices
+  let tz = ''; try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (_) {}
+  if (TZ_CC[tz]) return TZ_CC[tz];
+  for (const l of [].concat(navigator.languages || [], navigator.language || [])) { const m = /[-_]([A-Za-z]{2})\b/.exec(l); if (m && CC_CUR[m[1].toUpperCase()]) return m[1].toUpperCase(); }
+  return 'US';
+}
+function localPrices() {
+  const cur = CC_CUR[priceCountry()] || 'USD', [m, y] = PRICE_CUR[cur] || PRICE_CUR.USD;
+  const nf = (v, dec) => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol', minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v); } catch (_) { return cur + ' ' + v.toFixed(dec); } };
+  const fmt = v => nf(v, Number.isInteger(v) ? 0 : 2);
+  let perDec = 2; try { perDec = new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits; } catch (_) {}
+  const pm = y / 12, perMonth = perDec ? nf(Math.floor(pm * 100) / 100, 2) : nf(Math.floor(pm), 0);
+  return { cur, month: fmt(m), year: fmt(y), perMonth, save: Math.floor((1 - y / (m * 12)) * 100) };   // save is rounded down, never more than it is
+}
+
 const PW_HEAD = { travel: 'Read menus and signs on your trip', family: 'Talk with your family in Chinese', work: 'Chinese that works for you',
   exam: 'Walk into the HSK ready', culture: 'Watch and read in Chinese', fun: 'Learn Chinese your way' };
 function paywall() {
-  const why = [].concat(db.prefs.ob?.why || [])[0], P = [['year', 'Yearly', '7 days free, then $29.99 a year', '$2.50', '/month', 'SAVE 50%'], ['month', 'Monthly', 'No free trial', '$4.99', '/month', '']];
+  const why = [].concat(db.prefs.ob?.why || [])[0], LP = localPrices(), P = [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, '/month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, '/month', '']];
   let plan = 'year', el = null;
   const paint = () => {
     const html = (`<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button><span class="pw-tag">Preview · nothing is sold</span><span style="width:42px"></span></div>
@@ -17716,13 +17763,13 @@ function paywall() {
       ${plan === 'year' ? `<div class="pw-tl"><h3>How your free trial works</h3>
         <div class="pw-step now"><span class="pw-dot">${I.check}</span><div><b>Today</b><small>A new story every day, writing for every word and all HSK levels unlock.</small></div></div>
         <div class="pw-step"><span class="pw-dot">${I.bell}</span><div><b>Day 5</b><small>We remind you that the trial is ending.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day 7</b><small>You pay $29.99 for the year. Cancel any time before.</small></div></div></div>`
+        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day 7</b><small>You pay ${LP.year} for the year. Cancel any time before.</small></div></div></div>`
       : `<ul class="pw-list"><li><i>读</i>A new story every day at your level</li><li><i>写</i>Writing practice for every word, stroke by stroke</li>
         <li><i>级</i>All HSK levels, 1 to 9</li><li><i>冰</i>An extra streak freeze each week</li></ul><div style="height:18px"></div>`}
       <div class="pw-plans">${P.map(([k, t, s, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
         <span class="pw-pt"><b>${t}</b><small>${s}</small></span><span class="pw-price">${pr}<small>${per}</small></span></button>`).join('')}</div>
       <div class="ob-dock"><button class="btn btn-seal" data-act="pw-buy">${plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="pw-fine">${plan === 'year' ? 'Free for 7 days, then $29.99 a year. We remind you 2 days before.' : '$4.99 every month.'} Cancel any time.</p>
+        <p class="pw-fine">${plan === 'year' ? `Free for 7 days, then ${LP.year} a year. We remind you 2 days before.` : `${LP.month} every month.`} Cancel any time.</p>
         <button class="ob-link" data-act="mo-close">Not now</button></div>`);
     if (el) el.querySelector('.ob-in').innerHTML = html; else el = layer(html, 'pw');
     el.querySelector('.pw-plans').onclick = e => { const b = e.target.closest('[data-plan]'); if (b && b.dataset.plan !== plan) { plan = b.dataset.plan; paint(); } };
