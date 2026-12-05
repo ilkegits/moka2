@@ -58,9 +58,13 @@ jobs:
           cores: 4
           ram-size: 4096M
           disable-animations: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          # -feature -Vulkan: with it on, the emulator itself died within two minutes of the app drawing its first page (twice, 2026-12-05)
+          emulator-options: -no-window -gpu swiftshader_indirect -feature -Vulkan -noaudio -no-boot-anim -no-snapshot
           working-directory: ios-app
           script: bash android.sh "$RUNNER_TEMP/selftest.apk" "$RUNNER_TEMP/result/phone"
+      - name: Why the emulator stopped, if it did
+        if: failure()
+        run: sudo dmesg | grep -iE 'qemu|emulator|out of memory|oom|segfault|killed process' | tail -30 || true
       - name: Version people will get builds (app file and Google Play bundle)
         if: success() || failure()
         run: |
