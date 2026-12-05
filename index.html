@@ -10045,6 +10045,7 @@ const gBar = f => f >= 1 ? 100 : Math.round(12 + Math.min(1, Math.max(0, f || 0)
 const goLab = (n, total, fmt = String, unit = '') => !n || n * 2 >= total ? `${fmt(Math.max(0, total - n))}${unit} to go` : `${fmt(n)} of ${fmt(total)}${unit}`;
 
 function Home() {
+  homeDay = dayKey(Date.now());   // dayTurn draws Decks again on a new day
   const notice = db.freeze.notice; if (notice) { db.freeze.notice = null; save(); setTimeout(() => toast(notice), 600); }
   const groups = db.groups || [], loose = db.decks.filter(d => !groupById(d.group));   // v3.62: groups first, then the decks in no group
   return `<div class="screen fade-in has-fab">
@@ -10114,6 +10115,26 @@ function widgetTap() {
   const open = () => { if (S.view !== 'home' || hotdPick()?.day !== today) return false; hotdOpen(); return true; };
   if (!open()) loadHsk().then(open, () => {});   // the app has only just started: the word lists are still loading
 }
+/* 3.45.183 (ilkem: "the daily hanzi should become a new one at midnight always"): the word was only picked when Decks was
+   drawn, so an app left open over midnight (a phone keeps it open in the background for days) went on showing yesterday's.
+   The app now notices the new day itself, at midnight and whenever it comes back to the front, and draws Decks again:
+   the new word is there under its foil. Yesterday's word open in its pop-up closes if you were away; if you are in it at
+   midnight it stays until you close it. A sheet, the menu or a question that is open is left alone: the page turns once
+   it is gone. homeDay: the day Decks was last drawn for */
+let homeDay = '';
+function dayTurn(back) {   // back: the app has just come to the front again
+  const now = Date.now(), today = dayKey(now), again = ms => { clearTimeout(dayTurn.t); dayTurn.t = setTimeout(dayTurn, ms); };
+  again(dayStart(now, 1) - now + 500);   // the next midnight
+  if (S.view !== 'home' || homeDay === today || !CLOUD.user || S.ob || cloudLock) return;
+  const up = $('.hdx'), away = back === true || document.hidden;
+  if (up && away) hdxClose(true);
+  if ((up && !away) || $('#sheet-root').classList.contains('open') || $('#dlg-root')?.innerHTML || $('#drawer-root').classList.contains('open') || $('#cheer')) return again(5000);
+  LOG.add('new-day'); route();
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden) dayTurn(true); });
+addEventListener('pageshow', e => { if (e.persisted) dayTurn(true); });
+addEventListener('focus', () => dayTurn());   // a laptop woken from sleep
+setTimeout(dayTurn, 0);
 /* the faint picture on the stub, one a day in turn: clouds, bamboo, a plum branch, distant mountains, lanterns */
 const TK_CLOUD = `<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14 50H104C114 50 116 38 108 34C112 24 100 16 90 22C86 10 70 8 62 18C56 8 38 10 36 24C26 20 16 28 20 38C10 38 6 50 14 50Z"/>
@@ -10428,7 +10449,7 @@ function hdxClose(instant) {   // and shrinks back into the card
   const el = $('.hdx'); if (!el || el._closing) return; el._closing = true;
   const H = el._H; document.documentElement.classList.remove('hdx-on');
   LOG.add('hotd-shut', { hz: H.h, page: el._page + 1, revealed: !!H.rev });
-  const done = db.hotd === H && !hdDone(H) && bankHas(H.h);
+  const done = db.hotd === H && H.day === dayKey(Date.now()) && !hdDone(H) && bankHas(H.h);   // closed after midnight: the card under it is a new word, which stays on top
   let card = $('#hotd'); if (card) { card.outerHTML = HotdCard(H.rev && !el._wasRev); card = $('#hotd'); }   // the card now shows the character
   const end = () => { el.remove(); if (done) { H.done = true; save(); LOG.add('hotd-done', { hz: H.h }); if (hdOrder()[0] === 'hotd') hdRotate(1); } };
   if (instant || stillMotion()) return end();
@@ -16177,7 +16198,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.182';
+const APP_VERSION = '3.45.183';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
