@@ -13542,7 +13542,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.167 (ilkem: "make the brush a bit thicker, just a bit"): the pen you write with, in screen pixels. Was 2.4-3.6 (s / 32);
@@ -13554,20 +13554,52 @@ function redraw(box) {
   for (const st of box._strokes) drawStroke(ctx, st, base, color);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-function drawStroke(ctx, pts, base, color) {
+/* 3.45.177 (ilkem: strokes felt "too violent" and came out "too long"): a calmer pen. The phone log showed about 1 stroke in 11
+   ending in a jump 3 or more times longer than the rest of it (the flick as the finger lifts, up to 46px in a 353px box), and the
+   old pen drew fast ink 40% thinner, so those flicks were thin spikes, while a pause at a corner swelled into a blob.
+   Now: points bunched up by a pause are skipped, a light smoothing takes out finger jitter, the width stays within 90-105% of
+   the pen (was 60-115%), and once the finger has lifted, a fast last flick is drawn at about a third of its length (at most 25px shorter).
+   Only the picture changes: box._strokes, which the handwriting check reads, keeps every point you drew. */
+function calmPts(pts) {
+  if (pts.length < 3) return pts;
+  const q = [pts[0]];
+  for (let i = 1; i < pts.length - 1; i++) { const a = q[q.length - 1], b = pts[i]; if (Math.hypot(b.x - a.x, b.y - a.y) >= 1.5) q.push(b); }
+  q.push(pts[pts.length - 1]);
+  let out = q.map((b, i) => {                                   // ends stay exactly where the finger was
+    if (!i || i === q.length - 1) return b;
+    const a = q[i - 1], c = q[i + 1];
+    return { x: a.x * .25 + b.x * .5 + c.x * .25, y: a.y * .25 + b.y * .5 + c.y * .25, t: b.t };
+  });
+  if (!pts.done || out.length < 6) return out;
+  const n = out.length, speed = i => Math.hypot(out[i].x - out[i - 1].x, out[i].y - out[i - 1].y) / Math.max(8, out[i].t - out[i - 1].t);
+  const body = []; for (let i = 1; i < n - 2; i++) body.push(speed(i));
+  body.sort((a, b) => a - b); const med = body[body.length >> 1];
+  let k = n - 1; while (k > n - 4 && k > 2 && speed(k) > 2.5 * med) k--;   // out[k]: where the flick starts (at most the last 3 steps)
+  if (k === n - 1) return out;
+  const fl = out.slice(k); let L = 0; for (let i = 1; i < fl.length; i++) L += Math.hypot(fl[i].x - fl[i - 1].x, fl[i].y - fl[i - 1].y);
+  if (L < 10) return out;
+  let keep = Math.max(6, L * .35, L - 25); out = out.slice(0, k + 1);   // never more than 25px off
+  for (let i = 1; i < fl.length && keep > 0; i++) {
+    const a = fl[i - 1], b = fl[i], d = Math.hypot(b.x - a.x, b.y - a.y), f = Math.min(1, keep / d);
+    out.push({ x: a.x + (b.x - a.x) * f, y: a.y + (b.y - a.y) * f, t: a.t + (b.t - a.t) * f }); keep -= d;
+  }
+  return out;
+}
+function drawStroke(ctx, raw, base, color) {
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const pts = calmPts(raw);
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
-  let w = base * 1.05;
+  let w = base;
   for (let i = 1; i < pts.length; i++) {
     const a = pts[i - 1], b = pts[i];
-    const v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(1, b.t - a.t);
-    const target = base * Math.max(0.6, Math.min(1.15, 1.15 - v * 0.25));
-    w = w * 0.75 + target * 0.25;
+    const v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(8, b.t - a.t);
+    const target = base * Math.max(0.9, Math.min(1.05, 1.05 - v * 0.08));
+    w = w * 0.8 + target * 0.2;
     const m0 = i > 1 ? mid(pts[i - 2], a) : a, m1 = mid(a, b);
     ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.quadraticCurveTo(a.x, a.y, m1.x, m1.y); ctx.stroke();
   }
   const l = pts[pts.length - 1], m = mid(pts[pts.length - 2], l);
-  ctx.lineWidth = w * 0.85; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(l.x, l.y); ctx.stroke();
+  ctx.lineWidth = w * 0.9; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(l.x, l.y); ctx.stroke();
 }
 /* ---------- handwriting check ----------
    Two independent opinions, both ignoring stroke order:
@@ -13993,7 +14025,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(st, n));
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(calmPts(st), n));   // starts from the line you saw (calmPts)
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -16084,7 +16116,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.176';
+const APP_VERSION = '3.45.177';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
