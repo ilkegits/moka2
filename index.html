@@ -14345,7 +14345,8 @@ function initGuided(boxes, chars, s) {
   if (!window.HanziWriter) { $('#note').textContent = 'Guided mode needs internet for stroke data.'; return; }
   W.writers = boxes.map((box, i) => HanziWriter.create(box.querySelector('.quiz'), chars[i], writerOpts(s, {
     showCharacter: false, showOutline: db.prefs.outline,
-    strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
+    // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
+    strokeColor: css('--ink'), outlineColor: '#C2B092', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
@@ -16320,7 +16321,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.202';
+const APP_VERSION = '3.45.203';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
