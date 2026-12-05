@@ -9381,7 +9381,7 @@ const RL = (() => {
     ['第一次', 'The first time', ['今年 狮狮 第一次 去 {place} 。', '他 在 那里 {act} 。', '他 觉得 很 {happy} 。', '下次 他 一定 再 去 。']],
     ['准备出门', 'Getting ready', ['狮狮 准备 出门 。', '他 带着 {thing} ， 还有 {thing2} 。', '他 要 去 {place} 找 {person} 。', '{person} 喜欢 {act} ， 狮狮 也 喜欢 。']],
   ];
-  Object.assign(home, { 那里: 'there', 找: 'to look for; to visit', '，': '', '。': '' });
+  Object.assign(home, { 那里: 'there', 找: 'to look for; to visit', 新: 'new', '，': '', '。': '' });
   return { cat, gloss, home, T };
 })();
 
@@ -9432,17 +9432,66 @@ function makeStory(skip, o = {}) {
     return { tpl, score: (tpl[0] === o.first ? 99 : 0) + f.mine / Math.max(1, f.n) + cover * .6 + Math.random() * 0.35 - 2 * (done[tpl[0]] || 0) };
   }).filter(Boolean).sort((a, b) => b.score - a.score);
   if (!ranked.length) return null;
-  const taken = new Set(), keep = {}, lines = [], br = [], parts = [];
+  const taken = new Set(), keep = {}, parts = [];
   for (const { tpl } of ranked) {
     if (parts.length >= len) break;
     const f = fillTpl(tpl, taken, keep); if (!f) continue;
     for (const [k, h] of Object.entries(f.fill)) if (/^(person|animal)/.test(k)) keep[k] = h;
-    const ls = tpl[2].map(line => line.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => f.fill[s])));
-    if (parts.length) { br.push(lines.length); if (!tpl[2][0].startsWith('{time}') && !READ_WHEN.has(ls[0][0])) ls[0] = ['后来', '，', ...ls[0]]; }
-    lines.push(...ls); parts.push(tpl);
+    parts.push({ tpl, fill: f.fill });
   }
-  const first = parts[0];
-  return { id: uid(), zh: first[0], en: first[1], started: Date.now(), len, lines, ...(br.length ? { br, parts: parts.map(t => t[0]) } : {}) };
+  const build = () => {
+    const lines = [], br = [];
+    for (const P of parts) {
+      const { tpl, fill } = P, ls = tpl[2].map(line => line.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => fill[s])));
+      if (lines.length) { br.push(lines.length); if (!tpl[2][0].startsWith('{time}') && !READ_WHEN.has(ls[0][0])) ls[0] = ['后来', '，', ...ls[0]]; }
+      if (P.learn) ls.push(['狮狮', '还', '学', '了', '一个', '新', '词', '：', '“', P.learn, '”', '。']);
+      lines.push(...ls);
+    }
+    return { lines, br };
+  };
+  /* 3.45.199 (ilkem: "I read 7 stories without a single new word"): with a big word bank every gap found a word you
+     know, so a story could teach nothing. Now every story has at least one new word (a word not in your word bank),
+     a 5-minute story two and a 10-minute story three. When the story falls short, a gap in a scene that has none
+     yet gets a new word near your level instead of one of yours, spread over the story. The people and pets keep
+     their words (they are the same in every scene), and {any} stays yours (狮狮's notebook lists words he knows) */
+  const want = len >= 10 ? 3 : len >= 5 ? 2 : 1;
+  const isNew = h => !READ_PUNCT.test(h) && !inBank.has(h) && !!(S.H?.byHz.get(h) || RL.gloss[h]);
+  const newIn = ls => new Set(ls.flat().filter(isNew));
+  let got = newIn(build().lines).size;
+  if (got < want && bank.length) {
+    const far = h => { const l = S.H?.byHz.get(h)?.lv; return !S.H ? 0 : !l ? 1 : Math.max(0, l - my - 1); };
+    const n = parts.length, order = [...new Set([...Array(want)].map((_, k) => Math.floor((k * n) / want)).concat([...Array(n).keys()]))];   // spread: scene 1, then halfway, ...
+    for (const i of order) {
+      if (got >= want) break;
+      const P = parts[i], sceneLines = P.tpl[2].map(line => line.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => P.fill[s])));
+      if (newIn(sceneLines).size) continue;   // this scene already teaches a word: put the next one in another scene
+      let best = null;
+      for (const [slot, h] of shuffle(Object.entries(P.fill))) {
+        if (/^(person|animal|any)/.test(slot) || isNew(h)) continue;
+        const c = shuffle(RL.cat[slot.replace(/\d+$/, '')] || []).filter(w => isNew(w) && !taken.has(w)).sort((a, b) => far(a) - far(b))[0];
+        if (c && (!best || far(c) < far(best.c))) best = { slot, c };
+      }
+      if (!best) continue;
+      taken.add(best.c); P.fill = { ...P.fill, [best.slot]: best.c };
+      got = newIn(build().lines).size;
+    }
+    /* you already know every word that fits the gaps: 狮狮 learns a word of his own, a word from the HSK list at your
+       level (or the next one up) that is not in your word bank yet, one line at the end of a scene */
+    for (const k of order) {
+      if (got >= want || !S.H) break;
+      const P = parts[k];
+      if (P.learn || newIn(P.tpl[2].map(l => l.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => P.fill[s])))).size) continue;   // one new word a scene
+      let w = null;
+      for (const l of [my, my + 1, my + 2, my - 1, my + 3, my + 4, my + 5].filter(l => l >= 1 && l <= 7)) {
+        const c = (S.H.levels[l] || []).filter(r => !inBank.has(r.h) && !taken.has(r.h) && !READ_PUNCT.test(r.h));
+        if (c.length) { w = c[Math.floor(Math.random() * c.length)].h; break; }
+      }
+      if (!w) break;
+      taken.add(w); P.learn = w; got = newIn(build().lines).size;
+    }
+  }
+  const { lines, br } = build(), first = parts[0].tpl;
+  return { id: uid(), zh: first[0], en: first[1], started: Date.now(), len, nw: S.H ? 1 : 0, lines, ...(br.length ? { br, parts: parts.map(p => p.tpl[0]) } : {}) };
 }
 /* per word: pinyin read in its sentence (so 一, 不 and other many-sound characters come out right) and its meaning */
 function readTokens(toks) {
@@ -9490,6 +9539,11 @@ function readMeaning(h) {
 function readStory() {
   if (S.readId) return db.readDone.find(s => s.id === S.readId) || null;
   if (!db.readCur) { db.readCur = makeStory(); save(); }
+  // a waiting story made before 3.45.199 with no new word in it: made again by the new-word rule (checked once the HSK lists are in)
+  else if (!db.readCur.opened && !db.readCur.nw && S.H) {
+    const s = db.bank.length && !storyNewWords(db.readCur).length ? makeStory(undefined, { first: db.readCur.zh, len: db.readCur.len }) : null;
+    if (s) db.readCur = s; else db.readCur.nw = 1; save();
+  }
   // a waiting story made for another length (before 3.45.127 a story was 1 to 3 scenes): the same story at the length picked now
   else if (!db.readCur.opened && db.readCur.len !== readLen()) { const s = makeStory(undefined, { first: db.readCur.zh }); if (s) { db.readCur = s; save(); } }
   return db.readCur;
@@ -16261,7 +16315,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.198';
+const APP_VERSION = '3.45.199';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
