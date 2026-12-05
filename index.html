@@ -13514,7 +13514,7 @@ function writeAgain() {
   if (ink) { const last = ink.reduce((a, x, i) => x.st.length ? i : a, -1), k = ink.findIndex((x, i) => !x.fin && i >= last); W.pg = k < 0 ? ink.length - 1 : k; }   // one per page: the first box still to write
   dock.innerHTML = writeDock(); mountWrite();
   if (ink) { $$('#grid .tzg').forEach((b, i) => { const x = ink[i]; if (!x) return; const k = b._s / x.s;
-    b._strokes = x.st.map(st => st.map(p => ({ ...p, x: p.x * k, y: p.y * k }))); b._fin = x.fin; redraw(b); b._strokes.forEach(() => W.history.push(b)); });
+    b._strokes = x.st.map(st => Object.assign(st.map(p => ({ ...p, x: p.x * k, y: p.y * k })), { done: st.done })); b._fin = x.fin; redraw(b); b._strokes.forEach(() => W.history.push(b)); });
     if (pager()) pgGo(W.pg, false); else pgDots(); }
   return true;
 }
@@ -13682,7 +13682,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.194 (ilkem: "keep the brush settings you had a few days ago ... it should be as far as your thumb actually does it, like
@@ -13698,7 +13698,26 @@ function redraw(box) {
   for (const st of box._strokes) drawStroke(ctx, st, base, color);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-function drawStroke(ctx, pts, base, color) {
+/* 3.45.196 (ilkem: "with quick strokes you hallucinate them into the length, it should be as far as your thumb actually does it,
+   like with Pleco"): when the thumb lifts after a quick stroke, the phone reports a last jump far longer than the rest of the stroke
+   (phone log: 1 stroke in 12, a last step 2.5-5 times the stroke's usual step, up to 87px). Once the finger is up, each of those last
+   steps (at most the last 3) is drawn at most twice the stroke's usual step, in the same direction. Nothing else moves: no smoothing,
+   the line is not shortened anywhere else, and box._strokes, which the handwriting check reads, keeps every point. */
+function liftCap(pts) {
+  if (!pts.done || pts.length < 6) return pts;
+  const d = []; for (let i = 1; i < pts.length; i++) d.push(Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  const body = (d.length >= 7 ? d.slice(1, -4) : d.slice(0, -4)).sort((a, b) => a - b), med = Math.max(1, body[body.length >> 1] || 1);
+  let k = d.length; while (k > d.length - 3 && k > 2 && d[k - 1] >= 2.5 * med && d[k - 1] >= 5) k--;
+  if (k === d.length) return pts;
+  const out = pts.slice(0, k + 1);
+  for (let i = k; i < d.length; i++) {
+    const a = pts[i], b = pts[i + 1], f = Math.min(1, 2 * med / d[i]), q = out[out.length - 1];
+    out.push({ x: q.x + (b.x - a.x) * f, y: q.y + (b.y - a.y) * f, t: b.t });
+  }
+  return out;
+}
+function drawStroke(ctx, raw, base, color) {
+  const pts = liftCap(raw);
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
   let w = base * 1.05;
@@ -14137,7 +14156,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(st, n));
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(liftCap(st), n));   // starts from the line you saw (liftCap)
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -14619,7 +14638,7 @@ function cardSheet(cardId) {
         const clear = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; read(); } };
+        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         pad.querySelector('#acUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         pad.querySelector('#acClr').onclick = clear;
@@ -15480,7 +15499,7 @@ function quickAddSheet() {
         const clearPad = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; read(); } };
+        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         $q('#qaUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         $q('#qaClr').onclick = clearPad;
@@ -16238,7 +16257,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.195';
+const APP_VERSION = '3.45.196';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
