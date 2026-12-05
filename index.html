@@ -4335,7 +4335,7 @@ function seed() {
   const now = Date.now();
   const mk = rows => rows.map(([en, hanzi, pinyin]) => ({ id: uid(), en, hanzi, pinyin, created: now, hist: [] }));
   return {
-    prefs: { englishFirst: true, writeMode: 'free', outline: false },
+    prefs: { englishFirst: true, writeMode: 'free', outline: true, outlineDefault: 1 },
     decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, cards: mk([
       ['hello', '你好', 'nǐ hǎo'], ['thank you', '谢谢', 'xiè xie'], ['friend', '朋友', 'péng you'],
       ['to study', '学习', 'xué xí'], ['cat', '猫', 'māo'], ['tea', '茶', 'chá'],
@@ -4348,7 +4348,8 @@ let cloudHook = null, cloudLock = false;   // v4.47: the account (CLOUD, near th
 function save() { if (cloudLock) return; let s; try { s = JSON.stringify(db); localStorage.setItem(KEY, s); } catch (e) {} if (s && cloudHook) cloudHook(s); }
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();   // first time ShiHanzi opens on this phone: show the onboarding
 let db = load();
-db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: false }, db.prefs);
+db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs);
+if (!db.prefs.outlineDefault) { db.prefs.outline = true; db.prefs.outlineDefault = 1; }   // 3.45.202 (ilkem: "when im on guided ... the hanzi should appear very lightly opaque alr so i trace em"): Guided starts with the faint character on, once for everyone; the Outline button still turns it off
 db.prefs.writeN ??= 10;   // word bank writing: how many at a time (0 = all)
 if (!db.prefs.enDefault) { db.prefs.englishFirst = true; db.prefs.enDefault = 1; }   // v1.86: Flip cards start on English for everyone, once; the switch still works after that
 if (db.prefs.goal && !db.prefs.goalMin) { db.prefs.goalMin = { 5: 5, 10: 10, 20: 15, 30: 20 }[db.prefs.goal] || 10; delete db.prefs.goal; }   // v1.82 goals were words a day
@@ -14344,7 +14345,7 @@ function initGuided(boxes, chars, s) {
   if (!window.HanziWriter) { $('#note').textContent = 'Guided mode needs internet for stroke data.'; return; }
   W.writers = boxes.map((box, i) => HanziWriter.create(box.querySelector('.quiz'), chars[i], writerOpts(s, {
     showCharacter: false, showOutline: db.prefs.outline,
-    strokeColor: css('--ink'), outlineColor: css('--line-2'), drawingColor: css('--ink'), highlightColor: css('--seal'),
+    strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
@@ -16319,7 +16320,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.201';
+const APP_VERSION = '3.45.202';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16960,7 +16961,7 @@ function bindSettings(sh, dr) {
   };
   sh.querySelector('#sImp').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: false }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
+    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
     catch (_) { toast('That file isn’t a ShiHanzi backup'); }
   };
 }
