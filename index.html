@@ -3896,6 +3896,23 @@ button.scene-tile:active svg{opacity:.92}
 #ob.night.obs-save .ob-legal{margin-top:-8px}
 #ob.night.obs-save .ob-legal button{color:rgba(251,246,238,.55)}
 #ob.night.obs-save .ob-prog{background:rgba(255,255,255,.14)}
+/* v3.45.189: everyone's sign-in page is design C of sign-in-redesigns (ilkem: "add this to the current onboarding"): the same wall
+   of app screens on the lacquer red of the Story time book, the seal in a cream circle, cream buttons */
+#ob.obs-save:not(.night){--obbg:#8E2A24;--ink-2:rgba(255,240,225,.72);color:#FFF8F2;overflow-x:hidden}
+#ob.obs-save:not(.night) .ob-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) 460px,rgba(142,42,36,.9) 510px,rgba(142,42,36,.42) 620px,rgba(142,42,36,.22) 100%)}
+#ob.obs-save:not(.night) .ob-wall img{filter:saturate(.75);opacity:.9}
+#ob.obs-save:not(.night) .ob-in>:not(.ob-bg){position:relative;z-index:1}
+#ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
+#ob.obs-save:not(.night) .ob-hello .ob-seal{width:64px;height:64px;border-radius:50%;background:#FFF8F2;padding:5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);filter:none}
+#ob.obs-save:not(.night) .ob-hello h2{color:#FFF8F2}
+#ob.obs-save:not(.night) .acct-apple,#ob.obs-save:not(.night) .acct-g{background:#FFF8F2;color:#2A1511;--edge:rgba(90,20,10,.16);--drop:rgba(40,5,0,.55);margin:0}
+#ob.obs-save:not(.night) .acct-mail{background:#74221D;color:#FFF8F2;--edge:rgba(0,0,0,.25);--drop:rgba(40,5,0,.5);gap:10px}
+#ob.obs-save:not(.night) .ob-link{color:#FFE2A8;margin-top:2px}
+#ob.obs-save:not(.night) .ob-legal{margin-top:-8px}
+#ob.obs-save:not(.night) .ob-legal button{color:rgba(255,240,225,.6)}
+#ob.obs-save:not(.night) .ob-top .icon-btn{color:rgba(255,240,225,.8)}
+#ob.obs-save:not(.night) .ob-prog{background:rgba(255,255,255,.18)} #ob.obs-save:not(.night) .ob-prog i{background:#FFF8F2}
 /* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
 #ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay){--seal:#2B2420;--seal-soft:rgba(43,36,32,.08)}
 #ob.night.obs-how1,#ob.night.obs-how2,#ob.night.obs-how3,#ob.night.obs-how4{--obbg:#F1E9DF;--jade:#2B2420}
@@ -16204,7 +16221,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.188';
+const APP_VERSION = '3.45.189';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17215,12 +17232,8 @@ function obShow() {
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
-  else if (step === 'save' && !O.night) html = (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-art">${shiFace('happy')}</div>
-      ${O.gate === 'open' ? '<h2 class="mo-title">Sign up or log in</h2><p class="mo-text">You need a free account to use ShiHanzi. Your words, decks and streak on this device are kept.</p>'
-        : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
-      <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
-        <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;
-  else if (step === 'save') html = obWall() + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
+  else if (step === 'save') html = obWall()   // v3.45.189: everyone's sign-in page is design C (red); the Developer's onboarding (black) shows it on the night
+    + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
       <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to ShiHanzi</h2><p>Read and write Chinese, a little every day</p>'
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
