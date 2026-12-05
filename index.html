@@ -4977,7 +4977,8 @@ function render() {
   const app = $('#app'); const d = curDeck();
   if (S.view === 'home') { app.innerHTML = Home(); mountHotd(); hdSinkReview();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
-      const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); } }, () => {}); }
+      const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); }
+      const tm = $('#hotd.rev .tk-mean'); if (tm && db.hotd?.h) { tm.textContent = hotdMean(db.hotd).split(/\s*;\s*/)[0]; widgetSync(db.hotd); } }, () => {}); }
   else if (S.view === 'deck') { app.innerHTML = DeckView(d); }
   else if (S.view === 'group') { app.innerHTML = GroupView(curGroup()); }
   else if (S.view === 'study') { app.innerHTML = StudyView(d); if (!S.study.done) mountStudy(); else { setTimeout(() => coinRain($('.done-hero'), S.study?.pay), 900); tilesShow(); } }
@@ -10152,10 +10153,16 @@ function hotdPick(fresh) {   // fresh: the Developer sheet's "Try another word",
   save(); LOG.add('hotd-pick', { hz: r.h, lv: r.lv });
   return db.hotd;
 }
-const hdDone = H => !!(H?.done || H?.off === 'done');
-/* today's word's meaning, from the word list (its hand-written meaning when there is one). Never cached on db.hotd: a sync
-   once joined two devices' words field by field and left another day's meaning ("lightning") on 热情 */
-const hotdMean = H => { const r = S.H?.byHz.get(H.h); return r ? meanOf(r) : shortMeaning(H.e); };   // today's character is in your word bank (off: older saves)
+const hdDone = H => !!(H?.done || H?.off === 'done');   // today's character is in your word bank (off: older saves)
+/* today's word's meaning, from the word list (its hand-written meaning when there is one). 3.45.193: it is kept on db.hotd
+   with the word it belongs to (mean: [word, meaning]), for the moment after start-up before the lists have loaded; that
+   moment showed the dictionary's first sense (热情 "cordial", not "warm-hearted"). Kept on its own it once came from
+   another day's word ("lightning"), so it is only used when the word matches */
+const hotdMean = H => {
+  const r = S.H?.byHz.get(H.h);
+  if (r) { const m = meanOf(r); if (H.mean?.[0] !== H.h || H.mean[1] !== m) H.mean = [H.h, m]; return m; }
+  return H.mean?.[0] === H.h ? H.mean[1] : shortMeaning(H.e);
+};
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
@@ -10420,8 +10427,9 @@ function loadSentences() {   // dict/sentences.tsv: character, sentence, English
   }).catch(e => { sentP = null; throw e; });
 }
 const HDX_PAGES = ['The word', 'Stroke order', 'Write it', 'Use it'];
-function hotdMeanings(H) {
-  return [...new Set(H.e.split('; ').map(m => plainMeaning(m)).filter(m => m && !/^(CL|surname|variant of|old variant)/i.test(m)))].slice(0, 4);
+function hotdMeanings(H) {   // the hand-written meaning first (热情: warm-hearted, enthusiastic), then the dictionary's
+  const mine = hotdMean(H).split(/\s*;\s*/), dict = H.e.split('; ').map(m => plainMeaning(m)).filter(m => m && !/^(CL|surname|variant of|old variant)/i.test(m));
+  return [...new Set([...mine, ...dict].filter(Boolean))].slice(0, 4);
 }
 function HdxId(H) {   // page 1, once uncovered: the sound and the meaning above the box
   return `<div class="hdx-py">${esc(PY(H.h, H.p))}<button class="hs-say" data-act="say" data-h="${esc(H.h)}" data-p="${esc(H.p || '')}" aria-label="Say it">${I.sound}</button></div>
@@ -16221,7 +16229,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.192';
+const APP_VERSION = '3.45.193';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
