@@ -301,7 +301,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 /* Hanzi of the day: the second red card. Today's character hides under gold foil; rub it off, Shi Shi peeks at it */
 /* the daily cards sit in a little deck: Hanzi of the day and the story card, with a third sheet under them.
    Swipe the top card away and it goes to the bottom; the card under it comes up (no × to close them) */
-.hd-stack{position:relative;display:grid;margin:14px 0 14px;padding-bottom:24px;touch-action:pan-y;--hd-h:175px}   /* --hd-h: one height for every card in the deck, the Word of the day ticket's with a two-line meaning (3.45.173) */
+.hd-stack{position:relative;display:grid;margin:14px 0 14px;padding-bottom:24px;touch-action:pan-y;--hd-h:155px}   /* --hd-h: one height for every card in the deck, the slim Word of the day ticket's (3.45.173 made it 175px, a two-line meaning; ilkem: "slimmer all") */
 .hd-stack>.hd-card{grid-area:1/1;margin:0}
 .hd-stack>.hd-card.back{position:absolute;left:0;right:0;top:0;bottom:24px}   /* the under card takes the top card's size, so the deck is as tall as the card on top (3.45.42) */
 .hd-stack>.front{z-index:2;box-shadow:0 16px 26px -16px rgba(110,25,15,.8),0 2px 6px -3px rgba(110,25,15,.5)}
@@ -365,7 +365,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
   background:repeating-linear-gradient(83deg,rgba(150,120,80,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-71deg,rgba(150,120,80,.03) 0 1px,transparent 1px 13px)}   /* a faint rice-paper grain */
 .hd-tk .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
 .hd-tk .hd-zh{font-size:12.5px;opacity:.75}
-.tk-mean{margin-top:6px;font:600 17px/1.2 var(--display);letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.tk-mean{margin-top:6px;font:600 17px/1.2 var(--display);letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;word-break:break-word}   /* one line, so the ticket stays slim; Learn now shows the whole meaning */
 .hd-tk .hd-meta{margin-top:7px}
 .hd-tk .hd-meta span{font-weight:700;background:rgba(178,58,44,.09);color:var(--seal)}
 .tk-gap{flex:1;min-height:10px}
@@ -415,7 +415,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .hd-review .hd-go{margin-top:11px}
 /* 3.45.173 (ilkem: the swipe cards were not all the Word of the day's size): the Review card is the deck's height too, its button
    (or the See you tomorrow line) at the foot like the ticket's Learn now */
-.hd-stack>.hd-review{display:flex;flex-direction:column;min-height:var(--hd-h)}
+.hd-stack>.hd-review{display:flex;flex-direction:column;min-height:var(--hd-h);padding-top:13px;padding-bottom:13px}   /* a little less padding so it is no taller than the ticket */
 .hd-stack>.hd-review .hd-go{margin-top:auto;align-self:flex-start}
 .hd-stack>.hd-review .rv-why{margin-bottom:11px}
 .hd-stack>.hd-review .rv-sub{margin-top:auto;padding-top:12px}
@@ -10063,7 +10063,7 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
     : rev ? `<button class="tk-stub${two ? ' tk-two' : ''}" data-act="hotd-open" data-motif="${mName}" tabindex="-1" aria-hidden="true">${mArt()}<span class="tk-word">${esc(H.h)}</span><span class="tk-py">${esc(PY(H.h, H.p))}</span></button>`
     : '<button class="tk-stub foil" data-act="hotd-open" tabindex="-1" aria-hidden="true"><span class="hd-sheen"></span><span class="tk-q">?</span><small>Scratch me</small></button>';
   const txt = !H ? '<div class="tk-mean">Getting today’s word ready…</div>'
-    : rev ? `<div class="tk-mean">${esc(meanOf(H))}</div>${meta}` : `<div class="tk-mean">A new word is waiting</div>${meta}`;
+    : rev ? `<div class="tk-mean">${esc(meanOf(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">A new word is waiting</div>${meta}`;
   return `<section class="hd-card hd-tk${rev ? ' rev' : ''}${just ? ' just' : ''}${back ? ' back' : ' front'}" id="hotd" aria-label="Word of the day"${H ? '' : ' data-wait="1"'}${back ? ' inert aria-hidden="true"' : ''}>
     <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div>${txt}<div class="tk-gap"></div>
       ${H ? `<button class="tk-go" data-act="hotd-open">Learn now${I.chev}</button>` : ''}</div></div>
@@ -16028,7 +16028,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.173';
+const APP_VERSION = '3.45.174';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
