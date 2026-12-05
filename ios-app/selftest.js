@@ -40,7 +40,7 @@
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
-  await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the paywall preview shows')); });
+  await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.pa-tix'), 'the paywall preview shows')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
   // the app needs an account (3.45.152): look as if signed in, without making one

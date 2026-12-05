@@ -3845,8 +3845,6 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-pile .py{margin-top:18px;font:500 20px var(--ui);color:var(--ink-2)} .ob2-pile .en{color:var(--muted);font-size:15px;text-align:center;padding:0 20px}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-chart{--obbg:#FCF0D2} #ob.obs-habit{--obbg:#E3EDF2}
-#ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
-#ob.obs-pay .ob-dock{background:none}
 #ob .ob2-in{opacity:0;transform:translateY(12px);animation:ob2Up .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
 @keyframes ob2Up{to{opacity:1;transform:none}}
 #ob .ob2-pop{opacity:0;transform:scale(.4);animation:ob2Pop .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,0s)}
@@ -3972,33 +3970,34 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-hours{display:flex;gap:8px;justify-content:center;margin-top:16px}
 .ob2-hours button{height:36px;padding:0 13px;border-radius:11px;background:rgba(255,255,255,.7);font-weight:700;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ob2-hours button[aria-pressed="true"]{background:var(--ink);color:#fff}
-/* paywall preview at the end */
-.ob2-ptop{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
-.obs-pay .icon-btn{color:#fff}
-.ob2-ptag{font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:5px 9px;border-radius:8px}
-.obs-pay .ob2-shi{width:84px;height:84px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(90,0,10,.35))}
-.ob2-ph{margin:10px 0 6px;text-align:center;font:700 29px/1.1 var(--display);letter-spacing:-.02em}
-.ob2-ps{margin:0;text-align:center;opacity:.92;font-size:15.5px}
-.ob2-plans{margin-top:16px;padding:8px;border-radius:22px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:6px}
-.ob2-tier{position:relative;display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:15px;text-align:left;transition:background .2s}
-.ob2-tier[aria-pressed="true"]{background:#FFE9EA}
-.ob2-tier .rd{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #CDBFA8;transition:box-shadow .2s}
-.ob2-tier[aria-pressed="true"] .rd{box-shadow:inset 0 0 0 7px #E0283A}
-.ob2-tier .pt{flex:1}
-.ob2-tier .pt b{display:block;font-size:17px}
-.ob2-tier .pt small{display:block;color:var(--ink-2);font-size:13px}
-.ob2-tier .pr{text-align:right;font:700 19px/1 var(--display)}
-.ob2-tier .pr small{display:block;font:500 12px/1.4 var(--ui);color:var(--muted)}
-.ob2-tier .save{position:absolute;top:-8px;right:10px;font-size:11px;font-weight:800;background:#E0283A;color:#fff;padding:3px 7px;border-radius:6px}
-.ob2-trial{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:600;font-size:14.5px}
-.ob2-trial[hidden]{display:none}
-.ob2-sw{flex:none;width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;transition:background .2s}
-.ob2-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
-.ob2-sw[aria-pressed="true"]{background:#2BB673}
-.ob2-sw[aria-pressed="true"]::after{transform:translateX(20px)}
-.btn-white{background:#fff;color:#C8202F;--edge:rgba(120,20,20,.18);--drop:rgba(80,0,0,.5);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:4px}
-.obs-pay .ob2-fine{margin:2px 0 0;text-align:center;font-size:13px;opacity:.9}
-.obs-pay .ob-link{color:#fff;opacity:.85}
+/* paywall preview, design A "Seal tickets" (3.45.185): the app's paper, each plan a paper ticket, the yearly saving a red 省 chop */
+.pa-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
+.pa-tag{font-size:12px;font-weight:600;padding:5px 10px;border-radius:8px;background:var(--fill);color:var(--ink-2)}
+.pa-rest{min-width:42px;height:44px;padding:0 4px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.pa-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:6px 6px 0}
+.pa-shi{width:86px;height:86px}
+.pa-hero h2{margin:8px 0 0;font:600 28px/1.08 var(--display);letter-spacing:-.01em}
+.pa-zh{margin-top:8px;font-family:var(--hanzi);font-weight:600;font-size:15px;color:var(--seal);letter-spacing:.3em}
+.pa-hero p{margin:8px 0 0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.pa-tix{padding-top:22px;display:flex;flex-direction:column;gap:12px}
+.pa-tk{position:relative;display:flex;align-items:stretch;width:100%;text-align:left;background:var(--card);border-radius:14px;
+  box-shadow:0 0 0 1px var(--line),0 8px 18px -14px rgba(70,45,20,.5);transition:box-shadow .2s}
+.pa-tk[aria-pressed="true"]{box-shadow:0 0 0 2px var(--seal),0 10px 22px -14px rgba(178,58,44,.55)}
+.pa-tk .l{flex:1;padding:15px 16px 14px}
+.pa-tk .l b{display:block;font:600 18px/1.25 var(--display)}
+.pa-tk .l small{display:block;margin-top:3px;font-size:13px;color:var(--muted)}
+.pa-tk .r{position:relative;flex:none;width:112px;padding:14px 14px 12px;text-align:right;border-left:2px dashed var(--line-2)}
+.pa-tk .r::before,.pa-tk .r::after{content:"";position:absolute;left:-9px;width:16px;height:16px;border-radius:50%;background:var(--obbg,var(--paper))}
+.pa-tk .r::before{top:-8px;box-shadow:inset 0 -1px 0 var(--line)}
+.pa-tk .r::after{bottom:-8px;box-shadow:inset 0 1px 0 var(--line)}
+.pa-tk .r b{display:block;font:700 20px/1.25 var(--display);white-space:nowrap}
+.pa-tk .r small{font-size:12px;color:var(--muted)}
+.pa-chop{position:absolute;right:104px;top:-14px;width:54px;height:54px;display:grid;place-items:center;text-align:center;line-height:1;transform:rotate(-8deg);
+  border:2.5px solid var(--seal);border-radius:7px;color:var(--seal);background:rgba(252,249,243,.82);font-family:var(--hz-serif);
+  -webkit-mask:radial-gradient(circle at 30% 70%,#000 62%,rgba(0,0,0,.75) 63%,#000 75%);mask:radial-gradient(circle at 30% 70%,#000 62%,rgba(0,0,0,.75) 63%,#000 75%)}
+.pa-chop i{display:block;font-style:normal;font-weight:900;font-size:17px}
+.pa-chop em{display:block;margin-top:2px;font-style:normal;font-family:var(--ui);font-weight:900;font-size:13px}
+.pa-fine{margin:4px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
 @media (prefers-reduced-motion:reduce){
   #ob .ob2-in,#ob .ob2-pop,.ob2-stamp.on,.ob2-wall .row{animation:none!important;opacity:1;transform:none}
   .ob2-hello .shi-face,.ob2-arrow path,.ob2-perm .pb span.al{animation:none}
@@ -4029,38 +4028,6 @@ button.scene-tile:active svg{opacity:.92}
 .bdg.off b{color:var(--ink-2)}
 .bdg-bar{width:70%;height:5px;margin-top:6px;border-radius:3px;background:var(--fill);overflow:hidden}
 .bdg-bar i{display:block;height:100%;background:#E8A33C}
-/* paywall (preview only) */
-.pw-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
-.pw-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
-.pw-head{display:flex;align-items:center;gap:14px}
-.pw-head .ob-shi{width:64px;height:64px}
-.pw-head h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.pw-head h2 span{color:var(--seal)}
-.pw-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.pw-list li{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600}
-.pw-list li i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--jade-soft);color:var(--jade);font-style:normal;font-family:var(--hanzi);font-size:16px}
-.pw-tl{position:relative;margin:18px 0 6px;padding:4px 0 0 0}
-.pw-tl h3{margin:0 0 12px;font-size:16px;font-weight:800}
-.pw-step{position:relative;display:flex;gap:14px;padding-bottom:12px}
-.pw-step:not(:last-child)::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:3px;border-radius:2px;background:var(--line)}
-.pw-step:first-of-type:not(:last-child)::before{background:linear-gradient(var(--seal),var(--line))}
-.pw-dot{flex:none;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--ink-2)}
-.pw-dot svg.i{width:18px;height:18px}
-.pw-step.now .pw-dot{background:var(--seal);color:var(--seal-ink)}
-.pw-step b{display:block;font-size:15px}
-.pw-step small{display:block;font-size:13.5px;color:var(--ink-2)}
-.pw-plans{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
-.pw-plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;background:var(--card);text-align:left;box-shadow:0 0 0 2px rgba(120,95,60,.14)}
-.pw-plan[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--seal);background:color-mix(in srgb,var(--card) 92%,var(--seal))}
-.pw-radio{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2)}
-.pw-plan[aria-pressed="true"] .pw-radio{box-shadow:inset 0 0 0 7px var(--seal)}
-.pw-plan .pw-pt{flex:1}
-.pw-plan b{display:block;font-size:16px}
-.pw-plan small{display:block;font-size:13px;color:var(--muted)}
-.pw-price{text-align:right;font-weight:800;font-size:16px}
-.pw-price small{font-weight:500}
-.pw-save{position:absolute;top:-10px;right:14px;padding:3px 9px;border-radius:7px;background:var(--seal);color:var(--seal-ink);font-size:11.5px;font-weight:800;letter-spacing:.02em}
-.pw-fine{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
 #ob.mo .ob-top{height:9vh}
 @media (prefers-reduced-motion:reduce){#ob,#ob.out,.ob-hi .ob-big,.ob-hi .ob-big .shi-face{animation:none}}
 
@@ -16198,7 +16165,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.184';
+const APP_VERSION = '3.45.185';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17207,14 +17174,7 @@ function obShow() {
         : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;
-  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><button class="ob2-rest" data-ob="restore">Restore</button></div>
-      <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
-      <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
-      <div class="ob2-plans ob2-in" style="--i:4">${(LP => [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, 'a month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, 'a month', '']])(localPrices()).map(([k, t, s, pr, per, sv]) =>
-        `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
-      <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${O.plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button></div>`;
+  else if (step === 'pay') html = payA(O.plan, 'ob');
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
@@ -17487,12 +17447,7 @@ async function obClick(e) {
     const R = O.chk.rounds.at(-1), h = R.chars[+b.dataset.c].h; R.on.has(h) ? R.on.delete(h) : R.on.add(h);
     b.setAttribute('aria-pressed', R.on.has(h)); $('#ob [data-ob="next"]').textContent = R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'; return;
   }
-  if (b.dataset.plan) {   // paywall preview: the plan you pick changes the button's words and the trial line
-    O.plan = b.dataset.plan; const yr = O.plan === 'year';
-    $$('#ob [data-plan]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#ob .ob2-trial').hidden = !yr; $('#ob [data-ob="buy"]').textContent = yr ? 'Start my free week' : 'Continue with Monthly';
-    $('#ob .ob2-fine').textContent = yr ? 'Nothing is charged during the free week' : 'Cancel any time'; return;
-  }
+  if (b.dataset.plan) { O.plan = b.dataset.plan; payPick(b.closest('.ob-in'), O.plan); return; }   // paywall preview: the plan you pick changes the button's words and the fine print
   if (b.hasAttribute('data-trial')) { O.trial = !O.trial; b.setAttribute('aria-pressed', O.trial); return; }
   if (b.dataset.h) { O.hour = +b.dataset.h; $$('#ob [data-h]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ob [data-ob="remind"]').textContent = `Remind me at ${O.hour}:00`; return; }
   if (b.dataset.v) {   // a choice: mark it (reasons: any number), wake the button
@@ -17702,9 +17657,6 @@ function iconBadge() {
 }
 addEventListener('visibilitychange', () => { if (document.hidden) iconBadge(); });
 
-/* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
-   The tested parts: a "how your free trial works" timeline with a reminder before any charge, the yearly plan picked
-   first with its monthly price, a headline about your own goal, a close button and "Not now" in plain sight. */
 /* Prices in the buyer's own money (3.45.184). $5.99 a month, $39.99 a year. Like the app stores, each currency has its own
    round price point, not a live conversion (₺249.99, not ₺251.37). The country comes from the phone's time zone (where you
    are), then the language's region; a currency missing here shows US dollars. Each row: currency, a month, a year. */
@@ -17752,29 +17704,32 @@ function localPrices() {
   return { cur, month: fmt(m), year: fmt(y), perMonth, save: Math.floor((1 - y / (m * 12)) * 100) };   // save is rounded down, never more than it is
 }
 
-const PW_HEAD = { travel: 'Read menus and signs on your trip', family: 'Talk with your family in Chinese', work: 'Chinese that works for you',
-  exam: 'Walk into the HSK ready', culture: 'Watch and read in Chinese', fun: 'Learn Chinese your way' };
+/* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
+   3.45.185 design A "Seal tickets", picked by ilkem from three (HANZI/paywall-redesigns): the yearly plan picked first with its
+   monthly price and a 省 chop for the saving, a reminder before any charge, a close button, Restore and "Not now" in plain sight.
+   The same page ends first-run (act 'ob') and opens from the Developer menu (act 'act'). */
+function payA(plan, act) {
+  const LP = localPrices(), y = plan === 'year', at = k => act === 'ob' ? `data-ob="${k}"` : `data-act="${{ done: 'mo-close', buy: 'pw-buy', restore: 'pw-restore' }[k]}"`;
+  return `<div class="pa-top"><button class="icon-btn" ${at('done')} aria-label="Close">${I.close}</button><span class="pa-tag">Preview · nothing is sold</span><button class="pa-rest" ${at('restore')}>Restore</button></div>
+    <div class="pa-hero"><img class="pa-shi ob2-pop" src="mascots/shi-shi.svg" alt=""><h2 class="ob2-in" style="--i:2">Read every story, at every level</h2>
+      <div class="pa-zh ob2-in" style="--i:3" lang="zh">每天一个故事</div><p class="ob2-in" style="--i:3">A new story each day, writing practice for every word, and HSK 1 to 9.</p></div>
+    <div class="pa-tix ob2-in" style="--i:4">
+      <button class="pa-tk" data-plan="year" aria-pressed="${y}"><span class="l"><b>Yearly</b><small>7 days free, then ${LP.year} a year</small></span><span class="r"><b>${LP.perMonth}</b><small>a month</small></span><span class="pa-chop" role="img" aria-label="Save ${LP.save}%"><span><i>省</i><em>${LP.save}%</em></span></span></button>
+      <button class="pa-tk" data-plan="month" aria-pressed="${!y}"><span class="l"><b>Monthly</b><small>Pay as you go</small></span><span class="r"><b>${LP.month}</b><small>a month</small></span></button></div>
+    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-seal" ${at('buy')}>${y ? 'Start my free week' : 'Continue with Monthly'}</button>
+      <p class="pa-fine">${payFine(y, LP)}</p><button class="ob-link" ${at('done')}>Not now</button></div>`;
+}
+const payFine = (y, LP) => y ? 'Nothing is charged in the free week. We remind you 2 days before it ends.' : `${LP.month} every month. Cancel any time.`;
+function payPick(root, plan) {   // a plan tapped: change the page in place, so nothing animates in again
+  const y = plan === 'year';
+  root.querySelectorAll('[data-plan]').forEach(x => x.setAttribute('aria-pressed', x.dataset.plan === plan));
+  root.querySelector('.ob-dock .btn').textContent = y ? 'Start my free week' : 'Continue with Monthly';
+  root.querySelector('.pa-fine').textContent = payFine(y, localPrices());
+}
 function paywall() {
-  const why = [].concat(db.prefs.ob?.why || [])[0], LP = localPrices(), P = [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, '/month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, '/month', '']];
-  let plan = 'year', el = null;
-  const paint = () => {
-    const html = (`<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button><span class="pw-tag">Preview · nothing is sold</span><span style="width:42px"></span></div>
-      <div class="pw-head"><span class="ob-shi">${shiFace('cheer')}</span><h2>${esc(PW_HEAD[why] || 'Learn Chinese faster')} with <span>ShiHanzi Plus</span></h2></div>
-      ${plan === 'year' ? `<div class="pw-tl"><h3>How your free trial works</h3>
-        <div class="pw-step now"><span class="pw-dot">${I.check}</span><div><b>Today</b><small>A new story every day, writing for every word and all HSK levels unlock.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.bell}</span><div><b>Day 5</b><small>We remind you that the trial is ending.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day 7</b><small>You pay ${LP.year} for the year. Cancel any time before.</small></div></div></div>`
-      : `<ul class="pw-list"><li><i>读</i>A new story every day at your level</li><li><i>写</i>Writing practice for every word, stroke by stroke</li>
-        <li><i>级</i>All HSK levels, 1 to 9</li><li><i>冰</i>An extra streak freeze each week</li></ul><div style="height:18px"></div>`}
-      <div class="pw-plans">${P.map(([k, t, s, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
-        <span class="pw-pt"><b>${t}</b><small>${s}</small></span><span class="pw-price">${pr}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob-dock"><button class="btn btn-seal" data-act="pw-buy">${plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="pw-fine">${plan === 'year' ? `Free for 7 days, then ${LP.year} a year. We remind you 2 days before.` : `${LP.month} every month.`} Cancel any time.</p>
-        <button class="ob-link" data-act="mo-close">Not now</button></div>`);
-    if (el) el.querySelector('.ob-in').innerHTML = html; else el = layer(html, 'pw');
-    el.querySelector('.pw-plans').onclick = e => { const b = e.target.closest('[data-plan]'); if (b && b.dataset.plan !== plan) { plan = b.dataset.plan; paint(); } };
-  };
-  LOG.add('paywall', { why }); paint();
+  const why = [].concat(db.prefs.ob?.why || [])[0], el = layer(payA('year', 'act'), 'pw');
+  el.querySelector('.pa-tix').onclick = e => { const b = e.target.closest('[data-plan]'); if (b) payPick(el.querySelector('.ob-in'), b.dataset.plan); };
+  LOG.add('paywall', { why });
 }
 
 const A = {
@@ -17789,6 +17744,7 @@ const A = {
   'mo-warm': () => closeLayer(() => { const P = todayPile(); if (!P.cards.length) { nav('#/read'); return; }
     S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards.slice(0, 5) }; S.study = null; LOG.add('warm-up', { n: S.today.cards.length }); nav('#/deck/today/study'); }),
   'pw-buy': () => toast('Preview only. Nothing was bought'),
+  'pw-restore': () => toast('Preview only. There is nothing to restore'),
   'goal': () => goalSheet(),
   'home': () => { S.instant = true; goBack('#/'); },
   'open-deck': t => { S.instant = true; nav('#/deck/' + t.dataset.id); },   // 3.45.98: at once, no glide and no fade-in
