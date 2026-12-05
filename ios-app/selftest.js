@@ -1,7 +1,7 @@
 /* Runs only in the simulator check (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
    ready for its screenshot. tools: .github/workflows/ios.yml and android.yml read both from the app's console. On Android
    it also prints "ADB back", "ADB link" and "ADB tap x y scale": android.sh then presses Back, opens the sign-in return
-   address, or taps the page there. */
+   address, or taps the page there; and "ADB widget-add", "ADB home name" and "ADB widget-tap" for the home-screen widget. */
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
@@ -75,6 +75,28 @@
     await wait(2500);
     await check('signInClosed', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB back'); return must(await within(p, 20000, 'no answer') === null, 'not null'); });
     await wait(2500);
+    // the home-screen widget: gold foil, then the word once it is uncovered; a tap on it opens today's word in the app
+    await check('widget', async () => {
+      must(Capacitor.isPluginAvailable('Widget') && NAT.widget && NAT.pinWidget, 'no widget part');
+      const word = { day: dayKey(Date.now()), h: '朋友', py: 'péngyou', en: ['friend'] };
+      const before = await NAT.widget({ ...word, rev: false });
+      must(await NAT.pinWidget(), 'this home screen cannot add a widget');
+      await wait(4000); console.log('ADB widget-add'); await wait(9000);
+      console.log('ADB home widget-1-gold'); await wait(12000);
+      const n = await NAT.widget({ ...word, rev: true });
+      must(n === before + 1, `${before} widgets before, ${n} after adding one`);
+      console.log('ADB home widget-2-word'); await wait(12000);
+      return true;
+    });
+    await check('widgetTap', async () => {
+      Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
+      nav('#/read'); await wait(1200);
+      console.log('ADB widget-tap');
+      for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
+      return must(document.querySelector('.hdx') && location.hash === '#/', 'today’s word did not open, on ' + location.hash);
+    });
+    await shot('widget-3-tapped');
+    hdxClose(true); await wait(700);
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app
   } else {
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });

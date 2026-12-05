@@ -1,11 +1,22 @@
 #!/bin/bash
 # android.sh <app.apk> <result folder>: puts the self-test build on the Android emulator that is already running, starts it,
 # and does what the test asks for in the app's console: "SHOT name" = a screenshot, "ADB back" = the Back button,
-# "ADB link" = the address Google's sign-in comes back to, "ADB tap x y scale" = a tap on the page. Fails unless every
-# check passed and the test got to its end.
+# "ADB link" = the address Google's sign-in comes back to, "ADB tap x y scale" = a tap on the page; for the home-screen
+# widget "ADB widget-add" = yes to the home screen's "add this widget?", "ADB home name" = a screenshot of the home screen
+# and back into the app, "ADB widget-tap" = a tap on the widget. Fails unless every check passed and the test got to its end.
 set -uo pipefail
 APK=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log; ALL=$OUT/phone.log
 mkdir -p "$OUT"; : > "$LOG"
+tap_node() {   # tap_node <what it is> <pattern>: taps the middle of the first thing on the screen whose description matches
+  local b x1 y1 x2 y2
+  for _ in 1 2 3 4 5 6; do
+    b=$(adb exec-out uiautomator dump /dev/tty 2>/dev/null | tr '>' '\n' | grep -iE "$2" | head -1 | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p')
+    [ -n "$b" ] && break; sleep 2
+  done
+  [ -n "$b" ] || { echo "$1: not on the screen"; adb exec-out uiautomator dump /dev/tty 2>/dev/null | tr '>' '\n' | grep -o 'text="[^"]\+"\|content-desc="[^"]\+"' | head -30 | tr '\n' ' '; echo; return 1; }
+  read -r x1 y1 x2 y2 <<< "$b"
+  adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 )); echo "$1: tapped at $(( (x1 + x2) / 2 )),$(( (y1 + y2) / 2 ))"
+}
 adb shell settings put secure show_ime_with_hard_keyboard 1   # the emulator has a "real" keyboard and would hide the on-screen one
 adb shell settings put global hide_error_dialogs 1             # a slow emulator's "Pixel Launcher isn't responding" box would cover every screenshot
 for _ in $(seq 1 30); do   # let the phone finish starting up: wait until it has been calm for a moment
@@ -31,6 +42,10 @@ for _ in $(seq 1 540); do   # at most 9 minutes
         read -r L T < <(adb exec-out uiautomator dump /dev/tty 2>/dev/null | grep -o 'class="android.webkit.WebView"[^>]*bounds="\[[0-9]*,[0-9]*\]' | head -1 | sed 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]/\1 \2/')
         X=$(awk -v l="${L:-0}" -v x="$3" -v s="$5" 'BEGIN { printf "%d", l + x * s }'); Y=$(awk -v t="${T:-0}" -v y="$4" -v s="$5" 'BEGIN { printf "%d", t + y * s }')
         adb shell input tap "$X" "$Y"; echo "tap $X $Y (page starts at ${L:-?},${T:-?})" ;;
+      "ADB widget-add") tap_node "the home screen's Add button" 'text="(add automatically|add to home screen)"[^/]*class="android.widget.Button"' || true ;;
+      "ADB home") adb shell input keyevent 3; sleep 4; adb exec-out screencap -p > "$OUT/$3.png"; echo "home screen $3"
+        adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
+      "ADB widget-tap") adb shell input keyevent 3; sleep 3; tap_node "the widget" 'content-desc="Word of the day"' || true ;;
     esac
   done < <(grep -aE '^(SHOT|ADB) ' "$LOG" | tail -n +$((seen + 1)))
   grep -aq '"done":true' "$LOG" && break

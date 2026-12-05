@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Word of the day widget (WordWidget.java): one square picture, kept square and centred whatever shape the home
+     screen gives its space. The picture brings its own round corners; around it the wallpaper shows. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <ImageView
+        android:id="@+id/widget_art"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:contentDescription="@string/widget_name"
+        android:scaleType="fitCenter"
+        android:src="@drawable/widget_before" />
+</FrameLayout>

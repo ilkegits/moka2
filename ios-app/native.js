@@ -1,11 +1,13 @@
 /* ShiHanzi on iPhone and Android: what the website can't do by itself. Bundled into www/native.js by build.mjs and loaded after
    hanzi-writer and before the app, which sees it as window.SHI_NATIVE (and as nothing at all on the web). Vibration, saving a file,
-   sharing, the voice and the stroke data replace browser features under the same names, so the app's own code stays the same everywhere. */
+   sharing, the voice and the stroke data replace browser features under the same names, so the app's own code stays the same everywhere.
+   The home-screen widget (Android) is the one thing the app has to know about: NAT.widget and NAT.onWidget. */
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
+import { widgetAfter } from './widget-art.js';
 
 const SignIn = registerPlugin('SignIn'), System = registerPlugin('System');
 const ANDROID = Capacitor.getPlatform() === 'android';
@@ -141,6 +143,24 @@ async function plan(doneToday) {
 }
 let queue = Promise.resolve();   // one at a time: two plans at once could bring back a reminder the other one cancelled
 
+/* ---------- the home-screen widget, Word of the day (Android; WordWidget.java). Gold foil until today's word is uncovered,
+   then the word as a flashcard: drawn here, with the app's fonts, and handed over as a picture (widget-art.js). The app
+   says what today's word is whenever it shows it; the same news twice is sent once ---------- */
+const Widget = ANDROID ? registerPlugin('Widget') : null;
+let wShown = null, wCount = 0, wTapped = false, wOpen = null;
+async function widget(w) {   // w: { day, rev, h, py, en: [meanings] }, or nothing when there is no word
+  const key = w ? `${w.day}|${w.rev ? 1 : 0}|${w.h}` : '';
+  if (key === wShown) return wCount;
+  wShown = key;
+  try {
+    const png = w?.rev ? (await widgetAfter(w)).toDataURL('image/png').split(',')[1] : '';
+    if (key !== wShown) return wCount;   // newer news came while the fonts loaded
+    wCount = (await Widget.set({ day: w?.day || '', png })).widgets;
+  } catch (e) { wShown = null; console.error('widget', e); }
+  return wCount;   // how many widgets are on the home screen
+}
+Widget?.addListener('open', () => { if (wOpen) wOpen(); else wTapped = true; });   // a tap on the widget
+
 window.SHI_NATIVE = {
   os: ANDROID ? 'android' : 'ios',
   get rem() { return rem; },
@@ -155,4 +175,9 @@ window.SHI_NATIVE = {
   // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,
   web: url => SignIn.web({ url, scheme: SCHEME }).then(r => r.url, cancelled),
+  // Android only (null on iPhone): the home-screen widget. onWidget: what to do when it is tapped, also for the tap that
+  // started the app, before the app was ready to hear it. pinWidget: the home screen's own "add this widget?" question
+  widget: ANDROID ? widget : null,
+  set onWidget(f) { wOpen = f; if (f && wTapped) { wTapped = false; f(); } },
+  pinWidget: ANDROID ? () => Widget.pin().then(r => r.asked) : null,
 };

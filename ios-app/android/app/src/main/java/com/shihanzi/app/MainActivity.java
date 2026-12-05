@@ -14,6 +14,7 @@ public class MainActivity extends BridgeActivity {
         registerPlugin(SignInPlugin.class);
         registerPlugin(SystemPlugin.class);
         registerPlugin(SpeechPlugin.class);
+        registerPlugin(WidgetPlugin.class);
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         // phones stay upright, tablets turn every way (res/values*/bools.xml)

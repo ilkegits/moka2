@@ -10060,6 +10060,18 @@ function hotdPick(fresh) {   // fresh: the Developer sheet's "Try another word",
   return db.hotd;
 }
 const hdDone = H => !!(H?.done || H?.off === 'done');   // today's character is in your word bank (off: older saves)
+/* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
+   then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
+   the widget opens Decks with today's word over it, its scratch page first while the foil is on */
+const widgetSync = H => NAT?.widget?.(H && { day: H.day, rev: !!H.rev, h: H.h, py: PY(H.h, H.p), en: hotdMeanings(H) });
+function widgetTap() {
+  if (!CLOUD.user || S.ob || cloudLock) return;   // the sign-in or welcome pages are up: the app just opens on them
+  const today = dayKey(Date.now()), up = $('.hdx');
+  if (up) { if (up._H?.day === today) return; hdxClose(true); }   // it is open already; yesterday's goes
+  if (S.view === 'home') route(); else nav('#/');   // Decks, drawn again: a new day brings its new word
+  const open = () => { if (S.view !== 'home' || hotdPick()?.day !== today) return false; hotdOpen(); return true; };
+  if (!open()) loadHsk().then(open, () => {});   // the app has only just started: the word lists are still loading
+}
 /* the faint picture on the stub, one a day in turn: clouds, bamboo, a plum branch, distant mountains, lanterns */
 const TK_CLOUD = `<svg viewBox="0 0 120 60" fill="none" stroke="currentColor" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">
   <path d="M14 50H104C114 50 116 38 108 34C112 24 100 16 90 22C86 10 70 8 62 18C56 8 38 10 36 24C26 20 16 28 20 38C10 38 6 50 14 50Z"/>
@@ -10086,6 +10098,7 @@ const tkMotif = day => {   // day: a dayKey ('2026-10-24', month from 0); the da
 };
 function HotdCard(just) {   // the card on Decks: a ticket, today's word on the tear-off stub (gold foil until uncovered), one red Learn now button
   const H = hotdPick(), rev = !!H?.rev, mine = H && bankHas(H.h), back = hdOrder()[0] !== 'hotd', two = H && [...H.h].length > 1;
+  widgetSync(H);
   const meta = H ? `<div class="hd-meta"><span>${HSK_NAME(H.lv)}</span>${mine ? '<span>In your word bank ✓</span>' : ''}</div>` : '';
   const [mName, mArt] = H ? tkMotif(H.day) : TK_MOTIFS[0];
   const stub = !H ? '<span class="tk-stub foil" aria-hidden="true"><span class="tk-q">?</span></span>'
@@ -10486,7 +10499,7 @@ function hdxScratch(el, H) {   // page 1: rub the gold off the big tianzige
   box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto(); } });
 }
 function hdxReveal(el, H, box, how) {
-  H.rev = true; save();
+  H.rev = true; save(); widgetSync(H);
   LOG.add('hotd-reveal', { hz: H.h, how });
   try { navigator.vibrate?.(18); } catch (_) {}
   box.classList.add('pop'); box.removeAttribute('role'); box.removeAttribute('tabindex'); box.removeAttribute('aria-label');
@@ -16116,7 +16129,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.178';
+const APP_VERSION = '3.45.179';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18057,6 +18070,7 @@ if (CLOUD.back && !CLOUD.user) {   // back from Google: the page waits, its butt
   Promise.race([through, new Promise(ok => setTimeout(ok, 15000))]).then(() => { acctGate(); begin(); if (S.ob?.gate && !cloudLock) obShow(); });
   through.then(() => acctGate());
 } else { begin(); CLOUD.start().then(() => acctGate()); }
+if (NAT?.widget) NAT.onWidget = widgetTap;   // also hears the tap that started the app
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

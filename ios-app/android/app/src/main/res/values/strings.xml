@@ -4,4 +4,6 @@
     <string name="title_activity_main">ShiHanzi</string>
     <string name="package_name">com.shihanzi.app</string>
     <string name="custom_url_scheme">com.shihanzi.app</string>
+    <string name="widget_name">Word of the day</string>
+    <string name="widget_about">A new word every day, under gold foil until you scratch it</string>
 </resources>
