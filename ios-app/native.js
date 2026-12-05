@@ -7,7 +7,7 @@ import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
 import { Share } from '@capacitor/share';
 import { Filesystem, Directory } from '@capacitor/filesystem';
-import { widgetAfter } from './widget-art.js';
+import { widgetAfter, streakArt } from './widget-art.js';
 
 const SignIn = registerPlugin('SignIn'), System = registerPlugin('System');
 const ANDROID = Capacitor.getPlatform() === 'android';
@@ -159,7 +159,27 @@ async function widget(w) {   // w: { day, rev, h, py, en: [meanings] }, or nothi
   } catch (e) { wShown = null; console.error('widget', e); }
   return wCount;   // how many widgets are on the home screen
 }
-Widget?.addListener('open', () => { if (wOpen) wOpen(); else wTapped = true; });   // a tap on the widget
+Widget?.addListener('open', e => { const what = e?.what || 'word'; if (wOpen) wOpen(what); else wTapped = what; });   // a tap on a widget: 'word' or 'streak'
+
+/* The streak widgets (Android; StreakWidget.java), small and wide. They have to be right on days the app is not opened, so
+   the app hands over a week of pictures at once: today's, and each of the next six days as it will look if nothing more is
+   practised (index.html, streakAhead). The phone shows the one for the day it is. Lossy WebP keeps the fourteen pictures small */
+const S_KEY = 'shicards2.streakWidget', S_LOOK = 1;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
+let sShown = null;
+try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
+async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame }], today first; none: back to the empty picture
+  const key = JSON.stringify([S_LOOK, ...days.map(d => [d.day, d.n, d.mode, d.wk.join()])]);
+  if (key === sShown) return;
+  sShown = key;
+  try {
+    const pic = async (d, wide) => (await streakArt(d, wide)).toDataURL('image/webp', .92).split(',')[1], out = [];
+    for (const d of days) out.push({ day: d.day, small: await pic(d, false), wide: await pic(d, true) });
+    if (key !== sShown) return;   // newer news came while these were drawn
+    const n = (await Widget.setStreak({ days: out })).widgets;   // how many streak widgets are on the home screen
+    try { localStorage.setItem(S_KEY, key); } catch (_) {}
+    return n;
+  } catch (e) { sShown = null; console.error('streak widget', e); }
+}
 
 window.SHI_NATIVE = {
   os: ANDROID ? 'android' : 'ios',
@@ -178,6 +198,7 @@ window.SHI_NATIVE = {
   // Android only (null on iPhone): the home-screen widget. onWidget: what to do when it is tapped, also for the tap that
   // started the app, before the app was ready to hear it. pinWidget: the home screen's own "add this widget?" question
   widget: ANDROID ? widget : null,
-  set onWidget(f) { wOpen = f; if (f && wTapped) { wTapped = false; f(); } },
-  pinWidget: ANDROID ? () => Widget.pin().then(r => r.asked) : null,
+  streakWidget: ANDROID ? streakWidget : null,
+  set onWidget(f) { wOpen = f; if (f && wTapped) { const what = wTapped; wTapped = false; f(what); } },   // f('word' | 'streak')
+  pinWidget: ANDROID ? which => Widget.pin({ which: which || 'word' }).then(r => r.asked) : null,   // 'word', 'streakSmall' or 'streakWide'
 };

@@ -5,6 +5,7 @@ import android.content.ComponentName;
 import android.content.Context;
 import android.content.Intent;
 import android.util.Base64;
+import com.getcapacitor.JSArray;
 import com.getcapacitor.JSObject;
 import com.getcapacitor.Plugin;
 import com.getcapacitor.PluginCall;
@@ -12,9 +13,14 @@ import com.getcapacitor.PluginMethod;
 import com.getcapacitor.annotation.CapacitorPlugin;
 import java.io.File;
 import java.io.FileOutputStream;
+import java.util.HashSet;
+import java.util.Set;
+import org.json.JSONArray;
+import org.json.JSONObject;
 
-/** The page's side of the home-screen widget (WordWidget.java). The page hands over today's word as a picture once it is
-    uncovered, and hears "open" when the widget was tapped, also when that tap is what started the app. */
+/** The page's side of the home-screen widgets (WordWidget.java, StreakWidget.java). The page hands over today's word as a
+    picture once it is uncovered, and a week of streak pictures; it hears "open" with what: "word" or "streak" when a widget
+    was tapped, also when that tap is what started the app. */
 @CapacitorPlugin(name = "Widget")
 public class WidgetPlugin extends Plugin {
 
@@ -25,9 +31,13 @@ public class WidgetPlugin extends Plugin {
     protected void handleOnNewIntent(Intent intent) { tapped(intent); }
 
     private void tapped(Intent intent) {
-        if (intent == null || !WordWidget.OPEN.equals(intent.getAction())) return;
-        intent.setAction(Intent.ACTION_MAIN);   // once: the same tap must not open the word again when the page is rebuilt
-        notifyListeners("open", new JSObject(), true);   // kept until the page listens
+        String a = intent == null ? null : intent.getAction();
+        String what = WordWidget.OPEN.equals(a) ? "word" : StreakWidget.OPEN.equals(a) ? "streak" : null;
+        if (what == null) return;
+        intent.setAction(Intent.ACTION_MAIN);   // once: the same tap must not open it again when the page is rebuilt
+        JSObject o = new JSObject();
+        o.put("what", what);
+        notifyListeners("open", o, true);   // kept until the page listens
     }
 
     /** day: the day the word belongs to, as the page names it. png: its picture (base64), or empty for the gold foil */
@@ -52,12 +62,47 @@ public class WidgetPlugin extends Plugin {
         call.resolve(r);
     }
 
-    /** asks the home screen to add the widget (it shows its own "Add to home screen" question); false when it can't */
+    /** days: [{ day, small, wide }]: the day as the page names it and its two streak pictures (WebP, base64). They replace
+        every streak picture kept so far; none at all puts the widgets back to their empty picture */
+    @PluginMethod
+    public void setStreak(PluginCall call) {
+        Context ctx = getContext();
+        File dir = ctx.getFilesDir();
+        Set<String> keep = new HashSet<>();
+        try {
+            JSONArray days = call.getArray("days", new JSArray());
+            for (int i = 0; i < days.length(); i++) {
+                JSONObject d = days.getJSONObject(i);
+                String day = d.getString("day");
+                if (!day.matches("\\d{4}-\\d{1,2}-\\d{1,2}")) throw new java.io.IOException("not a day: " + day);   // it becomes part of a file name
+                for (char size : new char[] { 's', 'w' }) {
+                    String name = StreakWidget.file(size, day);
+                    File half = new File(dir, name + ".new");   // written beside it and then swapped in, so a widget never reads half a picture
+                    try (FileOutputStream out = new FileOutputStream(half)) { out.write(Base64.decode(d.getString(size == 's' ? "small" : "wide"), Base64.DEFAULT)); }
+                    if (!half.renameTo(new File(dir, name))) throw new java.io.IOException("could not put the picture in place");
+                    keep.add(name);
+                }
+            }
+        } catch (Exception e) {
+            call.reject("the streak widgets' pictures were not saved", e);
+            return;
+        }
+        String[] old = dir.list((d, name) -> name.startsWith(StreakWidget.FILE) && !keep.contains(name));
+        if (old != null) for (String name : old) new File(dir, name).delete();
+        JSObject r = new JSObject();
+        r.put("widgets", StreakWidget.refresh(ctx));
+        call.resolve(r);
+    }
+
+    /** asks the home screen to add a widget (it shows its own "Add to home screen" question); false when it can't.
+        which: "word" (when left out), "streakSmall" or "streakWide" */
     @PluginMethod
     public void pin(PluginCall call) {
         AppWidgetManager m = AppWidgetManager.getInstance(getContext());
+        String which = call.getString("which", "word");
+        Class<?> widget = "streakSmall".equals(which) ? StreakWidget.Small.class : "streakWide".equals(which) ? StreakWidget.Wide.class : WordWidget.class;
         JSObject r = new JSObject();
-        r.put("asked", m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), WordWidget.class), null, null));
+        r.put("asked", m.isRequestPinAppWidgetSupported() && m.requestPinAppWidget(new ComponentName(getContext(), widget), null, null));
         call.resolve(r);
     }
 }

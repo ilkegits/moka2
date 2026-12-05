@@ -1,7 +1,7 @@
 /* Runs only in the simulator check (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
    ready for its screenshot. tools: .github/workflows/ios.yml and android.yml read both from the app's console. On Android
    it also prints "ADB back", "ADB link" and "ADB tap x y scale": android.sh then presses Back, opens the sign-in return
-   address, or taps the page there; and "ADB widget-add", "ADB home name" and "ADB widget-tap" for the home-screen widget. */
+   address, or taps the page there; and "ADB widget-add", "ADB home name" and "ADB widget-tap" (with a widget's name, for one that is not Word of the day) for the home-screen widgets. */
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
@@ -97,6 +97,37 @@
     });
     await shot('widget-3-tapped');
     hdxClose(true); await wait(700);
+    // the streak widgets: the app hands over a week of pictures and the phone shows today's; a tap opens the Streak page
+    const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
+    await check('streakWidget', async () => {
+      must(NAT.streakWidget, 'no streak widget part');
+      for (const which of ['streakSmall', 'streakWide']) { must(await NAT.pinWidget(which), 'this home screen cannot add ' + which); await wait(4000); console.log('ADB widget-add'); await wait(9000); }
+      console.log('ADB home streak-1-start'); await wait(12000);   // what the app sent by itself (no streak yet), or the empty picture
+      db.roundFrom = 1; for (const back of [0, 1, 2]) db.days[dayKey(dayStart(t, -back))] = { decks: {}, round: 1 };   // practised today and the two days before
+      let days = week();
+      must(days[0].n === 3 && days[0].mode === 'done' && days[1].n === 3 && days[1].mode === 'wait' && days.length === 7, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
+      const n = await NAT.streakWidget(days);
+      must(n === 2, n + ' streak widgets on the home screen, not 2');
+      console.log('ADB home streak-2-done'); await wait(12000);
+      delete db.days[dayKey(t)]; days = week();   // the same streak on a day not practised yet
+      must(days[0].n === 2 && days[0].mode === 'wait', 'not waiting: ' + days[0].n + days[0].mode);
+      await NAT.streakWidget(days);
+      console.log('ADB home streak-3-wait'); await wait(12000);
+      return true;
+    });
+    await check('streakTap', async () => {
+      nav('#/read'); await wait(1200);
+      console.log('ADB widget-tap Streak');
+      for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
+      return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
+    });
+    await shot('streak-4-tapped');
+    nav('#/'); await wait(700);
+    // left on the phone for android.sh, which puts the clock a day ahead once this test is over: practised today, so tomorrow it must wait
+    await check('streakTomorrow', async () => {
+      db.days[dayKey(t)] = { decks: {}, round: 1 }; const days = week(); await NAT.streakWidget(days);
+      return must(days[0].mode === 'done' && days[1].mode === 'wait' && days[1].n === 3, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
+    });
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app
   } else {
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });

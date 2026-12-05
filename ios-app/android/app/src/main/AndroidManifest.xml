@@ -51,6 +51,34 @@
                 android:resource="@xml/word_widget" />
         </receiver>
 
+        <!-- the two streak widgets (StreakWidget.java): small, and wide with this week -->
+        <receiver
+            android:name=".StreakWidget$Small"
+            android:exported="false"
+            android:label="@string/widget_streak_small_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_small_widget" />
+        </receiver>
+        <receiver
+            android:name=".StreakWidget$Wide"
+            android:exported="false"
+            android:label="@string/widget_streak_wide_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.TIME_SET" />
+                <action android:name="android.intent.action.TIMEZONE_CHANGED" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/streak_wide_widget" />
+        </receiver>
+
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.fileprovider"

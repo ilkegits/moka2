@@ -6,4 +6,8 @@
     <string name="custom_url_scheme">com.shihanzi.app</string>
     <string name="widget_name">Word of the day</string>
     <string name="widget_about">A new word every day, under gold foil until you scratch it</string>
+    <string name="widget_streak_small_name">Streak</string>
+    <string name="widget_streak_small_about">Your day streak, with Shi Shi</string>
+    <string name="widget_streak_wide_name">Streak and this week</string>
+    <string name="widget_streak_wide_about">Your day streak and the days you practised this week</string>
 </resources>

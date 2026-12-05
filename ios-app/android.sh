@@ -3,7 +3,7 @@
 # and does what the test asks for in the app's console: "SHOT name" = a screenshot, "ADB back" = the Back button,
 # "ADB link" = the address Google's sign-in comes back to, "ADB tap x y scale" = a tap on the page; for the home-screen
 # widget "ADB widget-add" = yes to the home screen's "add this widget?", "ADB home name" = a screenshot of the home screen
-# and back into the app, "ADB widget-tap" = a tap on the widget. Fails unless every check passed and the test got to its end.
+# and back into the app, "ADB widget-tap" = a tap on the widget (Word of the day, or the one named after it). Fails unless every check passed and the test got to its end.
 set -uo pipefail
 APK=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log; ALL=$OUT/phone.log
 mkdir -p "$OUT"; : > "$LOG"
@@ -45,7 +45,8 @@ for _ in $(seq 1 540); do   # at most 9 minutes
       "ADB widget-add") tap_node "the home screen's Add button" 'text="(add automatically|add to home screen)"[^/]*class="android.widget.Button"' || true ;;
       "ADB home") adb shell input keyevent 3; sleep 4; adb exec-out screencap -p > "$OUT/$3.png"; echo "home screen $3"
         adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
-      "ADB widget-tap") adb shell input keyevent 3; sleep 3; tap_node "the widget" 'content-desc="Word of the day"' || true ;;
+      "ADB widget-tap") W="${*:3}"   # the widget's name, when it is not Word of the day
+        adb shell input keyevent 3; sleep 3; tap_node "the widget" "content-desc=\"${W:-Word of the day}\"" || true ;;
     esac
   done < <(grep -aE '^(SHOT|ADB) ' "$LOG" | tail -n +$((seen + 1)))
   grep -aq '"done":true' "$LOG" && break
@@ -54,6 +55,21 @@ for _ in $(seq 1 540); do   # at most 9 minutes
   [ "$still" -lt 45 ] || { echo "The emulator froze: its log has been silent for 45 seconds"; break; }
   sleep 1
 done
+# The streak widgets a day later, with the app not opened in between: the phone's clock goes one day ahead and the home
+# screen is photographed (streak-5-next-day.png, a picture to look at). The test left "practised today" there, so they should
+# now be waiting. Last of all: becoming root restarts the link to the phone, which ends the log read above
+if grep -aq '"streakTomorrow":true' "$LOG"; then
+  adb shell input keyevent 3; sleep 2
+  adb exec-out screencap -p > "$OUT/streak-5-same-day.png" || true
+  adb shell settings put global auto_time 0
+  if adb root 2>&1 | grep -qi 'cannot'; then echo "no root on this emulator: the next-day picture was not taken"
+  else
+    sleep 4; adb wait-for-device
+    NOW=$(adb shell date +%s | tr -dc '0-9')
+    adb shell "date @$((NOW + 86400))" > /dev/null 2>&1 && echo "clock one day ahead: $(adb shell date)"
+    sleep 10; adb exec-out screencap -p > "$OUT/streak-5-next-day.png" || true
+  fi
+fi
 adb exec-out screencap -p > "$OUT/last.png" || true
 grep -a 'SELFTEST {' "$LOG" || true
 grep -aq '"done":true' "$LOG" || { echo "The self-test didn't finish. Last lines:"; tail -40 "$LOG"; grep -a 'AndroidRuntime\|FATAL' "$ALL" | tail -20; exit 1; }

@@ -65,3 +65,87 @@ export async function widgetAfter(w, px = 480) {
   line(c, 'Word of the day', 189, '500 #px ' + UI, 10.5, MUTED, 'bottom');
   return cv;
 }
+
+/* ---------- the streak widgets (ilkem, 2026-12-05: Duolingo's two, "in ShiHanzi format"; drawn first as
+   HANZI/widget-design/streak-wordbank.html) ----------
+   Small (two squares by one): the flame, the day count and Shi Shi in the corner. Wide (four by two) adds 连续N天 and this
+   week, Monday to Sunday. Until you practise today it is paper with a faded flame and Shi Shi looking at today's empty
+   circle; once you have, it is the streak card's red, with today ticked in gold and Shi Shi cheering.
+   st: { n: days, mode: 'done' (practised today) | 'wait' (not yet, the streak is alive) | 'none' (no streak),
+         wk: Monday to Sunday, each 'on' practised | 'ice' saved by a freeze | 'off' missed | 'now' today, not yet |
+             'done' today, practised | 'up' still to come,
+         face, flame: Shi Shi and the flame as SVG text, from the app (index.html, streakLook) }
+   Measured in the mock-up's own units: wide 264 by 158, small 126 by 75. */
+const svgPic = svg => new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = () => no(new Error('a widget picture did not load'));
+  im.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg.replace(/^<svg(?![^>]*xmlns=)/, '<svg xmlns="http://www.w3.org/2000/svg"')); });
+const DAYS_ZH = '一二三四五六日';
+
+export async function streakArt(st, wide, scale = 4) {
+  const W = wide ? 264 : 126, H = wide ? 158 : 75, done = st.mode === 'done', n = String(st.n);
+  const m = wide ? { r: 26, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: .8, numMax: 104 }
+    : { r: 20, px: 11, py: 11, fl: 20, gap: 3, num: 27, lbl: 10, lblGap: 3, shi: 68, sr: 13, sb: 22, gx: .84, numMax: 50 };
+  await Promise.all([document.fonts.load(`600 ${m.num}px Chillax`, n), document.fonts.load('700 12px Satoshi', 'day streak'),
+    document.fonts.load('900 12px "Noto Serif SC"', '连续天' + n), document.fonts.load('600 10px "Noto Serif SC"', DAYS_ZH)]);
+  const [face, flame] = await Promise.all([svgPic(st.face), svgPic(st.flame)]);
+  const cv = document.createElement('canvas'); cv.width = W * scale; cv.height = H * scale;
+  const c = cv.getContext('2d'); c.scale(scale, scale);
+  c.beginPath(); c.roundRect(0, 0, W, H, m.r); c.clip();
+
+  // the ground: paper, or the streak card's red with its faint writing squares and a gold glow behind Shi Shi
+  if (done) {
+    let g = c.createLinearGradient(0, 0, 0, H); g.addColorStop(0, '#E8432F'); g.addColorStop(.6, '#C8241E'); g.addColorStop(1, '#A51A15'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+    c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1;
+    for (let x = 0; x < W; x += 36) for (let y = 0; y < H; y += 36) c.strokeRect(x + 3, y + 3, 30, 30);
+    c.setLineDash([2, 2.4]); c.beginPath();
+    for (let x = 0; x < W; x += 36) for (let y = 0; y < H; y += 36) { c.moveTo(x + 18, y + 3); c.lineTo(x + 18, y + 33); c.moveTo(x + 3, y + 18); c.lineTo(x + 33, y + 18); }
+    c.stroke(); c.setLineDash([]);
+    const gx = W * m.gx, gy = H * .78, far = Math.hypot(Math.max(gx, W - gx), Math.max(gy, H - gy));
+    g = c.createRadialGradient(gx, gy, 0, gx, gy, far * .52); g.addColorStop(0, 'rgba(255,214,90,.5)'); g.addColorStop(1, 'rgba(255,214,90,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H);
+  } else { c.fillStyle = CARD; c.fillRect(0, 0, W, H); }
+
+  // Shi Shi, cut off by the corner
+  c.drawImage(face, W + m.sr - m.shi, H + m.sb - m.shi, m.shi, m.shi);
+
+  // the flame (faded on a day not practised yet, as in the app) and the count, made smaller if it is very long
+  c.globalAlpha = st.mode === 'wait' ? .45 : 1; c.drawImage(flame, m.px, m.py + (m.num - m.fl) / 2, m.fl, m.fl); c.globalAlpha = 1;
+  let f = m.num; c.textAlign = 'left'; c.textBaseline = 'alphabetic';
+  const setNum = () => { c.font = `600 ${f}px "Chillax",${UI}`; spaced(c, -.01, f); };
+  for (setNum(); c.measureText(n).width > m.numMax && f > m.num * .6; setNum()) f -= .5;
+  const nx = m.px + m.fl + m.gap, ny = m.py + m.num / 2 + f * .355;   // Chillax's figures are about .71 of the size tall: centred on the flame's line
+  if (done) { c.fillStyle = 'rgba(90,10,5,.35)'; c.fillText(n, nx, ny + 1.5); }
+  c.fillStyle = done ? '#fff' : INK; c.fillText(n, nx, ny); spaced(c, 0, f);
+
+  // "day streak", and in the wide one 连续N天
+  const ly = m.py + m.num + m.lblGap + m.lbl / 2; c.textBaseline = 'middle';
+  c.font = `700 ${m.lbl}px ${UI}`; c.fillStyle = done ? 'rgba(255,255,255,.92)' : INK2; c.fillText('day streak', m.px, ly + .5);
+  if (wide && st.n) { const x = m.px + c.measureText('day streak').width + 5;   // never 连续0天
+    c.font = `900 ${m.lbl}px ${HZ}`; c.fillStyle = done ? '#FFD15C' : '#B23A2C'; c.fillText(`连续${n}天`, x, ly + .5); }
+
+  // this week
+  if (wide) {
+    const col = 19.5, d = 17, r = d / 2, cy = H - m.py - r, cx = i => m.px + col * (i + .5), wk = st.wk;
+    const tick = (x, colour, k = 1) => { c.strokeStyle = colour; c.lineWidth = 1.85 * k; c.lineCap = c.lineJoin = 'round'; c.beginPath();
+      c.moveTo(x - 3.1 * k, cy + .35 * k); c.lineTo(x - .9 * k, cy + 2.45 * k); c.lineTo(x + 3.1 * k, cy - 2.1 * k); c.stroke(); };
+    for (let i = 0; i < 7; i++) {   // practised days next to each other join into one bar
+      if (wk[i] !== 'on' || wk[i - 1] === 'on') continue;
+      let j = i; while (wk[j + 1] === 'on') j++;
+      if (done) c.fillStyle = 'rgba(255,255,255,.24)';
+      else { const g = c.createLinearGradient(0, cy - r, 0, cy + r); g.addColorStop(0, '#FF8A1A'); g.addColorStop(1, '#F2442B'); c.fillStyle = g; }
+      c.beginPath(); c.roundRect(cx(i) - r, cy - r, cx(j) - cx(i) + d, d, r); c.fill();
+    }
+    wk.forEach((k, i) => {
+      const x = cx(i), now = k === 'now' || k === 'done';
+      c.font = `${now ? 900 : 600} 9.5px ${HZ}`; c.textAlign = 'center'; c.textBaseline = 'middle';
+      c.fillStyle = done ? (now ? '#fff' : 'rgba(255,255,255,.78)') : now ? INK : '#7C7163'; c.fillText(DAYS_ZH[i], x, cy - r - 4 - 4.75);
+      if (k === 'on') tick(x, '#fff');
+      else if (k === 'done') { c.fillStyle = '#FFD15C'; c.beginPath(); c.arc(x, cy, r * 1.12, 0, 7); c.fill(); tick(x, '#7E1D19', 1.12); }
+      else if (k === 'now') { c.strokeStyle = '#C9B99F'; c.lineWidth = 1.5; c.beginPath(); c.arc(x, cy, r - .75, 0, 7); c.stroke(); }
+      else if (k === 'ice') { c.fillStyle = done ? '#BFE6FB' : '#9ED8FA'; c.beginPath(); c.arc(x, cy, r, 0, 7); c.fill();   // a day a freeze saved: the app's ice blue, with a snowflake
+        c.strokeStyle = '#fff'; c.lineWidth = 1.5; c.lineCap = 'round'; c.beginPath();
+        for (let a = 0; a < 3; a++) { const dx = Math.sin(a * Math.PI / 3) * 4.2, dy = Math.cos(a * Math.PI / 3) * 4.2; c.moveTo(x - dx, cy - dy); c.lineTo(x + dx, cy + dy); } c.stroke(); }
+      else { c.fillStyle = done ? 'rgba(70,5,0,.2)' : 'rgba(120,95,60,.11)'; c.beginPath(); c.arc(x, cy, r, 0, 7); c.fill(); }
+    });
+    c.textAlign = 'left';
+  }
+  return cv;
+}
