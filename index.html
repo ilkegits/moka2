@@ -2100,7 +2100,9 @@ svg.sil{filter:brightness(0);opacity:.28}
 /* 3.45.70 (ilkem: "the writing field shouldnt be shrinking"): this app lets the keyboard shrink the page; while you type here
    the page keeps its full height, so the pad stays the same size under the keyboard, and the tab bar steps out of the way */
 .screen.dc:has(.dc-q:focus):has(.dc-pad:not([hidden])){height:var(--full-h,100dvh)}   /* the pad, not the list: the list may shrink above the keyboard */
-html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab-guard{display:none}
+/* 3.45.200 (ilkem: the tab bar rode up on top of the keyboard): on every screen the tab bar steps out of the way while the
+   keyboard is up, and already as a text field is tapped (kb-soon), so it never jumps up first and vanishes after */
+html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-guard{display:none!important}
 .dc-top{flex:none;padding:12px 0}
 .dc-bar{position:relative;display:flex;gap:8px}
 .dc-box{flex:1;min-width:0;height:44px;display:flex;align-items:center;padding:0 40px 0 14px;border-radius:13px;background:var(--card);box-shadow:var(--ring),var(--shadow-sm);text-align:left;color:var(--ink)}   /* 3.45.69: slimmer */
@@ -2610,9 +2612,11 @@ button.st-d:active{transform:scale(.9);transition:none}
 .pf-av{flex:none;width:58px;height:58px;border-radius:50%;background:#FFE7A8;box-shadow:0 0 0 2.5px #E8A33C;display:grid;place-items:center;overflow:hidden}
 .pf-av svg{width:52px;height:52px;margin-top:6px}
 .pf-id{flex:1;min-width:0;display:flex;flex-direction:column}
-.pf-name{width:100%;height:36px;margin:0 0 0 -6px;padding:0 6px;border:0;border-radius:10px;background:transparent;font:700 22px var(--ui);letter-spacing:-.02em;color:var(--ink);outline:none;transition:background .2s}
-.pf-name::placeholder{color:var(--seal);opacity:1}
-.pf-name:focus{background:var(--card-2);box-shadow:var(--ring)}
+.pf-name{align-self:flex-start;max-width:100%;height:36px;margin:0 0 0 -6px;padding:0 6px;display:flex;align-items:center;gap:6px;border-radius:10px;font:700 22px var(--ui);letter-spacing:-.02em;color:var(--ink);text-align:left;transition:background .2s}
+.pf-name>span{min-width:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pf-name.empty{color:var(--seal)}
+.pf-name svg{flex:none;width:16px;height:16px;color:var(--muted);opacity:.8}
+.pf-name:active{background:var(--card-2)}
 .pf-id small{font-size:13px;color:var(--muted)}
 /* 3.45.158 Profile top = tiles (ilkem's pick J): you across the top, then your level (green) and your streak (gold) side by side */
 .pf-tl{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 18px}
@@ -9257,7 +9261,7 @@ function ProfileView() {
     <div class="pf-tl">
       <section class="pf-card pf-hero">
         <div class="pf-me"><span class="pf-av" aria-hidden="true">${shiFace('cheer')}</span>
-          <span class="pf-id"><input class="pf-name" id="pName" placeholder="Add your name" aria-label="Your name" value="${esc(db.prefs.name || '')}" maxlength="24" autocomplete="given-name" enterkeyhint="done" spellcheck="false">
+          <span class="pf-id"><button class="pf-name${db.prefs.name ? '' : ' empty'}" data-act="pf-name" aria-label="${db.prefs.name ? `Your name, ${esc(db.prefs.name)}. Edit` : 'Add your name'}"><span>${esc(db.prefs.name || 'Add your name')}</span>${I.pen}</button>
             <small>${HSK_NAME(lv)} learner${since ? ` · since ${since}` : ''}</small></span></div>
       </section>
       ${pfLevelTile(lv, left, known, f)}${pfStreakTile()}
@@ -16315,7 +16319,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.199';
+const APP_VERSION = '3.45.200';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18042,6 +18046,7 @@ const A = {
   'report-story': () => { const s = readStory(); reportSheet(s ? `the story “${s.zh}”` : ''); },
   'rec-note': () => noteSheet(),
   'close-sheet': () => closeSheet(),
+  'pf-name': () => profileNameDialog(),
   'tab': t => { haptic(8); if (location.hash === t.dataset.h || (t.dataset.h === '#/' && S.view === 'home')) { $('#app').scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); return; } S.instant = true; nav(t.dataset.h); },
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
@@ -18264,9 +18269,37 @@ for (const ev of ['gesturestart', 'gesturechange']) document.addEventListener(ev
 document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.cancelable) e.preventDefault(); }, { passive: false });
 
 /* Profile: your name, shown in the menu and as your picture's letter (stored on this phone) */
-document.addEventListener('input', e => { if (e.target.id === 'pName') { db.prefs.name = e.target.value.trim().replace(/\s+/g, ' '); save(); } });
-document.addEventListener('change', e => { if (e.target.id === 'pName' && db.prefs.name) toast(`Hello, ${db.prefs.name}`); });
-document.addEventListener('keydown', e => { if (e.target.id === 'pName' && e.key === 'Enter') e.target.blur(); });
+/* 3.45.200 (ilkem: the keyboard popped up the moment you touched your name): the name is plain text with a pen; tapping it
+   opens a small "Your name" card with Cancel and Save. The keyboard comes up once the card is in place, not on the first touch */
+function profileNameDialog() {
+  const root = $('#dlg-root'), cur = db.prefs.name || '';
+  root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Your name" novalidate>
+    <div class="dlg-top"><h3>Your name</h3></div>
+    <label class="fl"><input id="dlgName" maxlength="24" autocomplete="given-name" enterkeyhint="done" spellcheck="false" placeholder=" " value="${esc(cur)}"><span>Name</span></label>
+    <div class="dlg-act"><button type="button" class="dlg-x">Cancel</button><button type="submit" class="dlg-ok">Save</button></div>
+  </form></div>`;
+  const f = root.querySelector('.dlg'), inp = f.querySelector('#dlgName'), ok = f.querySelector('.dlg-ok');
+  const clean = () => inp.value.trim().replace(/\s+/g, ' ');
+  const paint = () => { ok.disabled = clean() === cur; };
+  ok.addEventListener('pointerdown', e => e.preventDefault());
+  inp.oninput = paint; paint();
+  f.querySelector('.dlg-x').onclick = () => closeDlg(); root.querySelector('.dlg-scrim').onclick = () => closeDlg();
+  f.onsubmit = e => {
+    e.preventDefault(); const name = clean(); if (name === cur) { closeDlg(); return; }
+    db.prefs.name = name; save(); LOG.add('name-set', { set: !!name }); closeDlg(); render();
+    if (name) toast(`Hello, ${name}`);
+  };
+  root.offsetHeight; root.classList.add('open');
+  const go = () => { if (!root.classList.contains('open') || !root.contains(inp)) return; inp.focus({ preventScroll: true }); const n = inp.value.length; try { inp.setSelectionRange(n, n); } catch {} };
+  // iPhones only bring the keyboard up for a focus inside the tap itself; elsewhere the card settles first, then the keyboard
+  if (/iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)) go(); else setTimeout(go, 240);
+  LOG.add('dialog-open', 'Your name');
+}
+document.addEventListener('focusin', e => {   // kb-soon: a text field was just tapped on a touch screen; kb-up takes over once the keyboard is in
+  if (!matchMedia('(pointer:coarse)').matches || !e.target.matches?.('input:not([type=checkbox],[type=radio],[type=range],[type=button]),textarea,[contenteditable]')) return;
+  const de = document.documentElement; de.classList.add('kb-soon'); clearTimeout(de._kbSoon); de._kbSoon = setTimeout(() => de.classList.remove('kb-soon'), 900);
+});
+document.addEventListener('focusout', () => { const de = document.documentElement; clearTimeout(de._kbSoon); de.classList.remove('kb-soon'); });
 
 /* keep sheets above the on-screen keyboard */
 if (window.visualViewport) {
