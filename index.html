@@ -3919,6 +3919,24 @@ button.scene-tile:active svg{opacity:.92}
 #ob.obs-save:not(.night) .ob-link{margin-top:2px}
 #ob.obs-save:not(.night) .ob-legal{margin-top:-8px}
 #ob.obs-save:not(.night) .ob-legal button{color:var(--muted)}
+/* 3.45.204 (ilkem picked "3. Story, reading itself" of welcome-bg-redesigns): behind the light sign-in page, a story from the Read screen
+   scrolls up slowly, and every 3.5 s one word is tapped open with its pinyin and meaning. Only transforms and opacity move */
+.obsr{position:absolute;left:-20px;top:calc(env(safe-area-inset-top,0px) + 34px);width:540px;transform:rotate(-5deg);transform-origin:0 0}
+.obsr-reel{will-change:transform}
+.obsr-copy{padding-bottom:40px}
+.obsr-title{margin:0 0 18px 30px;font:600 22px/1 var(--hanzi);color:var(--seal)}
+.obsr-title small{margin-left:8px;font:400 15px var(--ui);color:var(--muted)}
+.obsr p{margin:0;font:400 46px/1.62 var(--hanzi);color:var(--ink);white-space:nowrap}
+.obsr u{position:relative;text-decoration:none;border-bottom:2.5px dotted rgba(178,58,44,.55);border-radius:6px 6px 0 0;transition:background-color .5s,border-color .5s}
+.obsr u.on{background:rgba(255,48,64,.12);border-bottom:2.5px solid var(--seal-btn)}
+.obsr-pop{position:absolute;left:50%;top:70px;z-index:3;width:172px;margin-left:-86px;padding:12px 16px 13px;border-radius:16px;background:#fff;white-space:normal;font-size:16px;line-height:1.2;
+  box-shadow:0 18px 30px -14px rgba(40,25,10,.45),0 0 0 1px rgba(120,95,60,.12);opacity:0;transform:translateY(6px) scale(.96);transition:opacity .45s,transform .45s cubic-bezier(.3,1.3,.5,1)}
+.obsr-pop.show{opacity:1;transform:none}
+.obsr-pop::before{content:"";position:absolute;left:79px;top:-7px;width:14px;height:14px;background:#fff;transform:rotate(45deg);border-radius:3px 0 0 0;box-shadow:-1px -1px 0 rgba(120,95,60,.12)}
+.obsr-pop b{font:600 26px/1 var(--hanzi);color:var(--ink)}
+.obsr-pop i{margin-left:6px;font:500 14px var(--ui);font-style:normal;color:var(--seal)}
+.obsr-pop span{display:block;margin-top:6px;font:500 15px/1.2 var(--ui);color:var(--ink-2)}
+@media (prefers-reduced-motion:reduce){.obsr-pop,.obsr u{transition:none}}
 .ob-hello h2 em{font-style:normal}
 /* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
 #ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay){--seal:#2B2420;--seal-soft:rgba(43,36,32,.08)}
@@ -16321,7 +16339,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.203';
+const APP_VERSION = '3.45.204';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17213,6 +17231,33 @@ function obLowWords(lv) {   // every word of the levels below yours, each once
 /* signin-night: OpusClip-style wall of real app screens behind the first page and the sign-in page (pictures in wall/).
    Each column is three screens, tilted; the page's own colour covers it from the bottom up, under the words and buttons */
 const OB_WALL = [['hotd', 'write', 'story'], ['study', 'hotd', 'write'], ['story', 'write', 'study'], ['write', 'study', 'hotd'], ['hotd', 'story', 'study'], ['study', 'write', 'story']];
+/* 3.45.204: the story behind the light sign-in page (the wall stays on the Developer's black onboarding). Each word with its pinyin and meaning */
+const OB_STORY_D = { 晚上: ['wǎn shang', 'evening'], 狮狮: ['Shīshi', 'Shishi, the lion'], 朋友: ['péng you', 'friend'], 一起: ['yì qǐ', 'together'], 公司: ['gōng sī', 'company, office'],
+  他们: ['tā men', 'they'], 跑步: ['pǎo bù', 'to run'], 很: ['hěn', 'very'], 高兴: ['gāo xìng', 'happy'], 今年: ['jīn nián', 'this year'], 第一次: ['dì yī cì', 'the first time'],
+  中国: ['Zhōng guó', 'China'], 那里: ['nà lǐ', 'there'], 工作: ['gōng zuò', 'to work'], 觉得: ['jué de', 'to feel'], 快乐: ['kuài lè', 'happy, joyful'], 下次: ['xià cì', 'next time'], 一定: ['yí dìng', 'surely'], 再: ['zài', 'again'] };
+const OB_STORY = ['晚上，|狮狮|和|朋友|一起|去', '公司|。|他们|在|公司|跑步|。', '朋友|很|高兴|，|狮狮|也', '很|高兴|。|今年|狮狮', '第一次|去|中国|。|他', '在|那里|工作|。|他|觉得', '很|快乐|。|下次|他|一定', '再|去|。'];
+function obStory() {   // written twice, so scrolling by one copy loops without a seam
+  const copy = `<div class="obsr-copy"><div class="obsr-title">一起出去<small>Going out together</small></div>${OB_STORY.map(l => `<p>${l.split('|').map(w => OB_STORY_D[w] ? `<u data-w="${w}">${w}</u>` : w).join('')}</p>`).join('')}</div>`;
+  return `<div class="ob-bg" aria-hidden="true"><div class="obsr"><div class="obsr-reel">${copy}${copy}</div></div></div>`;
+}
+function obStoryRun(el) {
+  const reel = el.querySelector('.obsr-reel'), bg = el.querySelector('.ob-bg'); if (!reel) return;
+  const open = u => { const [p, e] = OB_STORY_D[u.dataset.w]; u.classList.add('on'); u.insertAdjacentHTML('beforeend', `<span class="obsr-pop"><b>${u.dataset.w}</b><i>${p}</i><span>${e}</span></span>`); return u.lastElementChild; };
+  if (stillMotion()) { const u = reel.querySelector('u[data-w="朋友"]'); if (u) open(u).classList.add('show'); return; }   // reduced motion: still, one word open
+  const H = reel.firstElementChild.offsetHeight;
+  reel.animate([{ transform: 'translateY(0)' }, { transform: `translateY(${-H}px)` }], { duration: H / 9 * 1000, iterations: Infinity });   // about 9 px a second
+  let on = null, last = '';
+  const tap = () => {   // a word whose bubble fits above the fade, not the one just shown
+    const box = bg.getBoundingClientRect(), maxY = Math.max(140, box.height - 640);
+    const fit = [...reel.querySelectorAll('u')].filter(u => { const b = u.getBoundingClientRect(), x = b.left + b.width / 2 - box.left, y = b.top - box.top;
+      return x > 100 && x < box.width - 100 && y > 60 && y < maxY && u.dataset.w !== last; });
+    if (on) { const old = on; old.classList.remove('on'); old.querySelector('.obsr-pop')?.classList.remove('show'); setTimeout(() => old.querySelector('.obsr-pop')?.remove(), 500); }
+    on = fit[Math.random() * fit.length | 0] || null;
+    if (on) { last = on.dataset.w; const pop = open(on); setTimeout(() => pop.classList.add('show'), 550); }   // after the old bubble has faded
+  };
+  const loop = () => { if (!el.isConnected) return; tap(); setTimeout(loop, 3500); };
+  setTimeout(loop, 600);
+}
 const obWall = () => `<div class="ob-bg" aria-hidden="true"><div class="ob-wall">${OB_WALL.map(c => `<div>${c.map(n => `<img src="wall/${n}.jpg" alt="" decoding="async">`).join('')}</div>`).join('')}</div></div>`;
 const MAIL_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
 function obTop(back = true) {   // the bar starts where the last page left it and fills to this page's share
@@ -17332,7 +17377,7 @@ function obShow() {
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
-  else if (step === 'save') html = obWall()   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
+  else if (step === 'save') html = (O.night ? obWall() : obStory())   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
     + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
       <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to <em>ShiHanzi</em></h2><p>Read and write Chinese, a little every day</p>'
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
@@ -17486,6 +17531,7 @@ function obAnim(el, step) {
   if (step === 'hi') { obDraw(el, '学'); obBuzz(el, 2150, OB_THUD); }   // 3.45.94: Shi Shi pops up
   if (step === 'hello') { obBuzz(el, 260, 18); obType(el, el.querySelector('#ob2Bub'), 'Thousands of characters, not much time? | I’ll help you keep every one.'); }
   if (step === 'pay') obBuzz(el, 280, 18);
+  if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
   if (step === 'plan') { obBuzz(el, 520, 10); obBuzz(el, 640, 12); obBuzz(el, 1650, OB_THUD, true); }   // 3.45.25: the card lands face up; 3.45.94: the two cards under it land first, and the landing is stronger
   if (step === 'plan-old') {   // 3.45.24: the stamped deck is gone (the new page has no animation)
     obType(el, el.querySelector('#ob2Bub'), 'Got it! | Building your plan now', 90);
