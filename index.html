@@ -9758,13 +9758,13 @@ function riffleBook(from) {
   hero.classList.remove('flip'); hero.offsetWidth; hero.classList.add('flip');
 }
 /* the next story waits behind a cover: its title, the picture, how long you have got and one button.
-   The tile of the length picked shows the story's real sentence count; the others what a story of that length has */
+   3.45.201 (ilkem: the number changed as you tapped between the minutes): every tile shows the same fixed count, 4 sentences a minute */
 function StoryCover(s, st, readToday) {
   const K = storyKnow(s), fresh = K.n - K.mine.length, reads = db.readDone.filter(x => x.zh === s.zh).length;
   const hint = st.today ? '' : st.n ? `Finish it to keep your ${st.n}-day streak` : 'Finish it to start a streak';
   const meta = [fresh && db.bank.length ? plural(fresh, 'new word') : '', reads === 1 ? 'Read it again and its book turns gold' : ''].filter(Boolean).join(' · ');
   const tile = n => { const on = readLen() === n;
-    return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${plural(on && s.len === n ? s.lines.length : n * 4, 'sentence')}</span></button>`; };
+    return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${plural(n * 4, 'sentence')}</span></button>`; };
   return `<div class="rd-top"><div class="rd-eye">${readToday ? 'Another story' : 'Today’s story'}</div>
       <div class="rd-title"><h3>${esc(s.zh)}</h3><span>${esc(s.en)}</span></div></div>
     <article class="rd-hero">${readScene(s, K.mine.filter(h => bankHas(h)))}
@@ -16319,7 +16319,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.200';
+const APP_VERSION = '3.45.201';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
