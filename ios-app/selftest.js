@@ -62,7 +62,8 @@
       const tall = visualViewport.height, em = document.querySelector('#acEm');
       document.querySelector('#acMail').click(); await wait(900); em.blur(); await wait(600);
       const r = em.getBoundingClientRect(); console.log(`ADB tap ${Math.round(r.x + r.width / 2)} ${Math.round(r.y + r.height / 2)} ${devicePixelRatio}`);
-      await wait(4500);
+      for (let i = 0; i < 30 && visualViewport.height > tall - 150; i++) await wait(500);   // the tap arrives a few seconds late
+      await wait(1500);
       await check('keyboard', () => { const b = em.getBoundingClientRect().bottom, v = visualViewport.height; return must(document.activeElement === em && v < tall - 150 && b <= v, `page ${tall} -> ${v}, field ends at ${Math.round(b)}`); });
     });
     await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
