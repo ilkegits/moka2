@@ -1107,6 +1107,17 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .wp-dot::after{content:"";position:absolute;inset:-14px -4px}
 .wp-dot.on{opacity:.92}
 .wp-cap{margin:0;font-size:13px;line-height:16px;color:var(--muted)}
+/* 3.45.175 (ilkem: "blend an opaque hand symbol, which instructs to swipe ... only one time (per deck)"): a see-through hand
+   that swipes right to left under the box, when you have written on a box and it did not slide on by itself */
+.w-swipe{position:fixed;z-index:30;width:120px;height:48px;margin-left:-60px;pointer-events:none;opacity:0;animation:wSwipeIn .3s ease-out forwards}
+.w-swipe svg{position:absolute;left:62px;top:0;width:44px;height:44px;fill:#fff;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;animation:wSwipe 1.5s ease-in-out .2s 3}
+.w-swipe i{position:absolute;left:18px;right:30px;top:4px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,var(--ink));opacity:0;animation:wSwipeTrail 1.5s ease-in-out .2s 3}
+.w-swipe.out{animation:wSwipeOut .35s ease-in forwards}
+@keyframes wSwipeIn{to{opacity:.55}}
+@keyframes wSwipeOut{from{opacity:.55}to{opacity:0}}
+@keyframes wSwipe{0%{transform:translateX(0) rotate(0)}15%{transform:translateX(0) rotate(0) scale(.94)}65%{transform:translateX(-58px) rotate(-10deg) scale(.94)}80%,100%{transform:translateX(-58px) rotate(-10deg)}}
+@keyframes wSwipeTrail{0%,15%{opacity:0;transform:scaleX(.2);transform-origin:right}65%{opacity:.5;transform:scaleX(1);transform-origin:right}85%,100%{opacity:0;transform:scaleX(1);transform-origin:right}}
+@media (prefers-reduced-motion:reduce){.w-swipe svg,.w-swipe i{animation:none}.w-swipe i{opacity:.4}}
 @media (prefers-reduced-motion:reduce){.wp-dot{transition:none}}
 /* 3.45.111 (ilkem: "a check button for when ur done with a word (on its last character)") */
 .w-check.wait{visibility:hidden;pointer-events:none}
@@ -13388,7 +13399,7 @@ const pager = () => !!$('#grid')?.classList.contains('pg');
 function pgGo(i, anim = true) {
   const W = S.write, grid = $('#grid'); if (!grid?.classList.contains('pg')) return;
   const boxes = $$('.tzg', grid); i = Math.max(0, Math.min(boxes.length - 1, i));
-  if (W.pg !== i) { clearTimeout(W.pgT); const b = $('#whint'); if (b && db.prefs.writeMode !== 'guided') b.setAttribute('aria-label', 'Hint');
+  if (W.pg !== i) { clearTimeout(W.pgT); swipeHandOff(); const b = $('#whint'); if (b && db.prefs.writeMode !== 'guided') b.setAttribute('aria-label', 'Hint');
     const was = boxes[W.pg]; if (was?._strokes?.length) was._fin = true; }
   W.pg = i;
   const trk = grid.firstElementChild, s = boxes[0]._s || boxes[0].offsetWidth, gap = parseFloat(grid.style.getPropertyValue('--gap')) || 14;
@@ -13431,6 +13442,7 @@ function pgDots() {
     if (!g || e.pointerId !== g.id) return; const dx = e.clientX - g.x, dy = e.clientY - g.y; g = null;
     if (Math.abs(dx) <= 24 || Math.abs(dx) < Math.abs(dy) * 1.2 || !pager()) return;   // a tap, or a drag up or down
     noClickUntil = performance.now() + 350;
+    swipeTaught();   // 3.45.175: you found the swipe yourself, so this deck never shows the hand
     pgGo(S.write.pg + (dx < 0 ? 1 : -1));
   });
   document.addEventListener('pointercancel', e => { if (g && e.pointerId === g.id) g = null; });
@@ -13455,6 +13467,32 @@ function pgAuto(box) {
       each ? 280 : inkCovers(box, ref, all) ? 380 : 850);   // 3.45.113 (ilkem: "make the reception of correct characters quicker"): was 650 / 750 / 1300
   }, () => {});
 }
+/* 3.45.175 (ilkem: "sometimes ... u write the hanzi and it doesnt swipe automatically ... blend an opaque hand symbol, which
+   instructs to swipe. this should only happen one time (per deck), as the user needs to be iniciated"). When you have written on
+   a box that is not the last one and it has not slid on by itself (the checker did not see the character), then after 3 s with
+   the pen up a see-through hand swipes from right to left under the box, three times, and fades. Once per deck
+   (db.prefs.swipeTaught), and never in a deck where you have already swiped yourself. A touch anywhere takes it away. */
+const swipeDeck = () => S.write?.deckId || '';
+function swipeTaught() { const k = swipeDeck(), t = db.prefs.swipeTaught ||= []; if (k && !t.includes(k)) { t.push(k); save(); } }
+function swipeHandGo(h) { if (!h?.isConnected || h.classList.contains('out')) return; h.classList.add('out'); setTimeout(() => h.remove(), 360); }
+function swipeHandOff() { clearTimeout(S.write?.nudgeT); swipeHandGo($('.w-swipe')); }
+function pgNudge(box) {
+  const W = S.write, i = +box.dataset.i, k = box._strokes.length; clearTimeout(W.nudgeT);
+  if (!pager() || W.revealed || W.checking || W.guidedDone || i !== W.pg || i >= $$('#grid .tzg').length - 1 || !k) return;
+  if ((db.prefs.swipeTaught || []).includes(swipeDeck())) return;
+  W.nudgeT = setTimeout(() => {
+    if (S.write !== W || S.view !== 'write' || !pager() || W.pg !== i || box._strokes.length !== k || box._down || W.revealed || W.checking || !box.isConnected) return;
+    swipeTaught();
+    const r = box.getBoundingClientRect(), h = document.createElement('div');
+    h.className = 'w-swipe'; h.setAttribute('aria-hidden', 'true');
+    h.style.left = (r.left + r.width / 2) + 'px'; h.style.top = (r.bottom + 54) + 'px';   // under the dots and "Box 1 of 2", in the empty paper above the buttons
+    h.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"/><path d="M14 10v1.5M18 11v1.5M10 9.5V11"/></svg>';
+    document.body.append(h);
+    const end = () => { removeEventListener('pointerdown', end, true); removeEventListener('hashchange', end); swipeHandGo(h); };
+    addEventListener('pointerdown', end, true); addEventListener('hashchange', end);
+    setTimeout(end, matchMedia('(prefers-reduced-motion: reduce)').matches ? 3000 : 5100);
+  }, 3000);
+}
 const gridAt = (grid, w) => { grid.style.maxWidth = grid.style.width = w + 'px'; grid.style.marginLeft = grid.style.marginRight = `calc(50% - ${w / 2}px)`; };   // centred, may reach into the page margins
 function pgAll() {   // after Check or Guided: the boxes side by side again, smaller, so every box's ring and answer show at once
   const grid = $('#grid'); if (!grid?.classList.contains('pg')) return;
@@ -13477,7 +13515,7 @@ function initFreeBox(box, s) {
   cv.addEventListener('pointerdown', e => {
     if (W.revealed) { box._endMorph?.(); box._ans?.animateCharacter?.(); return; }
     e.preventDefault(); if (cur) return;
-    pid = e.pointerId; cv.setPointerCapture(e.pointerId); clearTimeout(W.pgT); box._down = true; box._fin = false;
+    pid = e.pointerId; cv.setPointerCapture(e.pointerId); clearTimeout(W.pgT); clearTimeout(W.nudgeT); box._down = true; box._fin = false;
     cur = [pt(e)]; box._strokes.push(cur); W.history.push(box); redraw(box);
   });
   cv.addEventListener('pointermove', e => {
@@ -13486,7 +13524,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.167 (ilkem: "make the brush a bit thicker, just a bit"): the pen you write with, in screen pixels. Was 2.4-3.6 (s / 32);
@@ -16028,7 +16066,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.174';
+const APP_VERSION = '3.45.175';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
