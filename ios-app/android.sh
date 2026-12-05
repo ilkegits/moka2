@@ -55,19 +55,36 @@ for _ in $(seq 1 540); do   # at most 9 minutes
   [ "$still" -lt 45 ] || { echo "The emulator froze: its log has been silent for 45 seconds"; break; }
   sleep 1
 done
-# The streak widgets a day later, with the app not opened in between: the phone's clock goes one day ahead and the home
-# screen is photographed (streak-5-next-day.png, a picture to look at). The test left "practised today" there, so they should
-# now be waiting. Last of all: becoming root restarts the link to the phone, which ends the log read above
+# Midnight with the app not opened: the phone's clock goes to 25 seconds before midnight and the test waits for the widgets'
+# own midnight alarm (WordWidget.wakeAt; up to ten minutes late on Android 12 and newer). The test left today's word
+# uncovered and "practised today" there, so after midnight the word must be gold again and the streaks waiting. Pictures:
+# widgets-5-before-midnight.png and widgets-6-after-midnight.png. Last of all: becoming root restarts the link to the
+# phone, which ends the log read above
 if grep -aq '"streakTomorrow":true' "$LOG"; then
   adb shell input keyevent 3; sleep 2
   adb exec-out screencap -p > "$OUT/streak-5-same-day.png" || true
   adb shell settings put global auto_time 0
-  if adb root 2>&1 | grep -qi 'cannot'; then echo "no root on this emulator: the next-day picture was not taken"
+  if adb root 2>&1 | grep -qi 'cannot'; then echo "no root on this emulator: midnight was not tried"
   else
     sleep 4; adb wait-for-device
-    NOW=$(adb shell date +%s | tr -dc '0-9')
-    adb shell "date @$((NOW + 86400))" > /dev/null 2>&1 && echo "clock one day ahead: $(adb shell date)"
-    sleep 10; adb exec-out screencap -p > "$OUT/streak-5-next-day.png" || true
+    NOW=$(adb shell date +%s | tr -dc '0-9'); INTO=$(adb shell date +%H:%M:%S | tr -dc '0-9:')
+    IFS=: read -r hh mm ss <<< "$INTO"
+    LEFT=$(( 86400 - (10#$hh * 3600 + 10#$mm * 60 + 10#$ss) ))
+    adb logcat -c
+    adb shell "date @$((NOW + LEFT - 25))" > /dev/null 2>&1 && echo "clock 25 s before midnight: $(adb shell date)"
+    sleep 8; adb shell input keyevent 3; sleep 2
+    adb exec-out screencap -p > "$OUT/widgets-5-before-midnight.png" || true
+    MID=""
+    for i in $(seq 1 75); do   # up to 12.5 minutes
+      sleep 10
+      W=$(adb logcat -d -s ShiWidget:I | grep -c 'word: midnight'); K=$(adb logcat -d -s ShiWidget:I | grep -c 'streak: midnight')
+      if [ "$W" -gt 0 ] && [ "$K" -gt 0 ]; then MID=true; break; fi
+    done
+    adb logcat -d -s ShiWidget:I | grep midnight || true
+    echo "clock now: $(adb shell date)"
+    sleep 3; adb exec-out screencap -p > "$OUT/widgets-6-after-midnight.png" || true
+    [ -n "$MID" ] || MID='"FAILED the widgets were not woken at midnight within 12 minutes"'
+    echo "SELFTEST {\"widgetsMidnight\":$MID}" >> "$LOG"
   fi
 fi
 # One copy of the app, never two: Android builds the app's screen anew when something changes that the app can't take in its

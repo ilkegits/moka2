@@ -124,9 +124,11 @@
     });
     await shot('streak-4-tapped');
     nav('#/'); await wait(700);
-    // left on the phone for android.sh, which puts the clock a day ahead once this test is over: practised today, so tomorrow it must wait
+    // left on the phone for android.sh, which puts the clock just before midnight once this test is over and waits for the
+    // widgets' own midnight alarm: practised today, so tomorrow the streak must wait; today's word uncovered, so tomorrow it is gold
     await check('streakTomorrow', async () => {
       db.days[dayKey(t)] = { decks: {}, round: 1 }; const days = week(); await NAT.streakWidget(days);
+      await NAT.widget({ day: dayKey(Date.now()), h: '朋友', py: 'péngyou', en: ['friend'], rev: true });
       return must(days[0].mode === 'done' && days[1].mode === 'wait' && days[1].n === 3, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
     });
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app

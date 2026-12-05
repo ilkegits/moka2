@@ -9,6 +9,8 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.os.Build;
+import android.util.Log;
 import android.widget.RemoteViews;
 import java.io.File;
 import java.util.Calendar;
@@ -59,7 +61,17 @@ public class WordWidget extends AppWidgetProvider {
         if (!on) { alarms.cancel(tick); return; }
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, 1); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 5); c.set(Calendar.MILLISECOND, 0);
-        alarms.set(AlarmManager.RTC, c.getTimeInMillis(), tick);
+        wakeAt(alarms, c.getTimeInMillis(), tick);
+    }
+
+    /** an alarm at "at" that the phone keeps, asleep or not. A plain alarm (AlarmManager.set, until 2026-12-05) set in the
+        afternoon for midnight may come up to an hour late, so yesterday's word could stay until 1 am. Exact where the phone
+        allows it without asking (before Android 12); from Android 12 an app may not ask for less than ten minutes' leeway
+        without a permission the person has to give, so the new day shows by 00:10 at the latest. Waking the phone for it
+        costs nothing: once a night, a few milliseconds */
+    static void wakeAt(AlarmManager alarms, long at, PendingIntent tick) {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tick);
+        else alarms.setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60 * 1000L, tick);
     }
 
     @Override
@@ -69,6 +81,7 @@ public class WordWidget extends AppWidgetProvider {
     public void onReceive(Context ctx, Intent intent) {
         String a = intent.getAction();
         // midnight, or the clock or the time zone was changed: "today" may be another day now
+        if (MIDNIGHT.equals(a)) Log.i("ShiWidget", "word: midnight, drawn again for " + today());   // android.sh waits for this line
         if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) refresh(ctx);
         else super.onReceive(ctx, intent);
     }

@@ -9,6 +9,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
+import android.util.Log;
 import android.widget.RemoteViews;
 import java.io.File;
 import java.util.Calendar;
@@ -75,7 +76,7 @@ public abstract class StreakWidget extends AppWidgetProvider {
         if (!on) { alarms.cancel(tick); return; }
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, 1); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 5); c.set(Calendar.MILLISECOND, 0);
-        alarms.set(AlarmManager.RTC, c.getTimeInMillis(), tick);
+        WordWidget.wakeAt(alarms, c.getTimeInMillis(), tick);   // on time, also while the phone sleeps
     }
 
     @Override
@@ -85,6 +86,7 @@ public abstract class StreakWidget extends AppWidgetProvider {
     public void onReceive(Context ctx, Intent intent) {
         String a = intent.getAction();
         // midnight, or the clock or the time zone was changed: "today" may be another day now
+        if (MIDNIGHT.equals(a)) Log.i("ShiWidget", "streak: midnight, drawn again for " + WordWidget.today());   // android.sh waits for this line
         if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) refresh(ctx);
         else super.onReceive(ctx, intent);
     }
