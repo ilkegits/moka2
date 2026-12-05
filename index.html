@@ -13424,7 +13424,7 @@ function writeBody(c) {   // the prompt, the writing boxes, the note and the too
     <div class="grid" id="grid"><div class="trk">${chars.map((ch, i) => `<div class="tzg" data-i="${i}" data-n="${i + 1}">${TZG}<canvas></canvas><div class="ans"></div><div class="quiz"></div></div>`).join('')}</div></div>
     ${chars.length > 1 && !layAll() ? `<div class="w-ctl" id="wctl"${S.write?.revealed || S.write?.guidedDone ? ' hidden' : ''}><div class="wp-dots" id="wdots">${chars.map((ch, i) => `<button class="wp-dot" data-act="wpg" data-i="${i}" aria-label="Box ${i + 1}"></button>`).join('')}</div><p class="wp-cap" id="wcap">Box ${Math.min(chars.length, (S.write?.pg || 0) + 1)} of ${chars.length}</p></div>` : ''}
     <div class="note" id="note">${guided ? 'Draw each stroke in order — wrong strokes bounce back.' : ''}</div>
-    <div class="tools" id="tools"></div>`;   // 3.45.204 (ilkem: "no outline ... no show me. so only hint and magnify ... like in the screen w free"): Guided's buttons are in the shutter row too   // 3.45.114: Free's buttons are in the shutter row at the bottom (writeDock)   // 3.45.111: Check moved to the dock, under the last box
+    <div class="tools" id="tools"></div>`;   // 3.45.205 (ilkem: "no outline ... no show me. so only hint and magnify ... like in the screen w free"): Guided's buttons are in the shutter row too   // 3.45.114: Free's buttons are in the shutter row at the bottom (writeDock)   // 3.45.111: Check moved to the dock, under the last box
 }
 const revealLine = c => `<span class="py">${esc(PY(c.hanzi, writeAsk(c).py))}</span>`;   // 3.45.108: the characters show in the line above
 /* Hint: each tap draws the next part of the character faintly in red (晴: 日, then 龶, then 月), its strokes one after
@@ -14363,7 +14363,7 @@ function initGuided(boxes, chars, s) {
   const W = S.write;
   if (!window.HanziWriter) { $('#note').textContent = 'Guided mode needs internet for stroke data.'; return; }
   W.writers = boxes.map((box, i) => HanziWriter.create(box.querySelector('.quiz'), chars[i], writerOpts(s, {
-    showCharacter: false, showOutline: true,   // 3.45.204: the trace is always there, no Outline button
+    showCharacter: false, showOutline: true,   // 3.45.205: the trace is always there, no Outline button
     // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
     strokeColor: css('--ink'), outlineColor: '#C2B092', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
