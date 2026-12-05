@@ -3898,19 +3898,21 @@ button.scene-tile:active svg{opacity:.92}
 #ob.night.obs-save .ob-prog{background:rgba(255,255,255,.14)}
 /* v3.45.189: everyone's sign-in page is design C of sign-in-redesigns (ilkem: "add this to the current onboarding"): the same wall
    of app screens on the lacquer red of the Story time book, the seal in a cream circle, cream buttons */
-#ob.obs-save:not(.night){--obbg:#8E2A24;--ink-2:rgba(255,240,225,.72);color:#FFF8F2;overflow-x:hidden}
+#ob.obs-save:not(.night){--obbg:#E0283A;background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);--ink-2:rgba(255,255,255,.86);color:#fff;overflow-x:hidden}   /* 3.45.190 (ilkem: "more like the ShiHanzi red, the button"): the paywall's red, the big buttons' #FF3040 family, not the Story book's lacquer */
+#ob.obs-save:not(.night) .ob-dock{background:none}
 #ob.obs-save:not(.night) .ob-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) 460px,rgba(142,42,36,.9) 510px,rgba(142,42,36,.42) 620px,rgba(142,42,36,.22) 100%)}
+#ob.obs-save:not(.night) .ob-bg{-webkit-mask-image:linear-gradient(to top,transparent 0,transparent 440px,rgba(0,0,0,.5) 520px,rgba(0,0,0,.85) 640px,#000 100%);mask-image:linear-gradient(to top,transparent 0,transparent 440px,rgba(0,0,0,.5) 520px,rgba(0,0,0,.85) 640px,#000 100%)}   /* the wall fades into the page's own red shade */
+#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:rgba(232,40,58,.38)}
 #ob.obs-save:not(.night) .ob-wall img{filter:saturate(.75);opacity:.9}
 #ob.obs-save:not(.night) .ob-in>:not(.ob-bg){position:relative;z-index:1}
 #ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
 #ob.obs-save:not(.night) .ob-hello .ob-seal{width:64px;height:64px;border-radius:50%;background:#FFF8F2;padding:5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);filter:none}
-#ob.obs-save:not(.night) .ob-hello h2{color:#FFF8F2}
+#ob.obs-save:not(.night) .ob-hello h2{color:#fff}
 #ob.obs-save:not(.night) .acct-apple,#ob.obs-save:not(.night) .acct-g{background:#FFF8F2;color:#2A1511;--edge:rgba(90,20,10,.16);--drop:rgba(40,5,0,.55);margin:0}
-#ob.obs-save:not(.night) .acct-mail{background:#74221D;color:#FFF8F2;--edge:rgba(0,0,0,.25);--drop:rgba(40,5,0,.5);gap:10px}
-#ob.obs-save:not(.night) .ob-link{color:#FFE2A8;margin-top:2px}
+#ob.obs-save:not(.night) .acct-mail{background:#B51D2C;color:#fff;--edge:rgba(80,0,10,.3);--drop:rgba(90,0,15,.5);gap:10px}
+#ob.obs-save:not(.night) .ob-link{color:#FFF0C8;margin-top:2px}
 #ob.obs-save:not(.night) .ob-legal{margin-top:-8px}
-#ob.obs-save:not(.night) .ob-legal button{color:rgba(255,240,225,.6)}
+#ob.obs-save:not(.night) .ob-legal button{color:rgba(255,255,255,.75)}
 #ob.obs-save:not(.night) .ob-top .icon-btn{color:rgba(255,240,225,.8)}
 #ob.obs-save:not(.night) .ob-prog{background:rgba(255,255,255,.18)} #ob.obs-save:not(.night) .ob-prog i{background:#FFF8F2}
 /* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
@@ -16221,7 +16223,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.189';
+const APP_VERSION = '3.45.190';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17376,10 +17378,10 @@ function obDraw(el, ch, loop) {   // a character drawing itself, stroke by strok
   const run = () => { if (!box.isConnected) return; if (n) stroke(0); else w.animateCharacter({ onComplete: again }); };
   obLater(el, loop ? 500 : 300, run);
 }
-function obArc(el, path, done) {   // the dashed arc draws from one review to the next
-  const L = path.getTotalLength(); path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
-  obLater(el, 500, () => { path.style.transition = 'stroke-dashoffset .9s cubic-bezier(.4,0,.2,1)'; path.style.strokeDashoffset = 0;
-    obLater(el, 900, () => { path.style.transition = 'none'; path.style.strokeDasharray = '6 6'; path.style.strokeDashoffset = 0; done(); }); });
+function obArc(el, path, done, fast) {   // the dashed arc draws from one review to the next; fast: 3.45.190 (ilkem: "quicker") the three hops of Tricky words
+  const L = path.getTotalLength(), wait = fast ? 120 : 500, draw = fast ? 420 : 900; path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
+  obLater(el, wait, () => { path.style.transition = `stroke-dashoffset ${draw}ms cubic-bezier(.4,0,.2,1)`; path.style.strokeDashoffset = 0;
+    obLater(el, draw, () => { path.style.transition = 'none'; path.style.strokeDasharray = '6 6'; path.style.strokeDashoffset = 0; done(); }); });
 }
 function obAnim(el, step) {
   const O = S.ob;
@@ -17399,7 +17401,7 @@ function obAnim(el, step) {
     let k = 0;
     const hop = () => { if (k >= st.length - 1) return;
       p.setAttribute('d', `M${x(k) + 6} 38 Q${(x(k) + x(k + 1)) / 2} ${st.length > 2 ? 4 : -12} ${x(k + 1) - 6} 38`);
-      obArc(el, p, () => { st.forEach(s => s.classList.remove('on')); st[k + 1].classList.add('on'); k++; haptic(k >= st.length - 1 ? OB_THUD : 18); obLater(el, 300, hop); }); };   // 3.45.94: a buzz at each stop, a firmer one at the last
+      obArc(el, p, () => { st.forEach(s => s.classList.remove('on')); st[k + 1].classList.add('on'); k++; haptic(k >= st.length - 1 ? OB_THUD : 18); obLater(el, st.length > 2 ? 140 : 300, hop); }, st.length > 2); };   // 3.45.94: a buzz at each stop, a firmer one at the last
     obLater(el, 100, hop);
   }
   if (step === 'how4') obDraw(el, [...obTeach().hard.h][0], true);
