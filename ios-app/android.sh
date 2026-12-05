@@ -7,6 +7,11 @@ set -uo pipefail
 APK=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log; ALL=$OUT/phone.log
 mkdir -p "$OUT"; : > "$LOG"
 adb shell settings put secure show_ime_with_hard_keyboard 1   # the emulator has a "real" keyboard and would hide the on-screen one
+adb shell settings put global hide_error_dialogs 1             # a slow emulator's "Pixel Launcher isn't responding" box would cover every screenshot
+for _ in $(seq 1 30); do   # let the phone finish starting up: wait until it has been calm for a moment
+  [ "$(adb shell 'cut -d. -f1 /proc/loadavg' | tr -d '')" -lt 4 ] && break; sleep 4
+done
+adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 adb install -r "$APK" > /dev/null || { echo "The app didn't install"; exit 1; }
 adb logcat -c
 adb logcat -v time > "$ALL" &
@@ -29,6 +34,7 @@ for _ in $(seq 1 540); do   # at most 9 minutes
     esac
   done < <(grep -aE '^(SHOT|ADB) ' "$LOG" | tail -n +$((seen + 1)))
   grep -aq '"done":true' "$LOG" && break
+  adb get-state > /dev/null 2>&1 || { sleep 5; adb get-state > /dev/null 2>&1 || { echo "The emulator went away"; break; }; }
   sleep 1
 done
 adb exec-out screencap -p > "$OUT/last.png" || true

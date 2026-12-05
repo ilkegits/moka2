@@ -56,9 +56,9 @@ A crash report only names functions if Apple has the build's symbol file (dSYM).
   ShiHanzi's own code are still readable.
 - Most of ShiHanzi runs as a web page inside the app. Errors there are not app crashes and never reach Apple's reports.
 
-## Google Play (not started)
+## Google Play (app built, not on Google Play yet)
 
-ShiHanzi has no Android app yet (only `ios-app/`). When there is one:
+The Android app is `ios-app/android/` (see `README.md`). For Google Play:
 
 - Use **Play App Signing** (the default for new apps): Google keeps the key that signs the app people download. You
   keep only an **upload key**, which signs what you send to Google. A lost upload key can be replaced through Play
@@ -66,8 +66,12 @@ ShiHanzi has no Android app yet (only `ios-app/`). When there is one:
 - Make the upload key once, on your own computer, and keep the file and its password in your password manager, never in
   this repo or a chat:
   `keytool -genkeypair -v -keystore shihanzi-upload.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000`
-- For builds on GitHub: store the key file (as base64) and its passwords as repository secrets, not as files.
+- For builds on GitHub: store the key file (as base64) and its passwords as repository secrets, not as files. `android/app/build.gradle` reads them from `SHI_KEYSTORE` (the path of the key file the workflow writes from the secret), `SHI_KEYSTORE_PASSWORD`, `SHI_KEY_ALIAS` and `SHI_KEY_PASSWORD`.
 - Play's **Data safety** form asks the same things as Apple's label above: the same answers apply (data is encrypted in
   transit; people can ask for deletion: in the app, Menu → Delete account).
-- The Android build would need its own debug symbols uploaded (`ndk.debugSymbolLevel = 'FULL'`) if it contains native
-  code, and its own deobfuscation file if code shrinking is switched on.
+- The Android app has no native (C or C++) code, so there are no debug symbols to upload. Code shrinking is on: the
+  deobfuscation file (`app/build/outputs/mapping/release/mapping.txt`) is inside the `.aab`, and Google Play reads it
+  from there.
+- Permissions the app asks for: internet, notifications (the daily reminder; asked when you switch it on), vibration,
+  and starting again after the phone restarts (so the reminder survives a restart). No to-the-minute alarms
+  (`SCHEDULE_EXACT_ALARM` is taken out in `AndroidManifest.xml`): Google Play asks for a reason for that one.

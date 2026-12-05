@@ -58,7 +58,7 @@ public class SpeechPlugin extends Plugin {
         notifyListeners("tts", o);
     }
 
-    private boolean wait(PluginCall call) {
+    private boolean notReady(PluginCall call) {
         if (ready) return false;
         if (failed || tts == null) call.reject("This phone has no voice engine"); else queue.add(call);
         return true;
@@ -67,7 +67,7 @@ public class SpeechPlugin extends Plugin {
     /** every voice that is on the phone now, or that the engine can fetch by itself: { name, lang (like zh-CN), local } */
     @PluginMethod
     public void voices(PluginCall call) {
-        if (wait(call)) return;
+        if (notReady(call)) return;
         JSArray list = new JSArray();
         try {
             Set<Voice> all = tts.getVoices();
@@ -86,7 +86,7 @@ public class SpeechPlugin extends Plugin {
 
     @PluginMethod
     public void speak(PluginCall call) {
-        if (wait(call)) return;
+        if (notReady(call)) return;
         String id = call.getString("id", ""), text = call.getString("text", ""), lang = call.getString("lang", ""), name = call.getString("voice", "");
         float rate = call.getFloat("rate", 1f);
         try {
