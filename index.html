@@ -9574,7 +9574,10 @@ function xpSvg(big) {
     + `<circle cx="12" cy="13.6" r="8.4" fill="url(#xpPearl)" stroke="#B8812C" stroke-width="1"/><path d="M12 10.6 a3 3 0 1 1 -2.8 4" fill="none" stroke="#C9923A" stroke-width="1.1" stroke-linecap="round"/>`
     + `<ellipse cx="9.4" cy="10.2" rx="2" ry="1.2" fill="#fff" opacity=".9"/></svg>`;
 }
-const XP_BALL = () => `<i>${xpSvg(1)}</i>`;
+/* 3.45.198 (ilkem: "when i open the lishi, the animation of the dragon pearls doesnt show"): the pearl sits on its own 3D plane,
+   like the faces of the coins it replaced. Safari draws a preserve-3d holder (.lxo-c) as a bare 3D container and drops
+   whatever inside it is not on a 3D layer of its own, so a flat pearl in there never showed on iPhone */
+const XP_BALL = () => `<i style="transform:translateZ(0)">${xpSvg(1)}</i>`;
 function rcState() {
   const rc = db.rc ||= {};
   if (!rc.from) { rc.from = Date.now(); save(); }
@@ -16258,7 +16261,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.197';
+const APP_VERSION = '3.45.198';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
