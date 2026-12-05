@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="only light">
+<title>Your ShiHanzi account</title>
+<meta name="description" content="Create your ShiHanzi account. The same account signs you in on the iPhone and Android apps.">
+<link rel="icon" href="favicon-64.png">
+<link rel="canonical" href="https://shihanzi.vercel.app/account.html">
+<script>
+  // This site lives at shihanzi.vercel.app. A copy opened on the app's GitHub address forwards there.
+  if (location.hostname.endsWith('github.io')) location.replace('https://shihanzi.vercel.app/account.html' + location.search);
+</script>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="page.css">
+<style>
+  main { max-width: 472px; }
+  h1 { font-size: 36px; }
+  .lead { margin: 8px 0 28px; color: var(--mute); }
+  [hidden] { display: none !important; }   /* the hidden attribute wins over the display rules below */
+  .btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 52px; padding: 0 20px; border: 0; border-radius: 10px; background: var(--red); color: #fff;
+    font: 700 16px Satoshi, system-ui, sans-serif; cursor: pointer; transition: background .15s, transform .1s; }
+  .btn:hover { background: #9A3024; }
+  .btn:active { transform: translateY(1px); }
+  .btn[disabled] { opacity: .6; cursor: default; }
+  .btn.plain { background: #fff; color: var(--ink); box-shadow: inset 0 0 0 1.5px #E0D6D1; }
+  .btn.plain:hover { background: var(--wash); }
+  .or { display: flex; align-items: center; gap: 14px; margin: 22px 0; color: var(--soft); font-size: 14px; }
+  .or::before, .or::after { content: ''; flex: 1; height: 1px; background: var(--line); }
+  label { display: block; margin: 0 0 14px; font-size: 14.5px; font-weight: 500; color: var(--ink-2); }
+  .field { display: block; width: 100%; height: 52px; margin-top: 6px; padding: 0 16px; border: 1.5px solid #E0D6D1; border-radius: 10px; font: 400 16px Satoshi, system-ui, sans-serif; color: var(--ink); background: #fff; outline: none; transition: border-color .15s; }
+  .field:focus, .field[aria-invalid="true"] { border-color: var(--red); }
+  .msg { min-height: 22px; margin: 2px 0 12px; font-size: 14.5px; color: var(--red); }
+  .msg.ok { color: #2B7752; }
+  .swap { margin: 20px 0 0; text-align: center; color: var(--mute); }
+  .link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: var(--red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+  .fine { margin: 26px 0 0; font-size: 13.5px; color: var(--soft); text-align: center; }
+  .forgot { display: block; margin: -4px 0 12px auto; font-size: 14.5px; }
+
+  /* signed in */
+  .who { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 12px; background: var(--wash); }
+  .who .tick { flex: none; width: 40px; height: 40px; border-radius: 50%; background: #2B7752; display: grid; place-items: center; }
+  .who .tick::before { content: ''; width: 16px; height: 8px; border-left: 3px solid #fff; border-bottom: 3px solid #fff; transform: translateY(-2px) rotate(-45deg); }
+  .who b { display: block; font: 600 18px Chillax, system-ui, sans-serif; color: var(--ink); }
+  .who span { display: block; color: var(--mute); overflow-wrap: anywhere; }
+  .next { margin: 28px 0 0; padding: 0; list-style: none; }
+  .next li { padding: 16px 0; border-top: 1px solid var(--line); }
+  .next li:last-child { border-bottom: 1px solid var(--line); }
+  .next b { display: block; color: var(--ink); }
+  .next p { margin: 2px 0 0; color: var(--mute); }
+  .badges { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .badges img { display: block; height: 42px; width: auto; }
+  .plus { margin: 12px 0 0; display: inline-block; padding: 3px 10px; border-radius: 6px; background: #2B7752; color: #fff; font-size: 13.5px; font-weight: 700; }
+  .out { margin: 24px 0 0; text-align: center; }
+</style>
+</head>
+<body>
+<main>
+  <header><a href="./"><img src="seal.svg" alt="">ShiHanzi</a></header>
+
+  <!-- waiting for the sign-in library, or coming back from Google -->
+  <section class="view" id="vLoad"><p class="lead" id="loadMsg">One moment…</p></section>
+
+  <!-- signed out: create an account, or sign in -->
+  <section class="view" id="vForm" hidden>
+    <h1 id="fTitle">Create your account</h1>
+    <p class="lead" id="fLead">One free account for this website and the phone apps.</p>
+    <button class="btn plain" id="google" type="button">
+      <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
+      <span>Continue with Google</span></button>
+    <div class="or">or</div>
+    <form id="form" novalidate>
+      <label>Email <input class="field" id="email" type="email" inputmode="email" autocomplete="email" required></label>
+      <label>Password <input class="field" id="pass" type="password" autocomplete="new-password" minlength="6" required></label>
+      <button class="link forgot" id="forgot" type="button" hidden>Forgot password?</button>
+      <p class="msg" id="msg" role="alert"></p>
+      <button class="btn" id="go" type="submit">Create account</button>
+    </form>
+    <p class="swap"><span id="swapQ">Already have an account?</span> <button class="link" id="swap" type="button">Sign in</button></p>
+    <p class="fine">Your email is used for your account only. <a href="privacy.html">Privacy</a></p>
+  </section>
+
+  <!-- forgot password: a 6-digit code by email, then a new password (the same way as in the app) -->
+  <section class="view" id="vReset" hidden>
+    <h1>Choose a new password</h1>
+    <p class="lead">We sent a 6-digit code to <b id="rEmail"></b>. It can take a minute. Check your spam folder too.</p>
+    <form id="rForm" novalidate>
+      <label>Code from the email <input class="field" id="rCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <label>New password <input class="field" id="rPass" type="password" autocomplete="new-password" minlength="6" required></label>
+      <p class="msg" id="rMsg" role="alert"></p>
+      <button class="btn" id="rGo" type="submit">Save password and sign in</button>
+    </form>
+    <p class="swap"><button class="link" id="rBack" type="button">Back to sign in</button></p>
+  </section>
+
+  <!-- signed in -->
+  <section class="view" id="vIn" hidden>
+    <h1>Your account is ready</h1>
+    <p class="lead">Use it to sign in to ShiHanzi on any phone, tablet or computer.</p>
+    <div class="who"><i class="tick" aria-hidden="true"></i><div><b>Signed in</b><span id="who"></span><span class="plus" id="plus" hidden>ShiHanzi Plus</span></div></div>
+    <ul class="next">
+      <li><b>On your phone</b><p>The iPhone and Android apps are coming soon. Sign in there with <span id="how">this email and your password</span>, and your words and progress follow you.</p>
+        <div class="badges"><img src="img/app-store-badge.svg" width="126" height="42" alt="Download on the App Store (coming soon)"><img src="img/google-play-badge.png" width="141" height="42" alt="Get it on Google Play (coming soon)"></div></li>
+    </ul>
+    <p class="out"><button class="link" id="signOut" type="button">Sign out</button> · <a href="support.html#delete">Delete account</a></p>
+  </section>
+</main>
+
+<script type="module">
+/* The same accounts as the ShiHanzi apps (same Supabase project), so an account made here signs in on the phone. */
+const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
+const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
+const $ = id => document.getElementById(id);
+const views = ['vLoad', 'vForm', 'vReset', 'vIn'], show = v => views.forEach(x => { $(x).hidden = x !== v; });
+const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+let sb, create = new URLSearchParams(location.search).get('have') == null;   // account.html?have opens on Sign in
+
+function paintForm() {
+  $('fTitle').textContent = create ? 'Create your account' : 'Sign in';
+  $('fLead').textContent = create ? 'One free account for this website and the phone apps.' : 'With the account you use in ShiHanzi.';
+  $('go').textContent = create ? 'Create account' : 'Sign in';
+  $('swapQ').textContent = create ? 'Already have an account?' : 'New to ShiHanzi?';
+  $('swap').textContent = create ? 'Sign in' : 'Create an account';
+  $('pass').autocomplete = create ? 'new-password' : 'current-password';
+  $('forgot').hidden = create;
+  document.title = create ? 'Create your ShiHanzi account' : 'Sign in to ShiHanzi';
+}
+const say = (el, t, ok) => { el.textContent = t; el.classList.toggle('ok', !!ok); };
+const why = x => { const m = String(x?.message || '');
+  return /invalid login/i.test(m) ? 'That email and password don’t match'
+    : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
+    : /expired|invalid.*(token|otp)|otp/i.test(m) ? 'That code is wrong or too old. Check it, or send a new one'
+    : /rate limit|too many|seconds/i.test(m) ? 'Too many tries. Wait a minute and try again'
+    : /password/i.test(m) ? m
+    : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again'; };
+
+async function signedIn(user) {
+  $('who').textContent = user.email || '';
+  const google = (user.app_metadata?.providers || [user.app_metadata?.provider]).includes('google');
+  $('how').textContent = google ? 'Continue with Google' : 'this email and your password';
+  show('vIn'); document.title = 'Your ShiHanzi account';
+  // ShiHanzi Plus: one row per paying account, written only by the payment system
+  try { const { data } = await sb.from('plus').select('status').maybeSingle(); $('plus').hidden = !(data && /^(active|trialing)$/.test(data.status)); } catch (_) {}
+}
+
+$('swap').onclick = () => { create = !create; say($('msg'), ''); paintForm(); $('email').focus(); };
+$('form').onsubmit = async e => {
+  e.preventDefault();
+  const email = $('email').value.trim(), pass = $('pass').value, msg = $('msg'), go = $('go');
+  $('email').removeAttribute('aria-invalid'); $('pass').removeAttribute('aria-invalid');
+  if (!OK.test(email)) { $('email').setAttribute('aria-invalid', 'true'); say(msg, 'That email looks incomplete'); $('email').focus(); return; }
+  if (pass.length < 6) { $('pass').setAttribute('aria-invalid', 'true'); say(msg, 'Use at least 6 characters for the password'); $('pass').focus(); return; }
+  go.disabled = true; go.textContent = create ? 'Creating…' : 'Signing in…'; say(msg, '');
+  try {
+    const r = create ? await sb.auth.signUp({ email, password: pass }) : await sb.auth.signInWithPassword({ email, password: pass });
+    if (r.error) throw r.error;
+    if (!r.data.session) { say(msg, 'Check your email and tap the link to finish', true); return; }
+    $('pass').value = ''; await signedIn(r.data.user);
+  } catch (x) { say(msg, why(x)); }
+  finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
+};
+$('google').onclick = async () => {
+  say($('msg'), '');
+  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
+  if (error) say($('msg'), why(error));
+};
+$('forgot').onclick = async () => {
+  const email = $('email').value.trim(), msg = $('msg');
+  if (!OK.test(email)) { $('email').setAttribute('aria-invalid', 'true'); say(msg, 'Type your email first, then tap Forgot password'); $('email').focus(); return; }
+  $('forgot').disabled = true; say(msg, 'Sending…', true);
+  try { const { error } = await sb.auth.resetPasswordForEmail(email); if (error) throw error;
+    $('rEmail').textContent = email; say($('rMsg'), ''); $('rCode').value = ''; $('rPass').value = ''; show('vReset'); $('rCode').focus();
+  } catch (x) { say(msg, why(x)); } finally { $('forgot').disabled = false; }
+};
+$('rBack').onclick = () => { show('vForm'); };
+$('rForm').onsubmit = async e => {
+  e.preventDefault();
+  const token = $('rCode').value.trim(), pass = $('rPass').value, msg = $('rMsg'), go = $('rGo');
+  if (!/^\d{6}$/.test(token)) { say(msg, 'The code has 6 digits'); $('rCode').focus(); return; }
+  if (pass.length < 6) { say(msg, 'Use at least 6 characters for the password'); $('rPass').focus(); return; }
+  go.disabled = true; say(msg, '');
+  try {
+    const v = await sb.auth.verifyOtp({ email: $('rEmail').textContent, token, type: 'recovery' }); if (v.error) throw v.error;
+    const u = await sb.auth.updateUser({ password: pass }); if (u.error) throw u.error;
+    await signedIn(v.data.user);
+  } catch (x) { say(msg, why(x)); } finally { go.disabled = false; }
+};
+$('signOut').onclick = async () => { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); create = false; paintForm(); show('vForm'); };
+
+paintForm();
+try {
+  const { createClient } = await import(SB_LIB);
+  sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'shihanzi-site-auth' } });
+  window.__sb = sb;   // for checks
+  const back = new URLSearchParams(location.search), failed = back.get('error_description');
+  const { data: { session } } = await sb.auth.getSession();   // also finishes the return from Google
+  if (back.has('code') || failed) history.replaceState(null, '', location.pathname);
+  if (session) await signedIn(session.user);
+  else { show('vForm'); if (failed) say($('msg'), 'Google sign-in did not finish. Try again'); }
+} catch (x) {
+  say($('loadMsg'), navigator.onLine ? 'This page could not load. Reload to try again.' : 'You’re offline. Connect and reload.');
+}
+</script>
+</body>
+</html>

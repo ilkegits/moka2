@@ -75,6 +75,10 @@
   .joined .join, .joined .note, .joined .msg { display:none; }
   .joined .done { display:block; }
 
+  .cta { margin:30px 0 0; }
+  .cta .btn { height:54px; padding:0 26px; font-size:16.5px; }
+  .cta .note { margin-top:12px; font-size:14.5px; color:var(--mute); }
+  .cta .note a { color:var(--red); white-space:nowrap; }
   .stores { margin:34px 0 0; }
   .stores p { margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--mute); }
   .badges { display:flex; flex-wrap:wrap; gap:12px; }
@@ -194,7 +198,7 @@
     .lede { font-size:17.5px; }
     .join { flex-direction:column; }
     .field { flex:none; width:100%; }
-    .join .btn { width:100%; }
+    .join .btn, .cta .btn { width:100%; }
     .more-grid { grid-template-columns:1fr; gap:32px; }
     .badges img { height:42px; }
   }
@@ -211,7 +215,7 @@
       <a href="#questions">Questions</a>
       <a href="privacy.html">Privacy</a>
     </nav>
-    <a class="btn btn-sm" href="#join">Join the waiting list</a>
+    <a class="btn btn-sm" href="account.html">Create account</a>
   </header>
 
   <main>
@@ -220,15 +224,9 @@
       <h1>Learn Chinese characters by writing them.</h1>
       <p class="lede">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
 
-      <div class="signup" id="join">
-        <form class="join" novalidate>
-          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
-          <button class="btn" type="submit">Join the waiting list</button>
-        </form>
-        <p class="msg" role="alert"></p>
-        <p class="note">One email, on the day ShiHanzi opens. Nothing else.</p>
-        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHanzi opens.</span></div>
+      <div class="cta">
+        <a class="btn" href="account.html">Create your free account</a>
+        <p class="note">The same account signs you in on your phone. <a href="account.html?have">Already have one? Sign in</a></p>
       </div>
 
       <!-- When the app is in the stores: wrap each badge in <a href="store link"> and change "Coming soon to" to "Get it on". -->
@@ -341,11 +339,11 @@
   <section class="faq" id="questions">
     <div class="sec-head"><h2>Questions</h2></div>
     <div>
-      <details open><summary>When can I get ShiHanzi?</summary><p>The iPhone and Android apps are being finished now. Join the waiting list and you get one email on the day it opens.</p></details>
+      <details open><summary>When can I get ShiHanzi?</summary><p>The iPhone and Android apps are being finished now. You can <a href="account.html">create your account</a> today and sign in with it the day they open. Or leave your email at the bottom of this page and you get one email that day.</p></details>
       <details><summary>Do I need to know any Chinese?</summary><p>No. The first deck starts with 你好 (hello) and 谢谢 (thank you). If you already know some Chinese, you tell the app your level and it starts there.</p></details>
       <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
       <details><summary>Simplified or Traditional?</summary><p>Either, and Cantonese too. You pick one when you start and can switch later.</p></details>
-      <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone. You can <a href="account.html">create it here</a> or in the app.</p></details>
       <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html">privacy page</a> lists exactly what is stored and where.</p></details>
     </div>
   </section>
@@ -473,7 +471,6 @@ document.querySelectorAll('.signup').forEach(s => {
     }
   });
 });
-document.querySelector('.top .btn').addEventListener('click', () => setTimeout(() => document.querySelector('#join .field')?.focus({ preventScroll: true }), 400));
 </script>
 </body>
 </html>
