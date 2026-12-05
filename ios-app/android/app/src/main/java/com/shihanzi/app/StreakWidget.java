@@ -1,6 +1,5 @@
 package com.shihanzi.app;
 
-import android.app.AlarmManager;
 import android.app.PendingIntent;
 import android.appwidget.AppWidgetManager;
 import android.appwidget.AppWidgetProvider;
@@ -67,17 +66,9 @@ public abstract class StreakWidget extends AppWidgetProvider {
         atMidnight(ctx, true);
     }
 
-    /** wakes the widgets just after midnight, for the new day's picture. Not to the second: the phone may run it a little
-        late, and the half-hourly update (res/xml/streak_*_widget.xml) is there if it is skipped. One alarm for both sizes */
-    private static void atMidnight(Context ctx, boolean on) {
-        AlarmManager alarms = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent tick = PendingIntent.getBroadcast(ctx, 0, new Intent(ctx, Small.class).setAction(MIDNIGHT), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
-        if (alarms == null) return;
-        if (!on) { alarms.cancel(tick); return; }
-        Calendar c = Calendar.getInstance();
-        c.add(Calendar.DAY_OF_MONTH, 1); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 5); c.set(Calendar.MILLISECOND, 0);
-        WordWidget.wakeAt(alarms, c.getTimeInMillis(), tick);   // on time, also while the phone sleeps
-    }
+    /** wakes the widgets at midnight, for the new day's picture (WordWidget.armMidnight). The half-hourly update
+        (res/xml/streak_*_widget.xml) is there as well, in case the phone skips it. One alarm for both sizes */
+    private static void atMidnight(Context ctx, boolean on) { WordWidget.armMidnight(ctx, Small.class, MIDNIGHT, on); }
 
     @Override
     public void onUpdate(Context ctx, AppWidgetManager m, int[] ids) { draw(ctx, m, ids); }
@@ -87,7 +78,10 @@ public abstract class StreakWidget extends AppWidgetProvider {
         String a = intent.getAction();
         // midnight, or the clock or the time zone was changed: "today" may be another day now
         if (MIDNIGHT.equals(a)) Log.i("ShiWidget", "streak: midnight, drawn again for " + WordWidget.today());   // android.sh waits for this line
-        if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) refresh(ctx);
+        if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) {
+            atMidnight(ctx, false);   // rung, or set for a midnight that has moved: drawing sets the next one
+            refresh(ctx);
+        }
         else super.onReceive(ctx, intent);
     }
 

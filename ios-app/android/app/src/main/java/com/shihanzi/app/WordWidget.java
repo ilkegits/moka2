@@ -52,26 +52,32 @@ public class WordWidget extends AppWidgetProvider {
         atMidnight(ctx, true);
     }
 
-    /** wakes the widget just after midnight, so yesterday's word turns back to gold. Not to the second: the phone may
-        run it a little late, and the half-hourly update (res/xml/word_widget.xml) is there if it is skipped */
-    private static void atMidnight(Context ctx, boolean on) {
+    /** wakes the widget at midnight, so yesterday's word turns back to gold. The half-hourly update
+        (res/xml/word_widget.xml) is there as well, in case the phone skips it */
+    private static void atMidnight(Context ctx, boolean on) { armMidnight(ctx, WordWidget.class, MIDNIGHT, on); }
+
+    private static final long LEEWAY = 10 * 60 * 1000L;
+    /** an alarm for the coming midnight (5 seconds past it) that wakes the phone, for this widget (to: its class, action:
+        what it hears). A plain alarm (AlarmManager.set, until 2026-12-05) set in the afternoon came up to an hour late, and
+        not while the phone slept. Exact where Android allows it without asking (before Android 12). From Android 12 an app
+        may not ask for less than ten minutes' leeway without a permission the person has to give, and Android rings at the
+        END of the leeway (seen on the emulator: 00:10:05 for 00:00:05 to 00:10:05), so the ten minutes are put before
+        midnight and it rings at midnight. Armed once: drawing the widget again (the app opened at 23:55) must not move it
+        to the late kind; the alarm's PendingIntent is kept until it rings or is taken back, so it says whether one is set */
+    static void armMidnight(Context ctx, Class<?> to, String action, boolean on) {
         AlarmManager alarms = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
-        PendingIntent tick = PendingIntent.getBroadcast(ctx, 0, new Intent(ctx, WordWidget.class).setAction(MIDNIGHT), PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
         if (alarms == null) return;
-        if (!on) { alarms.cancel(tick); return; }
+        Intent i = new Intent(ctx, to).setAction(action);
+        PendingIntent set = PendingIntent.getBroadcast(ctx, 0, i, PendingIntent.FLAG_NO_CREATE | PendingIntent.FLAG_IMMUTABLE);
+        if (!on) { if (set != null) { alarms.cancel(set); set.cancel(); } return; }
+        if (set != null) return;   // already set for the coming midnight
+        PendingIntent tick = PendingIntent.getBroadcast(ctx, 0, i, PendingIntent.FLAG_IMMUTABLE);
         Calendar c = Calendar.getInstance();
         c.add(Calendar.DAY_OF_MONTH, 1); c.set(Calendar.HOUR_OF_DAY, 0); c.set(Calendar.MINUTE, 0); c.set(Calendar.SECOND, 5); c.set(Calendar.MILLISECOND, 0);
-        wakeAt(alarms, c.getTimeInMillis(), tick);
-    }
-
-    /** an alarm at "at" that the phone keeps, asleep or not. A plain alarm (AlarmManager.set, until 2026-12-05) set in the
-        afternoon for midnight may come up to an hour late, so yesterday's word could stay until 1 am. Exact where the phone
-        allows it without asking (before Android 12); from Android 12 an app may not ask for less than ten minutes' leeway
-        without a permission the person has to give, so the new day shows by 00:10 at the latest. Waking the phone for it
-        costs nothing: once a night, a few milliseconds */
-    static void wakeAt(AlarmManager alarms, long at, PendingIntent tick) {
+        long at = c.getTimeInMillis(), from = at - LEEWAY;
+        if (from < System.currentTimeMillis() + 60 * 1000L) from = at;   // set in the last minutes before midnight: up to 10 minutes after it
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || alarms.canScheduleExactAlarms()) alarms.setExactAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at, tick);
-        else alarms.setWindow(AlarmManager.RTC_WAKEUP, at, 10 * 60 * 1000L, tick);
+        else alarms.setWindow(AlarmManager.RTC_WAKEUP, from, LEEWAY, tick);
     }
 
     @Override
@@ -82,7 +88,10 @@ public class WordWidget extends AppWidgetProvider {
         String a = intent.getAction();
         // midnight, or the clock or the time zone was changed: "today" may be another day now
         if (MIDNIGHT.equals(a)) Log.i("ShiWidget", "word: midnight, drawn again for " + today());   // android.sh waits for this line
-        if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) refresh(ctx);
+        if (MIDNIGHT.equals(a) || Intent.ACTION_TIME_CHANGED.equals(a) || Intent.ACTION_TIMEZONE_CHANGED.equals(a)) {
+            atMidnight(ctx, false);   // rung, or set for a midnight that has moved: drawing sets the next one
+            refresh(ctx);
+        }
         else super.onReceive(ctx, intent);
     }
 

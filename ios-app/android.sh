@@ -55,8 +55,8 @@ for _ in $(seq 1 540); do   # at most 9 minutes
   [ "$still" -lt 45 ] || { echo "The emulator froze: its log has been silent for 45 seconds"; break; }
   sleep 1
 done
-# Midnight with the app not opened: the phone's clock goes to 25 seconds before midnight and the test waits for the widgets'
-# own midnight alarm (WordWidget.wakeAt; up to ten minutes late on Android 12 and newer). The test left today's word
+# Midnight with the app not opened: the phone's clock goes to 11 minutes before midnight and the test waits for the widgets'
+# own midnight alarm (WordWidget.armMidnight), which must ring before 00:02. The test left today's word
 # uncovered and "practised today" there, so after midnight the word must be gold again and the streaks waiting. Pictures:
 # widgets-5-before-midnight.png and widgets-6-after-midnight.png. Last of all: becoming root restarts the link to the
 # phone, which ends the log read above
@@ -71,11 +71,11 @@ if grep -aq '"streakTomorrow":true' "$LOG"; then
     IFS=: read -r hh mm ss <<< "$INTO"
     LEFT=$(( 86400 - (10#$hh * 3600 + 10#$mm * 60 + 10#$ss) ))
     adb logcat -c
-    adb shell "date @$((NOW + LEFT - 25))" > /dev/null 2>&1 && echo "clock 25 s before midnight: $(adb shell date)"
-    sleep 8; adb shell input keyevent 3; sleep 2
+    adb shell "date @$((NOW + LEFT - 660))" > /dev/null 2>&1 && echo "clock 11 minutes before midnight: $(adb shell date)"
+    sleep 10   # the home screen is still showing: the phone's link was restarted, not the screen
     adb exec-out screencap -p > "$OUT/widgets-5-before-midnight.png" || true
     MID=""
-    for i in $(seq 1 75); do   # up to 12.5 minutes
+    for i in $(seq 1 84); do   # up to 14 minutes
       sleep 10
       W=$(adb logcat -d -s ShiWidget:I | grep -c 'word: midnight'); K=$(adb logcat -d -s ShiWidget:I | grep -c 'streak: midnight')
       if [ "$W" -gt 0 ] && [ "$K" -gt 0 ]; then MID=true; break; fi
@@ -83,7 +83,9 @@ if grep -aq '"streakTomorrow":true' "$LOG"; then
     adb logcat -d -s ShiWidget:I | grep midnight || true
     echo "clock now: $(adb shell date)"
     sleep 3; adb exec-out screencap -p > "$OUT/widgets-6-after-midnight.png" || true
-    [ -n "$MID" ] || MID='"FAILED the widgets were not woken at midnight within 12 minutes"'
+    LATE=$(adb logcat -d -s ShiWidget:I | grep midnight | grep -v ' 00:0[01]:' | head -1)
+    if [ -z "$MID" ]; then MID='"FAILED the widgets were not woken at midnight"'
+    elif [ -n "$LATE" ]; then MID="\"FAILED woken late: ${LATE//\"/}\""; fi
     echo "SELFTEST {\"widgetsMidnight\":$MID}" >> "$LOG"
   fi
 fi
