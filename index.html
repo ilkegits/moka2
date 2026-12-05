@@ -301,7 +301,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 /* Hanzi of the day: the second red card. Today's character hides under gold foil; rub it off, Shi Shi peeks at it */
 /* the daily cards sit in a little deck: Hanzi of the day and the story card, with a third sheet under them.
    Swipe the top card away and it goes to the bottom; the card under it comes up (no × to close them) */
-.hd-stack{position:relative;display:grid;margin:14px 0 14px;padding-bottom:24px;touch-action:pan-y}
+.hd-stack{position:relative;display:grid;margin:14px 0 14px;padding-bottom:24px;touch-action:pan-y;--hd-h:175px}   /* --hd-h: one height for every card in the deck, the Word of the day ticket's with a two-line meaning (3.45.173) */
 .hd-stack>.hd-card{grid-area:1/1;margin:0}
 .hd-stack>.hd-card.back{position:absolute;left:0;right:0;top:0;bottom:24px}   /* the under card takes the top card's size, so the deck is as tall as the card on top (3.45.42) */
 .hd-stack>.front{z-index:2;box-shadow:0 16px 26px -16px rgba(110,25,15,.8),0 2px 6px -3px rgba(110,25,15,.5)}
@@ -348,7 +348,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
    there it is a plain box shadow. A drop-shadow's blur looks like a box shadow's of twice the size */
 @supports (-webkit-touch-callout:none){.hd-stack>.hd-tk.front{filter:none;box-shadow:0 14px 28px rgba(110,45,20,.24),0 1px 2px rgba(70,45,20,.18)}}
 .hd-tk.back{background:linear-gradient(270deg,#C4432E var(--s),#FCF8EF var(--s))}   /* under the story card it shows as a plain ticket */
-.tk-in{position:relative;display:flex;min-height:154px;border-radius:18px;overflow:hidden;background:#FCF8EF;
+.tk-in{position:relative;display:flex;min-height:var(--hd-h,154px);border-radius:18px;overflow:hidden;background:#FCF8EF;
   -webkit-mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat;
   mask:radial-gradient(circle 10px at calc(100% - var(--s)) 0,#0000 98%,#000) top/100% 51% no-repeat,radial-gradient(circle 10px at calc(100% - var(--s)) 100%,#0000 98%,#000) bottom/100% 51% no-repeat}   /* a round notch top and bottom of the tear line */
 .tk-stub{order:1;position:relative;overflow:hidden;flex:none;width:var(--s);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:12px 8px;background:#C4432E;color:#FFF8F2}
@@ -413,6 +413,12 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .hd-rv-n{flex:none;font:800 25px/1.15 var(--display);letter-spacing:-.01em}
 .rv-why{position:relative;margin-top:3px;font-size:14px;font-weight:600;color:rgba(243,237,226,.72)}
 .hd-review .hd-go{margin-top:11px}
+/* 3.45.173 (ilkem: the swipe cards were not all the Word of the day's size): the Review card is the deck's height too, its button
+   (or the See you tomorrow line) at the foot like the ticket's Learn now */
+.hd-stack>.hd-review{display:flex;flex-direction:column;min-height:var(--hd-h)}
+.hd-stack>.hd-review .hd-go{margin-top:auto;align-self:flex-start}
+.hd-stack>.hd-review .rv-why{margin-bottom:11px}
+.hd-stack>.hd-review .rv-sub{margin-top:auto;padding-top:12px}
 .hd-review .hd-go{background:linear-gradient(#FFE79A,#F6C445 55%,#E9AE2C);color:#6A3A00;--edge:rgba(140,80,0,.4);--drop:rgba(0,0,0,.8);text-shadow:none}
 .rv-sub{position:relative;margin-top:12px;font-size:14px;font-weight:600;opacity:.8}
 .rv-lns{position:absolute;right:12px;bottom:12px;width:170px;height:60px;overflow:visible;pointer-events:none}
@@ -434,7 +440,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
    bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
    cream Read now. The deck now has three colours: the cream ticket, this red book and the night-blue Review card.
    (3.45.163 was a stitched book on cream paper; 3.45.49-162 a handscroll whose rods stuck out past the deck) */
-.hd-cover{--hd:#8E2A24;display:flex;flex-direction:column;min-height:154px;border-radius:18px;padding:14px 16px 15px 70px;color:#FFF3E4;
+.hd-cover{--hd:#8E2A24;display:flex;flex-direction:column;min-height:var(--hd-h,154px);border-radius:18px;padding:14px 16px 15px 70px;color:#FFF3E4;
   background:radial-gradient(130% 120% at 80% 0%,#B8392C,#8E2A24 70%),#8E2A24}
 .hd-cover::before{content:"";position:absolute;inset:0;pointer-events:none;
   background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}   /* a faint cloth weave */
@@ -16022,7 +16028,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.172';
+const APP_VERSION = '3.45.173';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
