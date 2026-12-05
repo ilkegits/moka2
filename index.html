@@ -13682,11 +13682,13 @@ function initFreeBox(box, s) {
   const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
-/* 3.45.187 (ilkem: "make the brush strokes more accurate, they overdraw too much, the way it was before, a little slimmer,
-   the control was much better"): the pen follows the finger exactly again, as before 3.45.177 (no smoothing, no skipped points,
-   no shortened flick), and is a little slimmer: up to 4px wide (3.45.172-186: 4.5px; before that 3.6px), never under 2.7px.
+/* 3.45.194 (ilkem: "keep the brush settings you had a few days ago ... it should be as far as your thumb actually does it, like
+   with Pleco"): the pen as it was until 3.45.171. It draws through every point the screen reported (no smoothing, no skipped
+   points, nothing shortened or added at the end; 3.45.177's calmer pen was taken out in 3.45.188), and it is 2.4-3.6px wide (s / 32)
+   again (3.45.172-187 were 4.5px, then 4px). Fast ink is drawn thinner, as before. Phone logs: cutting the quick jump at the end
+   made strokes fall short (北's rising stroke stopped before the upright, 西's bottom line didn't close), so the ends stay as reported.
    Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same. */
-const penW = s => Math.max(2.7, Math.min(4, s / 28));
+const penW = s => Math.max(2.4, Math.min(3.6, s / 32));
 function redraw(box) {
   const ctx = box._ctx, s = box._s; ctx.clearRect(0, 0, s, s);
   const color = css('--ink'), base = penW(s);
@@ -16229,7 +16231,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.193';
+const APP_VERSION = '3.45.194';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
