@@ -43,8 +43,10 @@ jobs:
           node -e "const f='android/app/src/main/assets/capacitor.config.json',fs=require('fs'),c=JSON.parse(fs.readFileSync(f));c.loggingBehavior='production';fs.writeFileSync(f,JSON.stringify(c))"
           cd android && bash ./gradlew assembleRelease --no-daemon -q
           cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/selftest.apk"
-      - name: Let the emulator use the computer's own processor (KVM)
+      - name: Let the emulator use the computer's own processor (KVM), and make room on the disk
         run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/.ghcup /opt/hostedtoolcache/CodeQL /usr/local/share/boost /usr/share/swift
+          df -h / | tail -1; free -m | sed -n 2p
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
@@ -64,7 +66,12 @@ jobs:
           script: bash android.sh "$RUNNER_TEMP/selftest.apk" "$RUNNER_TEMP/result/phone"
       - name: Why the emulator stopped, if it did
         if: failure()
-        run: sudo dmesg | grep -iE 'qemu|emulator|out of memory|oom|segfault|killed process' | tail -30 || true
+        run: |
+          df -h / | tail -1; free -m | sed -n 2p; uptime
+          pgrep -a qemu | cut -c1-120 || echo "no emulator process left"
+          "$ANDROID_HOME"/platform-tools/adb devices -l || true
+          ls -la /tmp/android-runner 2>/dev/null | tail -5 || true
+          sudo dmesg | grep -iE 'qemu|emulator|out of memory|oom|segfault|killed process|kvm|I/O error|no space' | tail -30 || true
       - name: Version people will get builds (app file and Google Play bundle)
         if: success() || failure()
         run: |
