@@ -2,6 +2,7 @@ package com.shihanzi.app;
 
 import android.content.pm.ActivityInfo;
 import android.os.Bundle;
+import android.view.ViewGroup;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import androidx.activity.OnBackPressedCallback;
@@ -30,5 +31,17 @@ public class MainActivity extends BridgeActivity {
                 else moveTaskToBack(true);
             }
         });
+    }
+
+    // Android builds this screen anew while the app is open when something changes that the app can't take in its stride
+    // (new wallpaper colours, a new font size). The old screen's page must end with it: Capacitor leaves it running, unseen,
+    // beside the new one, and the two then save and sync the same progress over each other
+    @Override
+    public void onDestroy() {
+        WebView web = bridge == null ? null : bridge.getWebView();
+        super.onDestroy();
+        if (web == null) return;
+        if (web.getParent() instanceof ViewGroup) ((ViewGroup) web.getParent()).removeView(web);
+        web.destroy();
     }
 }

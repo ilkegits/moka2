@@ -10,6 +10,7 @@
   const must = (ok, why) => { if (!ok) throw new Error(why); return true; };
   addEventListener('error', e => console.log('SELFTEST ' + JSON.stringify({ error: 'FAILED ' + e.message + ' line ' + e.lineno })));
   addEventListener('unhandledrejection', e => console.log('SELFTEST ' + JSON.stringify({ promise: 'FAILED ' + (e.reason?.message || e.reason) })));
+  if (AND) { const me = Math.random().toString(36).slice(2, 8); setInterval(() => console.log('ALIVE ' + me), 2000); }   // android.sh counts the pages that are alive
   await wait(2500);
 
   await check('native', () => must(NAT && isInstalled(), 'no native part'));

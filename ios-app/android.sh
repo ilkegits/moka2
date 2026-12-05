@@ -70,6 +70,27 @@ if grep -aq '"streakTomorrow":true' "$LOG"; then
     sleep 10; adb exec-out screencap -p > "$OUT/streak-5-next-day.png" || true
   fi
 fi
+# One copy of the app, never two: Android builds the app's screen anew when something changes that the app can't take in its
+# stride (new wallpaper colours, a new font size). The page of the old screen must end with it. Every page of the test
+# version says "ALIVE <its own name>" every 2 seconds; the font size is changed here, and after that only one name may be heard
+ONE=""
+if grep -aq '"done":true' "$LOG"; then
+  ALL2=$OUT/phone-restart.log
+  adb logcat -c; adb logcat -v time > "$ALL2" &
+  adb shell am start -n "$ID/.MainActivity" > /dev/null; sleep 8
+  before=$(grep -a 'Capacitor/Console' "$ALL2" | grep -ao 'ALIVE [a-z0-9]*' | sort -u | tr '\012' ' ')
+  adb shell settings put system font_scale 1.15; sleep 14
+  from=$(wc -c < "$ALL2"); sleep 12
+  after=$(tail -c +"$from" "$ALL2" | grep -a 'Capacitor/Console' | grep -ao 'ALIVE [a-z0-9]*' | sort -u | tr '\012' ' ')
+  rebuilt=$(grep -ac 'Capacitor.*App destroyed' "$ALL2")
+  adb shell settings put system font_scale 1.0
+  echo "pages alive before the screen was rebuilt: ${before:-none} | screens ended: $rebuilt | pages alive after: ${after:-none}"
+  if [ "$rebuilt" -lt 1 ]; then ONE="Android didn't rebuild the screen, so nothing was tested"
+  elif [ "$(echo $after | wc -w)" != 2 ]; then ONE="$(( $(echo $after | wc -w) / 2 )) pages alive after the screen was rebuilt, not 1"
+  elif [ "$before" = "$after" ]; then ONE="the old page is the one still alive"; fi
+  [ -z "$ONE" ] && ONE=true || ONE="\"FAILED $ONE\""
+  echo "SELFTEST {\"onePage\":$ONE}" >> "$LOG"
+fi
 adb exec-out screencap -p > "$OUT/last.png" || true
 grep -a 'SELFTEST {' "$LOG" || true
 grep -aq '"done":true' "$LOG" || { echo "The self-test didn't finish. Last lines:"; tail -40 "$LOG"; grep -a 'AndroidRuntime\|FATAL' "$ALL" | tail -20; exit 1; }
