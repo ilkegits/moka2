@@ -3872,6 +3872,42 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-wm{margin:44px 0 10px;text-align:center;font:800 22px/1 'Baloo 2',var(--ui);color:var(--seal)}
 .ob2-h1{margin:0 0 10px;text-align:center;font:700 32px/1.1 var(--display);letter-spacing:-.02em}
 .ob2-lead{margin:0 8px;text-align:center;color:var(--ink-2);font-size:16px}
+/* onboarding (black), only from the Developer menu (S.ob.night, class .night on #ob): the first page and the sign-in page on a warm night, a tilted wall of app screens behind them (design A of sign-in-redesigns, made lighter) */
+#ob.night.obs-hi,#ob.night.obs-save{--obbg:#2B2420;--ink-2:rgba(251,246,238,.7);color:#FBF6EE;overflow-x:hidden}
+#ob.night .ob-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+#ob.night .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) var(--solid,460px),rgba(43,36,32,.88) calc(var(--solid,460px) + 50px),rgba(43,36,32,.3) calc(var(--solid,460px) + 160px),rgba(43,36,32,.08) 100%)}
+#ob.night.obs-hi .ob-bg{--solid:max(300px,calc(100% - 430px))}
+.ob-wall{position:absolute;left:50%;top:-120px;margin-left:-563px;display:flex;gap:16px;transform:rotate(-12deg);transform-origin:50% 0}
+.ob-wall>div{display:flex;flex-direction:column;gap:16px;flex:none}
+.ob-wall>div:nth-child(1){margin-top:30px}.ob-wall>div:nth-child(2){margin-top:-60px}.ob-wall>div:nth-child(3){margin-top:80px}.ob-wall>div:nth-child(4){margin-top:-10px}.ob-wall>div:nth-child(5){margin-top:110px}.ob-wall>div:nth-child(6){margin-top:0}
+.ob-wall img{display:block;width:190px;height:411px;border-radius:24px;object-fit:cover;background:#3A312C}
+#ob.night.obs-hi .ob-in>:not(.ob-bg),#ob.night.obs-save .ob-in>:not(.ob-bg){position:relative;z-index:1}
+#ob.night.obs-hi .ob-dock,#ob.night.obs-save .ob-dock{position:sticky;z-index:2}
+#ob.night.obs-hi .ob2-wm{color:#FF7A70}
+#ob.night.obs-hi .ob2-h1{color:#fff}
+.ob-hello{margin-top:auto;display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:24px}
+.ob-hello .ob-seal{width:58px;height:58px;margin-bottom:12px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.35))}
+.ob-hello h2{margin:0;font:600 30px/1.1 var(--display);letter-spacing:-.02em;color:#fff;text-wrap:balance}
+.ob-hello p{margin:7px 0 0;font-size:16px;line-height:1.35;color:var(--ink-2)}
+#ob.night.obs-save .ob-dock{margin-top:0;padding-top:24px;gap:10px}
+#ob.night.obs-save .acct-apple,#ob.night.obs-save .acct-g{background:#fff;color:#141110;--edge:rgba(0,0,0,.14);--drop:rgba(0,0,0,.55);margin:0}
+#ob.night.obs-save .acct-mail{background:#40362F;color:#FBF6EE;--edge:rgba(0,0,0,.3);--drop:rgba(0,0,0,.5);gap:10px}
+#ob.night.obs-save .ob-link{color:rgba(255,255,255,.88);margin-top:2px}
+#ob.night.obs-save .ob-legal{margin-top:-8px}
+#ob.night.obs-save .ob-legal button{color:rgba(251,246,238,.55)}
+#ob.night.obs-save .ob-prog{background:rgba(255,255,255,.14)}
+/* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
+#ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay){--seal:#2B2420;--seal-soft:rgba(43,36,32,.08)}
+#ob.night.obs-how1,#ob.night.obs-how2,#ob.night.obs-how3,#ob.night.obs-how4{--obbg:#F1E9DF;--jade:#2B2420}
+#ob.night.obs-chart{--obbg:#F4ECDD}
+#ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay) .btn-primary:not(:disabled){background:#2B2420}
+#ob.night .ob2-bar i{background:linear-gradient(#6B5A50,var(--seal))}
+#ob.night .ob-gopt[aria-pressed="true"]{background:color-mix(in srgb,var(--card) 90%,#2B2420);box-shadow:0 0 0 2.5px #2B2420,0 3px 0 #2B2420}
+#ob.night .ob-gopt[aria-pressed="true"] .gopt-bar i{background:#2B2420}
+#ob.night .ob-opt[aria-pressed="true"] .gopt-when small{color:#2B2420}
+#ob.night .ob2-tl .ln{background:#D6CABD}
+#ob.night .ob2-tl .st{box-shadow:0 0 0 4px #A8998C}
+#ob.night .ob2-tl .st.on{box-shadow:0 0 0 4px var(--jade);background:#E9DFD3}
 /* hello */
 .ob2-stage{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px}
 .ob2-stage > .ob2-bub{max-width:300px}
@@ -16198,7 +16234,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.186';
+const APP_VERSION = '3.45.187';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16269,6 +16305,7 @@ function devSheet() {
     <div class="day-h" style="margin-top:20px">Proven patterns</div>
     <div class="list-group">
       ${p('devOb', 'Play: onboarding', 'The first-run pages. Your words and goal stay as they are; the level it finds becomes yours')}
+      ${p('devObNight', 'Play: onboarding (black)', 'The same pages in the darker look: app screens on a warm night behind the first and last page, dark accents between. Only here')}
       ${p('devSaved', 'Play: streak saved', 'What you see after a freeze covers a missed day')}
       ${p('devKept', 'Play: streak kept today', 'After your first practice of the day: the count goes up by one, today’s dot fills in')}
       ${p('devMile', 'Play: streak milestone', 'The celebration at 3, 7, 14, 30 days and on')}
@@ -16289,6 +16326,7 @@ function devSheet() {
       'Reset', () => { LOG.add('dev', 'reset progress'); save = () => {}; try { localStorage.removeItem(KEY); } catch (_) {} location.replace(location.pathname); });
     const play = f => () => { LOG.add('dev', f.name); closeSheet(); setTimeout(f, 320); };
     sh.querySelector('#devOb').onclick = play(function onboarding() { obStart(true); });
+    sh.querySelector('#devObNight').onclick = play(function onboardingBlack() { obStart(true, false, true); });
     sh.querySelector('#devSaved').onclick = play(function saved() { momentSaved({ days: 1, left: db.freeze.have }); });
     sh.querySelector('#devKept').onclick = play(function kept() { const { n, today } = practiceStreak(); momentKept(today ? Math.max(1, n) : n + 1, { on: lastDays(1) }); });
     sh.querySelector('#devWords').onclick = play(function wordsMilestone() { wordMileMoment(null, wordMileAt(provenCount()) || 25); });
@@ -16973,8 +17011,8 @@ const OB_READ = {
         q: 'What does 因材施教 mean here?', a: ['Teaching each student in the way that suits them', 'Using one method for everyone', 'Students teaching each other', 'Studying old books first'] }],
 };
 const canRemind = () => NAT ? !NAT.rem.on : 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
-function obStart(replay, demo) {   // demo: shown once on moka2 to try the new pages; it changes nothing
-  S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, hour: 19, prog: 0, sys: replay || demo || db.prefs.sys ? sysK() : null };
+function obStart(replay, demo, night) {   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
+  S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, hour: 19, prog: 0, night: !!night, sys: replay || demo || db.prefs.sys ? sysK() : null };
   loadHsk().catch(() => {});
   LOG.add('onboarding', { step: 'hi', replay: !!replay });
   obShow();
@@ -17085,6 +17123,11 @@ function obLowWords(lv) {   // every word of the levels below yours, each once
   for (let l = 1; l < lv; l++) for (const r of S.H?.levels[l] || []) if (!seen.has(r.h)) { seen.add(r.h); out.push(r); }
   return out;
 }
+/* signin-night: OpusClip-style wall of real app screens behind the first page and the sign-in page (pictures in wall/).
+   Each column is three screens, tilted; the page's own colour covers it from the bottom up, under the words and buttons */
+const OB_WALL = [['hotd', 'write', 'story'], ['study', 'hotd', 'write'], ['story', 'write', 'study'], ['write', 'study', 'hotd'], ['hotd', 'story', 'study'], ['study', 'write', 'story']];
+const obWall = () => `<div class="ob-bg" aria-hidden="true"><div class="ob-wall">${OB_WALL.map(c => `<div>${c.map(n => `<img src="wall/${n}.jpg" alt="" decoding="async">`).join('')}</div>`).join('')}</div></div>`;
+const MAIL_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m4 7 8 6 8-6"/></svg>';
 function obTop(back = true) {   // the bar starts where the last page left it and fills to this page's share
   const p = OB_PROG[OB_STEPS[S.ob.i]] || 0, from = S.ob.prog || 0;
   return `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back"${back ? '' : ' hidden'}>${I.back}</button>
@@ -17137,7 +17180,7 @@ function obShow() {
   const O = S.ob, step = OB_STEPS[O.i];
   let html = '';
   const inn = i => `class="ob2-in" style="--i:${i}"`;
-  if (step === 'hi') html = (O.replay ? `<div class="ob-top"><button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button></div>` : '') + `<div class="ob2-start">
+  if (step === 'hi') html = (O.night ? obWall() : '') + (O.replay ? `<div class="ob-top"><button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button></div>` : '') + `<div class="ob2-start">
       <div class="ob2-hero"><div class="ob2-tzg">${obGrid('rgba(178,58,44,.55)')}<div class="ob2-hw"></div></div><div class="ob2-shi ob2-pop" style="--d:1.9s">${shiFace('cheer')}</div></div>
       <div class="ob2-wm ob2-in" style="--i:9">ShiHanzi</div><h1 class="ob2-h1 ob2-in" style="--i:10">Read Chinese in a few minutes a day</h1>
       <p class="ob2-lead ob2-in" style="--i:11">Shi Shi brings each character back just before you forget it.</p></div>
@@ -17202,11 +17245,16 @@ function obShow() {
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
-  else if (step === 'save') html = (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-art">${shiFace('happy')}</div>
+  else if (step === 'save' && !O.night) html = (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-art">${shiFace('happy')}</div>
       ${O.gate === 'open' ? '<h2 class="mo-title">Sign up or log in</h2><p class="mo-text">You need a free account to use ShiHanzi. Your words, decks and streak on this device are kept.</p>'
         : '<h2 class="mo-title">Save your progress</h2><p class="mo-text">Make a free account and your level, words and streak are safe, even if you lose your phone. They follow you to every device.</p>'}
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost wide" data-ob="email">Continue with email</button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;
+  else if (step === 'save') html = obWall() + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
+      <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to ShiHanzi</h2><p>Read and write Chinese, a little every day</p>'
+        : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
+      <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
+        <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
   else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><button class="ob2-rest" data-ob="restore">Restore</button></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
@@ -17274,7 +17322,7 @@ function obShow() {
         <div class="ob-dock"><button class="btn btn-seal" data-ob="install">Add to home screen</button><button class="ob-link" data-ob="done">Not now</button></div>`;
   }
   html = html.replace(/[–—]/g, '-');   // short dashes only on these pages (HSK 7-9, HSK 1-2)
-  const el = layer(html, 'obs-' + step);
+  const el = layer(html, 'obs-' + step + (O.night ? ' night' : ''));
   el.querySelector('.ob-in').addEventListener('click', obClick);
   if (step === 'check' && !O.chk) obCheckStart();
   if (step === 'save') CLOUD.warm();   // 3.45.23: the sign-in library loads now, not after the Google tap
