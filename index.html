@@ -10098,7 +10098,10 @@ function hotdPick(fresh) {   // fresh: the Developer sheet's "Try another word",
   save(); LOG.add('hotd-pick', { hz: r.h, lv: r.lv });
   return db.hotd;
 }
-const hdDone = H => !!(H?.done || H?.off === 'done');   // today's character is in your word bank (off: older saves)
+const hdDone = H => !!(H?.done || H?.off === 'done');
+/* today's word's meaning, from the word list (its hand-written meaning when there is one). Never cached on db.hotd: a sync
+   once joined two devices' words field by field and left another day's meaning ("lightning") on 热情 */
+const hotdMean = H => { const r = S.H?.byHz.get(H.h); return r ? meanOf(r) : shortMeaning(H.e); };   // today's character is in your word bank (off: older saves)
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
@@ -10144,7 +10147,7 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
     : rev ? `<button class="tk-stub${two ? ' tk-two' : ''}" data-act="hotd-open" data-motif="${mName}" tabindex="-1" aria-hidden="true">${mArt()}<span class="tk-word">${esc(H.h)}</span><span class="tk-py">${esc(PY(H.h, H.p))}</span></button>`
     : '<button class="tk-stub foil" data-act="hotd-open" tabindex="-1" aria-hidden="true"><span class="hd-sheen"></span><span class="tk-q">?</span><small>Scratch me</small></button>';
   const txt = !H ? '<div class="tk-mean">Getting today’s word ready…</div>'
-    : rev ? `<div class="tk-mean">${esc(meanOf(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">A new word is waiting</div>${meta}`;
+    : rev ? `<div class="tk-mean">${esc(hotdMean(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">A new word is waiting</div>${meta}`;
   return `<section class="hd-card hd-tk${rev ? ' rev' : ''}${just ? ' just' : ''}${back ? ' back' : ' front'}" id="hotd" aria-label="Word of the day"${H ? '' : ' data-wait="1"'}${back ? ' inert aria-hidden="true"' : ''}>
     <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div>${txt}<div class="tk-gap"></div>
       ${H ? `<button class="tk-go" data-act="hotd-open">Learn now${I.chev}</button>` : ''}</div></div>
@@ -10593,7 +10596,7 @@ function mountHotdSheet(sh, H) {
   sh.querySelector('#hsAdd').onclick = e => {
     const b = e.currentTarget; if (bankHas(H.h)) return;
     H.mine = true;   // added from today's card, so it stays today's character (hotdPick)
-    db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: meanOf(H), added: Date.now(), hsk: H.lv }); save();
+    db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
     LOG.add('hotd-add', { hz: H.h });
     b.outerHTML = HdxAdd(true, true);
     say(`${H.h} is in your word bank now. It will come back in your daily cards.`, 'cheer');
@@ -15759,6 +15762,12 @@ function loadHsk() {
     const banked = new Set(db.bank.map(w => w.hanzi)), keep = db.bank.filter(w => !banked.has(plainOf(w.hanzi)));
     if (keep.length < db.bank.length) { db.bank = keep; fixed = true; }
     for (const c of [...db.bank, ...db.decks.flatMap(d => d.cards || [])]) toPlain(c);
+    /* 3.45.181: the Word of the day kept its meaning on db.hotd (s), and a sync could leave another word's there. Drop it, and
+       a word-bank card made from today's word with that wrong meaning takes the right one */
+    if (db.hotd?.s !== undefined) {
+      const H = db.hotd, bad = H.s, r = byHz.get(H.h); delete H.s; fixed = true;
+      const w = r && db.bank.find(w => w.hanzi === H.h && w.en === bad); if (w && bad !== meanOf(r) && bad !== shortMeaning(H.e)) w.en = meanOf(r);
+    }
     if (fixed) save();
     S.H = { levels, byHz, gloss: gl }; tagBank(); return S.H;
   }).catch(e => { hskP = null; throw e; });
@@ -16168,7 +16177,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.180';
+const APP_VERSION = '3.45.181';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16393,7 +16402,12 @@ const CLOUD = (() => {
           const mine = first ? used(db) : st.dirty;   // (swap() has already made sure this save is this account's)
           if (!mine) { if (calm() || first) take(full.data.data, full.data.rev, 'Your progress is here from your other device'); else keep(); return; }
           // single values (coins, settings): the side changed last wins; on a first sign-in, the side with more progress
-          const both = merge(db, full.data.data, first ? used(db) >= used(full.data.data) : (st.at || 0) > Date.parse(full.data.updated_at));
+          const aNewer = first ? used(db) >= used(full.data.data) : (st.at || 0) > Date.parse(full.data.updated_at);
+          const both = merge(db, full.data.data, aNewer);
+          /* the Word of the day is one thing, not fields to mix: two devices with different words keep the later day's whole
+             (mixed, 热情 showed another day's "lightning"); the lists of past words are still joined */
+          const hm = db.hotd, hc = full.data.data.hotd, dn = d => { const [y, m, x] = String(d).split('-').map(Number); return (y * 400 + m * 32 + x) || 0; };
+          if (hm && hc && hm.h !== hc.h) both.hotd = { ...(dn(hm.day) !== dn(hc.day) ? (dn(hm.day) > dn(hc.day) ? hm : hc) : aNewer ? hm : hc), past: both.hotd.past };
           st.rev = full.data.rev; db = both; st.dirty = true; keep();
           if (await push()) { take(both, st.rev, 'Progress from your devices put together'); return; }
         }
