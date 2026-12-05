@@ -3906,7 +3906,8 @@ button.scene-tile:active svg{opacity:.92}
 #ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
 #ob.obs-save:not(.night) .ob-hello .ob-seal{width:62px;height:62px;filter:drop-shadow(0 6px 12px rgba(120,40,20,.22))}
 #ob.obs-save:not(.night) .ob-hello h2{color:var(--ink)} #ob.obs-save:not(.night) .ob-hello h2 em{color:var(--seal-btn)}
-#ob.obs-save:not(.night) .acct-apple,#ob.obs-save:not(.night) .acct-g{background:#fff;color:var(--ink);--edge:rgba(90,60,25,.16);--drop:rgba(60,35,10,.3);margin:0}
+#ob.obs-save:not(.night) .acct-g{background:#fff;color:var(--ink);--edge:rgba(90,60,25,.16);--drop:rgba(60,35,10,.3)}
+#ob.obs-save:not(.night) .acct-apple{margin:0}   /* 3.45.192 (ilkem: "make apple button black"): the Apple button keeps its own black */
 #ob.obs-save:not(.night) .acct-mail{background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);--edge:rgba(60,10,5,.3);--drop:rgba(120,30,20,.7);text-shadow:0 1.5px 0 rgba(90,10,5,.45);gap:10px}
 #ob.obs-save:not(.night) .ob-link{margin-top:2px}
 #ob.obs-save:not(.night) .ob-legal{margin-top:-8px}
@@ -16220,7 +16221,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.191';
+const APP_VERSION = '3.45.192';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
