@@ -5,7 +5,7 @@ name: iPhone app
 on:
   workflow_dispatch:
   push:
-    paths: ['ios-app/**', 'tools/fonts.mjs', '.github/workflows/ios.yml']
+    paths: ['ios-app/**', '!ios-app/android/**', '!ios-app/android.sh', 'tools/fonts.mjs', '.github/workflows/ios.yml']
 permissions:
   contents: read
 concurrency:
