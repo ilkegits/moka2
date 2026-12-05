@@ -2366,8 +2366,13 @@ html.kb-up #frame:has(.screen.dc) #tabbar,html.kb-up #frame:has(.screen.dc) #tab
 @keyframes pgOn{to{opacity:1}}
 .rd-pop{transform-box:fill-box;transform-origin:center;animation:rdPop .4s cubic-bezier(.2,.9,.3,1.3) calc(.45s + var(--i)*70ms) both}
 @keyframes rdPop{from{opacity:0;transform:scale(.3)}}
+/* 3.45.176: the lantern on the night cover: lit, its glow breathing slowly; the first time in a visit it flickers on */
+.rd-light{animation:lampBreathe 3.6s ease-in-out infinite alternate}
+.rd-lamp.on .rd-light{animation:lampOn 1.3s ease-out .45s both,lampBreathe 3.6s ease-in-out 1.75s infinite alternate}
+@keyframes lampOn{0%{opacity:0}18%{opacity:.85}26%{opacity:.15}40%{opacity:1}50%{opacity:.45}100%{opacity:1}}
+@keyframes lampBreathe{from{opacity:1}to{opacity:.78}}
 .rd-hero.flip .rd-body{animation:fadeIn .35s .2s both}
-@media (prefers-reduced-motion:reduce){.pg-fly,.pg-old,.pg-ride{display:none}.pg-new,.pg-new.pg-l{opacity:1;animation:none}.rd-pop,.rd-hero.flip .rd-body{animation:none}}
+@media (prefers-reduced-motion:reduce){.pg-fly,.pg-old,.pg-ride{display:none}.pg-new,.pg-new.pg-l{opacity:1;animation:none}.rd-pop,.rd-hero.flip .rd-body,.rd-light,.rd-lamp.on .rd-light{animation:none}}
 @media (prefers-reduced-motion:reduce){.mo-book{animation:none}.bk-art{transition:none}}
 .story-line{margin:0 0 calc(var(--rd-fs,28px)*.36);display:flex;flex-wrap:wrap;align-items:flex-start;font-family:var(--hanzi);font-size:var(--rd-fs,28px);line-height:1.6;color:var(--ink)}
 .rw,.rp{display:inline-flex;flex-direction:column;align-items:center}
@@ -9556,23 +9561,36 @@ function ReadView() {
     ${ReadCard()}
   </div>`;
 }
-/* the cover picture: Shi Shi reading by lantern light; words of yours that are in the story float around him.
-   from: the characters of the story before this one, when this one has just been made: the book riffles over to it */
+/* the cover picture: Shi Shi reading; words of yours that are in the story float around him.
+   from: the characters of the story before this one, when this one has just been made: the book riffles over to it.
+   3.45.176 (ilkem: "the device should know what the current time is of the users location ... during daytime ... bg daytime,
+   then u can switch the lantern on during the night"): while the sun is up where the phone is (Temple.night: the sun from the
+   phone's clock and time zone) he reads under a blue sky with the sun and clouds, the lantern unlit; after dark it is the night
+   sky with the moon and stars, and the lantern is lit. The first time the night cover shows in a visit, the lantern flickers on */
 const coverChars = s => hanChars((s?.zh || '').replace(/^狮狮的?/, '')).slice(0, 2);
 function readScene(s, mine, from) {
   const at = [[84, 96, -10], [280, 92, 9], [58, 144, 7], [304, 140, -8]];
   const star = (x, y, r) => `<path d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="#F4C14E"/>`;
   const tile = (h, [x, y, r], i) => { const w = 30 + ([...h].length - 1) * 20;
     return `<g${from ? ` class="rd-pop" style="--i:${i}"` : ''}><g transform="rotate(${r} ${x} ${y})"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="6" fill="#FFF8EE" stroke="#141D36" stroke-width="3"/><text x="${x}" y="${y + 1}" font-size="19" fill="#2A0E0C" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(h)}</text></g></g>`; };
-  return `<svg class="rd-scene" viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
-    <rect width="360" height="176" fill="#27385F"/><circle cx="180" cy="126" r="116" fill="#30457A"/><circle cx="180" cy="126" r="80" fill="#FFD98A" opacity=".2"/>
+  const N = Temple.night(), on = N && !S.lampLit; if (N) S.lampLit = true;   // the lantern flickers on once a visit
+  const cloud = (x, y, k) => `<g fill="#FFFFFF" opacity=".92" transform="translate(${x} ${y}) scale(${k})"><circle cx="-11" cy="0" r="8"/><circle cx="2" cy="-5" r="11"/><circle cx="15" cy="0" r="8"/><rect x="-19" y="0" width="42" height="8" rx="4"/></g>`;
+  const sky = N ? `<rect width="360" height="176" fill="#27385F"/><circle cx="180" cy="126" r="116" fill="#30457A"/><circle cx="180" cy="126" r="80" fill="#FFD98A" opacity=".2"/>
     <circle cx="320" cy="34" r="15" fill="#FFE9B0"/><circle cx="327" cy="29" r="13" fill="#27385F"/>
-    ${star(104, 26, 7)}${star(250, 20, 5)}${star(286, 58, 4)}${star(132, 58, 3.5)}${star(18, 120, 4.5)}${star(342, 104, 5)}
-    <circle cx="38" cy="46" r="36" fill="#FFB35C" opacity=".16"/><path d="M38 0V22" stroke="#141D36" stroke-width="2.5"/>
+    ${star(104, 26, 7)}${star(250, 20, 5)}${star(286, 58, 4)}${star(132, 58, 3.5)}${star(18, 120, 4.5)}${star(342, 104, 5)}`
+    : `<rect width="360" height="176" fill="#9CD3EF"/><circle cx="180" cy="126" r="116" fill="#B8E1F4"/><circle cx="180" cy="126" r="80" fill="#FFF7DA" opacity=".6"/>
+    <circle cx="318" cy="36" r="27" fill="#FFF3C2" opacity=".7"/><circle cx="318" cy="36" r="16" fill="#FFD25A"/>
+    ${cloud(112, 26, 1)}${cloud(240, 30, .7)}${cloud(300, 62, .85)}${cloud(22, 112, .6)}
+    <path d="M70 64q4-4 8 0q4-4 8 0M92 52q3-3 6 0q3-3 6 0" fill="none" stroke="#3E6282" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const lamp = `<g class="rd-lamp${on ? ' on' : ''}">${N ? '<circle class="rd-light" cx="38" cy="46" r="46" fill="url(#rdGlow)"/>' : ''}<path d="M38 0V22" stroke="#141D36" stroke-width="2.5"/>
     <rect x="30" y="20" width="16" height="6" rx="2" fill="#F4C14E" stroke="#7A4A08" stroke-width="2"/>
-    <ellipse cx="38" cy="45" rx="17" ry="20" fill="#E5483F" stroke="#7E1D19" stroke-width="3"/><path d="M38 27V63M29 30Q24 45 29 60M47 30Q52 45 47 60" fill="none" stroke="#7E1D19" stroke-width="1.6" opacity=".55"/>
-    <rect x="31" y="63" width="14" height="5" rx="2" fill="#F4C14E" stroke="#7A4A08" stroke-width="2"/><path d="M38 69V84" stroke="#F4C14E" stroke-width="3" stroke-linecap="round"/>
-    <ellipse cx="180" cy="172" rx="118" ry="9" fill="#141D36" opacity=".35"/>
+    <ellipse cx="38" cy="45" rx="17" ry="20" fill="${N ? '#E5483F' : '#C9392F'}" stroke="#7E1D19" stroke-width="3"/>${N ? '<ellipse class="rd-light" cx="38" cy="46" rx="11" ry="14" fill="url(#rdCore)"/>' : ''}<path d="M38 27V63M29 30Q24 45 29 60M47 30Q52 45 47 60" fill="none" stroke="#7E1D19" stroke-width="1.6" opacity=".55"/>
+    <rect x="31" y="63" width="14" height="5" rx="2" fill="#F4C14E" stroke="#7A4A08" stroke-width="2"/><path d="M38 69V84" stroke="#F4C14E" stroke-width="3" stroke-linecap="round"/></g>`;
+  return `<svg class="rd-scene ${N ? 'rd-night' : 'rd-day'}" viewBox="0 0 360 176" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+    ${N ? '<defs><radialGradient id="rdGlow"><stop offset="0" stop-color="#FFC266" stop-opacity=".55"/><stop offset=".45" stop-color="#FFB35C" stop-opacity=".22"/><stop offset="1" stop-color="#FFB35C" stop-opacity="0"/></radialGradient><radialGradient id="rdCore"><stop offset="0" stop-color="#FFF1B8"/><stop offset=".55" stop-color="#FFC266" stop-opacity=".85"/><stop offset="1" stop-color="#FF8A4A" stop-opacity="0"/></radialGradient></defs>' : ''}
+    ${sky}
+    ${lamp}
+    <ellipse cx="180" cy="172" rx="118" ry="9" fill="${N ? '#141D36' : '#2B5C7A'}" opacity="${N ? .35 : .2}"/>
     ${[...new Set(mine)].filter(h => [...h].length <= 2).slice(0, 4).map((h, i) => tile(h, at[i], i)).join('')}
     ${shiReads(coverChars(s), from).replace('<svg class="shi-read"', '<svg x="100" y="18" width="160" height="160"')}</svg>`;
 }
@@ -16066,7 +16084,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.175';
+const APP_VERSION = '3.45.176';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
