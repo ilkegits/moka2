@@ -118,7 +118,7 @@ MORE = [
   胡子 húzi = beard | 皮肤 pífū = skin | 苗条 miáotiao = slim | 身材 shēncái = figure | 个子 gèzi = height | 酷 kù = cool
   打扮 dǎban = to dress up | 化妆 huàzhuāng = make-up | 像 xiàng = to look like"""),
  ('People', 'personality', '性格', 'Personality', '性', P, """
-  性格 xìnggé = personality | 热情 rèqíng = warm | 友好 yǒuhǎo = friendly | 开朗 kāilǎng = cheerful | 活泼 huópo = lively | 害羞 hàixiū = shy
+  性格 xìnggé = personality | 热情 rèqíng = warm-hearted | 友好 yǒuhǎo = friendly | 开朗 kāilǎng = cheerful | 活泼 huópo = lively | 害羞 hàixiū = shy
   聪明 cōngming = clever | 笨 bèn = stupid | 认真 rènzhēn = conscientious | 马虎 mǎhu = careless | 懒 lǎn = lazy | 勤奋 qínfèn = hard-working
   诚实 chéngshí = honest | 善良 shànliáng = kind-hearted | 耐心 nàixīn = patient | 幽默 yōumò = funny | 自信 zìxìn = confident
   骄傲 jiāo'ào = proud; arrogant | 谦虚 qiānxū = modest | 大方 dàfang = generous | 小气 xiǎoqì = stingy | 礼貌 lǐmào = polite
