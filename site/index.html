@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#FFFFFF">
+<meta name="color-scheme" content="only light">
+<title>ShiHanzi · Learn Chinese characters by writing them</title>
+<meta name="description" content="ShiHanzi is a flashcard app for Chinese. You write each word by hand, from memory, and the app checks what you wrote. Coming to iPhone and Android.">
+<meta property="og:title" content="ShiHanzi · Learn Chinese characters by writing them">
+<meta property="og:description" content="A flashcard app for Chinese where you write each word by hand. Coming to iPhone and Android.">
+<meta property="og:image" content="https://shihanzi.vercel.app/og.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-64.png">
+<link rel="canonical" href="https://shihanzi.vercel.app/">
+<script>
+  // This site lives at shihanzi.vercel.app. A copy opened on the app's GitHub address forwards there (keeping ?ref=).
+  if (location.hostname.endsWith('github.io')) location.replace('https://shihanzi.vercel.app/' + location.search);
+</script>
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
+<link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E7%8B%AE%E6%B1%89%E5%AD%97%E5%86%99%E5%8D%A1%E8%AF%BB%E6%9F%A5%E8%AF%8D%E7%BA%A7%E6%97%A5%E7%B9%81%E5%A4%A9%E4%BA%91%E4%BA%BA%E5%A4%A7%E5%A5%BD%E8%8C%B6&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js" defer></script>
+<style>
+  :root {
+    --ink:#1C1A19; --mute:#6E6A66; --soft:#9A948F; --line:#ECE8E4; --wash:#FAF7F4;
+    --grid:#E3B9B1; --red:#B23A2C; --red-d:#9A3024; --jade:#2B7752;
+    --display:Chillax, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --ui:Satoshi, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --hz:'Noto Serif SC', 'Songti SC', 'STSong', serif;
+  }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  body { margin:0; background:#fff; color:var(--ink); font:400 17px/1.6 var(--ui); -webkit-font-smoothing:antialiased; }
+  img { max-width:100%; }
+  a { color:inherit; }
+  :focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:4px; }
+  .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+  .hz { font-family:var(--hz); font-weight:600; }
+
+  /* top bar */
+  .top { display:flex; align-items:center; gap:28px; padding:22px 0; }
+  .brand { display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:600 21px var(--display); letter-spacing:-.01em; }
+  .brand img { width:38px; height:38px; display:block; }
+  .top nav { display:flex; gap:26px; }
+  .top nav a { text-decoration:none; font-size:15.5px; font-weight:500; color:var(--mute); }
+  .top nav a:hover { color:var(--ink); }
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:50px; padding:0 20px; border:0; border-radius:10px; background:var(--red); color:#fff;
+    font:700 15.5px var(--ui); text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .15s, transform .1s; }
+  .btn:hover { background:var(--red-d); }
+  .btn:active { transform:translateY(1px); }
+  .btn[disabled] { opacity:.6; cursor:default; }
+  .btn-sm { height:40px; padding:0 16px; font-size:14.5px; }
+
+  /* hero */
+  .hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:72px; align-items:center; padding:48px 0 96px; }
+  h1 { margin:0; font:600 clamp(40px, 5.3vw, 66px)/1.03 var(--display); letter-spacing:-.025em; text-wrap:balance; }
+  .lede { margin:22px 0 0; max-width:30em; font-size:19px; line-height:1.55; color:var(--mute); }
+  .join { margin:30px 0 0; display:flex; gap:10px; max-width:470px; }
+  .field { flex:1; min-width:0; height:50px; padding:0 16px; border:1.5px solid #E0D6D1; border-radius:10px; font:400 16px var(--ui); color:var(--ink); background:#fff; outline:none; transition:border-color .15s; }
+  .field::placeholder { color:#B3ADA8; }
+  .field:focus, .field[aria-invalid="true"] { border-color:var(--red); }
+  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+  .msg { margin:10px 2px 0; font-size:14px; color:var(--red); }
+  .msg:empty { display:none; }
+  .note { margin:10px 2px 0; font-size:13.5px; color:var(--soft); }
+  .done { display:none; margin:30px 0 0; padding:16px 18px; border-radius:10px; background:var(--wash); max-width:470px; }
+  .done b { display:block; font:600 18px var(--display); }
+  .done span { display:block; margin-top:2px; font-size:15px; color:var(--mute); }
+  .joined .join, .joined .note, .joined .msg { display:none; }
+  .joined .done { display:block; }
+
+  .stores { margin:34px 0 0; }
+  .stores p { margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--mute); }
+  .badges { display:flex; flex-wrap:wrap; gap:12px; }
+  .badges img { display:block; height:46px; width:auto; }
+
+  /* the writing box: the one thing on this page you can do, as in the app */
+  .try { justify-self:center; width:min(100%, 380px); text-align:center; }
+  .try-label { margin:0 0 14px; font-size:13.5px; font-weight:500; color:var(--mute); }
+  .p-en { display:block; font:600 34px/1.1 var(--display); letter-spacing:-.01em; }
+  .p-zh { display:flex; justify-content:center; align-items:baseline; gap:10px; margin:6px 0 16px; }
+  .p-zh .hz { font-size:24px; }
+  .p-zh .py { font-size:18px; color:var(--red); }
+  .tzg { position:relative; width:100%; aspect-ratio:1; border-radius:14px; background:#fff; box-shadow:0 0 0 1.5px var(--grid), 0 18px 40px -18px rgba(120,60,40,.28); touch-action:none; cursor:crosshair; transition:box-shadow .25s; }
+  .tzg > svg.lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .tzg > .hw { position:absolute; inset:0; }
+  .tzg > .hw svg { display:block; }
+  .tzg.ok { box-shadow:0 0 0 1.5px var(--jade), 0 0 0 5px var(--jade), 0 18px 40px -18px rgba(43,119,82,.35); }
+  .status { min-height:26px; margin:14px 0 0; font-size:15.5px; color:var(--mute); }
+  .status.ok { color:var(--jade); font-weight:700; }
+  .sheet { display:flex; justify-content:center; gap:8px; margin:14px 0 0; }
+  .cell { position:relative; width:52px; height:52px; border-radius:6px; box-shadow:0 0 0 1px var(--grid); background:#fff; }
+  .cell::before, .cell::after { content:''; position:absolute; pointer-events:none; }
+  .cell::before { left:50%; top:4px; bottom:4px; border-left:1px dashed var(--grid); }
+  .cell::after { top:50%; left:4px; right:4px; border-top:1px dashed var(--grid); }
+  .cell.now { box-shadow:0 0 0 2px var(--red); }
+  .cell.got { box-shadow:0 0 0 1.5px var(--jade); }
+  .cell svg { position:relative; z-index:1; display:block; }
+  .try-acts { margin:12px 0 0; min-height:24px; }
+  .link { padding:0; border:0; background:none; font:500 15px var(--ui); color:var(--red); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .link:hover { color:var(--red-d); }
+
+  /* what you do in the app */
+  .sec-head { max-width:640px; }
+  h2 { margin:0; font:600 clamp(30px, 3.6vw, 42px)/1.1 var(--display); letter-spacing:-.02em; text-wrap:balance; }
+  .sec-head p { margin:14px 0 0; font-size:18px; color:var(--mute); }
+  .inside { padding:24px 0 40px; }
+  .feat { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; padding:64px 0; }
+  .feat + .feat { border-top:1px solid var(--line); }
+  .feat:nth-of-type(even) .shot { order:2; }
+  .shot { display:flex; justify-content:center; }
+  .phone { width:min(100%, 292px); padding:9px; border-radius:44px; background:var(--ink); box-shadow:0 30px 60px -30px rgba(40,25,15,.45); }
+  .phone img { display:block; width:100%; height:auto; aspect-ratio:390/844; border-radius:35px; background:#F4EEE3; }
+  .word { display:flex; align-items:center; gap:12px; margin:0 0 18px; }
+  .word .cell { flex:none; display:grid; place-items:center; }
+  .word .cell b { position:relative; z-index:1; font:600 30px/1 var(--hz); color:var(--red); }
+  .word span { font-size:15px; color:var(--mute); }
+  .word span i { font-style:normal; color:var(--red); font-weight:500; }
+  h3 { margin:0; font:600 28px/1.15 var(--display); letter-spacing:-.015em; }
+  .feat p { margin:14px 0 0; max-width:27em; color:var(--mute); }
+  .feat ul { margin:18px 0 0; padding:0; list-style:none; max-width:27em; }
+  .feat li { position:relative; padding:9px 0 9px 26px; border-top:1px solid var(--line); font-size:16px; }
+  .feat li::before { content:''; position:absolute; left:2px; top:17px; width:11px; height:6px; border-left:2px solid var(--jade); border-bottom:2px solid var(--jade); transform:rotate(-45deg); }
+
+  /* also in the app */
+  .more { background:var(--wash); padding:88px 0; }
+  .more-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px 48px; margin-top:48px; }
+  .more-grid .word { margin-bottom:12px; }
+  .more-grid h3 { font-size:20px; }
+  .more-grid p { margin:6px 0 0; font-size:16px; color:var(--mute); }
+
+  /* questions */
+  .faq { padding:88px 0; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:72px; }
+  .faq details { border-top:1px solid var(--line); }
+  .faq details:last-child { border-bottom:1px solid var(--line); }
+  .faq summary { display:flex; justify-content:space-between; gap:16px; padding:18px 0; font:600 18.5px var(--display); cursor:pointer; list-style:none; }
+  .faq summary::-webkit-details-marker { display:none; }
+  .faq summary::after { content:'+'; flex:none; font:400 22px/1.1 var(--ui); color:var(--soft); }
+  .faq details[open] summary::after { content:'–'; }
+  .faq details p { margin:-4px 0 20px; max-width:34em; color:var(--mute); }
+  .faq a { color:var(--red); }
+
+  /* last call */
+  .last { background:var(--red); color:#fff; padding:88px 0; }
+  .last .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
+  .last p.sub { margin:14px 0 0; font-size:18px; color:#F6DAD3; max-width:26em; }
+  .last .join { margin-top:0; }
+  .last .field { border-color:transparent; }
+  .last .field:focus, .last .field[aria-invalid="true"] { border-color:var(--ink); }
+  .last .btn { background:var(--ink); }
+  .last .btn:hover { background:#000; }
+  .last .msg { color:#fff; font-weight:500; }
+  .last .note { color:#F0C6BD; }
+  .last .done { margin-top:0; background:rgba(255,255,255,.14); }
+  .last .done span { color:#F6DAD3; }
+  .last .stores p { color:#F6DAD3; }
+  .last :focus-visible { outline-color:#fff; }
+
+  footer { padding:44px 0 56px; }
+  .foot { display:flex; flex-wrap:wrap; align-items:center; gap:18px 32px; }
+  .foot .brand { font-size:18px; }
+  .foot .brand img { width:30px; height:30px; }
+  .foot .brand .hz { font-size:16px; color:var(--mute); margin-left:2px; }
+  .foot nav { display:flex; flex-wrap:wrap; gap:8px 26px; }
+  .foot nav a { font-size:15px; color:var(--mute); text-decoration:none; }
+  .foot nav a:hover { color:var(--ink); text-decoration:underline; }
+  .social { display:flex; gap:20px; }
+  .social a { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; text-decoration:none; }
+  .social a:hover { color:var(--red); }
+  .ico { width:18px; height:18px; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }
+  .small { margin:26px 0 0; font-size:13px; color:var(--soft); }
+
+  @media (max-width:900px) {
+    .top nav { display:none; }
+    .hero { grid-template-columns:1fr; gap:56px; padding:20px 0 72px; }
+    .feat { grid-template-columns:1fr; gap:36px; padding:52px 0; }
+    .feat:nth-of-type(even) .shot { order:0; }
+    .feat .shot { order:2 !important; }
+    .more-grid { grid-template-columns:repeat(2, minmax(0,1fr)); }
+    .faq { grid-template-columns:1fr; gap:32px; padding:72px 0; }
+    .last .wrap { grid-template-columns:1fr; gap:36px; }
+    .more, .last { padding:72px 0; }
+  }
+  @media (max-width:520px) {
+    body { font-size:16.5px; }
+    .wrap { padding:0 20px; }
+    .top { padding:16px 0; }
+    .lede { font-size:17.5px; }
+    .join { flex-direction:column; }
+    .field { flex:none; width:100%; }
+    .join .btn { width:100%; }
+    .more-grid { grid-template-columns:1fr; gap:32px; }
+    .badges img { height:42px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./"><img src="seal.svg" alt="">ShiHanzi</a>
+    <nav aria-label="On this page">
+      <a href="#inside">What’s inside</a>
+      <a href="#questions">Questions</a>
+      <a href="privacy.html">Privacy</a>
+    </nav>
+    <a class="btn btn-sm" href="#join">Join the waiting list</a>
+  </header>
+
+  <main>
+  <section class="hero">
+    <div>
+      <h1>Learn Chinese characters by writing them.</h1>
+      <p class="lede">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
+
+      <div class="signup" id="join">
+        <form class="join" novalidate>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
+          <button class="btn" type="submit">Join the waiting list</button>
+        </form>
+        <p class="msg" role="alert"></p>
+        <p class="note">One email, on the day ShiHanzi opens. Nothing else.</p>
+        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHanzi opens.</span></div>
+      </div>
+
+      <!-- When the app is in the stores: wrap each badge in <a href="store link"> and change "Coming soon to" to "Get it on". -->
+      <div class="stores">
+        <p>Coming soon to iPhone and Android</p>
+        <div class="badges">
+          <img src="img/app-store-badge.svg" width="138" height="46" alt="Download on the App Store (coming soon)">
+          <img src="img/google-play-badge.png" width="154" height="46" alt="Get it on Google Play (coming soon)">
+        </div>
+      </div>
+    </div>
+
+    <div class="try" id="try">
+      <p class="try-label">Try it here, with your finger or mouse</p>
+      <span class="p-en" id="pEn">person</span>
+      <span class="p-zh"><span class="hz" id="pHz" lang="zh">人</span><span class="py" id="pPy">rén</span></span>
+      <div class="tzg" id="box" role="img" aria-label="Writing box. Draw the character stroke by stroke.">
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 3V97M3 50H97" fill="none" stroke="#E3B9B1" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="hw" id="hw"></div>
+      </div>
+      <p class="status" id="status" aria-live="polite">Draw over the grey strokes</p>
+      <div class="sheet" id="sheet" aria-hidden="true"></div>
+      <div class="try-acts"><button class="link" id="show" type="button">Show me the strokes</button></div>
+    </div>
+  </section>
+  </main>
+</div>
+
+<div class="wrap">
+  <section class="inside" id="inside">
+    <div class="sec-head">
+      <h2>Four things you do in ShiHanzi</h2>
+      <p>Each one has its own Chinese word. You’ll know all four by the end of this page.</p>
+    </div>
+
+    <article class="feat">
+      <div class="shot"><div class="phone"><img src="img/app-write.webp" width="390" height="844" loading="lazy" alt="The writing screen: the word tea, with the character 茶 written in the box and marked Correct."></div></div>
+      <div>
+        <p class="word"><span class="cell"><b lang="zh">写</b></span><span><i>xiě</i> · to write</span></p>
+        <h3>Write each word from memory</h3>
+        <p>You get the meaning, and an empty box. Writing a character yourself is what makes it stay, far more than looking at it.</p>
+        <ul>
+          <li>The app reads your handwriting and tells you if it’s right</li>
+          <li>Guided mode shows the strokes while a character is new</li>
+          <li>A word you miss comes back before the round ends</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="shot"><div class="phone"><img src="img/app-card.webp" width="390" height="844" loading="lazy" alt="A flashcard showing 你好, nǐ hǎo, with the answers Forgot, Almost and Knew it."></div></div>
+      <div>
+        <p class="word"><span class="cell"><b lang="zh">卡</b></span><span><i>kǎ</i> · card</span></p>
+        <h3>Flashcards that return at the right time</h3>
+        <p>Flip the card and say how it went. A word you forgot comes back soon. A word you knew waits a few days.</p>
+        <ul>
+          <li>Every word can be played aloud</li>
+          <li>Make your own decks, or start from a ready-made one</li>
+          <li>Words you keep missing get their own deck</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="shot"><div class="phone"><img src="img/app-story.webp" width="390" height="844" loading="lazy" alt="A short story in Chinese. One word is tapped open: 上班, shàng bān, to go to work."></div></div>
+      <div>
+        <p class="word"><span class="cell"><b lang="zh">读</b></span><span><i>dú</i> · to read</span></p>
+        <h3>Read a short story every day</h3>
+        <p>Stories are put together from the words you already know, so you can read real sentences early on.</p>
+        <ul>
+          <li>Tap any word to see what it means</li>
+          <li>Listen to each paragraph read aloud</li>
+          <li>Pick 2, 5 or 10 minutes</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feat">
+      <div class="shot"><div class="phone"><img src="img/app-dictionary.webp" width="390" height="844" loading="lazy" alt="The dictionary: the character 茶 drawn by hand, and found."></div></div>
+      <div>
+        <p class="word"><span class="cell"><b lang="zh">查</b></span><span><i>chá</i> · to look up</span></p>
+        <h3>A dictionary you can draw in</h3>
+        <p>You saw a character on a sign and can’t type it. Draw it and the dictionary finds it. Pinyin and English work too.</p>
+        <ul>
+          <li>Add any word you find to your word bank</li>
+          <li>Longer phrases are split into their words</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+</div>
+
+<section class="more">
+  <div class="wrap">
+    <div class="sec-head"><h2>Also in the app</h2></div>
+    <div class="more-grid">
+      <div><p class="word"><span class="cell"><b lang="zh">词</b></span><span><i>cí</i> · word</span></p><h3>77 topic decks</h3><p>Animals, jobs, verbs and 74 more, sorted by HSK level.</p></div>
+      <div><p class="word"><span class="cell"><b lang="zh">级</b></span><span><i>jí</i> · level</span></p><h3>Starts where you are</h3><p>From your first words up to HSK 7–9. One question sets your level.</p></div>
+      <div><p class="word"><span class="cell"><b lang="zh">日</b></span><span><i>rì</i> · day</span></p><h3>A new word every day</h3><p>It arrives on a ticket you scratch open.</p></div>
+      <div><p class="word"><span class="cell"><b lang="zh">繁</b></span><span><i>fán</i> · traditional</span></p><h3>Your kind of Chinese</h3><p>Simplified, Traditional or Cantonese. The whole app switches, the writing checks too.</p></div>
+      <div><p class="word"><span class="cell"><b lang="zh">天</b></span><span><i>tiān</i> · day, sky</span></p><h3>Study days</h3><p>One box fills for each day you study. A whole year fits on one page.</p></div>
+      <div><p class="word"><span class="cell"><b lang="zh">云</b></span><span><i>yún</i> · cloud</span></p><h3>On all your devices</h3><p>Your decks and progress follow your account to phone, tablet and computer.</p></div>
+    </div>
+  </div>
+</section>
+
+<div class="wrap">
+  <section class="faq" id="questions">
+    <div class="sec-head"><h2>Questions</h2></div>
+    <div>
+      <details open><summary>When can I get ShiHanzi?</summary><p>The iPhone and Android apps are being finished now. Join the waiting list and you get one email on the day it opens.</p></details>
+      <details><summary>Do I need to know any Chinese?</summary><p>No. The first deck starts with 你好 (hello) and 谢谢 (thank you). If you already know some Chinese, you tell the app your level and it starts there.</p></details>
+      <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
+      <details><summary>Simplified or Traditional?</summary><p>Either, and Cantonese too. You pick one when you start and can switch later.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone.</p></details>
+      <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html">privacy page</a> lists exactly what is stored and where.</p></details>
+    </div>
+  </section>
+</div>
+
+<section class="last">
+  <div class="wrap">
+    <div>
+      <h2>Good things are written slowly.</h2>
+      <p class="sub">Leave your email and we’ll tell you the day ShiHanzi opens.</p>
+    </div>
+    <div>
+      <div class="signup">
+        <form class="join" novalidate>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
+          <button class="btn" type="submit">Join the waiting list</button>
+        </form>
+        <p class="msg" role="alert"></p>
+        <p class="note">One email, on the day ShiHanzi opens. Nothing else.</p>
+        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHanzi opens.</span></div>
+      </div>
+      <div class="stores">
+        <p>Coming soon to iPhone and Android</p>
+        <div class="badges">
+          <img src="img/app-store-badge.svg" width="138" height="46" loading="lazy" alt="Download on the App Store (coming soon)">
+          <img src="img/google-play-badge.png" width="154" height="46" loading="lazy" alt="Get it on Google Play (coming soon)">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a class="brand" href="./"><img src="seal.svg" alt="">ShiHanzi <span class="hz" lang="zh">狮汉字</span></a>
+      <nav aria-label="More">
+        <a href="privacy.html">Privacy</a>
+        <a href="support.html">Support</a>
+        <a href="mailto:shihanzi.app@gmail.com">shihanzi.app@gmail.com</a>
+      </nav>
+      <div class="social">
+        <a href="https://www.instagram.com/shihanzi.app/" rel="noopener" aria-label="ShiHanzi on Instagram, @shihanzi.app"><span class="ico" style="--i:url(img/ig.svg)" aria-hidden="true"></span>Instagram</a>
+        <a href="https://www.tiktok.com/@shihanzi.app" rel="noopener" aria-label="ShiHanzi on TikTok, @shihanzi.app"><span class="ico" style="--i:url(img/tt.svg)" aria-hidden="true"></span>TikTok</a>
+      </div>
+    </div>
+    <p class="small">@shihanzi.app on Instagram and TikTok · © 2026 ShiHanzi. Apple and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+  </div>
+</footer>
+
+<script>
+/* ---------- the writing box ---------- */
+const WORDS = [['人', 'rén', 'person'], ['大', 'dà', 'big'], ['好', 'hǎo', 'good'], ['茶', 'chá', 'tea']];
+const INK = '#1C1A19', RED = '#B23A2C';
+const $ = id => document.getElementById(id);
+const box = $('box'), hw = $('hw'), statusEl = $('status'), sheet = $('sheet'), showBtn = $('show');
+let at = 0, writer = null, size = 0, busy = false;
+
+const say = (t, ok) => { statusEl.textContent = t; statusEl.classList.toggle('ok', !!ok); };
+WORDS.forEach(() => { const c = document.createElement('span'); c.className = 'cell'; sheet.appendChild(c); });
+
+function setWord() {
+  const [hz, py, en] = WORDS[at];
+  $('pEn').textContent = en; $('pHz').textContent = hz; $('pPy').textContent = py;
+  [...sheet.children].forEach((c, n) => c.classList.toggle('now', n === at));
+  box.classList.remove('ok');
+  hw.textContent = '';
+  size = box.clientWidth;
+  writer = HanziWriter.create(hw, hz, { width: size, height: size, padding: Math.round(size * .12), showOutline: true, showCharacter: false,
+    strokeColor: INK, outlineColor: '#E6E0DB', drawingColor: INK, drawingWidth: 9, highlightColor: RED, highlightOnComplete: false,
+    showHintAfterMisses: 1, strokeAnimationSpeed: 1.25, delayBetweenStrokes: 110, leniency: 1.25 });
+  quiz('Draw over the grey strokes');
+}
+function quiz(first) {
+  busy = false; showBtn.hidden = false; showBtn.textContent = 'Show me the strokes';
+  say(first);
+  writer.quiz({
+    onCorrectStroke: d => { const all = d.strokeNum + 1 + d.strokesRemaining; if (d.strokesRemaining) say(`${d.strokeNum + 1} of ${all} strokes`); },
+    onMistake: () => say('Not that one. The red line shows the way.'),
+    onComplete: wrote
+  });
+}
+function wrote() {
+  const hz = WORDS[at][0], cell = sheet.children[at];
+  box.classList.add('ok'); say('Correct ✓', true); showBtn.hidden = true; busy = true;
+  cell.classList.remove('now'); cell.classList.add('got'); cell.textContent = '';
+  HanziWriter.create(cell, hz, { width: 52, height: 52, padding: 6, showOutline: false, showCharacter: true, strokeColor: INK });
+  setTimeout(() => {
+    if (at < WORDS.length - 1) { at++; setWord(); return; }
+    say('Four characters, written by you. That is ShiHanzi.', true);
+    showBtn.hidden = false; showBtn.textContent = 'Write them again'; busy = 'end';
+  }, 1300);
+}
+showBtn.addEventListener('click', () => {
+  if (busy === 'end') { at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); setWord(); return; }
+  if (busy) return;
+  busy = true; writer.cancelQuiz(); say('Watch the order of the strokes'); showBtn.hidden = true;
+  writer.animateCharacter({ onComplete: () => setTimeout(() => { writer.hideCharacter({ duration: 250 }); quiz('Now you'); }, 700) });
+});
+let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (writer && box.clientWidth !== size && busy !== 'end') setWord(); }, 200); });
+addEventListener('DOMContentLoaded', () => { if (window.HanziWriter) setWord(); else { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; } });
+
+/* ---------- the waiting list (same list as the first waiting-list page) ---------- */
+const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
+const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
+const joined = () => document.querySelectorAll('.signup').forEach(s => s.classList.add('joined'));
+document.querySelectorAll('.signup').forEach(s => {
+  const form = s.querySelector('form'), email = form.email, go = form.querySelector('button'), msg = s.querySelector('.msg');
+  email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const v = email.value.trim();
+    if (form.website.value) { joined(); return; }              // a bot filled the hidden field
+    if (!OK.test(v) || v.length > 254) { email.setAttribute('aria-invalid', 'true'); msg.textContent = 'That email looks incomplete. Check it and try again.'; email.focus(); return; }
+    go.disabled = true; go.textContent = 'Joining…'; msg.textContent = '';
+    try {
+      const r = await fetch(SB_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ p_email: v, p_source: new URLSearchParams(location.search).get('ref') || 'site' }) });
+      if (!r.ok) throw new Error(r.status);
+      joined();
+    } catch (err) {
+      msg.textContent = 'Could not reach the list just now. Try again in a moment.';
+      go.disabled = false; go.textContent = 'Join the waiting list';
+    }
+  });
+});
+document.querySelector('.top .btn').addEventListener('click', () => setTimeout(() => document.querySelector('#join .field')?.focus({ preventScroll: true }), 400));
+</script>
+</body>
+</html>
