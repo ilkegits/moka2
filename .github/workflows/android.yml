@@ -16,6 +16,15 @@ jobs:
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { api: 35, target: google_apis, cores: 2 }
+          - { api: 35, target: default, cores: 4 }
+          - { api: 34, target: google_apis, cores: 4 }
+          - { api: 36, target: google_apis, cores: 4 }
+          - { api: 33, target: google_apis, cores: 4 }
     defaults:
       run:
         working-directory: ios-app
@@ -53,11 +62,11 @@ jobs:
       - name: Run it in an Android phone emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
-          api-level: 35
-          target: google_apis
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
           arch: x86_64
           profile: pixel_7
-          cores: 4
+          cores: ${{ matrix.cores }}
           ram-size: 4096M
           disable-animations: false
           # -feature -Vulkan: with it on, the emulator itself died within two minutes of the app drawing its first page (twice, 2026-12-05)
@@ -92,12 +101,12 @@ jobs:
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: android-check
+          name: android-check-${{ matrix.api }}-${{ matrix.target }}
           path: ${{ runner.temp }}/result
           retention-days: 14
       - uses: actions/upload-artifact@v4
         with:
-          name: android-app-locked
+          name: android-app-locked-${{ matrix.api }}-${{ matrix.target }}
           path: ${{ runner.temp }}/locked
           retention-days: 2
           if-no-files-found: ignore

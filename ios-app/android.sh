@@ -18,7 +18,7 @@ adb logcat -v time > "$ALL" &
 adb shell am start -W -n "$ID/.MainActivity" > /dev/null
 adb shell getprop ro.build.version.release | sed 's/^/Android /'
 adb shell dumpsys package com.google.android.webview | grep -m1 versionName | sed 's/^ */web view /'
-seen=0
+seen=0; size=0; still=0
 for _ in $(seq 1 540); do   # at most 9 minutes
   grep -a 'Capacitor/Console' "$ALL" | sed 's/.*Msg: //' > "$LOG" || true
   while IFS= read -r line; do
@@ -35,6 +35,8 @@ for _ in $(seq 1 540); do   # at most 9 minutes
   done < <(grep -aE '^(SHOT|ADB) ' "$LOG" | tail -n +$((seen + 1)))
   grep -aq '"done":true' "$LOG" && break
   adb get-state > /dev/null 2>&1 || { sleep 5; adb get-state > /dev/null 2>&1 || { echo "The emulator went away"; break; }; }
+  now=$(wc -c < "$ALL"); if [ "$now" = "$size" ]; then still=$((still + 1)); else still=0; size=$now; fi
+  [ "$still" -lt 45 ] || { echo "The emulator froze: its log has been silent for 45 seconds"; break; }
   sleep 1
 done
 adb exec-out screencap -p > "$OUT/last.png" || true
