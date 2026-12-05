@@ -13643,7 +13643,8 @@ function pgNudge(box) {
     swipeTaught();
     const r = box.getBoundingClientRect(), h = document.createElement('div');
     h.className = 'w-swipe'; h.setAttribute('aria-hidden', 'true');
-    h.style.left = (r.left + r.width / 2) + 'px'; h.style.top = (r.bottom + 54) + 'px';   // under the dots and "Box 1 of 2", in the empty paper above the buttons
+    // 3.45.197 (ilkem: "a bit more to the right side bc most ppl are right handed"): the hand sits on the box's right side, where a right thumb is
+    h.style.left = Math.min(r.left + r.width * .68, innerWidth - 60) + 'px'; h.style.top = (r.bottom + 54) + 'px';   // under the dots and "Box 1 of 2", in the empty paper above the buttons
     h.innerHTML = '<i></i><svg viewBox="0 0 24 24"><path d="M10 9.5V4a2 2 0 0 0-4 0v10l-1.6-1.6a2 2 0 0 0-2.8 2.8l3.6 3.6C6.7 20.3 8.4 22 12 22h2a8 8 0 0 0 8-8v-3a2 2 0 0 0-4 0v-1a2 2 0 0 0-4 0V9a2 2 0 0 0-4 0z"/><path d="M14 10v1.5M18 11v1.5M10 9.5V11"/></svg>';
     document.body.append(h);
     const end = () => { removeEventListener('pointerdown', end, true); removeEventListener('hashchange', end); swipeHandGo(h); };
@@ -16257,7 +16258,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.196';
+const APP_VERSION = '3.45.197';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
