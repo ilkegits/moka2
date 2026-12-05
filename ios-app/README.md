@@ -35,7 +35,7 @@ After a website change that should reach the apps, run the workflows by hand: ch
 ## Still needed before TestFlight
 
 1. An Apple developer account (ilkem signs up), then the app ID with Sign in with Apple switched on, and signing in the workflow.
-2. Supabase, Authentication: add `com.shihanzi.app://auth` to the redirect addresses (Google), and switch on Apple with the client ID `com.shihanzi.app`. Until then both sign-ins fail in the iPhone app. Email works.
+2. Supabase, Authentication: switch on Apple with the client ID `com.shihanzi.app`. Until then Sign in with Apple fails in the iPhone app. Google and email work: `com.shihanzi.app://auth` is in the redirect addresses since 2026-12-05 (checked from outside: Supabase sends a sign-in for that address back to it, and one for any other app address to the website).
 3. Deleting an account made with Apple must also cancel Apple's sign-in token (Apple's rule). That needs a key from the developer account and a small server function. `delete_me()` doesn't do it yet.
 4. Handwriting checks, pinyin typing and the backup voice use Google addresses that aren't official services for apps. They can stop working or be questioned in review: replace them or get permission before the App Store.
 5. The account stays required on iPhone too (ilkem, 2026-12-01, knowing the risk). Guideline 5.1.1(v) says apps without "significant account-based features" must work without a login, and Apple's pages don't say whether syncing progress counts. For the review: a working email login, which ilkem makes and types into Apple's form (never in this repo or a chat), and a note that accounts save and sync progress.
@@ -44,7 +44,7 @@ After a website change that should reach the apps, run the workflows by hand: ch
 
 ## Android: still needed before Google Play
 
-1. Supabase, Authentication: add `com.shihanzi.app://auth` to the redirect addresses (the same line the iPhone app needs). Until then Continue with Google fails in the Android app. Email works.
+1. Continue with Google on a real phone, once: `com.shihanzi.app://auth` is in Supabase's redirect addresses since 2026-12-05 and the way back into the app is checked in the emulator, but nobody has signed in with a real Google account inside the app yet.
 2. A Google Play developer account (ilkem signs up; 25 US dollars, once). New personal accounts had to run a closed test with 12 testers for 14 days before going public (the rule when this was written: check Play Console's current one).
 3. The upload key (see `APP-STORE.md`): ilkem makes it once; the build takes it from four environment variables (`SHI_KEYSTORE`, `SHI_KEYSTORE_PASSWORD`, `SHI_KEY_ALIAS`, `SHI_KEY_PASSWORD`, read in `android/app/build.gradle`), set from GitHub secrets. Without it the build is signed with a test key: fine on your own phone, refused by Google Play. `SHI_VERSION_CODE` must go up with every upload.
 4. The same open points as the iPhone app: the Google addresses for handwriting, pinyin and the backup voice (4), and the required account (5): Google Play asks for a working login for its review too.
