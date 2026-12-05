@@ -3896,25 +3896,22 @@ button.scene-tile:active svg{opacity:.92}
 #ob.night.obs-save .ob-legal{margin-top:-8px}
 #ob.night.obs-save .ob-legal button{color:rgba(251,246,238,.55)}
 #ob.night.obs-save .ob-prog{background:rgba(255,255,255,.14)}
-/* v3.45.189: everyone's sign-in page is design C of sign-in-redesigns (ilkem: "add this to the current onboarding"): the same wall
-   of app screens on the lacquer red of the Story time book, the seal in a cream circle, cream buttons */
-#ob.obs-save:not(.night){--obbg:#E0283A;background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);--ink-2:rgba(255,255,255,.86);color:#fff;overflow-x:hidden}   /* 3.45.190 (ilkem: "more like the ShiHanzi red, the button"): the paywall's red, the big buttons' #FF3040 family, not the Story book's lacquer */
-#ob.obs-save:not(.night) .ob-dock{background:none}
+/* v3.45.191: everyone's sign-in page is design G of sign-in-redesigns round 2 (ilkem: "its too red", then "g push"): the wall of
+   app screens in their own colours on the app's cream paper; red only in the seal, the word ShiHanzi and the email button */
+#ob.obs-save:not(.night){--obbg:var(--paper);overflow-x:hidden}
 #ob.obs-save:not(.night) .ob-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#ob.obs-save:not(.night) .ob-bg{-webkit-mask-image:linear-gradient(to top,transparent 0,transparent 440px,rgba(0,0,0,.5) 520px,rgba(0,0,0,.85) 640px,#000 100%);mask-image:linear-gradient(to top,transparent 0,transparent 440px,rgba(0,0,0,.5) 520px,rgba(0,0,0,.85) 640px,#000 100%)}   /* the wall fades into the page's own red shade */
-#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:rgba(232,40,58,.38)}
-#ob.obs-save:not(.night) .ob-wall img{filter:saturate(.75);opacity:.9}
+#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) 450px,rgba(246,241,232,.92) 500px,rgba(246,241,232,.08) 640px,rgba(246,241,232,0) 100%)}
+#ob.obs-save:not(.night) .ob-wall img{box-shadow:0 10px 24px -12px rgba(60,40,20,.35),0 0 0 1px rgba(120,95,60,.12)}
 #ob.obs-save:not(.night) .ob-in>:not(.ob-bg){position:relative;z-index:1}
 #ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
-#ob.obs-save:not(.night) .ob-hello .ob-seal{width:64px;height:64px;border-radius:50%;background:#FFF8F2;padding:5px;box-shadow:0 8px 20px -8px rgba(0,0,0,.5);filter:none}
-#ob.obs-save:not(.night) .ob-hello h2{color:#fff}
-#ob.obs-save:not(.night) .acct-apple,#ob.obs-save:not(.night) .acct-g{background:#FFF8F2;color:#2A1511;--edge:rgba(90,20,10,.16);--drop:rgba(40,5,0,.55);margin:0}
-#ob.obs-save:not(.night) .acct-mail{background:#B51D2C;color:#fff;--edge:rgba(80,0,10,.3);--drop:rgba(90,0,15,.5);gap:10px}
-#ob.obs-save:not(.night) .ob-link{color:#FFF0C8;margin-top:2px}
+#ob.obs-save:not(.night) .ob-hello .ob-seal{width:62px;height:62px;filter:drop-shadow(0 6px 12px rgba(120,40,20,.22))}
+#ob.obs-save:not(.night) .ob-hello h2{color:var(--ink)} #ob.obs-save:not(.night) .ob-hello h2 em{color:var(--seal-btn)}
+#ob.obs-save:not(.night) .acct-apple,#ob.obs-save:not(.night) .acct-g{background:#fff;color:var(--ink);--edge:rgba(90,60,25,.16);--drop:rgba(60,35,10,.3);margin:0}
+#ob.obs-save:not(.night) .acct-mail{background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink);--edge:rgba(60,10,5,.3);--drop:rgba(120,30,20,.7);text-shadow:0 1.5px 0 rgba(90,10,5,.45);gap:10px}
+#ob.obs-save:not(.night) .ob-link{margin-top:2px}
 #ob.obs-save:not(.night) .ob-legal{margin-top:-8px}
-#ob.obs-save:not(.night) .ob-legal button{color:rgba(255,255,255,.75)}
-#ob.obs-save:not(.night) .ob-top .icon-btn{color:rgba(255,240,225,.8)}
-#ob.obs-save:not(.night) .ob-prog{background:rgba(255,255,255,.18)} #ob.obs-save:not(.night) .ob-prog i{background:#FFF8F2}
+#ob.obs-save:not(.night) .ob-legal button{color:var(--muted)}
+.ob-hello h2 em{font-style:normal}
 /* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
 #ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay){--seal:#2B2420;--seal-soft:rgba(43,36,32,.08)}
 #ob.night.obs-how1,#ob.night.obs-how2,#ob.night.obs-how3,#ob.night.obs-how4{--obbg:#F1E9DF;--jade:#2B2420}
@@ -16223,7 +16220,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.190';
+const APP_VERSION = '3.45.191';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17234,9 +17231,9 @@ function obShow() {
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
-  else if (step === 'save') html = obWall()   // v3.45.189: everyone's sign-in page is design C (red); the Developer's onboarding (black) shows it on the night
+  else if (step === 'save') html = obWall()   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
     + (O.gate === 'open' ? '<div class="ob-top"></div>' : obTop(false)) + `<div class="ob-hello">
-      <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to ShiHanzi</h2><p>Read and write Chinese, a little every day</p>'
+      <img class="ob-seal" src="icons/seal.svg" alt="">${O.gate === 'open' ? '<h2>Welcome to <em>ShiHanzi</em></h2><p>Read and write Chinese, a little every day</p>'
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
