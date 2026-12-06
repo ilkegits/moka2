@@ -10221,21 +10221,45 @@ function BankPile() {
    db.hotd = { day, h, p, e, lv, n (strokes, all characters), rev (foil is off), past: the last 60 words, so none comes back soon } */
 const strHash = s => [...s].reduce((a, c) => Math.imul(a ^ c.codePointAt(0), 16777619) >>> 0, 2166136261);
 function hotdPick(fresh) {   // fresh: the Developer sheet's "Try another word", a random one instead of today's
-  const today = dayKey(Date.now()), H = db.hotd, known = knownWords();
+  const today = dayKey(Date.now()), known = knownWords(), ws = !fresh && NAT?.widgetSeen;
+  if (ws?.day === today && ws.h && db.hotdW !== today + ws.h) hotdFromWidget(ws);   // scratched off the home-screen widget
+  const H = db.hotd;
   /* in sync with the word bank: once today's character is in it some other way (Quick add, a lesson, an HSK list),
      it can't be the Hanzi of the day any more and a new one takes its place. Added from this card (H.mine) it stays, as done */
   if (H?.day === today && H.h && !fresh && !(known.has(H.h) && !H.mine && !hdDone(H))) return H;
   if (!S.H) return null;
   if (H?.day === today && H.h && !fresh) LOG.add('hotd-swap', { hz: H.h });
-  const past = new Set(H?.past || []);
+  const r = hotdChoose(today, new Set(H?.past || []), known, fresh); if (!r) return null;
+  db.hotd = { day: today, h: r.h, p: r.p, e: r.e.trim(), lv: r.lv, n: 0, rev: false, past: [r.h, ...(H?.past || [])].slice(0, 60) };
+  save(); LOG.add('hotd-pick', { hz: r.h, lv: r.lv });
+  return db.hotd;
+}
+function hotdChoose(day, past, known, fresh) {   // the word for a day: past, known: Sets of words it may not be
   const ok = r => [...r.h].length <= 2 && [...r.h].every(c => HAN.test(c)) && r.e && r.e[0] !== '(' && !/^surname /.test(r.e) && S.H.byHz.get(r.h) === r;   // one or two characters; no particles, no surnames; a word's first line
   let pool = [];
   for (const l of [1, 2, 3, 4, 5, 6, 7].filter(l => l >= (db.prefs.level || 1))) { pool = (S.H.levels[l] || []).filter(r => ok(r) && !known.has(r.h) && !past.has(r.h)); if (pool.length) break; }
   if (!pool.length) pool = (S.H.levels[1] || []).filter(ok);
-  const r = pool[(fresh ? Math.random() * pool.length | 0 : strHash(today)) % pool.length]; if (!r) return null;
-  db.hotd = { day: today, h: r.h, p: r.p, e: r.e.trim(), lv: r.lv, n: 0, rev: false, past: [r.h, ...(H?.past || [])].slice(0, 60) };
-  save(); LOG.add('hotd-pick', { hz: r.h, lv: r.lv });
-  return db.hotd;
+  return pool[(fresh ? Math.random() * pool.length | 0 : strHash(day)) % pool.length] || null;
+}
+/* 3.45.206 (ilkem: the widget should shine and be scratched on the home screen): the widget needs a day's word before the
+   app is opened that day, so it gets the next six as well, picked as they will be if nothing more is learned meanwhile.
+   A word scratched off on the home screen is then today's word here too, uncovered (w: { day, h, p, e, lv }, from the
+   phone, ScratchActivity.java). db.hotdW: the one taken in already, so a swap later that day is not undone */
+function hotdAhead(H, n = 6) {
+  if (!S.H || !H?.h) return [];
+  const known = knownWords(), out = []; let past = H.past || [H.h];
+  for (let i = 1; i <= n; i++) {
+    const day = dayKey(dayStart(Date.now(), i)), r = hotdChoose(day, new Set(past), known); if (!r) break;
+    past = [r.h, ...past].slice(0, 60); out.push({ day, h: r.h, p: r.p, e: r.e.trim(), lv: r.lv, rev: false });
+  }
+  return out;
+}
+function hotdFromWidget(w) {
+  db.hotdW = w.day + w.h;
+  const H = db.hotd;
+  if (H?.day === w.day && H.h === w.h) { if (H.rev) return save(); H.rev = true; }
+  else db.hotd = { day: w.day, h: w.h, p: w.p || '', e: String(w.e || '').trim(), lv: w.lv || 1, n: 0, rev: true, past: [w.h, ...(H?.past || []).filter(x => x !== w.h)].slice(0, 60) };
+  save(); LOG.add('hotd-reveal', { hz: w.h, how: 'widget' });
 }
 const hdDone = H => !!(H?.done || H?.off === 'done');   // today's character is in your word bank (off: older saves)
 /* today's word's meaning, from the word list (its hand-written meaning when there is one). 3.45.193: it is kept on db.hotd
@@ -10250,7 +10274,7 @@ const hotdMean = H => {
 /* 3.45.179: the home-screen widget in the Android app (ios-app/widget-art.js): gold foil until today's word is uncovered here,
    then the word as a flashcard. The app tells it whenever Decks shows the word's card and when the foil comes off; a tap on
    the widget opens Decks with today's word over it, its scratch page first while the foil is on */
-const widgetSync = H => NAT?.widget?.(H && { day: H.day, rev: !!H.rev, h: H.h, py: PY(H.h, H.p), en: hotdMeanings(H) });
+const widgetSync = H => NAT?.widget && NAT.widget(H ? [H, ...hotdAhead(H)].map(d => ({ day: d.day, rev: !!d.rev, h: d.h, p: d.p, e: d.e, lv: d.lv, py: PY(d.h, d.p), en: hotdMeanings(d) })) : []);
 function widgetTap() {
   if (!CLOUD.user || S.ob || cloudLock) return;   // the sign-in or welcome pages are up: the app just opens on them
   const today = dayKey(Date.now()), up = $('.hdx');
@@ -16352,7 +16376,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.208';
+const APP_VERSION = '3.45.209';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18413,6 +18437,8 @@ if (CLOUD.back && !CLOUD.user) {   // back from Google: the page waits, its butt
   through.then(() => acctGate());
 } else { begin(); CLOUD.start().then(() => acctGate()); }
 if (NAT?.widget) NAT.onWidget = what => what === 'streak' ? streakTap() : widgetTap();   // also hears the tap that started the app
+// today's word was scratched off the widget while the app was away: Decks shows it uncovered (hotdPick takes it in)
+if (NAT?.widget) NAT.onWidgetSeen = () => { if (S.view === 'home' && CLOUD.user && !S.ob && !cloudLock && !$('.hdx')) route(); };
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>

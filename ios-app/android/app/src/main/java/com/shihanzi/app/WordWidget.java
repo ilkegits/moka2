@@ -11,17 +11,22 @@ import android.graphics.Bitmap;
 import android.graphics.BitmapFactory;
 import android.os.Build;
 import android.util.Log;
+import android.view.View;
 import android.widget.RemoteViews;
 import java.io.File;
 import java.util.Calendar;
+import org.json.JSONException;
+import org.json.JSONObject;
 
-/** The square home-screen widget, Word of the day. It shows one picture: gold foil ("Tap to scratch", kept inside the app as
-    res/drawable-nodpi/widget_before.png) until today's word is uncovered in the app, then that word as a flashcard, which the
-    app drew with its own fonts and handed over (WidgetPlugin.set, ../widget-art.js). The word's picture counts for its own
-    day only: after midnight the gold is back, whether or not the app was opened. A tap opens the app on today's word. */
+/** The square home-screen widget, Word of the day. Gold foil ("Tap to scratch", kept inside the app as
+    res/drawable-nodpi/widget_before.png) with a band of light sweeping over it now and then (res/drawable/widget_shine.xml),
+    until the day's word is uncovered; then that word as a flashcard, which the app drew with its own fonts and handed over
+    (WidgetPlugin.set, ../widget-art.js). Since 3.45.206 the app hands over today's word and the next six days', so a tap on
+    the gold opens ScratchActivity right over the widget and the word is scratched off there, on the home screen. With no
+    word for today (the app not opened for a week) a tap opens the app, as before. A tap on the word opens the app on it. */
 public class WordWidget extends AppWidgetProvider {
 
-    static final String PREFS = "widget", ART = "widget-word.png";
+    static final String PREFS = "widget", ART = "widget-word-";   // ART + day + ".png": that day's word as a picture
     static final String OPEN = "com.shihanzi.app.WORD";          // the tap, sent to MainActivity (WidgetPlugin tells the page)
     private static final String MIDNIGHT = "com.shihanzi.app.WIDGET_MIDNIGHT";
 
@@ -39,15 +44,56 @@ public class WordWidget extends AppWidgetProvider {
         return ids.length;
     }
 
+    static File art(Context ctx, String day) { return new File(ctx.getFilesDir(), ART + day + ".png"); }
+
+    /** the word the app handed over for a day: { h, p, e, lv, rev (uncovered in the app) }, or null */
+    static JSONObject entry(Context ctx, String day) {
+        try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("days", "{}")).optJSONObject(day); }
+        catch (JSONException e) { return null; }
+    }
+
+    /** the word last scratched off on the home screen: { day, h, p, e, lv }, or null */
+    static JSONObject seen(Context ctx) {
+        try { return new JSONObject(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("seen", "")); }
+        catch (JSONException e) { return null; }
+    }
+
+    static void markSeen(Context ctx, String day, JSONObject word) {
+        try {
+            JSONObject s = new JSONObject(word.toString()).put("day", day);
+            s.remove("rev");
+            ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).edit().putString("seen", s.toString()).commit();
+        } catch (JSONException ignored) {}
+    }
+
+    /** uncovered: in the app, or scratched off here */
+    static boolean uncovered(Context ctx, String day, JSONObject word) {
+        if (word.optBoolean("rev")) return true;
+        JSONObject s = seen(ctx);
+        return s != null && day.equals(s.optString("day")) && word.optString("h").equals(s.optString("h"));
+    }
+
     private static void draw(Context ctx, AppWidgetManager m, int[] ids) {
-        Bitmap word = null;
-        if (today().equals(ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE).getString("day", "")))
-            word = BitmapFactory.decodeFile(new File(ctx.getFilesDir(), ART).getPath());
+        String day = today();
+        JSONObject e = entry(ctx, day);
+        File f = art(ctx, day);
+        boolean have = e != null && f.exists();
+        Bitmap word = have && uncovered(ctx, day, e) ? BitmapFactory.decodeFile(f.getPath()) : null;
         RemoteViews v = new RemoteViews(ctx.getPackageName(), R.layout.widget_word);
-        if (word != null) v.setImageViewBitmap(R.id.widget_art, word);
-        else v.setImageViewResource(R.id.widget_art, R.drawable.widget_before);
         Intent open = new Intent(ctx, MainActivity.class).setAction(OPEN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
-        v.setOnClickPendingIntent(R.id.widget_art, PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE));
+        PendingIntent tap = PendingIntent.getActivity(ctx, 0, open, PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+        if (word != null) {
+            v.setImageViewBitmap(R.id.widget_art, word);
+            v.setViewVisibility(R.id.widget_shine, View.GONE);
+        } else {
+            v.setImageViewResource(R.id.widget_art, R.drawable.widget_before);
+            v.setViewVisibility(R.id.widget_shine, View.VISIBLE);
+            if (have) {   // the scratch card over the widget. Mutable, so the home screen can fill in where the widget is (getSourceBounds)
+                Intent scratch = new Intent(ctx, ScratchActivity.class).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_ANIMATION);
+                tap = PendingIntent.getActivity(ctx, 1, scratch, PendingIntent.FLAG_UPDATE_CURRENT | (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S ? PendingIntent.FLAG_MUTABLE : 0));
+            }
+        }
+        v.setOnClickPendingIntent(R.id.widget_art, tap);
         m.updateAppWidget(ids, v);
         atMidnight(ctx, true);
     }

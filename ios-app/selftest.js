@@ -1,7 +1,8 @@
 /* Runs only in the simulator check (SHI_SELFTEST=1). Prints "SELFTEST {...}" lines, and "SHOT name" when a page is
    ready for its screenshot. tools: .github/workflows/ios.yml and android.yml read both from the app's console. On Android
    it also prints "ADB back", "ADB link" and "ADB tap x y scale": android.sh then presses Back, opens the sign-in return
-   address, or taps the page there; and "ADB widget-add", "ADB home name" and "ADB widget-tap" (with a widget's name, for one that is not Word of the day) for the home-screen widgets. */
+   address, or taps the page there; and "ADB widget-add", "ADB home name", "ADB home-record name seconds", "ADB widget-scratch" and "ADB widget-tap" (with a widget's name,
+   for one that is not Word of the day) for the home-screen widgets. */
 (async () => {
   const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android';
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
@@ -76,19 +77,34 @@
     await wait(2500);
     await check('signInClosed', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB back'); return must(await within(p, 20000, 'no answer') === null, 'not null'); });
     await wait(2500);
-    // the home-screen widget: gold foil, then the word once it is uncovered; a tap on it opens today's word in the app
+    // the home-screen widget: gold foil with a shine while today's word is under it (the app hands over today's and the
+    // days ahead); a tap on the gold opens the scratch card right over the widget, and rubbing it uncovers the word,
+    // which the app then has uncovered too; a tap on the word opens it in the app
+    const word = { day: dayKey(Date.now()), h: '朋友', p: 'péngyou', e: 'friend', lv: 1, py: 'péngyou', en: ['friend'] };
+    const ahead = { day: dayKey(dayStart(Date.now(), 1)), h: '茶', p: 'chá', e: 'tea', lv: 1, py: 'chá', en: ['tea'] };
     await check('widget', async () => {
       must(Capacitor.isPluginAvailable('Widget') && NAT.widget && NAT.pinWidget, 'no widget part');
-      const word = { day: dayKey(Date.now()), h: '朋友', py: 'péngyou', en: ['friend'] };
-      const before = await NAT.widget({ ...word, rev: false });
+      nav('#/read'); await wait(1200);   // away from Decks, which would hand over the app's own word of the day
+      const before = await NAT.widget([{ ...word, rev: false }]);
       must(await NAT.pinWidget(), 'this home screen cannot add a widget');
       await wait(4000); console.log('ADB widget-add'); await wait(9000);
-      console.log('ADB home widget-1-gold'); await wait(12000);
-      const n = await NAT.widget({ ...word, rev: true });
+      const n = await NAT.widget([{ ...word, rev: false }, { ...ahead }]);
       must(n === before + 1, `${before} widgets before, ${n} after adding one`);
-      console.log('ADB home widget-2-word'); await wait(12000);
+      console.log('ADB home widget-1-gold'); await wait(12000);
+      console.log('ADB home-record widget-shine 8'); await wait(22000);
       return true;
     });
+    await check('widgetScratch', async () => {
+      console.log('ADB widget-scratch');   // android.sh: the home screen, a tap on the gold, then rubbing until the phone says it is off
+      for (let i = 0; i < 150 && NAT.widgetSeen?.h !== word.h; i++) await wait(500);
+      must(NAT.widgetSeen?.h === word.h && NAT.widgetSeen.day === word.day, 'the phone did not say it was scratched off: ' + JSON.stringify(NAT.widgetSeen));
+      nav('#/'); await wait(1500);
+      const H = db.hotd;
+      must(H?.h === word.h && H.rev && H.day === word.day, 'today’s word in the app: ' + JSON.stringify(H && { h: H.h, rev: H.rev }));
+      must(document.querySelector('#hotd.rev'), 'Decks still shows the gold');
+      return true;
+    });
+    await shot('widget-2b-decks-after-scratch');
     await check('widgetTap', async () => {
       Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
       nav('#/read'); await wait(1200);
@@ -128,7 +144,7 @@
     // widgets' own midnight alarm: practised today, so tomorrow the streak must wait; today's word uncovered, so tomorrow it is gold
     await check('streakTomorrow', async () => {
       db.days[dayKey(t)] = { decks: {}, round: 1 }; const days = week(); await NAT.streakWidget(days);
-      await NAT.widget({ day: dayKey(Date.now()), h: '朋友', py: 'péngyou', en: ['friend'], rev: true });
+      await NAT.widget([{ ...word, rev: true }, { ...ahead }]);   // tomorrow: gold again, with the shine, and 茶 under it
       return must(days[0].mode === 'done' && days[1].mode === 'wait' && days[1].n === 3, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
     });
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app

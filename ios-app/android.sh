@@ -3,7 +3,9 @@
 # and does what the test asks for in the app's console: "SHOT name" = a screenshot, "ADB back" = the Back button,
 # "ADB link" = the address Google's sign-in comes back to, "ADB tap x y scale" = a tap on the page; for the home-screen
 # widget "ADB widget-add" = yes to the home screen's "add this widget?", "ADB home name" = a screenshot of the home screen
-# and back into the app, "ADB widget-tap" = a tap on the widget (Word of the day, or the one named after it). Fails unless every check passed and the test got to its end.
+# and back into the app, "ADB home-record name seconds" = a screen recording of the home screen, "ADB widget-scratch" = a tap
+# on the Word of the day's gold and rubbing the scratch card that opens over it (recorded), "ADB widget-tap" = a tap on the
+# widget (Word of the day, or the one named after it). Fails unless every check passed and the test got to its end.
 set -uo pipefail
 APK=$1; OUT=$2; ID=com.shihanzi.app; LOG=$OUT/console.log; ALL=$OUT/phone.log
 mkdir -p "$OUT"; : > "$LOG"
@@ -17,10 +19,38 @@ tap_node() {   # tap_node <what it is> <pattern>: taps the middle of the first t
   read -r x1 y1 x2 y2 <<< "$b"
   adb shell input tap $(( (x1 + x2) / 2 )) $(( (y1 + y2) / 2 )); echo "$1: tapped at $(( (x1 + x2) / 2 )),$(( (y1 + y2) / 2 ))"
 }
+node_bounds() {   # node_bounds <pattern>: "x1 y1 x2 y2" of the first thing on the screen whose description matches
+  adb exec-out uiautomator dump /dev/tty 2>/dev/null | tr '>' '\n' | grep -iE "$1" | head -1 | sed -n 's/.*bounds="\[\([0-9]*\),\([0-9]*\)\]\[\([0-9]*\),\([0-9]*\)\]".*/\1 \2 \3 \4/p'
+}
+scratch() {   # the widget's gold: tap it, then rub the card that opens over it, row by row, until the phone says it is off
+  local b x1 y1 x2 y2 s cx cy y row
+  adb shell input keyevent 3; sleep 3
+  for _ in 1 2 3 4 5; do b=$(node_bounds 'content-desc="Word of the day"'); [ -n "$b" ] && break; sleep 2; done
+  [ -n "$b" ] || { echo "scratch: the widget is not on the screen"; return 1; }
+  read -r x1 y1 x2 y2 <<< "$b"; s=$(( (x2 - x1) < (y2 - y1) ? (x2 - x1) : (y2 - y1) )); cx=$(( (x1 + x2) / 2 )); cy=$(( (y1 + y2) / 2 ))
+  echo "scratch: widget at $b, card $s px"
+  adb logcat -c
+  adb shell screenrecord --time-limit 30 /sdcard/widget-scratch.mp4 & REC=$!
+  sleep 2; adb shell input tap $cx $cy; sleep 3
+  adb exec-out screencap -p > "$OUT/widget-scratch-1-open.png"
+  adb logcat -d -s ShiWidget:I | grep 'scratch card' || echo "scratch: the card did not say where it is"
+  for row in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do   # back and forth, from the top down, then again
+    y=$(( cy - s * 36 / 100 + s * 72 / 100 * ((row - 1) % 7) / 6 ))
+    if [ $((row % 2)) = 1 ]; then adb shell input swipe $((cx - s * 38 / 100)) $y $((cx + s * 38 / 100)) $y 420; else adb shell input swipe $((cx + s * 38 / 100)) $y $((cx - s * 38 / 100)) $y 420; fi
+    adb logcat -d -s ShiWidget:I | grep -q 'scratched off' && { echo "scratch: off after $row rubs"; break; }
+    [ $row = 4 ] && adb exec-out screencap -p > "$OUT/widget-scratch-2-half.png"
+  done
+  sleep 3; adb exec-out screencap -p > "$OUT/widget-scratch-3-after.png"
+  adb logcat -d -s ShiWidget:I | grep -E 'revealed|scratched' || echo "scratch: never came off"
+  sleep 2; adb shell pkill -INT screenrecord; wait $REC 2>/dev/null; sleep 2
+  adb pull /sdcard/widget-scratch.mp4 "$OUT/widget-scratch.mp4" > /dev/null 2>&1 || echo "scratch: no recording"
+  adb shell am start -n "$ID/.MainActivity" > /dev/null
+}
 adb shell settings put secure show_ime_with_hard_keyboard 1   # the emulator has a "real" keyboard and would hide the on-screen one
 adb shell settings put global hide_error_dialogs 1             # a slow emulator's "Pixel Launcher isn't responding" box would cover every screenshot
 for _ in $(seq 1 30); do   # let the phone finish starting up: wait until it has been calm for a moment
-  [ "$(adb shell 'cut -d. -f1 /proc/loadavg' | tr -d '')" -lt 4 ] && break; sleep 4
+  [ "$(adb shell 'cut -d. -f1 /proc/loadavg' | tr -d '
+')" -lt 4 ] && break; sleep 4
 done
 adb shell am broadcast -a android.intent.action.CLOSE_SYSTEM_DIALOGS > /dev/null 2>&1 || true
 adb install -r "$APK" > /dev/null || { echo "The app didn't install"; exit 1; }
@@ -45,6 +75,9 @@ for _ in $(seq 1 540); do   # at most 9 minutes
       "ADB widget-add") tap_node "the home screen's Add button" 'text="(add automatically|add to home screen)"[^/]*class="android.widget.Button"' || true ;;
       "ADB home") adb shell input keyevent 3; sleep 4; adb exec-out screencap -p > "$OUT/$3.png"; echo "home screen $3"
         adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
+      "ADB home-record") adb shell input keyevent 3; sleep 3; adb shell screenrecord --time-limit "$4" "/sdcard/$3.mp4"; sleep 1
+        adb pull "/sdcard/$3.mp4" "$OUT/$3.mp4" > /dev/null 2>&1; echo "recorded $3"; adb shell am start -n "$ID/.MainActivity" > /dev/null ;;
+      "ADB widget-scratch") scratch || true ;;
       "ADB widget-tap") W="${*:3}"   # the widget's name, when it is not Word of the day
         adb shell input keyevent 3; sleep 3; tap_node "the widget" "content-desc=\"${W:-Word of the day}\"" || true ;;
     esac

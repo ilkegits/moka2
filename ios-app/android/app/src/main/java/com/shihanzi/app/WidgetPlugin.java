@@ -40,25 +40,44 @@ public class WidgetPlugin extends Plugin {
         notifyListeners("open", o, true);   // kept until the page listens
     }
 
-    /** day: the day the word belongs to, as the page names it. png: its picture (base64), or empty for the gold foil */
+    /** days: [{ day, h, p, e, lv, rev, png }]: today's word and the days ahead (the day as the page names it, the word, its
+        pinyin, meanings and level, whether it is uncovered in the app, its picture as base64 PNG). They replace every word
+        kept so far; none at all puts the widget back to plain gold */
     @PluginMethod
     public void set(PluginCall call) {
         Context ctx = getContext();
-        String day = call.getString("day", ""), png = call.getString("png", "");
-        File art = new File(ctx.getFilesDir(), WordWidget.ART), half = new File(ctx.getFilesDir(), WordWidget.ART + ".new");
+        File dir = ctx.getFilesDir();
+        JSONObject keep = new JSONObject();
         try {
-            if (png.isEmpty()) art.delete();
-            else {   // written beside it and then swapped in, so the widget never reads half a picture
-                try (FileOutputStream out = new FileOutputStream(half)) { out.write(Base64.decode(png, Base64.DEFAULT)); }
-                if (!half.renameTo(art)) throw new java.io.IOException("could not put the picture in place");
+            JSONArray days = call.getArray("days", new JSArray());
+            for (int i = 0; i < days.length(); i++) {
+                JSONObject d = days.getJSONObject(i);
+                String day = d.getString("day");
+                if (!day.matches("\\d{4}-\\d{1,2}-\\d{1,2}")) throw new java.io.IOException("not a day: " + day);   // it becomes part of a file name
+                File art = WordWidget.art(ctx, day), half = new File(dir, art.getName() + ".new");
+                try (FileOutputStream out = new FileOutputStream(half)) { out.write(Base64.decode(d.getString("png"), Base64.DEFAULT)); }
+                if (!half.renameTo(art)) throw new java.io.IOException("could not put the picture in place");   // written beside it and then swapped in, so the widget never reads half a picture
+                keep.put(day, new JSONObject().put("h", d.optString("h")).put("p", d.optString("p")).put("e", d.optString("e")).put("lv", d.optInt("lv")).put("rev", d.optBoolean("rev")));
             }
         } catch (Exception e) {
-            call.reject("the widget's picture was not saved", e);
+            call.reject("the widget's pictures were not saved", e);
             return;
         }
-        ctx.getSharedPreferences(WordWidget.PREFS, Context.MODE_PRIVATE).edit().putString("day", png.isEmpty() ? "" : day).apply();
+        ctx.getSharedPreferences(WordWidget.PREFS, Context.MODE_PRIVATE).edit().putString("days", keep.toString()).commit();
+        String[] old = dir.list((d, name) -> name.startsWith("widget-word") && !(name.startsWith(WordWidget.ART) && name.endsWith(".png") && keep.has(name.substring(WordWidget.ART.length(), name.length() - 4))));
+        if (old != null) for (String name : old) new File(dir, name).delete();   // days gone by, and widget-word.png from before 3.45.206
         JSObject r = new JSObject();
         r.put("widgets", WordWidget.refresh(ctx));
+        call.resolve(r);
+    }
+
+    /** the word last scratched off the widget on the home screen: { day, h, p, e, lv }, or nothing (ScratchActivity.java) */
+    @PluginMethod
+    public void seen(PluginCall call) {
+        JSONObject s = WordWidget.seen(getContext());
+        JSObject r = new JSObject();
+        if (s != null) for (String k : new String[] { "day", "h", "p", "e" }) r.put(k, s.optString(k));
+        if (s != null) r.put("lv", s.optInt("lv"));
         call.resolve(r);
     }
 

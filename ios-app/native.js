@@ -143,23 +143,42 @@ async function plan(doneToday) {
 }
 let queue = Promise.resolve();   // one at a time: two plans at once could bring back a reminder the other one cancelled
 
-/* ---------- the home-screen widget, Word of the day (Android; WordWidget.java). Gold foil until today's word is uncovered,
-   then the word as a flashcard: drawn here, with the app's fonts, and handed over as a picture (widget-art.js). The app
-   says what today's word is whenever it shows it; the same news twice is sent once ---------- */
+/* ---------- the home-screen widget, Word of the day (Android; WordWidget.java). Gold foil with a shine until the day's word
+   is uncovered, in the app or by scratching the widget itself (ScratchActivity.java); then the word as a flashcard: drawn
+   here, with the app's fonts, and handed over as a picture (widget-art.js). The app hands over today's word and the next
+   six days' (3.45.206), so the gold can be scratched before the app is opened that day; the same news twice is sent once ---------- */
 const Widget = ANDROID ? registerPlugin('Widget') : null;
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
-async function widget(w) {   // w: { day, rev, h, py, en: [meanings] }, or nothing when there is no word
-  const key = w ? `${w.day}|${w.rev ? 1 : 0}|${w.h}` : '';
+const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
+async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
+  days = (Array.isArray(days) ? days : [days]).filter(d => d?.h && d.day);
+  const key = JSON.stringify(days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]]));
   if (key === wShown) return wCount;
   wShown = key;
   try {
-    const png = w?.rev ? (await widgetAfter(w)).toDataURL('image/png').split(',')[1] : '';
+    const out = [];
+    for (const d of days) {
+      const pk = d.h + '|' + d.py + '|' + (d.en || []).join(';');
+      if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d)).toDataURL('image/png').split(',')[1]);
+      out.push({ day: d.day, h: d.h, p: d.p || '', e: d.e || '', lv: d.lv || 0, rev: !!d.rev, png: wPics.get(pk) });
+    }
+    if (wPics.size > 30) [...wPics.keys()].slice(0, wPics.size - 30).forEach(k => wPics.delete(k));
     if (key !== wShown) return wCount;   // newer news came while the fonts loaded
-    wCount = (await Widget.set({ day: w?.day || '', png })).widgets;
+    wCount = (await Widget.set({ days: out })).widgets;
   } catch (e) { wShown = null; console.error('widget', e); }
   return wCount;   // how many widgets are on the home screen
 }
-Widget?.addListener('open', e => { const what = e?.what || 'word'; if (wOpen) wOpen(what); else wTapped = what; });   // a tap on a widget: 'word' or 'streak'
+/* today's word scratched off on the home screen ({ day, h, p, e, lv }, or null): read when the app starts and each time it
+   comes back to the front; onWidgetSeen hears when it is new */
+let wSeen = null, wSeenKey = '', wSeenHook = null;
+const readSeen = () => Widget?.seen().then(r => {
+  wSeen = r?.h ? r : null; const k = wSeen ? wSeen.day + wSeen.h : '';
+  if (k !== wSeenKey) { wSeenKey = k; if (wSeen) try { wSeenHook?.(); } catch (e) { console.error('widget seen', e); } }
+}).catch(() => {});
+const seenFirst = readSeen() || Promise.resolve();
+document.addEventListener('visibilitychange', () => { if (!document.hidden) readSeen(); });
+// a tap on a widget: 'word' or 'streak'. Heard once the scratched word is known, so the app opens on it uncovered
+Widget?.addListener('open', e => { const what = e?.what || 'word'; seenFirst.then(() => { if (wOpen) wOpen(what); else wTapped = what; }); });
 
 /* The streak widgets (Android; StreakWidget.java), small and wide. They have to be right on days the app is not opened, so
    the app hands over a week of pictures at once: today's, and each of the next six days as it will look if nothing more is
@@ -200,5 +219,8 @@ window.SHI_NATIVE = {
   widget: ANDROID ? widget : null,
   streakWidget: ANDROID ? streakWidget : null,
   set onWidget(f) { wOpen = f; if (f && wTapped) { const what = wTapped; wTapped = false; f(what); } },   // f('word' | 'streak')
+  // today's word scratched off the widget on the home screen ({ day, h, p, e, lv }, or null), and what to do when that is new
+  get widgetSeen() { return wSeen; },
+  set onWidgetSeen(f) { wSeenHook = f; },
   pinWidget: ANDROID ? which => Widget.pin({ which: which || 'word' }).then(r => r.asked) : null,   // 'word', 'streakSmall' or 'streakWide'
 };

@@ -35,6 +35,18 @@
 
         </activity>
 
+        <!-- scratching the Word of the day widget: a see-through window over the home screen with the gold card exactly over
+             the widget (ScratchActivity.java). Its own task, so the app does not come up behind it; not in Recents -->
+        <activity
+            android:name=".ScratchActivity"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|screenLayout|uiMode|density"
+            android:excludeFromRecents="true"
+            android:exported="false"
+            android:launchMode="singleTask"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@style/Scratch" />
+
         <!-- the Word of the day widget for the home screen (WordWidget.java). The clock and time zone lines: "today" may
              have become another day -->
         <receiver

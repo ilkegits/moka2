@@ -48,6 +48,19 @@ export async function widgetBefore(px = 480) {
   return cv;
 }
 
+/* The band of light that sweeps over the gold now and then (3.45.206), as the app's own gold does (index.html .hd-sheen:
+   a 105-degree band, white at .75 in the middle, sliding from -120% to 120% of the card's width in the first 35% of every
+   3.6 seconds, eased in and out). A widget can't move anything by itself, so the sweep is baked into still pictures, one
+   for each moment (widget-before.mjs), which the widget steps through. x: where the band is, -1.2 to 1.2 */
+export function widgetShine(x, px = 160) {
+  const [cv, c] = sheet(px);
+  const dx = Math.sin(105 * Math.PI / 180) * 122.5, dy = -Math.cos(105 * Math.PI / 180) * 122.5, o = x * 200;
+  const g = c.createLinearGradient(100 - dx + o, 100 - dy, 100 + dx + o, 100 + dy);
+  [[.35, 'rgba(255,255,255,0)'], [.48, 'rgba(255,255,255,.75)'], [.6, 'rgba(255,255,255,0)']].forEach(s => g.addColorStop(...s));
+  c.fillStyle = g; c.fillRect(0, 0, 200, 200);
+  return cv;
+}
+
 /* w: { h: the word, py: its pinyin with tone marks, en: its meanings, the main one first } */
 export async function widgetAfter(w, px = 480) {
   const n = [...w.h].length, f = n === 1 ? 92 : n === 2 ? 70 : Math.floor(160 / n);
