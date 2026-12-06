@@ -63,6 +63,20 @@ public class ScratchActivity extends Activity {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) { w.setStatusBarContrastEnforced(false); w.setNavigationBarContrastEnforced(false); }
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) w.setDecorFitsSystemWindows(false);
         else w.getDecorView().setSystemUiVisibility(View.SYSTEM_UI_FLAG_LAYOUT_STABLE | View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION);
+        // the window stops above the button bar; no widget sits down there. (The grey band behind the three buttons in
+        // 3.45.209 was the bar's contrast backing: only turning it off in the theme, style Scratch, took it away)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            android.view.WindowMetrics m = getWindowManager().getCurrentWindowMetrics();
+            android.graphics.Insets nav = m.getWindowInsets().getInsetsIgnoringVisibility(android.view.WindowInsets.Type.navigationBars());
+            if (nav.bottom > 0) {
+                android.view.WindowManager.LayoutParams lp = w.getAttributes();
+                lp.gravity = android.view.Gravity.TOP;
+                lp.width = android.view.WindowManager.LayoutParams.MATCH_PARENT;
+                lp.height = m.getBounds().height() - nav.bottom;
+                w.setAttributes(lp);
+                Log.i("ShiWidget", "word: scratch window " + lp.height + " high, above a bar of " + nav.bottom);
+            }
+        }
 
         root = new FrameLayout(this);
         card = new Card(this, under, BitmapFactory.decodeResource(getResources(), R.drawable.widget_before), () -> {

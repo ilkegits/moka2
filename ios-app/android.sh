@@ -25,6 +25,10 @@ node_bounds() {   # node_bounds <pattern>: "x1 y1 x2 y2" of the first thing on t
 scratch() {   # the widget's gold: tap it, then rub the card that opens over it, row by row, until the phone says it is off
   local b x1 y1 x2 y2 s cx cy y row
   adb shell input keyevent 3; sleep 3
+  {   # the same, with only the home screen up, to compare
+    echo "== window"; adb shell dumpsys window | grep -iE "mTopFullscreen|NavigationBar|navColor|navBar|BarColor|appearance|mFocusedWindow|mFocusedApp|SystemBars" | head -40
+    echo "== systemui"; adb shell dumpsys activity service com.android.systemui/.SystemUIService 2>/dev/null | grep -iE "NavBarMode|mNavigationBarMode|TransitionMode|BarTransitions|mode=|appearance|mNavigationIconHints|mAutoDim|lightsOut|mTransientShown" | head -40
+  } > "$OUT/widget-scratch-bars-home.txt" 2>&1
   for _ in 1 2 3 4 5; do b=$(node_bounds 'content-desc="Word of the day"'); [ -n "$b" ] && break; sleep 2; done
   [ -n "$b" ] || { echo "scratch: the widget is not on the screen"; return 1; }
   read -r x1 y1 x2 y2 <<< "$b"; s=$(( (x2 - x1) < (y2 - y1) ? (x2 - x1) : (y2 - y1) )); cx=$(( (x1 + x2) / 2 )); cy=$(( (y1 + y2) / 2 ))
@@ -33,6 +37,10 @@ scratch() {   # the widget's gold: tap it, then rub the card that opens over it,
   adb shell screenrecord --time-limit 30 /sdcard/widget-scratch.mp4 & REC=$!
   sleep 2; adb shell input tap $cx $cy; sleep 3
   adb exec-out screencap -p > "$OUT/widget-scratch-1-open.png"
+  {   # who decides how the phone's bars look while the card is up (the grey band behind the three buttons)
+    echo "== window"; adb shell dumpsys window | grep -iE "mTopFullscreen|NavigationBar|navColor|navBar|BarColor|appearance|mFocusedWindow|mFocusedApp|ImeControl|SystemBars" | head -40
+    echo "== systemui"; adb shell dumpsys activity service com.android.systemui/.SystemUIService 2>/dev/null | grep -iE "NavBarMode|mNavigationBarMode|TransitionMode|BarTransitions|mode=|appearance|mNavigationIconHints|mAutoDim|lightsOut|mTransientShown" | head -40
+  } > "$OUT/widget-scratch-bars.txt" 2>&1
   adb logcat -d -s ShiWidget:I | grep 'scratch card' || echo "scratch: the card did not say where it is"
   for row in 1 2 3 4 5 6 7 8 9 10 11 12 13 14; do   # back and forth, from the top down, then again
     y=$(( cy - s * 36 / 100 + s * 72 / 100 * ((row - 1) % 7) / 6 ))
