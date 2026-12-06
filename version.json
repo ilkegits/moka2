@@ -1,1 +1,1 @@
-{"version": "3.45.207", "notes": "The writing check no longer passes a character with a stroke it doesn't need (田 for 口 in 后, 禾 for 夭 in 笑, a third dot in 雨)"}
+{"version": "3.45.208", "notes": "The background is back to its old colour, #F6F1E8 (the whiter one in 3.45.206 is undone)"}
