@@ -62,20 +62,23 @@ export function widgetShine(x, px = 160) {
 }
 
 /* w: { h: the word, py: its pinyin with tone marks, en: its meanings, the main one first } */
+/* 3.45.214 (ilkem): no "Word of the day" foot, and the three lines in better proportion: the character a little smaller,
+   the pinyin and English larger and closer in size to each other, as on the app's card (20px pinyin, 18px English), and
+   the lot centred in the whole square */
+const PY = 20, EN = 17;
 export async function widgetAfter(w, px = 480) {
-  const n = [...w.h].length, f = n === 1 ? 92 : n === 2 ? 70 : Math.floor(160 / n);
-  await Promise.all([document.fonts.load(`400 ${f}px "Noto Serif SC"`, w.h), document.fonts.load('500 17px Satoshi', w.py), document.fonts.load('500 13px Chillax', 'tea')]);
+  const n = [...w.h].length, f = n === 1 ? 80 : n === 2 ? 60 : Math.floor(144 / n);
+  await Promise.all([document.fonts.load(`400 ${f}px "Noto Serif SC"`, w.h), document.fonts.load(`500 ${PY}px Satoshi`, w.py), document.fonts.load(`500 ${EN}px Chillax`, 'tea')]);
   const [cv, c] = sheet(px);
   c.fillStyle = CARD; c.fillRect(0, 0, 200, 200);
-  // laid out as the card's column is: the character's line, 5 down the pinyin's, 2 down the English, the lot centred above the foot
-  const top = (182 - (1.05 * f + 45.8)) / 2, pyTop = top + 1.05 * f + 5, enTop = pyTop + 21.25 + 2;
+  // laid out as the card's column is: the character's line, 8 down the pinyin's, 3 down the English, the lot centred
+  const pyH = PY * 1.25, enH = EN * 1.3, top = (200 - (1.05 * f + 8 + pyH + 3 + enH)) / 2, pyTop = top + 1.05 * f + 8, enTop = pyTop + pyH + 3;
   c.font = `400 ${f}px ${HZ}`; c.textBaseline = 'alphabetic'; c.fillStyle = INK; spaced(c, n > 1 ? .08 : 0, f);
   c.fillText(w.h, 100 + (n > 1 ? .04 * f : 0), top + .9575 * f); spaced(c, 0, f);
-  line(c, w.py, pyTop + 11, '500 #px ' + UI, 17, INK2, 'middle', .03);
-  let en = w.en[0] || ''; c.font = '500 13.5px "Chillax",' + UI;   // as many meanings as fit on the one line
+  line(c, w.py, pyTop + pyH / 2, '500 #px ' + UI, PY, INK2, 'middle', .03);
+  let en = w.en[0] || ''; c.font = `500 ${EN}px "Chillax",` + UI;   // as many meanings as fit on the one line
   for (const more of w.en.slice(1)) { if (c.measureText(en + '; ' + more).width > 172) break; en += '; ' + more; }
-  line(c, en, enTop + 9, '500 #px "Chillax",' + UI, 13.5, MUTED);
-  line(c, 'Word of the day', 189, '500 #px ' + UI, 10.5, MUTED, 'bottom');
+  line(c, en, enTop + enH / 2, '500 #px "Chillax",' + UI, EN, MUTED);
   return cv;
 }
 

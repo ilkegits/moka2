@@ -1,1 +1,1 @@
-{"version": "3.45.213", "notes": "Android: no grey band behind the three buttons at the bottom while the Word of the day widget is being scratched"}
+{"version": "3.45.214", "notes": "Android Word of the day widget: no \"Word of the day\" line under the word, and the character, pinyin and English in better proportion (character a little smaller, pinyin and English larger), centred in the square"}
