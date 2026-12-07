@@ -98,8 +98,10 @@ const DAYS_ZH = '一二三四五六日';
 
 export async function streakArt(st, wide, scale = 4) {
   const W = wide ? 264 : 126, H = wide ? 158 : 75, done = st.mode === 'done', n = String(st.n);
-  const m = wide ? { r: 26, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: .8, numMax: 104 }
-    : { r: 20, px: 11, py: 11, fl: 20, gap: 3, num: 27, lbl: 10, lblGap: 3, shi: 68, sr: 13, sb: 22, gx: .84, numMax: 50 };
+  // r, the corners (3.45.215, ilkem: "like the hanzi of the day widget"): as round on the phone as the Word of the day
+  // square's (26 of its 200), measured on ilkem's home screen, where the small widget is about 1.6 times that square's width
+  const m = wide ? { r: 14, px: 16, py: 15, fl: 32, gap: 5, num: 46, lbl: 12.5, lblGap: 5, shi: 138, sr: 28, sb: 38, gx: .8, numMax: 104 }
+    : { r: 12, px: 11, py: 11, fl: 20, gap: 3, num: 27, lbl: 10, lblGap: 3, shi: 68, sr: 13, sb: 22, gx: .84, numMax: 50 };
   await Promise.all([document.fonts.load(`600 ${m.num}px Chillax`, n), document.fonts.load('700 12px Satoshi', 'day streak'),
     document.fonts.load('900 12px "Noto Serif SC"', '连续天' + n), document.fonts.load('600 10px "Noto Serif SC"', DAYS_ZH)]);
   const [face, flame] = await Promise.all([svgPic(st.face), svgPic(st.flame)]);
