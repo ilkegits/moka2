@@ -13470,7 +13470,7 @@ function writePick(d) {   // word bank: N words, the ones you missed before toda
   const rank = c => { const h = c.hist || []; return (today.has(c.id) ? 3 : 0) + (!h.length ? 1 : h[h.length - 1] ? 2 : 0); };
   return shuffle(ids.map(id => cardById(d, id)).sort((a, b) => rank(a) - rank(b)).slice(0, n).map(c => c.id));
 }
-function resetCardState() { Object.assign(S.write, { revealed: false, pyShown: false, history: [], mistakes: 0, guidedDone: false, active: 0, writers: [], judge: null, checking: false, hints: 0, gNext: [], hg: [], miss: null, sounded: false, pg: 0, shownAt: Date.now() }); clearTimeout(S.write.pgT); }
+function resetCardState() { Object.assign(S.write, { revealed: false, pyShown: false, history: [], mistakes: 0, guidedDone: false, gaveUp: false, active: 0, writers: [], judge: null, checking: false, hints: 0, gNext: [], hg: [], miss: null, sounded: false, pg: 0, shownAt: Date.now() }); clearTimeout(S.write.pgT); }
 function promptHtml(c) {
   const W = S.write, chars = hanChars(c.hanzi), ask = writeAsk(c), clue = writeClue(c), open = W.revealed || W.guidedDone;
   const left = W.order.length - W.i;
@@ -13595,6 +13595,10 @@ function writeDock() {
       : `<button class="btn btn-jade wide" data-act="grade" data-ok="1">${I.check}Next</button>`
       : SYNC.on ? `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="1">I was right</button><button class="btn btn-primary" data-act="grade" data-ok="0">Next</button></div>`
       : `<button class="btn btn-primary wide" data-act="grade" data-ok="0">Next</button>`;
+  // 3.45.234 (ilkem: "the buttons are also off.. just a continue button is better"): a written Guided word gets one Continue;
+  // it counts as right unless you needed a hint (yours, or the one shown after 3 misses on a stroke) or slipped 3 times or more
+  if (W.guidedDone && !W.gaveUp)
+    return `<button class="btn btn-jade wide" data-act="grade" data-ok="${W.hints || W.mistakes >= 3 ? 0 : 1}">Continue</button>`;
   if (W.revealed || W.guidedDone)
     return `<div class="row-btns"><button class="btn btn-ghost" data-act="grade" data-ok="0">Missed it</button><button class="btn btn-jade" data-act="grade" data-ok="1">${I.check}Got it</button></div>`;
   // Guided: Free's row with only Hint (where Free's Hint is) and Zoom (where Free's Zoom is); the row keeps the Check button's height,
@@ -14542,12 +14546,13 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; pgAll(); pgDots();
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots();
   if (!gaveUp) { W.sounded = true; chime(); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
   $('#wprompt').innerHTML = promptHtml(c);
-  $('#note').textContent = gaveUp ? 'Watch the strokes, then grade yourself.' : (W.mistakes ? `Done — ${plural(W.mistakes, 'mistake')}.` : 'Flawless, no mistakes');
+  // 3.45.234 (ilkem: "after doing it, pls dont show done -- x mistakes text"): no line under the boxes once the word is written
+  $('#note').textContent = gaveUp ? 'Watch the strokes, then grade yourself.' : '';
   $('#tools').innerHTML = '';
   $('#wdock').innerHTML = writeDock();
 }
@@ -16498,7 +16503,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.233';
+const APP_VERSION = '3.45.234';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
