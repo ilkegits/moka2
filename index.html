@@ -13838,7 +13838,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.194 (ilkem: "keep the brush settings you had a few days ago ... it should be as far as your thumb actually does it, like
@@ -13851,66 +13851,13 @@ const penW = s => Math.max(2.4, Math.min(3.6, s / 32));
 function redraw(box) {
   const ctx = box._ctx, s = box._s; ctx.clearRect(0, 0, s, s);
   const color = css('--ink'), base = penW(s);
-  for (const st of box._strokes) drawStroke(ctx, st, base, color, s);
+  for (const st of box._strokes) drawStroke(ctx, st, base, color);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-/* 3.45.196 (ilkem: "with quick strokes you hallucinate them into the length, it should be as far as your thumb actually does it,
-   like with Pleco"): when the thumb lifts after a quick stroke, the phone reports a last jump far longer than the rest of the stroke
-   (phone log: 1 stroke in 12, a last step 2.5-5 times the stroke's usual step, up to 87px). Once the finger is up, each of those last
-   steps (at most the last 3) is drawn at most twice the stroke's usual step, in the same direction. Nothing else moves: no smoothing,
-   the line is not shortened anywhere else, and box._strokes, which the handwriting check reads, keeps every point. */
-function liftCap(pts, s) {
-  if (!pts.done) return pts;
-  if (s) pts = liftTail(pts, s);
-  if (pts.length < 6) return pts;
-  const d = []; for (let i = 1; i < pts.length; i++) d.push(Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-  const body = (d.length >= 7 ? d.slice(1, -4) : d.slice(0, -4)).sort((a, b) => a - b), med = Math.max(1, body[body.length >> 1] || 1);
-  let k = d.length; while (k > d.length - 3 && k > 2 && d[k - 1] >= 2.5 * med && d[k - 1] >= 5) k--;
-  if (k === d.length) return pts;
-  const out = pts.slice(0, k + 1);
-  for (let i = k; i < d.length; i++) {
-    const a = pts[i], b = pts[i + 1], f = Math.min(1, 2 * med / d[i]), q = out[out.length - 1];
-    out.push({ x: q.x + (b.x - a.x) * f, y: q.y + (b.y - a.y) * f, t: b.t });
-  }
-  return out;
-}
-/* 3.45.220 (ilkem, two Dictionary screenshots with the stroke ends circled: "check out the wobble u still have"): as the thumb
-   lifts, the spot the phone reports slides sideways for the last 10-20px, so a stroke ends in a little bend it never had: 可's
-   top line dips at its end, the tip of its hook flattens, 小's hook and 你's 丿 tick down. liftCap only shortens a jump that keeps
-   going the stroke's way, so these stayed. Now, once the finger is up, a short last piece (at most 12-22px, by box size, and
-   15% of the stroke) that bends off the straight line just before it (15 degrees or more), and bends downward (the slide always
-   goes down; every real hook, 亅 乚 心 戈, and the flat end of a 捺 turn up), is laid back onto that line: it keeps how far your
-   thumb went along the stroke and drops only the sideways slide. Upward hooks, longer bends and strokes that were already
-   curving are left as drawn. Only the picture changes: the handwriting check reads every point. */
-function liftTail(pts, s) {
-  const n = pts.length; if (n < 4) return pts;
-  const D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
-  const L = D[n - 1], T = Math.min(22, Math.max(12, s * 0.06), L * 0.15), Lb = Math.max(12, T);   // the slide is the thumb's, about the same in any box if (T < 3) return pts;
-  const e = pts[n - 1];
-  let best = null;
-  for (let i = n - 2; i > 0 && L - D[i] <= T; i--) {
-    if (D[i] < Lb) break;
-    let j = i; while (j > 0 && D[i] - D[j] < Lb) j--;                    // the straight run just before the bend
-    const a = pts[j], b = pts[i], bl = Math.hypot(b.x - a.x, b.y - a.y);
-    if (bl < 0.96 * (D[i] - D[j])) continue;                            // it was curving there already: leave it
-    const ux = (b.x - a.x) / bl, uy = (b.y - a.y) / bl, tx = e.x - b.x, ty = e.y - b.y, tl = Math.hypot(tx, ty);
-    if (tl < 2) continue;
-    const side = Math.abs(tx * uy - ty * ux);
-    if (side < tl * Math.sin(15 * Math.PI / 180)) continue;              // under 15 degrees: no bend
-    if (ty / tl <= uy) continue;                                         // it turns upward: a hook you made, not the thumb sliding down
-    if (!best || side > best.side) best = { i, ux, uy, side };
-  }
-  if (!best) return pts;
-  const { i, ux, uy } = best, o = pts[i], out = pts.slice(0, i + 1); let far = 0;
-  for (let k = i + 1; k < n; k++) {                                     // each later point, put back on the line, never going back
-    const p = pts[k]; far = Math.max(far, (p.x - o.x) * ux + (p.y - o.y) * uy);
-    out.push({ x: o.x + ux * far, y: o.y + uy * far, t: p.t });
-  }
-  out.done = true;
-  return out;
-}
-function drawStroke(ctx, raw, base, color, s) {
-  const pts = liftCap(raw, s);
+/* 3.45.222 (ilkem: "revert it all to how it was bfr, where the wobble didnt exist"): the pen draws every point the screen
+   reports, exactly as until 3.45.195. The end corrections are gone: 3.45.196's rein on a quick stroke's last jump (liftCap) and
+   3.45.220's straightening of the slide as the thumb lifts (liftTail). */
+function drawStroke(ctx, pts, base, color) {
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
   let w = base * 1.05;
@@ -14361,7 +14308,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(liftCap(st, s), n));   // starts from the line you saw (liftCap)
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(st, n));
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -14844,7 +14791,7 @@ function cardSheet(cardId) {
         const clear = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
+        const up = () => { if (cur) { cur = null; read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         pad.querySelector('#acUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         pad.querySelector('#acClr').onclick = clear;
@@ -15157,8 +15104,8 @@ function mountDict() {
   };
   const draw = () => {
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = css('--ink'); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.min(4.5, Math.max(3, Math.min(W, H) / 115));   // 3.45.68: Pleco's thin line. 3.45.220 (ilkem: "before I made u have my brush thicker ... it was way better"): 3.6px on a phone like the Write pen, was 4.3px
-    for (const s of st.strokes.map(q => liftCap(q, Math.min(W, H)))) {   // 3.45.219: the Write pen's rein on the jump a quick stroke makes as the thumb lifts; 3.45.220: and on the sideways slide (liftTail)
+    ctx.strokeStyle = css('--ink'); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.min(6, Math.max(3.5, Math.min(W, H) / 95));   // 3.45.68: Pleco's thin line, about 1% of the pad (4 px on a phone)
+    for (const s of st.strokes) {
       ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
       if (s.length === 1) ctx.lineTo(s[0].x + .1, s[0].y);
       for (let i = 1; i < s.length - 1; i++) ctx.quadraticCurveTo(s[i].x, s[i].y, (s[i].x + s[i + 1].x) / 2, (s[i].y + s[i + 1].y) / 2);
@@ -15230,7 +15177,7 @@ function mountDict() {
   });
   const up = e => {
     live.delete(e.pointerId); if (!cur) return;
-    const s = cur; cur = null; s.done = true; draw();   // finger up: liftCap may now rein in the last jump (the reader still gets every point)
+    const s = cur; cur = null;
     if (multi) return;
     const last = s[s.length - 1], still = Math.hypot(last.x - down.x, last.y - down.y) < 8 && last.t - down.t < 300;
     if (down.empty && still) { st.strokes.pop(); draw(); back(); haptic(6); return; }   // tap when clear: delete
@@ -15715,7 +15662,7 @@ function quickAddSheet() {
         const clearPad = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
+        const up = () => { if (cur) { cur = null; read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         $q('#qaUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         $q('#qaClr').onclick = clearPad;
@@ -16473,7 +16420,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.221';
+const APP_VERSION = '3.45.222';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
