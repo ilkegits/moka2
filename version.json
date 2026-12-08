@@ -1,1 +1,1 @@
-{"version": "3.45.226", "notes": "The pen is the one of two weeks ago (24 November), line for line: every point the screen reports, nothing corrected at the stroke ends, 2.4-3.6px, thinner where you move fast. The Dictionary writes with the same pen"}
+{"version": "3.45.227", "notes": "The little hooks at the start and end of strokes are tidied, worked out from your own drawings: a sharp end piece under about 4% of the box (in any direction, at either end) is laid back onto the stroke. Real hooks are longer and stay. Otherwise the pen of 24 November"}

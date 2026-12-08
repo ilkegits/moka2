@@ -13844,7 +13844,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.194 (ilkem: "keep the brush settings you had a few days ago ... it should be as far as your thumb actually does it, like
@@ -13857,13 +13857,48 @@ const penW = s => Math.max(2.4, Math.min(3.6, s / 32));
 function redraw(box) {
   const ctx = box._ctx, s = box._s; ctx.clearRect(0, 0, s, s);
   const color = css('--ink'), base = penW(s);
-  for (const st of box._strokes) drawStroke(ctx, st, base, color);
+  for (const st of box._strokes) drawStroke(ctx, st, base, color, s);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 /* 3.45.226 (ilkem: "just do the brush of 2 weeks ago"): the pen is the one of 24 November (3.45.58), line for line: it draws
    every point the screen reports, nothing corrected at the ends (liftCap and liftTail are gone), 2.4-3.6px, thinner where you move
    fast. The Dictionary, which came a day later, writes with the same pen. */
-function drawStroke(ctx, pts, base, color) {
+/* 3.45.227 (ilkem: "still wobbles... why is it that i tell u and u dont fix"): fixed from ilkem's own strokes this time. The phone
+   log holds every Write check since 28 November (70 drawings, 502 strokes). In it, about one stroke end in five has a little hook
+   the thumb never meant: the end piece turns sharply (40 degrees or more) for under 4% of the box (about 13px), at the start or the
+   end of the stroke, in any direction. That was so in the week ilkem calls fine as much as now, so the old pen had it too; earlier
+   fixes only looked at the end of a stroke and only downward, so they missed most of it. Real hooks (亅 乚 心 戈, 小's hook) are
+   longer, 6% of the box or more, and stay as drawn. penEnds lays such a short sharp end piece back onto the line it leaves, as
+   far as the thumb went along that line. The start is tidied as you draw, the end once the finger is up. Only the picture changes:
+   the handwriting check still reads every point you drew. */
+function penEnds(pts, s) {
+  if (pts.length < 4) return pts;
+  const T = Math.min(18, Math.max(6, s * 0.045));                          // the longest piece that counts as a wobble
+  const fix = (q, open) => {                                               // q runs from the stroke's end inward
+    const n = q.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + Math.hypot(q[i].x - q[i - 1].x, q[i].y - q[i - 1].y));
+    if (D[n - 1] < T + 15 || open) return null;
+    let best = null;
+    for (let i = 1; i < n - 1 && D[i] <= T; i++) {
+      let j = i; while (j < n - 1 && D[j] - D[i] < 15) j++;              // the next 15px: where the stroke really goes
+      const ax = q[i].x - q[0].x, ay = q[i].y - q[0].y, al = Math.hypot(ax, ay), bx = q[j].x - q[i].x, by = q[j].y - q[i].y, bl = Math.hypot(bx, by);
+      if (al < 2 || bl < 8) continue;
+      const turn = Math.acos(Math.max(-1, Math.min(1, -(ax * bx + ay * by) / (al * bl)))) * 180 / Math.PI;   // 0 = straight on
+      const ang = 180 - turn;
+      if (ang >= 40 && (!best || ang > best.ang)) best = { i, ang, ux: -bx / bl, uy: -by / bl };
+    }
+    if (!best) return null;
+    const { i, ux, uy } = best, o = q[i], out = []; let far = 0;
+    for (let k = i - 1; k >= 0; k--) { const p = q[k]; far = Math.max(far, (p.x - o.x) * ux + (p.y - o.y) * uy); out.unshift({ x: o.x + ux * far, y: o.y + uy * far, t: p.t }); }
+    return out.concat(q.slice(i));
+  };
+  let out = pts;
+  const a = fix(out, false); if (a) out = a;                                // the start, tidied as soon as the stroke has gone on
+  const b = fix(out.slice().reverse(), !pts.done); if (b) out = b.reverse();   // the end, once the finger is up
+  if (out !== pts) out.done = pts.done;
+  return out;
+}
+function drawStroke(ctx, raw, base, color, s) {
+  const pts = s ? penEnds(raw, s) : raw;
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
   let w = base * 1.05;
@@ -14314,7 +14349,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(st, n));
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(penEnds(st, s), n));   // starts from the line you saw (penEnds)
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -14797,7 +14832,7 @@ function cardSheet(cardId) {
         const clear = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; read(); } };
+        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         pad.querySelector('#acUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         pad.querySelector('#acClr').onclick = clear;
@@ -15112,7 +15147,7 @@ function mountDict() {
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); ctx.clearRect(0, 0, W, H);
     /* 3.45.226 (ilkem: "just do the brush of 2 weeks ago"): the Write pen of 24 November, nothing corrected */
     const base = penW(Math.min(W, H)), ink = css('--ink');
-    for (const s of st.strokes) drawStroke(ctx, s, base, ink);
+    for (const s of st.strokes) drawStroke(ctx, s, base, ink, Math.min(W, H));   // 3.45.227: penEnds tidies the wobble at the stroke ends
   };
   const size = () => { const r = pad.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * devicePixelRatio); cv.height = Math.round(H * devicePixelRatio); draw(); };
   const recog = async () => {
@@ -15178,7 +15213,7 @@ function mountDict() {
   });
   const up = e => {
     live.delete(e.pointerId); if (!cur) return;
-    const s = cur; cur = null;
+    const s = cur; cur = null; s.done = true; draw();   // finger up: penEnds may now tidy the end (the reader still gets every point)
     if (multi) return;
     const last = s[s.length - 1], still = Math.hypot(last.x - down.x, last.y - down.y) < 8 && last.t - down.t < 300;
     if (down.empty && still) { st.strokes.pop(); draw(); back(); haptic(6); return; }   // tap when clear: delete
@@ -15663,7 +15698,7 @@ function quickAddSheet() {
         const clearPad = () => { box._strokes = []; redraw(box); read(); };
         cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
         cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; read(); } };
+        const up = () => { if (cur) { cur.done = true; cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         $q('#qaUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         $q('#qaClr').onclick = clearPad;
@@ -16421,7 +16456,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.226';
+const APP_VERSION = '3.45.227';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
