@@ -1,1 +1,1 @@
-{"version": "3.45.228", "notes": "The pen no longer goes thin and scratchy toward the end of a stroke: each stroke is one smooth line of one width (it drew fast ink up to 40% thinner, piece by piece). The little end hooks stay tidied"}
+{"version": "3.45.229", "notes": "The small kinks at the start and end of strokes are tidied too (the end of a 丿 bending off, the start of a rising stroke): gentle bends up to about 20px are laid back onto the stroke. Real hooks are left exactly as drawn"}

@@ -13869,22 +13869,29 @@ const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
    end of the stroke, in any direction. That was so in the week ilkem calls fine as much as now, so the old pen had it too; earlier
    fixes only looked at the end of a stroke and only downward, so they missed most of it. Real hooks (亅 乚 心 戈, 小's hook) are
    longer, 6% of the box or more, and stay as drawn. penEnds lays such a short sharp end piece back onto the line it leaves, as
-   far as the thumb went along that line. The start is tidied as you draw, the end once the finger is up. Only the picture changes:
+   far as the thumb went along that line.
+   3.45.229 (ilkem, four more screenshots: the ends of 开's and 贝's 丿, 离's left stroke, the start of 我's rising stroke): those
+   bend only 20-60 degrees over about 15px, so the 40-degree rule missed them. Now a bend of 20-80 degrees up to 6% of the box
+   (8-22px) is tidied, a sharper turn only while it is a tick (up to 3%, 5-11px), and an end with a sharp turn longer than a tick
+   anywhere in its last 8% is a real hook and is left alone. On the 502 logged strokes: gentle end bends under 6% 126 -> 20;
+   no real hook's tip moves 5px or more. The start is tidied as you draw, the end once the finger is up. Only the picture changes:
    the handwriting check still reads every point you drew. */
 function penEnds(pts, s) {
   if (pts.length < 4) return pts;
-  const T = Math.min(18, Math.max(6, s * 0.045));                          // the longest piece that counts as a wobble
+  const T = Math.min(22, Math.max(8, s * 0.06)), T2 = Math.min(11, Math.max(5, s * 0.03));   // the longest wobble: a gentle bend, a sharp one
   const fix = (q, open) => {                                               // q runs from the stroke's end inward
     const n = q.length, D = [0]; for (let i = 1; i < n; i++) D.push(D[i - 1] + Math.hypot(q[i].x - q[i - 1].x, q[i].y - q[i - 1].y));
-    if (D[n - 1] < T + 15 || open) return null;
+    if (D[n - 1] < T + 20 || open) return null;
     let best = null;
-    for (let i = 1; i < n - 1 && D[i] <= T; i++) {
+    for (let i = 1; i < n - 1 && D[i] <= Math.max(T, s * 0.08); i++) {     // looks a little past T: a real hook there keeps this end as drawn
       let j = i; while (j < n - 1 && D[j] - D[i] < 15) j++;              // the next 15px: where the stroke really goes
       const ax = q[i].x - q[0].x, ay = q[i].y - q[0].y, al = Math.hypot(ax, ay), bx = q[j].x - q[i].x, by = q[j].y - q[i].y, bl = Math.hypot(bx, by);
       if (al < 2 || bl < 8) continue;
       const turn = Math.acos(Math.max(-1, Math.min(1, -(ax * bx + ay * by) / (al * bl)))) * 180 / Math.PI;   // 0 = straight on
       const ang = 180 - turn;
-      if (ang >= 40 && (!best || ang > best.ang)) best = { i, ang, ux: -bx / bl, uy: -by / bl };
+      if (ang >= 80 && D[i] > T2) return null;                            // a real hook (sharp and longer than a tick): leave this end alone
+      if (ang < 20 || D[i] > T) continue;                                  // straight on, or too long to be a wobble
+      if (!best || ang > best.ang) best = { i, ang, ux: -bx / bl, uy: -by / bl };
     }
     if (!best) return null;
     const { i, ux, uy } = best, o = q[i], out = []; let far = 0;
@@ -13897,10 +13904,6 @@ function penEnds(pts, s) {
   if (out !== pts) out.done = pts.done;
   return out;
 }
-/* 3.45.228 (ilkem, eight Write screenshots with the stroke ends circled: "the brush is inaccurate and does haphazard strokes"):
-   every circle sat where the line went thin. The pen drew fast ink up to 40% thinner and drew each short piece of a stroke on its
-   own with its own width, so where the thumb sped up toward a stroke's end the line thinned and kinked. Now a stroke is one smooth
-   line of one width (penW: 2.4-3.6px), through every point the screen reported, with penEnds tidying the little end hooks. */
 function drawStroke(ctx, raw, base, color, s) {
   const pts = s ? penEnds(raw, s) : raw;
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -16452,7 +16455,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.228';
+const APP_VERSION = '3.45.229';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
