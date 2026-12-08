@@ -1,1 +1,1 @@
-{"version": "3.45.229", "notes": "The small kinks at the start and end of strokes are tidied too (the end of a 丿 bending off, the start of a rising stroke): gentle bends up to about 20px are laid back onto the stroke. Real hooks are left exactly as drawn"}
+{"version": "3.45.230", "notes": "Smoother pen: the small tremors along a stroke (a pixel or two sideways, the phone sends a point every 8ms) are evened out, so lines no longer look lumpy. Shapes, corners, length and both ends stay where your thumb went"}

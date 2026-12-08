@@ -13904,8 +13904,31 @@ function penEnds(pts, s) {
   if (out !== pts) out.done = pts.done;
   return out;
 }
+/* 3.45.230 (ilkem, on 3.45.229: "still wobbles"; the Dictionary logged 多 point by point): the wobble runs along the whole stroke,
+   not only at its ends. The phone sends a point every 8ms, so each small tremor of the thumb (a pixel or two sideways) was drawn as a
+   kink. penSmooth evens out tremors that small: the stroke is laid out in 1px steps and each step is averaged with its neighbours
+   along the line (a Gaussian, 1.5-3px by box size). Strokes keep their shape, corners and length; both ends stay exactly where the thumb
+   went down and came up. */
+function penSmooth(pts, s) {
+  if (pts.length < 3) return pts;
+  const sig = Math.max(1.5, Math.min(3, s / 110)), step = 1, R = Math.ceil(3 * sig / step);
+  const q = [{ x: pts[0].x, y: pts[0].y }]; let carry = 0;                      // even 1px steps along the stroke
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i], d = Math.hypot(b.x - a.x, b.y - a.y); let u = step - carry;
+    while (u <= d) { q.push({ x: a.x + (b.x - a.x) * u / d, y: a.y + (b.y - a.y) * u / d }); u += step; }
+    carry = d - (u - step);
+  }
+  const last = pts[pts.length - 1]; if (Math.hypot(last.x - q[q.length - 1].x, last.y - q[q.length - 1].y) > 0.3) q.push({ x: last.x, y: last.y });
+  const n = q.length, w = []; for (let k = 0; k <= R; k++) w.push(Math.exp(-((k * step) ** 2) / (2 * sig * sig)));
+  const out = q.map((p, i) => {
+    const r = Math.min(R, i, n - 1 - i); let sx = 0, sy = 0, sw = 0;            // the window shrinks to nothing at the ends, so they stay put
+    for (let k = -r; k <= r; k++) { const ww = w[Math.abs(k)]; sx += q[i + k].x * ww; sy += q[i + k].y * ww; sw += ww; }
+    return { x: sx / sw, y: sy / sw, t: 0 };
+  });
+  out.done = pts.done; return out;
+}
 function drawStroke(ctx, raw, base, color, s) {
-  const pts = s ? penEnds(raw, s) : raw;
+  const pts = s ? penSmooth(penEnds(raw, s), s) : raw;
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
   ctx.lineWidth = base; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
@@ -14348,7 +14371,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(penEnds(st, s), n));   // starts from the line you saw (penEnds)
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(penSmooth(penEnds(st, s), s), n));   // starts from the line you saw
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -16455,7 +16478,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.229';
+const APP_VERSION = '3.45.230';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
