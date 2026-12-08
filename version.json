@@ -1,1 +1,1 @@
-{"version": "3.45.230", "notes": "Smoother pen: the small tremors along a stroke (a pixel or two sideways, the phone sends a point every 8ms) are evened out, so lines no longer look lumpy. Shapes, corners, length and both ends stay where your thumb went"}
+{"version": "3.45.231", "notes": "The ink no longer runs past your thumb: the last jump the phone reports as the thumb lifts (about 1 stroke in 5, up to 87px) is held back to the stroke usual step, so the line ends where your thumb was"}

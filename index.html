@@ -13927,8 +13927,27 @@ function penSmooth(pts, s) {
   });
   out.done = pts.done; return out;
 }
+/* 3.45.231 (ilkem: "the brush shouldnt go beyong ur thumb. pls not further ... sometimes the characters look unidentifiable"):
+   3.45.196's rein on the last jump is back (3.45.226 took it out with the revert). As the thumb lifts, the phone often reports one
+   last jump far past where the thumb was: in the log about 1 stroke in 5 ends with a step 2.5 times the stroke's usual step or more,
+   up to 87px (茶 天 西 北). Once the finger is up, each of those last steps (at most the last 3) is drawn at most twice the
+   stroke's usual step, in the same direction, so the line ends where the thumb was. */
+function liftCap(pts) {
+  if (!pts.done || pts.length < 6) return pts;
+  const d = []; for (let i = 1; i < pts.length; i++) d.push(Math.hypot(pts[i].x - pts[i - 1].x, pts[i].y - pts[i - 1].y));
+  const body = (d.length >= 7 ? d.slice(1, -4) : d.slice(0, -4)).sort((a, b) => a - b), med = Math.max(1, body[body.length >> 1] || 1);
+  let k = d.length; while (k > d.length - 3 && k > 2 && d[k - 1] >= 2.5 * med && d[k - 1] >= 5) k--;
+  if (k === d.length) return pts;
+  const out = pts.slice(0, k + 1);
+  for (let i = k; i < d.length; i++) {
+    const a = pts[i], b = pts[i + 1], f = Math.min(1, 2 * med / d[i]), q = out[out.length - 1];
+    out.push({ x: q.x + (b.x - a.x) * f, y: q.y + (b.y - a.y) * f, t: b.t });
+  }
+  out.done = true;
+  return out;
+}
 function drawStroke(ctx, raw, base, color, s) {
-  const pts = s ? penSmooth(penEnds(raw, s), s) : raw;
+  const pts = s ? penSmooth(penEnds(liftCap(raw), s), s) : raw;
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
   ctx.lineWidth = base; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
@@ -14371,7 +14390,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(penSmooth(penEnds(st, s), s), n));   // starts from the line you saw
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(penSmooth(penEnds(liftCap(st), s), s), n));   // starts from the line you saw
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -16478,7 +16497,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.230';
+const APP_VERSION = '3.45.231';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
