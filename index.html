@@ -9327,9 +9327,15 @@ function ProfileView() {
   </div>`;
 }
 
+/* 3.45.224: tapping the XP lightning opens Profile scrolled to the XP chart; on Profile already it glides there */
+function toXpChart() {
+  const was = S.view === 'profile'; if (!was) nav('#/profile');
+  const go = () => $('.pf-xc')?.scrollIntoView({ block: 'center', behavior: was && !stillMotion() ? 'smooth' : 'auto' });
+  if (was) go(); else requestAnimationFrame(go);
+}
 /* 3.45.50: your XP as a dragon pearl between the flag and the flame at the top of Decks and Read; tap it for Profile */
 const XpBtn = () => { const xp = xpTotal();
-  return `<button class="hm-xp" data-act="hm-xp" aria-label="${xp} XP. Open Profile">${xpSvg()}<b>${xp >= 10000 ? (xp / 1000).toFixed(xp >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : xp.toLocaleString('en')}</b></button>`; };
+  return `<button class="hm-xp" data-act="hm-xp" aria-label="${xp} XP. Open your XP chart">${xpSvg()}<b>${xp >= 10000 ? (xp / 1000).toFixed(xp >= 100000 ? 0 : 1).replace(/\.0$/, '') + 'k' : xp.toLocaleString('en')}</b></button>`; };
 /* the flame in the top-right corner of the Decks page: your streak, tap it to open the Streak page */
 const StreakBtn = () => { const { n, today } = practiceStreak(); streakWidgetSync();
   return `<button class="hm-streak${n ? ' on' : ''}${n && !today ? ' wait' : ''}" data-act="streak" aria-label="${n ? `${n} day streak` : 'No streak yet'}. Open your calendar">${FLAME}<b>${n}</b></button>`; };
@@ -16417,7 +16423,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.223';
+const APP_VERSION = '3.45.224';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18162,8 +18168,8 @@ const A = {
   'read-done-ok': () => closeLayer(() => { riffleBook(S.readFrom); S.readFrom = null; if (rcState().ready) setTimeout(() => rcOpen(moments), stillMotion() ? 0 : 700); else moments(); }),
   'rc-open': () => { const st = rcState(); if (st.ready) rcOpen(moments); else { const left = RC_N - 1 - st.n; toast(`${plural(left, 'more story').replace('storys', 'stories')} to open your 利是`); } },
   'rc-all': () => storiesSheet(),
-  'pf-xp': () => nav('#/read'),
-  'hm-xp': () => { if (S.view !== 'profile') nav('#/profile'); },
+  'pf-xp': () => toXpChart(),   // 3.45.224 (ilkem: "when clicked lightning, go to xp chart profile"): both XP bolts open the chart
+  'hm-xp': () => toXpChart(),
   'side-join': () => { LOG.add('side-account', { pick: 'create' }); acctSheet(false, true); },
   'side-in': () => { LOG.add('side-account', { pick: 'sign-in' }); acctSheet(true); },
   'side-acct': () => acctSheet(),
