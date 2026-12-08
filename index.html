@@ -383,8 +383,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .tk-motif{position:absolute;pointer-events:none;color:#FFE9DE}
 .tk-motif svg{display:block;width:100%;height:100%}
 .tk-tear{position:absolute;top:12px;bottom:12px;right:calc(var(--s) - 2px);border-left:2px dashed rgba(120,95,60,.35);pointer-events:none}
-.tk-main{position:relative;flex:1;min-width:0;padding:14px 16px 15px;display:flex;flex-direction:column;
-  background:repeating-linear-gradient(83deg,rgba(150,120,80,.035) 0 1px,transparent 1px 9px),repeating-linear-gradient(-71deg,rgba(150,120,80,.03) 0 1px,transparent 1px 13px)}   /* a faint rice-paper grain */
+.tk-main{position:relative;flex:1;min-width:0;padding:14px 16px 15px;display:flex;flex-direction:column}   /* plain cream, no grain lines */
 .hd-tk .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
 .hd-tk .hd-zh{font-size:12.5px;opacity:.75}
 .tk-mean{margin-top:6px;font:600 17px/1.2 var(--display);letter-spacing:-.01em;overflow:hidden;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;word-break:break-word}   /* one line, so the ticket stays slim; Learn now shows the whole meaning */
@@ -16474,7 +16473,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.220';
+const APP_VERSION = '3.45.221';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

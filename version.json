@@ -1,1 +1,1 @@
-{"version": "3.45.220", "notes": "The pen no longer wobbles at stroke ends: as the thumb lifts, the last 10-20px used to slide down sideways (a dip at the end of a line, a flattened hook tip). That slide is now laid back onto the stroke, keeping how far the thumb went; real upward hooks stay as drawn. The Dictionary line is 3.6px like the Write pen (was 4.3px)"}
+{"version": "3.45.221", "notes": "Word of the day: the faint diagonal lines behind the word are gone; the ticket's left side is plain cream"}
