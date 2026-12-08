@@ -4289,9 +4289,8 @@ button.scene-tile:active svg{opacity:.92}
   <linearGradient id="flOutP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6A2BE8"/><stop offset=".55" stop-color="#8E44FF"/><stop offset="1" stop-color="#B06BFF"/></linearGradient>
   <linearGradient id="flMidP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#B47CFF"/><stop offset="1" stop-color="#DDB4FF"/></linearGradient>
   <linearGradient id="flCoreP" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF5FF"/><stop offset="1" stop-color="#EBD6FF"/></linearGradient>
-  <radialGradient id="xpPearl" cx=".36" cy=".32" r=".75"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".45" stop-color="#FFF1D6"/><stop offset=".85" stop-color="#F2C98A"/><stop offset="1" stop-color="#D9A04E"/></radialGradient>
-  <radialGradient id="xpPearlBall" cx=".5" cy=".34" r=".7"><stop offset="0" stop-color="#FFFFFF"/><stop offset=".4" stop-color="#FFF1D6"/><stop offset=".82" stop-color="#F2C98A"/><stop offset="1" stop-color="#C98A3A"/></radialGradient>
-  <linearGradient id="xpFlame" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#FF7A1A"/><stop offset="1" stop-color="#FFD15C"/></linearGradient>
+  <linearGradient id="xbTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFEB8A"/><stop offset="1" stop-color="#FFC52B"/></linearGradient>   <!-- 3.45.218: the XP bolt's upper blade -->
+  <linearGradient id="xbLow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFB41F"/><stop offset="1" stop-color="#F28C0C"/></linearGradient>   <!-- and its lower blade -->
 </defs></svg>
 <div id="frame">
   <nav id="side-nav" aria-label="Menu"></nav>
@@ -9680,15 +9679,18 @@ function xpAdd(n, R) {   // R: the round (S.study or S.write), which keeps its o
   if (R) { R.xp = (R.xp || 0) + n; R.xpUp = true; } save();
 }
 const xpOn = k => (db.days[k]?.xp || 0) + Object.values(db.rc?.open || {}).reduce((a, x) => a + (x.t && dayKey(x.t) === k ? x.xp || 0 : 0), 0);   // one day's XP, the 利是 included
-/* 3.45.45: XP is a dragon pearl 龙珠, the pearl of wisdom dragons chase: a gold-white pearl with a swirl and a little flame
-   on top, and it gleams when XP comes in. big: the plain ball for the 利是. A ball looks the same however it turns, so
-   there it flies without spinning, lit from above, and never turns thin like a coin */
+/* 3.45.218 (ilkem: "really put effort into the design of the xp lightning"): XP is a gold lightning bolt, in place of the
+   dragon pearl that read as a coin. Two blades meet on a diagonal, the upper one catching the light and the lower a shade
+   deeper, like folded gold foil; a darker lip below gives it real thickness, the same bottom edge as the red buttons; a thin
+   dark amber line keeps it clear on cream paper, the red 利是 and the gold sunburst. Every corner is rounded by a stroke in
+   the blade's own colour. Same art at every size (big: the 利是 tokens) */
+const XB_ALL = 'M15.9 .7 L3.2 13 H10.3 L7.8 22.3 L20.8 8.8 H13.7 Z', XB_TOP = 'M15.9 .7 L3.2 13 H10.3 L13.7 8.8 Z', XB_LOW = 'M13.7 8.8 H20.8 L7.8 22.3 L10.3 13 Z';
 function xpSvg(big) {
-  if (big) return `<svg class="coin xp" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="url(#xpPearlBall)"/><ellipse cx="12" cy="7.4" rx="2.6" ry="1.4" fill="#fff" opacity=".85"/></svg>`;
-  return `<svg class="coin xp" viewBox="0 0 24 24" aria-hidden="true">`
-    + `<path d="M12 1.6 C13.6 3.4 13.4 4.6 15.2 4.4 C14.4 3.2 16.6 2.6 17.6 4.6 C18.6 6.6 17.2 7.4 18.4 8.6 L5.6 8.6 C6.8 7.4 5.4 6.6 6.4 4.6 C7.4 2.6 9.6 3.2 8.8 4.4 C10.6 4.6 10.4 3.4 12 1.6Z" fill="url(#xpFlame)"/>`
-    + `<circle cx="12" cy="13.6" r="8.4" fill="url(#xpPearl)" stroke="#B8812C" stroke-width="1"/><path d="M12 10.6 a3 3 0 1 1 -2.8 4" fill="none" stroke="#C9923A" stroke-width="1.1" stroke-linecap="round"/>`
-    + `<ellipse cx="9.4" cy="10.2" rx="2" ry="1.2" fill="#fff" opacity=".9"/></svg>`;
+  return `<svg class="coin xp${big ? ' xp-big' : ''}" viewBox="0 0 24 24" aria-hidden="true"><g stroke-linejoin="round">`
+    + `<path d="${XB_ALL}" transform="translate(0 1.5)" fill="#C86F08" stroke="#8C4F05" stroke-width="2.6"/>`
+    + `<path d="${XB_ALL}" fill="#8C4F05" stroke="#8C4F05" stroke-width="2.6"/>`
+    + `<path d="${XB_LOW}" fill="url(#xbLow)" stroke="#F7A015" stroke-width=".8"/><path d="${XB_TOP}" fill="url(#xbTop)" stroke="#FFD647" stroke-width=".8"/></g>`
+    + `<path d="M14.5 2.7 L5.9 11.3" stroke="#fff" stroke-width="1.05" stroke-linecap="round" opacity=".8"/></svg>`;
 }
 /* 3.45.198 (ilkem: "when i open the lishi, the animation of the dragon pearls doesnt show"): the pearl sits on its own 3D plane,
    like the faces of the coins it replaced. Safari draws a preserve-3d holder (.lxo-c) as a bare 3D container and drops
@@ -16435,7 +16437,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.217';
+const APP_VERSION = '3.45.218';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
