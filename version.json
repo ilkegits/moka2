@@ -1,1 +1,1 @@
-{"version": "3.45.227", "notes": "The little hooks at the start and end of strokes are tidied, worked out from your own drawings: a sharp end piece under about 4% of the box (in any direction, at either end) is laid back onto the stroke. Real hooks are longer and stay. Otherwise the pen of 24 November"}
+{"version": "3.45.228", "notes": "The pen no longer goes thin and scratchy toward the end of a stroke: each stroke is one smooth line of one width (it drew fast ink up to 40% thinner, piece by piece). The little end hooks stay tidied"}

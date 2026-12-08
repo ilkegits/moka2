@@ -13897,21 +13897,17 @@ function penEnds(pts, s) {
   if (out !== pts) out.done = pts.done;
   return out;
 }
+/* 3.45.228 (ilkem, eight Write screenshots with the stroke ends circled: "the brush is inaccurate and does haphazard strokes"):
+   every circle sat where the line went thin. The pen drew fast ink up to 40% thinner and drew each short piece of a stroke on its
+   own with its own width, so where the thumb sped up toward a stroke's end the line thinned and kinked. Now a stroke is one smooth
+   line of one width (penW: 2.4-3.6px), through every point the screen reported, with penEnds tidying the little end hooks. */
 function drawStroke(ctx, raw, base, color, s) {
   const pts = s ? penEnds(raw, s) : raw;
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
   if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
-  let w = base * 1.05;
-  for (let i = 1; i < pts.length; i++) {
-    const a = pts[i - 1], b = pts[i];
-    const v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(1, b.t - a.t);
-    const target = base * Math.max(0.6, Math.min(1.15, 1.15 - v * 0.25));
-    w = w * 0.75 + target * 0.25;
-    const m0 = i > 1 ? mid(pts[i - 2], a) : a, m1 = mid(a, b);
-    ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.quadraticCurveTo(a.x, a.y, m1.x, m1.y); ctx.stroke();
-  }
-  const l = pts[pts.length - 1], m = mid(pts[pts.length - 2], l);
-  ctx.lineWidth = w * 0.85; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(l.x, l.y); ctx.stroke();
+  ctx.lineWidth = base; ctx.beginPath(); ctx.moveTo(pts[0].x, pts[0].y);
+  for (let i = 1; i < pts.length - 1; i++) { const m = mid(pts[i], pts[i + 1]); ctx.quadraticCurveTo(pts[i].x, pts[i].y, m.x, m.y); }
+  ctx.lineTo(pts[pts.length - 1].x, pts[pts.length - 1].y); ctx.stroke();
 }
 /* ---------- handwriting check ----------
    Two independent opinions, both ignoring stroke order:
@@ -16456,7 +16452,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.227';
+const APP_VERSION = '3.45.228';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
