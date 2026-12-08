@@ -1,1 +1,1 @@
-{"version": "3.45.223", "notes": "The Dictionary writes with the thin pen: the Write pen as it was before the brush was made thicker (at most 3.6px, thinner where you move fast), instead of an even 4.3px line"}
+{"version": "3.45.224", "notes": "No more wobble at stroke ends: the slide as the thumb lifts is taken out (3.45.220 missed most of it because a real thumb jitters a little; the bend is now found on a smoothed copy). Real upward hooks stay. The Dictionary line is one even thin 3.6px line again; the Write pen is as before the brush was made thicker"}
