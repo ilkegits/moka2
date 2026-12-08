@@ -1,1 +1,1 @@
-{"version": "3.45.222", "notes": "The writing pen is back to how it was a week ago (3.45.171): every pad draws every point the screen reports, with no end corrections (the quick-stroke rein of 3.45.196 and the lift-slide straightening of 3.45.220 are gone), and the Dictionary line is 4.3px again"}
+{"version": "3.45.223", "notes": "The Dictionary writes with the thin pen: the Write pen as it was before the brush was made thicker (at most 3.6px, thinner where you move fast), instead of an even 4.3px line"}
