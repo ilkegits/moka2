@@ -1,1 +1,1 @@
-{"version": "3.45.231", "notes": "The ink no longer runs past your thumb: the last jump the phone reports as the thumb lifts (about 1 stroke in 5, up to 87px) is held back to the stroke usual step, so the line ends where your thumb was"}
+{"version": "3.45.232", "notes": "Guided writing: the character to trace is lighter, more see-through"}

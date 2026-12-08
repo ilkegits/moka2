@@ -14517,7 +14517,8 @@ function initGuided(boxes, chars, s) {
   W.writers = boxes.map((box, i) => HanziWriter.create(box.querySelector('.quiz'), chars[i], writerOpts(s, {
     showCharacter: false, showOutline: true,   // 3.45.205: the trace is always there, no Outline button
     // 3.45.203 (ilkem: "make it even more opaque ... i dont wanna see my own brush"): a darker trace, and your pen line stays invisible; each right stroke still fills in
-    strokeColor: css('--ink'), outlineColor: '#C2B092', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
+    // 3.45.232 (ilkem: "make it even more opaque" = more see-through): the trace is lighter, #C2B092 to #DDD3C1
+    strokeColor: css('--ink'), outlineColor: '#DDD3C1', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
@@ -16497,7 +16498,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.231';
+const APP_VERSION = '3.45.232';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
