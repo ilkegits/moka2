@@ -13861,69 +13861,36 @@ const penW = s => Math.max(2.4, Math.min(3.6, s / 32));
 function redraw(box) {
   const ctx = box._ctx, s = box._s; ctx.clearRect(0, 0, s, s);
   const color = css('--ink'), base = penW(s);
-  for (const st of box._strokes) drawStroke(ctx, st, base, color, s);
+  for (const st of box._strokes) drawStroke(ctx, st, base, color);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
-/* 3.45.235 (ilkem: "If I very quickly draw a line with my finger thats long, it cuts that line off very early, even showing it
-   fully briefly on screen before deleting much of it ... It essentially desn't fully regard my fingers path exactly and changes
-   it"): reproduced with a simulated finger, frame by frame. A 150px flick was drawn in full while the finger was down, and 120px
-   of it vanished the moment it lifted. The cause was liftCap (3.45.196, back in 3.45.231): once the finger was up it took a quick
-   stroke's last, fastest steps for a jump and shrank them. They are the thumb's real path: in the phone log every stroke that ends
-   on such steps keeps speeding up in a straight line (3 10 16 29 63px), and liftCap cut 88 of the 501 logged strokes, half of them
-   by 43px or more. penEnds (3.45.227/229) also moved stroke ends once the finger was up (115 of 501, up to 16px) and stroke starts
-   while drawing. Both are gone, and nothing looks at whether the finger is up any more.
-   The rule now: the ink is the finger's path. penPath goes through every point the screen reports, adds nothing and removes
-   nothing, and the line on screen while the finger is down is, pixel for pixel, the line that stays when it lifts. A quick stroke
-   has few points (one every 8ms, 20-60px apart), so between them the line is a curve through the points (centripetal Catmull-Rom,
-   which does not swing wide) instead of straight pieces. Tremors of a pixel or two are still evened out as in 3.45.230: the line
-   is laid out in 1px steps and each step averaged with its neighbours (a Gaussian, 1.5-3px by box size); both ends stay exactly
-   where the thumb went down and came up. One width, 2.4-3.6px. Only the picture: the handwriting check reads the raw points. */
-function penPath(pts, s) {
-  const P = [pts[0]]; for (let i = 1; i < pts.length; i++) { const a = P[P.length - 1], b = pts[i]; if (Math.hypot(b.x - a.x, b.y - a.y) > 0.05) P.push(b); }   // a resting finger repeats its point
-  if (P.length < 3) return P;
-  const n = P.length, c = [{ x: P[0].x, y: P[0].y }], past = (a, b) => ({ x: 2 * a.x - b.x, y: 2 * a.y - b.y });   // past the first and last point: straight on
-  for (let i = 0; i < n - 1; i++) {   // the curve through the points, in pieces of 1px or less
-    const p1 = P[i], p2 = P[i + 1], d = Math.hypot(p2.x - p1.x, p2.y - p1.y), m = Math.ceil(d);
-    if (m > 2) {
-      const p0 = i ? P[i - 1] : past(p1, p2), p3 = i < n - 2 ? P[i + 2] : past(p2, p1);
-      const t1 = Math.sqrt(Math.hypot(p1.x - p0.x, p1.y - p0.y)), t2 = t1 + Math.sqrt(d), t3 = t2 + Math.sqrt(Math.hypot(p3.x - p2.x, p3.y - p2.y));
-      const mix = (a, b, ta, tb, t) => ({ x: (a.x * (tb - t) + b.x * (t - ta)) / (tb - ta), y: (a.y * (tb - t) + b.y * (t - ta)) / (tb - ta) });
-      for (let k = 1; k < m; k++) {
-        const t = t1 + (t2 - t1) * k / m, a1 = mix(p0, p1, 0, t1, t), a2 = mix(p1, p2, t1, t2, t), a3 = mix(p2, p3, t2, t3, t);
-        c.push(mix(mix(a1, a2, 0, t2, t), mix(a2, a3, t1, t3, t), t1, t2, t));
-      }
-    }
-    c.push({ x: p2.x, y: p2.y });
-  }
-  const sig = Math.max(1.5, Math.min(3, s / 110)), step = 1, R = Math.ceil(3 * sig / step);
-  const q = [c[0]]; let carry = 0;
-  for (let i = 1; i < c.length; i++) {
-    const a = c[i - 1], b = c[i], d = Math.hypot(b.x - a.x, b.y - a.y); let u = step - carry;
-    while (u <= d) { q.push({ x: a.x + (b.x - a.x) * u / d, y: a.y + (b.y - a.y) * u / d }); u += step; }
-    carry = d - (u - step);
-  }
-  const last = c[c.length - 1]; if (q.length < 2 || Math.hypot(last.x - q[q.length - 1].x, last.y - q[q.length - 1].y) > 0.3) q.push(last); else q[q.length - 1] = last;   // the line ends on the last point exactly
-  const N = q.length, w = []; for (let k = 0; k <= R; k++) w.push(Math.exp(-((k * step) ** 2) / (2 * sig * sig)));
-  return q.map((p, i) => {
-    const r = Math.min(R, i, N - 1 - i); let sx = 0, sy = 0, sw = 0;   // the window shrinks to nothing at both ends, so they stay put
-    for (let k = -r; k <= r; k++) { const ww = w[Math.abs(k)]; sx += q[i + k].x * ww; sy += q[i + k].y * ww; sw += ww; }
-    return { x: sx / sw, y: sy / sw, t: 0 };
-  });
-}
+/* 3.45.236 (ilkem: "look at the brush settings of shihanzi2. and appropriate it pls to shihanzi"): the brush is ShiHanzi2's,
+   letter for letter (drawStroke below is its function, unchanged): it draws through every point the screen reports, a little
+   thicker where the thumb is slow and thinner where it is quick (0.6 to 1.15 of the width, eased from point to point), each piece
+   rounded through the points' midpoints, 2.4-3.6px wide by box size (penW). It is the brush ShiHanzi itself had from 24 November
+   to 3.45.171 and in 3.45.226. Nothing is smoothed, added, cut or moved, and nothing depends on the finger lifting: the line seen
+   while drawing is the line that stays (3.45.235 found liftCap cutting quick strokes short at the lift; liftCap, penEnds and
+   penPath are gone). Write, the quick-add pads and the Dictionary all draw with it; the after-Check morph starts from the raw
+   points, as in ShiHanzi2. */
 let penUpN = 0;
 function penUpLog(p, st) {   // for the log only: does the phone report the lift somewhere other than the last point it sent? (the first 30 times)
   const q = st[st.length - 1], d = Math.hypot(p.x - q.x, p.y - q.y);
   if (d >= 2 && penUpN++ < 30) LOG.add('pen-up', { gap: Math.round(d), pts: st.length });
 }
-function drawStroke(ctx, raw, base, color, s) {
-  if (raw._n !== raw.length || raw._s !== s) {   // a stroke's line is worked out once per new point: redraw runs on every move of the finger, for every stroke in the box, and on a slow phone the line fell behind a quick finger
-    const pts = penPath(raw, s); let d = null;
-    if (pts.length > 1) { d = new Path2D(); d.moveTo(pts[0].x, pts[0].y); for (let i = 1; i < pts.length; i++) d.lineTo(pts[i].x, pts[i].y); }
-    raw._n = raw.length; raw._s = s; raw._d = d; raw._o = pts[0];
-  }
+function drawStroke(ctx, pts, base, color) {
   ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
-  if (!raw._d) { ctx.beginPath(); ctx.arc(raw._o.x, raw._o.y, base * 0.5, 0, 7); ctx.fill(); return; }   // a tap: a dot
-  ctx.lineWidth = base; ctx.stroke(raw._d);
+  if (pts.length < 2) { ctx.beginPath(); ctx.arc(pts[0].x, pts[0].y, base * 0.5, 0, 7); ctx.fill(); return; }
+  let w = base * 1.05;
+  for (let i = 1; i < pts.length; i++) {
+    const a = pts[i - 1], b = pts[i];
+    const v = Math.hypot(b.x - a.x, b.y - a.y) / Math.max(1, b.t - a.t);
+    const target = base * Math.max(0.6, Math.min(1.15, 1.15 - v * 0.25));
+    w = w * 0.75 + target * 0.25;
+    const m0 = i > 1 ? mid(pts[i - 2], a) : a, m1 = mid(a, b);
+    ctx.lineWidth = w; ctx.beginPath(); ctx.moveTo(m0.x, m0.y); ctx.quadraticCurveTo(a.x, a.y, m1.x, m1.y); ctx.stroke();
+  }
+  const l = pts[pts.length - 1], m = mid(pts[pts.length - 2], l);
+  ctx.lineWidth = w * 0.85; ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(l.x, l.y); ctx.stroke();
 }
 /* ---------- handwriting check ----------
    Two independent opinions, both ignoring stroke order:
@@ -14361,7 +14328,7 @@ function alongLine(pts, n) {           // n points spread evenly along a line
 function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
-  const U = box._strokes.filter(st => st.length).map(st => alongLine(penPath(st, s), n));   // starts from the line you saw
+  const U = box._strokes.filter(st => st.length).map(st => alongLine(st, n));   // starts from the line you saw
   const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
@@ -15161,7 +15128,7 @@ function mountDict() {
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); ctx.clearRect(0, 0, W, H);
     /* 3.45.226 (ilkem: "just do the brush of 2 weeks ago"): the Write pen of 24 November, nothing corrected */
     const base = penW(Math.min(W, H)), ink = css('--ink');
-    for (const s of st.strokes) drawStroke(ctx, s, base, ink, Math.min(W, H));
+    for (const s of st.strokes) drawStroke(ctx, s, base, ink);
   };
   const size = () => { const r = pad.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * devicePixelRatio); cv.height = Math.round(H * devicePixelRatio); draw(); };
   const recog = async () => {
@@ -16470,7 +16437,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.235';
+const APP_VERSION = '3.45.236';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

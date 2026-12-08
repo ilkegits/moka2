@@ -1,1 +1,1 @@
-{"version": "3.45.235", "notes": "Writing: a quick stroke is no longer cut short when the finger lifts. The line is exactly the thumb's path at any speed, and it follows a fast finger without lag"}
+{"version": "3.45.236", "notes": "Writing: the brush is now ShiHanzi2's brush, exactly. Same finger, same line, in Write, the quick-add pads and the Dictionary"}
