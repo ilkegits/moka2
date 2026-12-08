@@ -2160,19 +2160,16 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 /* 3.45.71 (ilkem: "just copy it from pleco ... the full screening"): like Pleco the pad is the whole rest of the screen, edge to edge
    and down to the bottom edge, plain, under a thin line; the tab bar floats over it */
 .dc-pad{position:relative;flex:1;min-height:200px;margin:0 -20px;border-top:1px solid var(--line);overflow:hidden}
-/* 3.45.217: the empty pad. A faint 田字格 shows where to write; a row of searches to try sits at the top */
+/* 3.45.217: the empty pad says where to write; a row of searches to try sits at the top. 3.45.219 (ilkem: "get rid of the
+   tianzige on the dictionary page. but the write the character here text is good"): the faint 田字格 is gone, the words stay */
 .dc-empty{position:absolute;inset:0 0 calc(var(--tabh) + 70px + env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none}
 .dc-empty[hidden],.dc-try[hidden]{display:none}
-.dc-ebox{width:min(190px,46vw);aspect-ratio:1;border-radius:14px;border:1.5px solid rgba(178,58,44,.28);
-  background:linear-gradient(rgba(178,58,44,.16),rgba(178,58,44,.16)) center/100% 1px no-repeat,linear-gradient(rgba(178,58,44,.16),rgba(178,58,44,.16)) center/1px 100% no-repeat,
-  linear-gradient(45deg,transparent calc(50% - .5px),rgba(178,58,44,.1) calc(50% - .5px),rgba(178,58,44,.1) calc(50% + .5px),transparent calc(50% + .5px)),
-  linear-gradient(-45deg,transparent calc(50% - .5px),rgba(178,58,44,.1) calc(50% - .5px),rgba(178,58,44,.1) calc(50% + .5px),transparent calc(50% + .5px)),rgba(254,252,249,.55)}
 .dc-elab{font-size:14.5px;font-weight:600;color:var(--muted)}
 .dc-try{position:absolute;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;z-index:2;pointer-events:none}
 .dc-try button{pointer-events:auto}
 .dc-try>span{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
 .dc-try button{height:34px;padding:0 13px;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.14);font-size:15px;color:var(--ink);font-family:var(--hanzi),var(--ui)}
-.dc-try button.py{font:500 15px/1 var(--ui)}
+.dc-try button.py{margin:0;font:500 15px/1 var(--ui)}   /* 3.45.219 (ilkem: "make them all be in line. the english aint"): the app's pinyin style pushed pengyou 14px down */
 .dc-try button:active{background:var(--paper-deep)}
 #frame.tabs .screen.dc{padding-bottom:0}
 #frame:has(.screen.dc) #tab-guard{display:none}
@@ -15044,7 +15041,7 @@ function DictView() {
       </div>
     </div>
     <div class="dc-pad" id="dcPad">
-      <div class="dc-empty" id="dcEmpty" aria-hidden="true"><span class="dc-ebox"></span><span class="dc-elab">Write a character here</span></div>
+      <div class="dc-empty" id="dcEmpty" aria-hidden="true"><span class="dc-elab">Write a character here</span></div>
       <canvas id="dcInk" aria-label="Writing pad"></canvas>
       <div class="dc-try" id="dcTry"><span>Try</span>${['你好', '学习', '猫', 'pengyou'].map(q => `<button data-q="${zhT(q)}"${HAN.test(q) ? '' : ' class="py"'}>${zhT(q)}</button>`).join('')}</div>
       <button class="dc-undo icon-btn" id="dcUndo" aria-label="Undo last stroke" hidden>${I.undo}</button>
@@ -15125,7 +15122,7 @@ function mountDict() {
   const draw = () => {
     ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); ctx.clearRect(0, 0, W, H);
     ctx.strokeStyle = css('--ink'); ctx.lineCap = ctx.lineJoin = 'round'; ctx.lineWidth = Math.min(6, Math.max(3.5, Math.min(W, H) / 95));   // 3.45.68: Pleco's thin line, about 1% of the pad (4 px on a phone)
-    for (const s of st.strokes) {
+    for (const s of st.strokes.map(liftCap)) {   // 3.45.219: the Write pen's rein on the jump a quick stroke makes as the thumb lifts
       ctx.beginPath(); ctx.moveTo(s[0].x, s[0].y);
       if (s.length === 1) ctx.lineTo(s[0].x + .1, s[0].y);
       for (let i = 1; i < s.length - 1; i++) ctx.quadraticCurveTo(s[i].x, s[i].y, (s[i].x + s[i + 1].x) / 2, (s[i].y + s[i + 1].y) / 2);
@@ -15156,8 +15153,11 @@ function mountDict() {
   const take = c => {   // a guessed character goes into the bar and the pad clears for the next one
     if (!c) return;
     if (!HAN.test(st.text)) st.text = '';   // pinyin typed before: the drawn character takes its place
+    /* 3.45.219: the drawing goes in the log with the pick (each point: x, y, ms since the stroke began, pressure x100, touch
+       width), so the next "the line went somewhere my thumb didn't" can be read from the phone, not guessed */
+    const ink = st.strokes.map(s => s.map(q => [Math.round(q.x), Math.round(q.y), Math.round(q.t - s[0].t), Math.round((q.f || 0) * 100), Math.round(q.w || 0)]));
     st.text += c; clearPad(); paintRow(); haptic(8);
-    LOG.add('dict-pick', { c });
+    LOG.add('dict-pick', { c, ink: ink.length ? ink : undefined });
   };
   const back = () => {   // delete: the strokes on the pad first, then the last character (or English word) in the bar
     if (st.strokes.length) { clearPad(); paintRow(); return; }
@@ -15173,7 +15173,7 @@ function mountDict() {
   };
   /* the pad: one finger writes, two fingers clear it, a tap on an empty pad deletes the last character */
   const live = new Map(); let cur = null, down = null, multi = false;
-  const pt = e => { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
+  const pt = e => { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp, f: e.pressure, w: e.width }; };   // f, w: how hard and how wide the touch is, for the log
   cv.addEventListener('pointerdown', e => {
     if (e.button > 0) return;
     live.set(e.pointerId, 1); cv.setPointerCapture?.(e.pointerId);
@@ -15194,7 +15194,7 @@ function mountDict() {
   });
   const up = e => {
     live.delete(e.pointerId); if (!cur) return;
-    const s = cur; cur = null;
+    const s = cur; cur = null; s.done = true; draw();   // finger up: liftCap may now rein in the last jump (the reader still gets every point)
     if (multi) return;
     const last = s[s.length - 1], still = Math.hypot(last.x - down.x, last.y - down.y) < 8 && last.t - down.t < 300;
     if (down.empty && still) { st.strokes.pop(); draw(); back(); haptic(6); return; }   // tap when clear: delete
@@ -16437,7 +16437,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.218';
+const APP_VERSION = '3.45.219';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
