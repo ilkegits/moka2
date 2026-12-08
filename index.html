@@ -13858,10 +13858,34 @@ function initFreeBox(box, s) {
    made strokes fall short (北's rising stroke stopped before the upright, 西's bottom line didn't close), so the ends stay as reported.
    Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same. */
 const penW = s => Math.max(2.4, Math.min(3.6, s / 32));
-function redraw(box) {
-  const ctx = box._ctx, s = box._s; ctx.clearRect(0, 0, s, s);
-  const color = css('--ink'), base = penW(s);
-  for (const st of box._strokes) drawStroke(ctx, st, base, color);
+function redraw(box) { inkPaint(box, box._ctx, box._strokes, penW(box._s), css('--ink')); }
+/* 3.45.237: every move of the finger used to draw every stroke on the pad again, so the line fell further behind the finger the
+   fuller a character got (16 strokes, CPU slowed 6x: 4.2ms a move). Now the finished strokes are kept as a picture (host._bk, a
+   canvas of the same size), and while a stroke grows only the patch around that stroke is wiped, filled from the picture and
+   drawn again. Whole pixels are copied, so the ink is exactly what drawing every stroke gives. The picture is made again when a
+   kept stroke is no longer the same (undo, clear, a new size or colour). */
+function inkPaint(host, ctx, strokes, base, color) {
+  const cv = ctx.canvas, n = strokes.length - 1, key = color + '|' + base + '|' + cv.width + 'x' + cv.height, B = host._bk ||= { n: 0, sts: [], len: [] };
+  let whole = n < 0 || B.key !== key || B.shown !== strokes[n] || B.at !== n || !(strokes[n].length > B.pts);   // anything but "the same last stroke got longer": paint the whole pad
+  if (n > 0) {
+    if (B.key !== key || !B.cv || B.n > n || B.sts.some((st, i) => strokes[i] !== st || st.length !== B.len[i])) {
+      if (!B.cv) { B.cv = document.createElement('canvas'); B.c = B.cv.getContext('2d'); }
+      B.cv.width = cv.width; B.cv.height = cv.height; B.n = 0; B.sts = []; B.len = []; whole = true;   // setting the size also empties it
+    }
+    B.c.setTransform(ctx.getTransform());
+    for (; B.n < n; B.n++) { const st = strokes[B.n]; drawStroke(B.c, st, base, color); B.sts.push(st); B.len.push(st.length); whole = true; }
+  }
+  B.key = key; B.shown = strokes[n]; B.at = n; B.pts = n < 0 ? 0 : strokes[n].length;
+  let x = 0, y = 0, w = cv.width, h = cv.height;
+  if (!whole) {   // the patch: the last stroke's box and the brush's width around it, in whole canvas pixels
+    const m = ctx.getTransform(), pad = base * 1.15 + 3; let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
+    for (const p of strokes[n]) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+    x = Math.max(0, Math.floor((x0 - pad) * m.a + m.e)); y = Math.max(0, Math.floor((y0 - pad) * m.d + m.f));
+    w = Math.min(cv.width, Math.ceil((x1 + pad) * m.a + m.e)) - x; h = Math.min(cv.height, Math.ceil((y1 + pad) * m.d + m.f)) - y;
+    if (m.b || m.c || w <= 0 || h <= 0) { x = y = 0; w = cv.width; h = cv.height; }
+  }
+  ctx.save(); ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(x, y, w, h); if (n > 0) ctx.drawImage(B.cv, x, y, w, h, x, y, w, h); ctx.restore();
+  if (n >= 0) drawStroke(ctx, strokes[n], base, color);
 }
 const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
 /* 3.45.236 (ilkem: "look at the brush settings of shihanzi2. and appropriate it pls to shihanzi"): the brush is ShiHanzi2's,
@@ -14796,7 +14820,7 @@ function cardSheet(cardId) {
         const box = pad.querySelector('#acBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1), hc = pad.querySelector('#acC');
         cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
         box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
-        let cur = null, tw;
+        let cur = null, pid = null, tw;
         const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
         const read = () => {
           clearTimeout(tw); const seq = ++E.seq;
@@ -14811,9 +14835,9 @@ function cardSheet(cardId) {
           }, 160);
         };
         const clear = () => { box._strokes = []; redraw(box); read(); };
-        cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
-        cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; redraw(box); read(); } };
+        cv.addEventListener('pointerdown', e => { e.preventDefault(); if (cur) return; pid = e.pointerId; cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });   // 3.45.237: a second finger is ignored, as in Write
+        cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== pid) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
+        const up = e => { if (cur && e.pointerId === pid) { cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         pad.querySelector('#acUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         pad.querySelector('#acClr').onclick = clear;
@@ -15125,12 +15149,10 @@ function mountDict() {
     paintBox();
   };
   const draw = () => {
-    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0); ctx.clearRect(0, 0, W, H);
-    /* 3.45.226 (ilkem: "just do the brush of 2 weeks ago"): the Write pen of 24 November, nothing corrected */
-    const base = penW(Math.min(W, H)), ink = css('--ink');
-    for (const s of st.strokes) drawStroke(ctx, s, base, ink);
+    ctx.setTransform(devicePixelRatio, 0, 0, devicePixelRatio, 0, 0);
+    inkPaint(cv, ctx, st.strokes, penW(Math.min(W, H)), css('--ink'));   // the Write brush; finished strokes are kept as a picture (3.45.237)
   };
-  const size = () => { const r = pad.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * devicePixelRatio); cv.height = Math.round(H * devicePixelRatio); draw(); };
+  const size = () => { const r = pad.getBoundingClientRect(); W = r.width; H = r.height; cv.width = Math.round(W * devicePixelRatio); cv.height = Math.round(H * devicePixelRatio); if (cv._bk) cv._bk.shown = null; draw(); };   // sizing empties the canvas: paint all of it
   const recog = async () => {
     const n = ++seq, lang = zh;   // the pad always reads Chinese; English is typed
     if (!st.strokes.length) { st.cands = []; st.err = false; paintRow(); return; }
@@ -15171,36 +15193,47 @@ function mountDict() {
     if (!keep) { st.text = ''; setMode('pad'); }   // English words and characters don't mix in one search
     clearPad(); paintRow();
   };
-  /* the pad: one finger writes, two fingers clear it, a tap on an empty pad deletes the last character */
-  const live = new Map(); let cur = null, down = null, multi = false;
+  /* the pad: one finger writes, a tap with two fingers clears it, a tap on an empty pad deletes the last character.
+     3.45.237: only a tap with two fingers clears: the second finger has to come down within 0.3s of the first, before the first
+     has drawn (12px). Until now any second touch wiped the pad, also a palm or the other thumb brushing it in the middle of a
+     character. Such a touch is now left out ('rest'), and only the finger that started the stroke draws it. */
+  const live = new Map(); let cur = null, pid = null, down = null, multi = false;
   const pt = e => { const r = pad.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp, f: e.pressure, w: e.width }; };   // f, w: how hard and how wide the touch is, for the log
   cv.addEventListener('pointerdown', e => {
     if (e.button > 0) return;
-    live.set(e.pointerId, 1); cv.setPointerCapture?.(e.pointerId);
-    if (live.size > 1) {   // a second finger: clear the pad
-      multi = true; if (cur) { st.strokes.pop(); cur = null; }
-      if (st.strokes.length) { clearPad(); paintRow(); haptic(12); LOG.add('dict-clear'); }
+    cv.setPointerCapture?.(e.pointerId);
+    if ([...live.values()].some(v => v !== 'rest')) {   // a finger is on the pad already
+      const p = cur && cur[cur.length - 1];
+      if (cur && !(e.timeStamp - down.t < 300 && Math.hypot(p.x - down.x, p.y - down.y) < 12)) { live.set(e.pointerId, 'rest'); return; }
+      live.set(e.pointerId, 'two'); multi = true; if (cur) { st.strokes.pop(); cur = null; pid = null; }
+      if (st.strokes.length) { clearPad(); paintRow(); haptic(12); LOG.add('dict-clear'); } else draw();
       return;
     }
+    live.set(e.pointerId, 'draw'); pid = e.pointerId;
     inp.blur();
     if (k() === 'en') setLang(zh);   // writing on the pad: back to Chinese at once
     multi = false; const p = pt(e); down = { ...p, empty: !st.strokes.length };
     cur = [p]; st.strokes.push(cur); draw();
   });
   cv.addEventListener('pointermove', e => {
-    if (!cur || live.size > 1) return;
+    if (!cur || e.pointerId !== pid) return;
     const evs = e.getCoalescedEvents?.() || []; for (const ev of evs.length ? evs : [e]) cur.push(pt(ev));
     draw();
   });
   const up = e => {
-    live.delete(e.pointerId); if (!cur) return;
-    const s = cur; cur = null; penUpLog(pt(e), s); draw();
+    live.delete(e.pointerId); if (!cur || e.pointerId !== pid) return;
+    const s = cur; cur = null; pid = null; penUpLog(pt(e), s); draw();
     if (multi) return;
     const last = s[s.length - 1], still = Math.hypot(last.x - down.x, last.y - down.y) < 8 && last.t - down.t < 300;
     if (down.empty && still) { st.strokes.pop(); draw(); back(); haptic(6); return; }   // tap when clear: delete
     recog(); paintBox();
   };
-  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => { live.delete(e.pointerId); if (cur) { st.strokes.pop(); cur = null; draw(); } });
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => {   // the phone took the touch away (a swipe in from the screen's edge, say). 3.45.237: what was drawn stays; until now the whole stroke was deleted
+    live.delete(e.pointerId); if (!cur || e.pointerId !== pid) return;
+    const s = cur, keep = s.some(p => Math.hypot(p.x - s[0].x, p.y - s[0].y) >= 8); cur = null; pid = null;
+    if (!keep) st.strokes.pop();
+    draw(); LOG.add('dict-cancel', { kept: keep ? 1 : 0, pts: s.length }); if (keep) { recog(); paintBox(); }
+  });
   $('#dcUndo').onclick = () => { st.strokes.pop(); draw(); recog(); paintBox(); };
   $('#dcBk').onclick = back;
   const tapBar = () => { if (st.strokes.length && st.cands[0]) take(st.cands[0]); else typeNow(); };   // a guess: keep it, write the next one; else type
@@ -15662,7 +15695,7 @@ function quickAddSheet() {
         const box = $q('#qaBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1), cands = $q('#qaC');
         cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
         box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
-        let cur = null, t;
+        let cur = null, pid = null, t;
         const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
         const read = () => {
           clearTimeout(t); const seq = ++Q.seq;
@@ -15677,9 +15710,9 @@ function quickAddSheet() {
           }, 160);
         };
         const clearPad = () => { box._strokes = []; redraw(box); read(); };
-        cv.addEventListener('pointerdown', e => { e.preventDefault(); cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
-        cv.addEventListener('pointermove', e => { if (!cur) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
-        const up = () => { if (cur) { cur = null; redraw(box); read(); } };
+        cv.addEventListener('pointerdown', e => { e.preventDefault(); if (cur) return; pid = e.pointerId; cv.setPointerCapture(e.pointerId); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });   // 3.45.237: a second finger is ignored, as in Write
+        cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== pid) return; const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
+        const up = e => { if (cur && e.pointerId === pid) { cur = null; redraw(box); read(); } };
         cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
         $q('#qaUndo').onclick = () => { box._strokes.pop(); redraw(box); read(); };
         $q('#qaClr').onclick = clearPad;
@@ -16437,7 +16470,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.236';
+const APP_VERSION = '3.45.237';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

@@ -1,1 +1,1 @@
-{"version": "3.45.236", "notes": "Writing: the brush is now ShiHanzi2's brush, exactly. Same finger, same line, in Write, the quick-add pads and the Dictionary"}
+{"version": "3.45.237", "notes": "Writing: the line keeps up with the finger however full the box is. Dictionary: only a tap with two fingers clears the pad, a palm touching it no longer does"}
