@@ -131,6 +131,28 @@ html{overscroll-behavior-y:none}
    and its buttons (streak flame, menu) on the right, so they sit at the same spot on every tab */
 .screen .pg-head{height:60px;margin-top:0;margin-bottom:14px;align-items:center;flex:none}
 .pg-tr{display:flex;align-items:center;gap:12px;margin-right:-12px}   /* 3.45.59: room between flag, pearl and flame */
+/* 3.45.217: the one-time tip under the flag on Decks */
+.sys-wrap{position:relative;display:grid}
+.sys-tip{position:absolute;top:calc(100% + 10px);left:50%;z-index:30;width:224px;transform:translateX(-50%);display:block;padding:11px 34px 12px 14px;border-radius:14px;
+  background:#2B2420;color:#FBF6EE;font-size:13.5px;line-height:1.4;text-align:left;box-shadow:0 10px 24px -10px rgba(40,25,15,.55);transition:opacity .2s,transform .2s;animation:sysTipIn .35s ease-out both}
+.sys-tip b{font-weight:700;color:#fff}
+.sys-tip::before{content:"";position:absolute;left:50%;top:-6px;width:12px;height:12px;margin-left:-6px;background:inherit;border-radius:2px;transform:rotate(45deg)}
+.sys-tip-x{position:absolute;right:9px;top:9px;width:18px;height:18px;opacity:.6}
+.sys-tip-x svg{width:100%;height:100%}
+.sys-tip.gone{opacity:0;transform:translateX(-50%) translateY(-4px)}
+@keyframes sysTipIn{from{opacity:0;transform:translateX(-50%) translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.sys-tip{animation:none}}
+/* 3.45.217: a new learner's one thing to do on Decks */
+.fs-card{margin:14px 0 24px;padding:16px 16px 14px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.13),0 14px 26px -18px rgba(110,45,20,.35)}
+.fs-lbl{color:var(--seal);font-size:13.5px;font-weight:700}
+.fs-lbl .hd-zh{margin-left:6px;font-size:12.5px;opacity:.75;font-weight:600}
+.fs-t{margin:4px 0 12px;font:600 22px/1.15 var(--display);color:var(--ink)}
+.fs-words{display:flex;gap:8px;margin-bottom:16px;overflow:hidden}
+.fs-w,.fs-more{display:grid;place-items:center;flex:none;min-width:50px;height:50px;padding:0 8px;border-radius:10px;font:500 23px/1 var(--hanzi);color:var(--ink);
+  background:linear-gradient(rgba(178,58,44,.13),rgba(178,58,44,.13)) center/100% 1px no-repeat,linear-gradient(rgba(178,58,44,.13),rgba(178,58,44,.13)) center/1px 100% no-repeat,var(--card-2);box-shadow:inset 0 0 0 1px rgba(178,58,44,.22)}
+.fs-more{font:600 15px/1 var(--ui);color:var(--muted);background:var(--card-2);box-shadow:inset 0 0 0 1px rgba(120,95,60,.14)}
+.fs-go{width:100%;height:54px;font-size:17.5px}
+.fs-sub{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
 .pg-head + .hd-stack{margin-top:0}
 /* 3.45.126: on a phone the Decks page shows the small red seal where its headline was (the bar at the bottom already says Decks).
    The desktop layout keeps the word, because its left menu already carries the seal */
@@ -2138,6 +2160,20 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 /* 3.45.71 (ilkem: "just copy it from pleco ... the full screening"): like Pleco the pad is the whole rest of the screen, edge to edge
    and down to the bottom edge, plain, under a thin line; the tab bar floats over it */
 .dc-pad{position:relative;flex:1;min-height:200px;margin:0 -20px;border-top:1px solid var(--line);overflow:hidden}
+/* 3.45.217: the empty pad. A faint 田字格 shows where to write; a row of searches to try sits at the top */
+.dc-empty{position:absolute;inset:0 0 calc(var(--tabh) + 70px + env(safe-area-inset-bottom));display:grid;place-content:center;justify-items:center;gap:14px;pointer-events:none}
+.dc-empty[hidden],.dc-try[hidden]{display:none}
+.dc-ebox{width:min(190px,46vw);aspect-ratio:1;border-radius:14px;border:1.5px solid rgba(178,58,44,.28);
+  background:linear-gradient(rgba(178,58,44,.16),rgba(178,58,44,.16)) center/100% 1px no-repeat,linear-gradient(rgba(178,58,44,.16),rgba(178,58,44,.16)) center/1px 100% no-repeat,
+  linear-gradient(45deg,transparent calc(50% - .5px),rgba(178,58,44,.1) calc(50% - .5px),rgba(178,58,44,.1) calc(50% + .5px),transparent calc(50% + .5px)),
+  linear-gradient(-45deg,transparent calc(50% - .5px),rgba(178,58,44,.1) calc(50% - .5px),rgba(178,58,44,.1) calc(50% + .5px),transparent calc(50% + .5px)),rgba(254,252,249,.55)}
+.dc-elab{font-size:14.5px;font-weight:600;color:var(--muted)}
+.dc-try{position:absolute;left:20px;right:20px;top:14px;display:flex;align-items:center;gap:8px;flex-wrap:wrap;z-index:2;pointer-events:none}
+.dc-try button{pointer-events:auto}
+.dc-try>span{font-size:13px;font-weight:600;color:var(--muted);margin-right:2px}
+.dc-try button{height:34px;padding:0 13px;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.14);font-size:15px;color:var(--ink);font-family:var(--hanzi),var(--ui)}
+.dc-try button.py{font:500 15px/1 var(--ui)}
+.dc-try button:active{background:var(--paper-deep)}
 #frame.tabs .screen.dc{padding-bottom:0}
 #frame:has(.screen.dc) #tab-guard{display:none}
 #dcInk{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair}
@@ -4465,8 +4501,10 @@ const FLAG_ART = (() => {
   return { cn, tw, hk };
 })();
 const flagSvg = (k, cls = '') => `<span class="flag${cls ? ' ' + cls : ''}" aria-hidden="true"><svg viewBox="0 0 30 20" preserveAspectRatio="xMidYMid slice" focusable="false">${FLAG_ART[k]}</svg></span>`;
-const SysBtn = () => { const k = sysK();
-  return `<button class="sys-btn" data-act="sys" aria-haspopup="dialog" aria-label="Learning ${SYS[k].long}. Change">${flagSvg(k)}</button>`; };
+function sysTipDone() { if (db.prefs.sysTip) return; db.prefs.sysTip = 1; save(); LOG.add('sys-tip-done'); const t = $('.sys-tip'); if (t) { t.classList.add('gone'); setTimeout(() => t.remove(), 220); } }
+const SysBtn = tip => { const k = sysK(), b = `<button class="sys-btn" data-act="sys" aria-haspopup="dialog" aria-label="Learning ${SYS[k].long}. Change">${flagSvg(k)}</button>`;
+  /* 3.45.217: the flag has no words on it, so Decks says once what it is; the tip goes for good when tapped or when the flag is used */
+  return tip && !db.prefs.sysTip ? `<span class="sys-wrap">${b}<button class="sys-tip" data-act="sys-tip-ok">You’re learning <b>${SYS[k].long}</b>. Tap the flag to switch.<span class="sys-tip-x" aria-hidden="true">${I.close}</span></button></span>` : b; };
 
 /* the converter and Jyutping are loaded only for Traditional and Cantonese; the page's head loads them before the app starts
    when the phone remembers your pick (moka2.sys), otherwise (a backup or your account brought it) they load here */
@@ -10182,14 +10220,28 @@ const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
 const gBar = f => f >= 1 ? 100 : Math.round(12 + Math.min(1, Math.max(0, f || 0)) * 83);
 const goLab = (n, total, fmt = String, unit = '') => !n || n * 2 >= total ? `${fmt(Math.max(0, total - n))}${unit} to go` : `${fmt(n)} of ${fmt(total)}${unit}`;
 
+/* 3.45.217 (ilkem's rule: one obvious action per screen): until a new learner earns their first XP, Decks has one thing to do,
+   study the first deck. This card takes the daily deck's place and the + button stays hidden; both come back after it */
+const isNewbie = () => !xpTotal() && !db.bank.length;
+function FirstStart() {
+  const d = db.decks.find(x => x.cards?.length); if (!d) return '';
+  const n = d.cards.length, show = d.cards.slice(0, 3), more = n - show.length;
+  return `<div class="fs-card">
+    <div class="fs-lbl">Start here<span class="hd-zh">从这里开始</span></div>
+    <h3 class="fs-t">${esc(d.name)}</h3>
+    <div class="fs-words" aria-label="${esc(d.cards.map(c => c.hanzi).join(', '))}">${show.map(c => `<span class="fs-w">${esc(zhT(c.hanzi))}</span>`).join('')}${more > 0 ? `<span class="fs-more">+${more}</span>` : ''}</div>
+    <button class="btn btn-seal fs-go" data-act="learn-study" data-id="${d.id}">Start your first ${plural(n, 'card')}</button>
+    <p class="fs-sub">About ${Math.max(1, Math.round(n / 4))} minutes. Flip each card and say if you knew it.</p>
+  </div>`;
+}
 function Home() {
   homeDay = dayKey(Date.now());   // dayTurn draws Decks again on a new day
   const notice = db.freeze.notice; if (notice) { db.freeze.notice = null; save(); setTimeout(() => toast(notice), 600); }
   const groups = db.groups || [], loose = db.decks.filter(d => !groupById(d.group));   // v3.62: groups first, then the decks in no group
   return `<div class="screen fade-in has-fab">
     <div class="section-head cal-head pg-head"><h2 class="pg-logo"><img src="icons/seal.svg" alt="ShiHanzi"><span class="pg-word">Decks <span class="cal-zh">卡片</span></span></h2>
-      <span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
-    ${WrBanner()}${HotdStack()}
+      <span class="pg-tr">${SysBtn(!isNewbie())}${XpBtn()}${StreakBtn()}</span></div>
+    ${WrBanner()}${(isNewbie() && FirstStart()) || HotdStack()}
     ${BankPile()}
     <div class="section-head"><h2>Your decks</h2></div>
     ${groups.length || loose.length ? `<div class="decks">${groups.map(GroupTile).join('')}${loose.map(DeckTile).join('')}</div>` : '<p class="dk-none">Tap + to make your first deck.</p>'}
@@ -10208,7 +10260,7 @@ function BankPile() {
   const when = w ? (w.added >= t0 ? 'added today' : w.added >= t0 - 864e5 ? 'added yesterday' : w.added ? `added ${shortDate(w.added)}` : '') : '';
   const face = w ? `<span class="wbp-hz${len >= 4 ? ' l4' : len === 3 ? ' l3' : ''}">${esc(w.hanzi)}</span>
       <span class="wbp-w"><b>${esc(PY(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
-    : `<span class="wbp-hz none">字</span><span class="wbp-w"><b>Your words land here</b><small>Finish a lesson or tick words you know</small></span>`;
+    : `<span class="wbp-hz none">字</span><span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
   return `<button class="wbp" style="--e:${e}" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
     <span class="wbp-face"><span class="wbp-top"><span>Word bank<span class="wbp-zh">词库</span></span><span class="chev">${I.chev}</span></span>${face}
       <span class="wbp-foot"><span class="wbp-n">${n.toLocaleString('en')}</span><span class="wbp-l">${n === 1 ? 'word' : 'words'}</span>${today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : ''}</span></span>
@@ -12636,7 +12688,7 @@ function renderFab() {
   const opt = (act, hz, t, sub) => `<button class="fab-opt" data-act="${act}"><span class="fab-lab"><b>${t}</b><small>${sub}</small></span><span class="fab-tile" aria-hidden="true">${hz}</span></button>`;
   let html = '';
   if (deck) html = '';   // 3.45.43: a deck's Add sits in its bottom bar (DeckView), just above Flip and Write
-  else if (v === 'home' || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
+  else if ((v === 'home' && !isNewbie()) || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
       ? opt('new-group', '组', 'Create group', 'A folder for decks') + opt('new-deck', '卡', 'Create deck', 'Cards for your words')
       : opt('group-add', '移', 'Add decks', 'Move decks you have here') + opt('new-deck', '卡', 'Create deck', 'A new deck in this group')}</div>
     <button class="fab" data-act="fab" aria-label="Create" aria-expanded="false">${I.plus}</button>`;
@@ -14990,7 +15042,9 @@ function DictView() {
       </div>
     </div>
     <div class="dc-pad" id="dcPad">
+      <div class="dc-empty" id="dcEmpty" aria-hidden="true"><span class="dc-ebox"></span><span class="dc-elab">Write a character here</span></div>
       <canvas id="dcInk" aria-label="Writing pad"></canvas>
+      <div class="dc-try" id="dcTry"><span>Try</span>${['你好', '学习', '猫', 'pengyou'].map(q => `<button data-q="${zhT(q)}"${HAN.test(q) ? '' : ' class="py"'}>${zhT(q)}</button>`).join('')}</div>
       <button class="dc-undo icon-btn" id="dcUndo" aria-label="Undo last stroke" hidden>${I.undo}</button>
       <p class="dc-hint" id="dcHint">Tap with two fingers to clear<br>Tap again when clear to delete</p>
       <div class="dc-foot"><div class="dc-cands" id="dcCands" aria-label="Guesses"></div>
@@ -15029,7 +15083,9 @@ function mountDict() {
     $('#dcBk').disabled = !st.text && !st.strokes.length;
     $('#dcDone').disabled = !st.text.trim() && !pend;
     $('#dcUndo').hidden = !st.strokes.length;
-    $('#dcHint').hidden = !!st.strokes.length;
+    const empty = !st.strokes.length && !st.text;   // 3.45.217: an empty pad shows where to write and a few searches to try
+    $('#dcEmpty').hidden = $('#dcTry').hidden = !empty;
+    $('#dcHint').hidden = !!st.strokes.length || empty;
   };
   const note = s => `<p class="dc-cnote">${s}</p>`;
   /* 3.45.72 (ilkem, from Pleco): after a search the results fill the page, a word per row (characters in tone colours, the
@@ -15052,6 +15108,9 @@ function mountDict() {
   };
   list.onclick = e => { const b = e.target.closest('.dc-ent-row'); if (b) { inp.blur(); dictEntry(lrows[+b.dataset.i]); } };
   const showList = () => { setMode('list'); paintList(); paintBox(); };
+  $('#dcTry').onclick = e => { const b = e.target.closest('button[data-q]'); if (!b) return;
+    if (k() === 'en') setLang(zh, true);
+    st.text = b.dataset.q; LOG.add('dict-try', { q: st.text }); haptic(8); showList(); };
   $('#dcWrite').onclick = () => { inp.blur(); setMode('pad'); paintRow(); haptic(8); };
   const paintRow = () => {
     if (st.mode === 'list') { paintList(); paintBox(); return; }
@@ -16376,7 +16435,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.216';
+const APP_VERSION = '3.45.217';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18089,7 +18148,8 @@ const A = {
   'drawer': () => openDrawer(),
   'dr-profile': () => { closeDrawer(); if (S.view !== 'profile') { S.instant = true; nav('#/profile'); } },
   'streak': () => { S.smo = 0; nav('#/streak'); },
-  'sys': t => sysPick(t),   // v4.68: the flag beside the streak flame
+  'sys': t => { sysTipDone(); sysPick(t); },   // v4.68: the flag beside the streak flame
+  'sys-tip-ok': () => sysTipDone(),
   'st-close': () => goBack('#/'),
   'st-month': t => { S.smo += +t.dataset.step; const c = $('#stCal'); if (c) c.outerHTML = StreakCal(); },
   'st-share': () => shareStreak(),
