@@ -1,1 +1,1 @@
-{"version": "3.45.239", "notes": "Writing words: the next box no longer slides in before you have finished the character, and a stroke begun while the page turns is drawn straight, in the right box"}
+{"version": "3.45.240", "notes": "Writing: the brush keeps corners and short strokes after a corner (the second stroke of 口), ends where your thumb lifts, and only the slip as the thumb leaves the screen is left out"}
