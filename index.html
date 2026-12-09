@@ -654,6 +654,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx .hs-add.added.new{animation:addFlip .32s cubic-bezier(.2,.9,.3,1.3) both}
 @keyframes addFlip{0%{transform:scale(.96)}60%{transform:scale(1.02)}100%{transform:none}}
 .hdx :focus-visible{outline:3px solid var(--seal);outline-offset:3px}
+.hdx-box:focus,.hdx-box:focus-visible{outline:none}
 .section-head{display:flex;align-items:baseline;justify-content:space-between;margin:4px 2px 10px}
 .section-head h2{margin:0;font-size:21px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
 .decks{display:flex;flex-direction:column;margin-bottom:22px;background:var(--card);border-radius:14px;box-shadow:var(--ring);overflow:hidden}
@@ -10625,7 +10626,7 @@ function HdxHTML(H, S2, S3) {
   const words = !S.H ? [] : two ? hdxParts(H)
     : [...S.H.byHz.values()].filter(r => r.h !== H.h && r.h.includes(H.h) && [...r.h].length <= 3).sort((a, b) => a.lv - b.lv || a.h.length - b.h.length).slice(0, 3);
   return `<div class="hdx-scrim"></div>
-  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Word of the day">
+  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Word of the day" tabindex="-1">
     <header class="hdx-bar"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
     <nav class="hdx-steps" aria-label="Pages">${HDX_STEPS.map((t, i) => `<button data-pg="${i}" aria-label="${HDX_PAGES[i]}"${i ? '' : ' class="on" aria-current="true"'}>${t}</button>`).join('')}</nav>
     <div class="hdx-pager${rev ? ' free' : ''}">
@@ -10680,7 +10681,7 @@ function hotdOpen() {   // the card grows into a pop-up over the page
       : [{ transform: 'translateY(40px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.85,.25,1)' });
     box.querySelectorAll(':scope>*').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 170, easing: 'ease-out', fill: 'backwards' }));
   }
-  el.querySelector('.hdx-close').focus({ preventScroll: true });
+  box.focus({ preventScroll: true });   // 3.45.244: the pop-up takes the focus, not the X, so no ring shows round the X on open
 }
 function hdxClose(instant) {   // and shrinks back into the card
   const el = $('.hdx'); if (!el || el._closing) return; el._closing = true;
@@ -16622,7 +16623,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.243';
+const APP_VERSION = '3.45.244';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

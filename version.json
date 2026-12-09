@@ -1,1 +1,1 @@
-{"version": "3.45.243", "notes": "Word of the day opens like the ticket: a torn-off stub at the top, four named steps (Meet, Strokes, Write, Use) instead of dots, one red button on each page that says where it goes, one line of help under the box, a frame per stroke under the stroke film, and the same tianzige as the writing box in a deck"}
+{"version": "3.45.244", "notes": "Word of the day: no ring round the X when the pop-up opens (the pop-up takes the focus, not the X; tabbing with a keyboard still shows it)"}
