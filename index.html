@@ -1208,6 +1208,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .grid.pg > .trk{display:flex;gap:var(--gap);transition:transform .32s cubic-bezier(.3,.8,.3,1)}
 .grid.pg .tzg{flex:none;transition:opacity .3s, box-shadow .5s cubic-bezier(.2,.8,.3,1)}
 .grid.pg .tzg.off{opacity:0;pointer-events:none}
+.grid.pg{touch-action:none}   /* 3.45.239: a stroke begun on the box going out (pgTouch) is not taken for a scroll */
+.grid.pg.snap .tzg{transition:none}
 .grid.pg .tzg::before{content:none}
 /* 3.45.124: a sideways swipe anywhere under the box turns the page (pgSwipe), so the browser leaves sideways drags there to the app */
 .grid.pg ~ *{touch-action:pan-y}
@@ -13719,14 +13721,16 @@ function fitAll(n, W, H, gap) {
 /* 3.45.106 (ilkem: "show 1 per page, the system gets it automatically when u finished a tianzige and swipes to the 2nd").
    A word of 2+ characters shows one big box at a time; the numbered squares under it show where you are and jump to a box. */
 const pager = () => !!$('#grid')?.classList.contains('pg');
-function pgGo(i, anim = true) {
+function pgGo(i, anim = true, auto) {
   const W = S.write, grid = $('#grid'); if (!grid?.classList.contains('pg')) return;
   const boxes = $$('.tzg', grid); i = Math.max(0, Math.min(boxes.length - 1, i));
+  anim = anim && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+  W.slide = anim && W.pg !== i ? { at: performance.now(), from: W.pg, to: i, auto: !!auto, sure: auto === 'right' } : null;   // a page turn on its way (see pgTouch)
   if (W.pg !== i) { clearTimeout(W.pgT); swipeHandOff(); const b = $('#whint'); if (b && db.prefs.writeMode !== 'guided') b.setAttribute('aria-label', 'Hint');
     const was = boxes[W.pg]; if (was?._strokes?.length) was._fin = true; }
   W.pg = i;
   const trk = grid.firstElementChild, s = boxes[0]._s || boxes[0].offsetWidth, gap = parseFloat(grid.style.getPropertyValue('--gap')) || 14;
-  trk.style.transition = anim && !matchMedia('(prefers-reduced-motion: reduce)').matches ? '' : 'none';
+  trk.style.transition = anim ? '' : 'none';
   trk.style.transform = `translateX(${-i * (s + gap)}px)`;
   boxes.forEach((b, j) => b.classList.toggle('off', j !== i));
   $('#wdock .w-check')?.classList.toggle('wait', i < boxes.length - 1);
@@ -13771,25 +13775,64 @@ function pgDots() {
   document.addEventListener('pointercancel', e => { if (g && e.pointerId === g.id) g = null; });
   document.addEventListener('click', e => { if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
 })();
-/* Free: a box counts as finished once you have drawn as many strokes as the character has, or (strokes run together) every
-   stroke of it has your ink along it. Then, after a short pause so a last stroke is never cut off, the next box slides in.
-   The last box of a word (or a word's only box) never checks itself: that is the green Check button's job (3.45.123). */
+/* Free: when does the next box slide in by itself? The last box of a word (or a word's only box) never checks itself: that
+   is the green Check button's job (3.45.123).
+   3.45.239 (ilkem: "u interpreting quick"): the app called a box finished too early, and the page turned while he was still
+   writing. Until now a box counted as finished once it had the character's number of strokes, or, with up to 3 strokes still
+   to come, once every stroke of the character had ink within 27px of it; then the page turned after 0.28-0.38s, which is his
+   own pause between two strokes. On his phone's logs that was before his last stroke in 17 of 76 characters (朋 after 6 of 8,
+   意 after 13 of 14, 容 after 10 of 12), so the next stroke landed in the wrong box, or on a box that was sliding.
+   Now nothing is decided before the character has its number of strokes. Then the stroke check that Check uses (strokeCheck,
+   without the handwriting reader) looks at the drawing:
+   - right, every stroke in its place: the page turns 0.28s after the pen lifts, as before (0 of the 76 too early)
+   - roughly right: 0.55s. Not right: 0.9s. He may still be adding a stroke, so there is time to
+   - fewer strokes than the character (joined), every stroke with ink along it: 1s
+   A stroke begun before the page turns stays in the box and stops the turn, as before. A stroke begun while the page is
+   turning is handled by pgTouch below. The check takes a moment on a phone (0.1-0.3s), so it runs once per character, 40ms
+   after the pen lifts (the finished stroke is on screen first), never between the strokes of a character. */
 function pgAuto(box) {
   const W = S.write, i = +box.dataset.i; clearTimeout(W.pgT);
   if (W.revealed || W.checking || (pager() && i !== W.pg) || !window.HanziWriter) return;
   const last = i >= $$('#grid .tzg').length - 1;
-  const k = box._strokes.length, ch = wChars(cardById(curDeck(), W.order[W.i]))[i];
+  const k = box._strokes.length, ch = wChars(cardById(curDeck(), W.order[W.i]))[i], t0 = performance.now();
+  const still = () => S.write === W && (W.pg === i || !pager()) && !W.revealed && !W.checking && box._strokes.length === k && !box._down;
+  const go = (ms, why) => { W.pgT = setTimeout(() => { if (!still()) return; box._fin = true;
+    if (last || !pager()) return pgDots();
+    LOG.add('write-slide', { box: i + 1, strokes: k, why }); pgGo(i + 1, true, why); }, Math.max(0, ms - (performance.now() - t0))); };
   loadRef(ch).then(ref => {
-    if (S.write !== W || (pager() && W.pg !== i) || box._strokes.length !== k || box._down) return;
-    const n = ref.strokes.length, all = ref.medians.map((_, j) => j);
-    const each = k >= Math.max(1, n - 3) && all.every(j => inkCovers(box, ref, [j])), full = k >= n;
-    if (!each && !full) return;
-    W.pgT = setTimeout(() => { if (S.write === W && (W.pg === i || !pager()) && !W.revealed && !W.checking && box._strokes.length === k && !box._down) { box._fin = true;
-      if (!last) return pgGo(i + 1);
-      pgDots(); } },   // 3.45.123 (ilkem: "not automatically ... me pressing the check"): the last box only counts as written; the word is checked when you press Check
-      each ? 280 : inkCovers(box, ref, all) ? 380 : 850);   // 3.45.113 (ilkem: "make the reception of correct characters quicker"): was 650 / 750 / 1300
+    if (!still()) return;
+    const n = ref.strokes.length;
+    if (k < n) { if (!last && pager() && k >= Math.max(1, n - 3) && ref.medians.every((_, j) => inkCovers(box, ref, [j]))) go(1000, 'joined'); return; }
+    if (last || !pager()) return go(380);   // nothing to turn: only marks the box as written
+    W.pgT = setTimeout(() => { if (!still()) return;
+      let sh = null; try { sh = strokeCheck(box._strokes, ref, box._s); } catch (_) {}
+      const right = !!sh && verdict(sh, null) === true, near = !!sh && !sh.leftOut && !sh.thin && !sh.tooMany && !sh.unneeded && (sh.ok || sh.looseOk || sh.twinOk || sh.partOk);
+      go(right ? 280 : near ? 550 : 900, right ? 'right' : near ? 'near' : 'count'); }, 40);
   }, () => {});
 }
+/* 3.45.239: a stroke begun while the page is turning (0.32s). The boxes were moving under the finger: the stroke was drawn on
+   a box that slid along (a straight line came out bent), or fell on the box going out and was lost. Now the page stops at
+   once, before the stroke's first point is read, and the stroke goes into one box, where the finger is:
+   - the page was turning by itself and the app was not sure the character was finished: the page turns back, and the stroke
+     joins the character he was writing (the finger was already on its way when the page started to move). This holds for
+     0.45s from the start of the turn, so a pause of up to 1s before one more stroke is safe
+   - he turned the page himself, or the character was right and complete: the stroke starts the next box
+   Guided: the page only stops (its strokes are read by HanziWriter where the box is). */
+(function pgTouch() {
+  document.addEventListener('pointerdown', e => {
+    const W = S.write, grid = $('#grid'), sl = W?.slide; if (!sl || S.view !== 'write' || !grid?.classList.contains('pg')) return;
+    const back = sl.auto && !sl.sure;   // 0.45s to turn back: a finger that lands this soon after the page began to move was sent before he could see it move
+    if (performance.now() - sl.at > (back ? 450 : 340) || W.pg !== sl.to) { W.slide = null; return; }
+    if (W.revealed || W.checking || W.guidedDone) return;
+    const r = grid.getBoundingClientRect(); if (e.clientX < r.left + 10 || e.clientX > r.right - 10 || e.clientY < r.top + 10 || e.clientY > r.bottom - 10) return;
+    const boxes = $$('.tzg', grid), free = db.prefs.writeMode !== 'guided'; if (boxes.some(b => b._down)) return;
+    const to = free && back ? sl.from : sl.to, box = boxes[to]; if (free && !box?._pd) return;
+    grid.classList.add('snap'); pgGo(to, false); grid.getBoundingClientRect(); requestAnimationFrame(() => grid.classList.remove('snap'));
+    if (!free) return;
+    LOG.add('write-slide-touch', { box: to + 1, back: to === sl.from ? 1 : undefined });
+    if (e.target !== box.querySelector('canvas')) { e.stopPropagation(); box._pd(e); }
+  }, true);
+})();
 /* 3.45.175 (ilkem: "sometimes ... u write the hanzi and it doesnt swipe automatically ... blend an opaque hand symbol, which
    instructs to swipe. this should only happen one time (per deck), as the user needs to be iniciated"). When you have written on
    a box that is not the last one and it has not slid on by itself (the checker did not see the character), then after 3 s with
@@ -13836,10 +13879,10 @@ function initFreeBox(box, s) {
   box._strokes = []; box._ctx = ctx; box._s = s;
   let cur = null, pid = null;   // 3.45.108: the finger that draws; a second finger on the box is ignored (two fingers zigzagged one line)
   const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
-  cv.addEventListener('pointerdown', e => {
+  cv.addEventListener('pointerdown', box._pd = e => {
     if (W.revealed) { box._endMorph?.(); box._ans?.animateCharacter?.(); return; }
     e.preventDefault(); if (cur) return;
-    pid = e.pointerId; cv.setPointerCapture(e.pointerId); clearTimeout(W.pgT); clearTimeout(W.nudgeT); box._down = true; box._fin = false;
+    pid = e.pointerId; try { cv.setPointerCapture(e.pointerId); } catch (_) {} clearTimeout(W.pgT); clearTimeout(W.nudgeT); box._down = true; box._fin = false;
     cur = [pt(e)]; box._strokes.push(cur); W.history.push(box); redraw(box);
   });
   cv.addEventListener('pointermove', e => {
@@ -16512,7 +16555,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.238';
+const APP_VERSION = '3.45.239';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

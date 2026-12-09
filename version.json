@@ -1,1 +1,1 @@
-{"version": "3.45.238", "notes": "Writing: one line width, never thinner for speed. The wobble is taken out: tremors and the small bends at stroke ends no longer reach the line"}
+{"version": "3.45.239", "notes": "Writing words: the next box no longer slides in before you have finished the character, and a stroke begun while the page turns is drawn straight, in the right box"}
