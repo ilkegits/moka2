@@ -550,10 +550,13 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx{position:fixed;inset:0;z-index:48;display:grid;place-items:center;padding:calc(14px + env(safe-area-inset-top)) 12px calc(14px + env(safe-area-inset-bottom))}
 .hdx-scrim{position:absolute;inset:0;background:rgba(26,10,6,.52)}
-.hdx-box{--hd:#fff;position:relative;width:min(100%,440px);height:min(100%,700px);border-radius:28px;background:var(--hd);color:var(--ink);overflow:hidden;
-  display:flex;flex-direction:column;transform-origin:0 0;box-shadow:0 30px 60px -24px rgba(40,6,4,.7)}
-.hdx-bar{position:relative;flex:none;display:flex;align-items:center;padding:12px 10px 0 20px}
-.hdx-bar .hd-lbl{flex:1;color:var(--seal);font-weight:700;opacity:1}
+.hdx-box{--hd:#fff;--stub:64px;position:relative;width:min(100%,440px);height:min(100%,700px);border-radius:28px;background:var(--hd);color:var(--ink);overflow:hidden;
+  display:flex;flex-direction:column;transform-origin:0 0;box-shadow:0 30px 60px -24px rgba(40,6,4,.7);
+  -webkit-mask:radial-gradient(circle 11px at 0 var(--stub),transparent 10.5px,#000 11px),radial-gradient(circle 11px at 100% var(--stub),transparent 10.5px,#000 11px);
+  -webkit-mask-composite:source-in;mask-composite:intersect}   /* 3.45.243 (ilkem picked A of HANZI/hotd-slideshow-redesigns): the ticket opens; two notches where the stub tears off */
+.hdx-bar{position:relative;flex:none;display:flex;align-items:center;height:var(--stub);padding:0 12px 0 20px;background:var(--card-2)}
+.hdx-bar::after{content:"";position:absolute;left:18px;right:18px;bottom:-1px;border-bottom:2px dashed var(--line-2)}   /* the perforation */
+.hdx-bar .hd-lbl{flex:1;color:var(--seal);font-size:15px;font-weight:700;opacity:1}
 .hdx .hd-x{position:static;flex:none;width:38px;height:38px;background:var(--fill);color:var(--ink)}
 .hdx .hd-x svg.i{width:18px;height:18px}
 .hdx-pager{position:relative;flex:1;min-height:0;display:flex;overflow:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior:contain}
@@ -563,10 +566,12 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-pg{flex:0 0 100%;min-width:0;scroll-snap-align:start;scroll-snap-stop:always;overflow-y:auto;overscroll-behavior-y:contain;scrollbar-width:none;
   display:flex;flex-direction:column;align-items:center;padding:8px 20px 12px}
 .hdx-pg>*{flex-shrink:0}
-.hdx-dots{position:relative;flex:none;display:flex;justify-content:center;padding:0 0 8px}
-.hdx-dots button{width:22px;height:30px;display:grid;place-items:center}
-.hdx-dots button::before{content:"";width:7px;height:7px;border-radius:4px;background:currentColor;opacity:.35;transition:width .25s,opacity .25s}
-.hdx-dots button.on::before{width:20px;opacity:1;background:var(--seal)}
+/* the four steps instead of dots: a bar each, the page's name under it; the step you are on in red, the ones done paler */
+.hdx-steps{position:relative;flex:none;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;padding:16px 20px 2px}
+.hdx-steps button{padding:0 0 6px;text-align:left;font-size:11.5px;font-weight:700;color:var(--muted);transition:color .25s}
+.hdx-steps button::before{content:"";display:block;height:4px;border-radius:2px;background:var(--line);margin-bottom:6px;transition:background .25s,opacity .25s}
+.hdx-steps button.on{color:var(--seal)}.hdx-steps button.on::before{background:var(--seal)}
+.hdx-steps button.was::before{background:var(--seal);opacity:.35}
 /* page 1: scratch */
 .hdx-head{min-height:78px;margin-bottom:12px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
 .hdx-head.new>*{animation:hdRise .45s cubic-bezier(.2,.8,.3,1) both}.hdx-head.new>*+*{animation-delay:.08s}
@@ -576,8 +581,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx .hs-say{width:38px;height:38px;background:var(--seal-soft);color:var(--seal)}
 .hdx-en{margin-top:6px;font-size:15.5px;font-weight:600;line-height:1.35}
 .hdx-en span{opacity:.6;margin:0 3px}
-.hdx-tile{--t:min(calc(100vw - 72px),290px,38vh);position:relative;width:var(--t);height:var(--t);border-radius:16px;overflow:hidden;background:var(--card);color:var(--grid);
-  box-shadow:0 0 0 1px var(--line),0 18px 30px -20px rgba(70,45,20,.45);touch-action:none}
+.hdx-tile{--t:min(calc(100vw - 72px),290px,38vh);position:relative;width:var(--t);height:var(--t);border-radius:6px;overflow:hidden;background:var(--card);color:var(--grid);
+  box-shadow:var(--shadow-sm);touch-action:none}   /* 3.45.243: the same tianzige as the writing box in a deck (.tzg) */
 .hdx-tile.pop,.hdx-tile.shown{touch-action:pan-x pan-y}
 .hdx-ch{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--hanzi);font-weight:600;font-size:calc(var(--t) * .68);line-height:1;color:var(--ink);padding-bottom:calc(var(--t) * .03)}
 .hdx-tile.two .hdx-ch{font-size:calc(var(--t) * .37);letter-spacing:.06em}   /* a two-character word side by side in the box */
@@ -595,19 +600,22 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-after{min-height:40px;margin-top:16px;display:flex;justify-content:center;align-items:flex-start}
 .hdx-after>*{animation:hdRise .45s cubic-bezier(.2,.8,.3,1) .12s both}
 .hdx-after .hd-meta{margin:0}
-.hdx-say{margin-top:auto;align-self:stretch;display:flex;align-items:flex-end;gap:8px;padding-top:12px}
-.hdx .hs-shi{flex:none;width:54px;height:54px;transform-origin:50% 100%}
+/* one line of help right under the box, Shi Shi beside it */
+.hdx-hint,.hdx .hs-say-row{align-self:center;display:flex;align-items:center;gap:8px;margin:14px 0 0;max-width:100%}
+.hdx .hs-shi{flex:none;width:42px;height:42px;transform-origin:50% 100%}
 .hdx .hs-shi.hop{animation:shiHop 1.2s ease-in-out 1}
-.hdx .hs-bub{background:var(--card-2);box-shadow:0 0 0 1px var(--line)}
+.hdx .hs-bub{flex:0 1 auto;padding:0;border-radius:0;background:none;box-shadow:none;font-size:14px;color:var(--ink-2)}
 .hdx .hd-meta span{background:var(--fill);color:var(--ink-2)}
 /* page 2: the stroke order as one quick animation */
 .hdx .hs-h{align-self:stretch;margin:2px 2px 14px;font-size:20px}
 .hdx .hs-tzg,.hdx .hs-tzg *{touch-action:pan-x pan-y}   /* the film box swipes like the rest; only the Write it box takes the finger for drawing */
 .hdx .hs-tzg{cursor:pointer}
-.hdx-trace{border-radius:10px;box-shadow:0 0 0 1px var(--line),0 18px 30px -20px rgba(70,45,20,.45)}
 .hdx-pw .hs-cap{margin-top:12px}
-.hdx .hs-ctl{margin-top:16px}
-.hdx .hs-say-row{align-self:stretch;margin:16px 0 14px}
+.hdx .hs-ctl{display:none}   /* 3.45.243: no play button; the film plays by itself, a tap on the box or a frame shows it again */
+.hdx .hs-strip{position:relative;align-self:stretch;margin:14px -20px 0;padding:4px 20px;gap:5px;justify-content:safe center}   /* the stroke order a frame per stroke; tap one to see it */
+.hdx .hs-fr{width:32px;height:32px;border-radius:4px;box-shadow:none}
+.hdx .hs-fr.on{box-shadow:0 0 0 2px var(--seal);transform:none}
+.hdx .hdx-again{margin-top:14px}
 .hdx-btn{background:var(--fill);color:var(--ink);font-weight:700}
 .hdx-btn svg.i{width:19px;height:19px}
 /* page 3: words that use it, and sentences with the pinyin over each character */
@@ -634,10 +642,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-none{text-align:center;font-size:14.5px;opacity:.85;margin:8px 0}
 .hdx-src{font-size:12px;opacity:.7;margin:12px 0 0}
 .hdx-dock{position:sticky;bottom:-12px;margin:auto -20px -12px;align-self:stretch;padding:22px 20px 12px;background:linear-gradient(to bottom,transparent,var(--hd) 34%)}
-.hdx .hs-add{height:58px;padding:0 14px;font-size:17px;font-weight:800;white-space:nowrap;color:var(--seal-ink);background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);text-shadow:0 1.5px 0 rgba(90,10,5,.45);
+.hdx .hs-add,.hdx .hdx-next{height:58px;padding:0 14px;font-size:17px;font-weight:800;white-space:nowrap;color:var(--seal-ink);background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);text-shadow:0 1.5px 0 rgba(90,10,5,.45);
   --edge:rgba(60,10,5,.3);--drop:rgba(120,30,20,.7);padding-bottom:4px;box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);
   transition:transform .08s,box-shadow .08s}   /* the page's one main action: the red of the other red buttons (.btn-seal) */
-.hdx .hs-add svg.i{width:22px;height:22px;stroke-width:2.8;flex:none}
+.hdx .hs-add svg.i,.hdx .hdx-next svg.i{width:22px;height:22px;stroke-width:2.8;flex:none}
+.hdx-dock.new{animation:hdRise .45s cubic-bezier(.2,.8,.3,1) .2s both}
 .hdx .hs-add:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 6px 12px -10px var(--drop)}
 .hdx .hs-add.done{background:color-mix(in srgb,var(--jade) 12%,#fff);color:var(--jade);text-shadow:none;opacity:1;box-shadow:none;transform:none}
 .hdx .hs-add.added{background:#fff;color:var(--seal-btn);text-shadow:none;padding-bottom:0;transform:none;cursor:default;opacity:1;
@@ -10592,7 +10601,8 @@ function loadSentences() {   // dict/sentences.tsv: character, sentence, English
     return m;
   }).catch(e => { sentP = null; throw e; });
 }
-const HDX_PAGES = ['The word', 'Stroke order', 'Write it', 'Use it'];
+const HDX_PAGES = ['The word', 'Stroke order', 'Write it', 'Use it'], HDX_STEPS = ['Meet', 'Strokes', 'Write', 'Use'];
+const HdxNext = (pg, t, fresh) => `<div class="hdx-dock${fresh ? ' new' : ''}"><button class="btn wide hdx-next" data-pg="${pg}">${t}${I.chev}</button></div>`;
 function hotdMeanings(H) {   // the hand-written meaning first (热情: warm-hearted, enthusiastic), then the dictionary's
   const mine = hotdMean(H).split(/\s*;\s*/), dict = H.e.split('; ').map(m => plainMeaning(m)).filter(m => m && !/^(CL|surname|variant of|old variant)/i.test(m));
   return [...new Set([...mine, ...dict].filter(Boolean))].slice(0, 4);
@@ -10617,30 +10627,31 @@ function HdxHTML(H, S2, S3) {
   return `<div class="hdx-scrim"></div>
   <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Word of the day">
     <header class="hdx-bar"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
+    <nav class="hdx-steps" aria-label="Pages">${HDX_STEPS.map((t, i) => `<button data-pg="${i}" aria-label="${HDX_PAGES[i]}"${i ? '' : ' class="on" aria-current="true"'}>${t}</button>`).join('')}</nav>
     <div class="hdx-pager${rev ? ' free' : ''}">
       <section class="hdx-pg hdx-p1" aria-label="${HDX_PAGES[0]}">
-        <div class="hdx-head" id="hdxHead">${rev ? HdxId(H) : '<div class="hdx-t">Scratch the gold</div><div class="hdx-s">Rub until today’s word shows</div>'}</div>
+        <div class="hdx-head" id="hdxHead">${rev ? HdxId(H) : '<div class="hdx-t">Today’s word is hiding</div><div class="hdx-s">Rub the gold off with your finger</div>'}</div>
         <div class="hdx-tile${rev ? ' shown' : ''}${two ? ' two' : ''}" id="hdxTile"${rev ? '' : ' role="button" tabindex="0" aria-label="Scratch the gold to see today’s word"'}>${TZG}<span class="hdx-ch">${rev ? esc(H.h) : ''}</span>${rev ? '' : '<div class="hdx-foil"></div><canvas></canvas><div class="hd-sheen"></div>'}</div>
-        <div class="hdx-after" id="hdxAfter">${rev ? HdxAfter(H) : ''}</div>
-        <div class="hdx-say"><div class="hs-shi" id="hdxShi">${shiFace(rev ? 'cheer' : 'peek')}</div><div class="hs-bub" id="hdxBub">${rev ? `Swipe left to see how to write ${esc(H.h)}.` : 'Rub the gold off with your finger!'}</div></div>
+        ${rev ? `<div class="hdx-after" id="hdxAfter">${HdxAfter(H)}</div>${HdxNext(1, 'How to write it')}`
+          : `<div class="hdx-hint" id="hdxHint"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">Shi Shi already peeked. No spoilers!</div></div><div class="hdx-after" id="hdxAfter"></div>`}
       </section>
       <section class="hdx-pg hdx-p2" aria-label="${HDX_PAGES[1]}">
-        <h4 class="hs-h">How to write it <span>笔顺</span></h4>
         ${two ? `<div class="hs-tabs" id="hsTabs" role="tablist">${cs.map((c, i) => `<button role="tab" data-ci="${i}"${i ? '' : ' class="on" aria-selected="true"'}>${esc(zhChars(c).join(''))}</button>`).join('')}</div>` : ''}
         <div class="hs-stage"><div class="tzg hs-tzg" id="hsBox" style="--s:${S2}px">${TZG}<svg class="hs-svg" viewBox="-70 -70 1164 1164" aria-hidden="true"></svg><div class="quiz"></div></div></div>
-        <div class="hs-ctl"><button class="icon-btn hs-play" id="hsPlay" aria-label="Play the strokes">${I.play}</button></div>
+        <div class="hs-ctl" hidden><button class="icon-btn hs-play" id="hsPlay" aria-label="Play the strokes">${I.play}</button></div>
         <div class="hs-cap" id="hsCap">Loading the strokes…</div>
-        <div class="hs-say-row"><div class="hs-shi" id="hsShi">${shiFace('happy')}</div><div class="hs-bub" id="hsBub">Watch it once, then swipe on and write it yourself!</div></div>
+        <div class="hs-strip" id="hsStrip"></div>
+        <div class="hs-say-row"><div class="hs-shi" id="hsShi">${shiFace('happy')}</div><div class="hs-bub" id="hsBub">Watch it once, then write it yourself.</div></div>
+        ${HdxNext(2, 'Write it yourself')}
       </section>
       <section class="hdx-pg hdx-pw" aria-label="${HDX_PAGES[2]}">
-        <h4 class="hs-h">Write it yourself <span>写一写</span></h4>
         <div class="hs-stage"><div class="tzg hdx-trace" id="trBox" style="--s:${S3}px">${TZG}<div class="quiz"></div></div></div>
         <div class="hs-cap" id="trCap">Trace the light ${two ? 'characters' : 'character'}, stroke by stroke</div>
         <div class="hs-say-row"><div class="hs-shi" id="trShi">${shiFace('happy')}</div><div class="hs-bub" id="trBub">Follow the light lines. After two slips Shi Shi shows you the stroke.</div></div>
-        <button class="btn wide hdx-btn" id="trAgain">${I.refresh}Write it again</button>
+        <button class="btn wide hdx-btn hdx-again" id="trAgain">${I.refresh}Write it again</button>
+        ${HdxNext(3, 'See it in use')}
       </section>
       <section class="hdx-pg hdx-p3" aria-label="${HDX_PAGES[3]}">
-        <h4 class="hs-h">Use it <span>例句</span></h4>
         ${words.length ? `<div class="hdx-lbl">${two ? `The characters in ${esc(H.h)}` : `Words with ${esc(H.h)}`}</div>
         <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(PY(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
         <div class="hdx-lbl">In a sentence</div>
@@ -10649,7 +10660,6 @@ function HdxHTML(H, S2, S3) {
         <div class="hdx-dock">${HdxAdd(mine)}</div>
       </section>
     </div>
-    <nav class="hdx-dots" aria-label="Pages">${HDX_PAGES.map((t, i) => `<button data-pg="${i}" aria-label="${t}"${i ? '' : ' class="on" aria-current="true"'}></button>`).join('')}</nav>
   </div><div class="hd-fx" aria-hidden="true"></div>`;
 }
 const hdxFrom = (card, box) => { const c = card.getBoundingClientRect(), b = box.getBoundingClientRect();
@@ -10660,7 +10670,7 @@ function hotdOpen() {   // the card grows into a pop-up over the page
   const card = $('#hotd'), el = document.createElement('div');
   el.className = 'hdx'; el._H = H; el._page = 0; el._wasRev = !!H.rev;
   const w = Math.min(innerWidth - 24, 440);
-  el.innerHTML = HdxHTML(H, Math.round(Math.min(270, w - 84, innerHeight * .36)), Math.round(Math.min(310, w - 64, innerHeight * .44)));
+  el.innerHTML = HdxHTML(H, Math.round(Math.min(270, w - 84, innerHeight * .36)), Math.round(Math.min(310, w - 64, innerHeight * .38)));
   document.body.append(el); document.documentElement.classList.add('hdx-on');
   mountHdx(el, H);
   const box = el.querySelector('.hdx-box');
@@ -10693,14 +10703,14 @@ addEventListener('keydown', e => {
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest?.('input,textarea')) el._go?.(el._page + (e.key === 'ArrowRight' ? 1 : -1));
 });
 function mountHdx(el, H) {
-  const pager = el.querySelector('.hdx-pager'), dots = [...el.querySelectorAll('.hdx-dots button')];
+  const pager = el.querySelector('.hdx-pager'), dots = [...el.querySelectorAll('.hdx-steps button')];
   el._go = i => { if (!pager.classList.contains('free') || i < 0 || i >= HDX_PAGES.length) return; pager.scrollTo({ left: i * pager.clientWidth, behavior: stillMotion() ? 'auto' : 'smooth' }); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) el._go(+b.dataset.pg); });
   el.querySelector('.hdx-close').onclick = () => hdxClose();
   el.querySelector('.hdx-scrim').onclick = () => hdxClose();
   pager.addEventListener('scroll', () => {
     const i = Math.round(pager.scrollLeft / pager.clientWidth); if (i === el._page) return;
-    el._page = i; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.toggleAttribute('aria-current', j === i); });
+    el._page = i; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('was', j < i); d.toggleAttribute('aria-current', j === i); });
     LOG.add('hotd-page', { hz: H.h, page: i + 1 });
   }, { passive: true });
   // a finger swipes the pages anywhere on its own (scroll snapping); a mouse drags them the same way
@@ -10795,11 +10805,10 @@ function hdxReveal(el, H, box, how) {
   box.classList.add('pop'); box.removeAttribute('role'); box.removeAttribute('tabindex'); box.removeAttribute('aria-label');
   const fx = el.querySelector('.hd-fx'), b = box.getBoundingClientRect(), f = fx.getBoundingClientRect();
   for (let i = 0; i < 34; i++) hdFlake(fx, b.left - f.left + b.width * (.2 + Math.random() * .6), b.top - f.top + b.height * (.2 + Math.random() * .6), true);
-  const head = el.querySelector('#hdxHead'), after = el.querySelector('#hdxAfter'), shi = el.querySelector('#hdxShi'), bub = el.querySelector('#hdxBub');
+  const head = el.querySelector('#hdxHead'), after = el.querySelector('#hdxAfter');
   head.innerHTML = HdxId(H); head.classList.add('new');
-  after.innerHTML = HdxAfter(H);
-  shi.innerHTML = shiFace('cheer'); shi.classList.add('hop');
-  bub.textContent = `It’s ${H.h}! Swipe left to see how to write it.`; bub.classList.add('new');
+  el.querySelector('#hdxHint')?.remove();
+  after.innerHTML = HdxAfter(H); after.insertAdjacentHTML('afterend', HdxNext(1, 'How to write it', true));
   el.querySelector('.hdx-pager').classList.add('free');
   setTimeout(() => { if (!box.isConnected) return; box.querySelector('canvas')?.remove(); box.querySelector('.hd-sheen')?.remove(); box.querySelector('.hdx-foil')?.remove(); box.classList.add('shown'); }, stillMotion() ? 0 : 480);
   hdxPages(el, H);
@@ -10853,8 +10862,8 @@ function mountHotdSheet(sh, H) {
   strokeFilm(sh, H, { log: 'hotd-play', auto: true, onCount: total => {
     if (H.n !== total) { H.n = total; save(); }
     const nEl = sh.querySelector('#hsN'); if (nEl) nEl.textContent = plural(total, 'stroke');
-    say(two ? `${cs.length} characters, ${total} strokes. Watch them, then swipe on and write them!`
-      : total <= 4 ? `Only ${total} strokes. Watch it, then swipe on and write it!` : `${total} strokes. Top to bottom, left to right. Tap play to watch again.`);
+    say(two ? `${cs.length} characters, ${total} strokes. Watch them, then write them yourself.`
+      : total <= 4 ? `Only ${total} strokes. Watch it, then write it yourself.` : `${total} strokes. Top to bottom, left to right. Tap the box to watch again.`);
   } });
 }
 /* the stroke order film (Word of the day, and the Dictionary card): #hsBox draws each stroke in red with the brush, in order;
@@ -10872,6 +10881,9 @@ function strokeFilm(sh, H, o = {}) {
     const FLIP = 'translate(0 900) scale(1 -1)';
     let run = 0, anim = null, ci = 0, ref, N, P, ink, num;
     const pre = () => two ? `${cs[ci]} · ` : '';
+    const strip = sh.querySelector('#hsStrip');   // a frame per stroke: the strokes up to it, that one in red
+    const fr = k => { if (!strip) return; [...strip.children].forEach((f, j) => f.classList.toggle('on', j === k - 1));
+      const f = strip.children[k - 1]; if (f) strip.scrollTo({ left: f.offsetLeft - (strip.clientWidth - f.offsetWidth) / 2, behavior: 'auto' }); };
     const pick = k => {   // draw character k's strokes, all still to do
       ci = k; ref = refs[k]; N = ref.strokes.length; const id = 'hs' + uid().slice(0, 6);
       tabs.forEach((b, j) => { b.classList.toggle('on', j === k); b.setAttribute('aria-selected', j === k); });
@@ -10879,17 +10891,18 @@ function strokeFilm(sh, H, o = {}) {
         <g transform="${FLIP}">${ref.strokes.map(d => `<path class="s-todo" d="${d}"/>`).join('')}<path class="s-ink" fill="none" stroke-width="190" stroke-linecap="round" stroke-linejoin="round"/></g><g class="s-num"></g>`;
       P = [...svg.querySelectorAll('g path.s-todo')]; ink = svg.querySelector('.s-ink'); num = svg.querySelector('.s-num');
       ink.dataset.id = id;
+      if (strip) strip.innerHTML = ref.strokes.map((_, k) => `<button class="hs-fr" data-k="${k + 1}" aria-label="Stroke ${k + 1}">${TZG}<svg viewBox="-70 -70 1164 1164" aria-hidden="true"><g transform="${FLIP}">${ref.strokes.map((d, i) => `<path class="${i < k ? 's-done' : i === k ? 's-cur' : 's-todo'}" d="${d}"/>`).join('')}</g></svg></button>`).join('');
     };
     const badge = i => { if (i < 0 || i >= N) { num.innerHTML = ''; return; } const [x, y] = ref.medians[i][0];
       num.innerHTML = `<circle class="s-badge" cx="${x}" cy="${900 - y}" r="50"/><text x="${x}" y="${900 - y + 3}" text-anchor="middle" dominant-baseline="central">${i + 1}</text>`; };
     const show = (k, all) => {   // the first k strokes in place; the last of them red, unless it is the finished character
       P.forEach((p, i) => p.setAttribute('class', i < k - 1 || (all && i < k) ? 's-done' : i === k - 1 ? 's-cur' : 's-todo'));
-      badge(all ? -1 : k - 1);
+      badge(all ? -1 : k - 1); fr(all ? 0 : k);
       cap.textContent = pre() + (k === 0 ? `${plural(N, 'stroke')} · press play` : all ? (N > 1 ? `All ${N} strokes ✓` : '1 stroke ✓') : `Stroke ${k} of ${N}`);
     };
     const stop = () => { run++; anim?.cancel(); anim = null; ink?.removeAttribute('d'); };
     const draw = i => new Promise(res => {   // stroke i draws itself in red with the brush, the way it is written
-      P.forEach((p, j) => p.setAttribute('class', j < i ? 's-done' : 's-todo')); badge(i);
+      P.forEach((p, j) => p.setAttribute('class', j < i ? 's-done' : 's-todo')); badge(i); fr(i + 1);
       cap.textContent = pre() + `Stroke ${i + 1} of ${N}`;
       const m = ref.medians[i], len = m.reduce((a, q, j) => j ? a + Math.hypot(q[0] - m[j - 1][0], q[1] - m[j - 1][1]) : 0, 0) + 220;
       ink.setAttribute('d', 'M' + m.map(q => q.join(' ')).join('L')); ink.setAttribute('clip-path', `url(#${ink.dataset.id}c${i})`);
@@ -10912,6 +10925,7 @@ function strokeFilm(sh, H, o = {}) {
     };
     sh.querySelector('#hsPlay').onclick = () => play(0, true);   // play: the whole word from the start
     box.onclick = () => play(ci);   // tap the box to watch this character again
+    if (strip) strip.onclick = e => { const f = e.target.closest('.hs-fr'); if (f) { stop(); show(+f.dataset.k); } };
     tabs.forEach((b, k) => { b.onclick = () => play(k); });
     pick(0); show(0);
     sh._film = { play: () => play(0, true), stop: () => { stop(); show(0); } };
@@ -16608,7 +16622,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.242';
+const APP_VERSION = '3.45.243';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
