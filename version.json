@@ -1,1 +1,1 @@
-{"version": "3.45.241", "notes": "Writing: stroke ends no longer curl back. The stray point the phone reports as your thumb lifts is left out, also when it turns right back on a hook"}
+{"version": "3.45.242", "notes": "Writing: Check no longer hangs when Google's handwriting reader is slow. Each box is read while you write, a stalled request is sent again after 1s, and Check waits at most 2.5s, then judges by the strokes alone"}

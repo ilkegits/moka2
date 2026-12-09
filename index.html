@@ -13891,7 +13891,7 @@ function initFreeBox(box, s) {
     for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev));
     redraw(box);
   });
-  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { if (e.type === 'pointerup') penUpLog(pt(e), cur); cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); } cur = null; };
+  const up = e => { if (e.pointerId !== pid) return; pid = null; box._down = false; if (cur) { if (e.type === 'pointerup') penUpLog(pt(e), cur); cur.done = true; redraw(box); hintCheck(box); pgDots(); pgAuto(box); pgNudge(box); readAhead(box); } cur = null; };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
 /* 3.45.194 (ilkem: "keep the brush settings you had a few days ago ... it should be as far as your thumb actually does it, like
@@ -14341,48 +14341,77 @@ function strokeCheck(userStrokes, ref, s) {
   const avg = (A, B) => A.reduce((a, p) => a + nearest(p, B), 0) / A.length;
   return { ok, owned, unneeded, way, joined: !!way?.joined && !extra && !stray, leftOut: way?.left || 0, thin, tooMany, misplaced: own.filter(c => c < JUDGE.strokeCov).length, strong, looseOk, twinOk, partOk, extra, missing, stray, total, badPart: badPart && { pos: badPart.pos, radical: !!badPart.radical }, fit: (avg(Ua, Ra) + avg(Ra, Ua)) / 2 };
 }
+/* 3.45.242 (ilkem: "the loading till i got my hanzi checked was wayyyy too slow"): on 9 Dec, in Chrome on the laptop, Check
+   took 16.4s for 收到 and 3.5s for 虽然, where half of the 182 checks before took under 0.18s. The checker's own sums take
+   0.05-0.2s a box; the wait was Google's handwriting reader, which had stalled, and Check waited for it with no limit. Now:
+   - each box is read while you write, READ.pause after the pen lifts, so the answer is usually there when you press Check
+   - a request with no answer after READ.hedge is sent again, and the first answer wins (a stalled request rarely stalls twice)
+   - Check waits at most READ.wait for everything it fetches, then judges by the strokes alone, as it does offline. */
+const READ = { pause: 450, hedge: 1000, wait: 2500, giveUp: 8000 };
+const READER = 'https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8';
+function readInk(body) {   // the reader's list of guesses; null when both tries failed or neither answered in READ.giveUp
+  return new Promise(res => {
+    let done = false, live = 0, tries = 0, h = 0, l = 0; const ctls = [];
+    const fin = v => { if (done) return; done = true; clearTimeout(h); clearTimeout(l); ctls.forEach(c => c.abort()); res(v); };
+    const go = () => { if (done) return; const c = new AbortController(); ctls.push(c); live++; tries++;
+      fetch(READER, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body, signal: c.signal })
+        .then(r => r.json()).then(j => fin(j[0] === 'SUCCESS' ? (j[1]?.[0]?.[1] || []) : []), () => { if (--live === 0 && tries > 1) fin(null); }); };
+    h = setTimeout(go, READ.hedge); l = setTimeout(() => fin(null), READ.giveUp); go();
+  });
+}
+// Settles with the promise's value, or with LATE once the clock passes `until` (a time from Date.now()).
+const LATE = Symbol('late');
+const byTime = (p, until) => Promise.race([p, new Promise(r => setTimeout(() => r(LATE), Math.max(0, until - Date.now())))]);
 async function recognize(strokes, s, lang = hwLang()) {
   const t0 = strokes[0]?.[0]?.t || 0;
   const ink = strokes.map(st => [st.map(p => Math.round(p.x)), st.map(p => Math.round(p.y)), st.map(p => Math.round(p.t - t0))]);
-  const r = await fetch('https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8', {
-    method: 'POST', headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ options: 'enable_pre_space', requests: [{ writing_guide: { writing_area_width: s, writing_area_height: s }, ink, language: lang }] }),
-  });
-  const j = await r.json();
-  return j[0] === 'SUCCESS' ? (j[1]?.[0]?.[1] || []) : [];
+  const c = await readInk(JSON.stringify({ options: 'enable_pre_space', requests: [{ writing_guide: { writing_area_width: s, writing_area_height: s }, ink, language: lang }] }));
+  if (!c) throw new Error('reader');
+  return c;
+}
+// One reading per drawing: the same strokes are never sent twice, and Undo back to a drawing already read reuses nothing stale.
+const inkKey = st => st.length + ':' + (st.at(-1)?.at(-1)?.t || 0);
+function readBox(box) {
+  const st = box._strokes || [], k = inkKey(st);
+  if (box._read?.key !== k || box._read.lang !== hwLang()) box._read = { key: k, lang: hwLang(), p: recognize(st, box._s).then(c => {
+    // the reader's first guess, if it is another character, is checked against your drawing too (judgeChar): fetch its strokes now
+    if (c[0] && [...c[0]].length === 1 && HAN.test(c[0]) && window.HanziWriter) loadRef(c[0]).catch(() => {});
+    return c; }).catch(() => null) };
+  return box._read.p;
+}
+function readAhead(box) {   // read the box in the background once the pen has rested READ.pause
+  clearTimeout(box._raT);
+  box._raT = setTimeout(() => { if (box._strokes?.length && !box._down && box.isConnected) readBox(box); }, READ.pause);
 }
 /* Whole-word reading: lay the boxes side by side so the reader can use word context.
    Only rescues characters whose strokes are all in place but that the reader ranked a bit low. */
-async function rescueWithWord(word, chars, boxes, res) {
+async function rescueWithWord(word, chars, boxes, res, until = Infinity) {
   const weak = res.map((r, i) => !r.ok && r.shape?.ok && r.rank !== null && r.rank > JUDGE.maxRank && r.rank <= 6 ? i : -1).filter(i => i >= 0);
   if (chars.length < 2 || !weak.length) return res;
   const s = boxes[0]._s; let t = 0;
   const strokes = boxes.flatMap((b, i) => (b._strokes || []).map(st => st.map(p => ({ x: p.x + i * s, y: p.y, t: (t += 10) }))));
-  try {
-    const ink = strokes.map(st => [st.map(p => Math.round(p.x)), st.map(p => Math.round(p.y)), st.map(p => p.t)]);
-    const r = await fetch('https://inputtools.google.com/request?ime=handwriting&app=mobilesearch&cs=1&oe=UTF-8', {
-      method: 'POST', headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ options: 'enable_pre_space', requests: [{ writing_guide: { writing_area_width: s * chars.length, writing_area_height: s }, ink, language: hwLang() }] }),
-    });
-    const j = await r.json(), cands = j[0] === 'SUCCESS' ? (j[1]?.[0]?.[1] || []) : [];
-    if (cands.slice(0, 3).includes(chars.join(''))) weak.forEach(i => { res[i] = { ...res[i], ok: true, rescued: true }; });
-  } catch (_) {}
+  const ink = strokes.map(st => [st.map(p => Math.round(p.x)), st.map(p => Math.round(p.y)), st.map(p => p.t)]);
+  const cands = await byTime(readInk(JSON.stringify({ options: 'enable_pre_space', requests: [{ writing_guide: { writing_area_width: s * chars.length, writing_area_height: s }, ink, language: hwLang() }] })),
+    Math.max(until, Date.now() + 300));   // a word that comes in late is not read whole: each box keeps its own verdict
+  if (Array.isArray(cands) && cands.slice(0, 3).includes(chars.join(''))) weak.forEach(i => { res[i] = { ...res[i], ok: true, rescued: true }; });
   return res;
 }
 const refCache = new Map();
 const loadRef = ch => { if (!refCache.has(ch)) refCache.set(ch, HanziWriter.loadCharacterData(ch).catch(e => { refCache.delete(ch); throw e; })); return refCache.get(ch); };
-async function judgeChar(ch, strokes, s) {
+async function judgeChar(ch, strokes, s, read = null, until = Infinity) {   // read: the box's reading (readBox), until: Check's deadline
   if (!strokes.length) return { ok: false, empty: true, shape: null, rank: -1, cands: [] };
-  const [ref, cands] = await Promise.all([
-    window.HanziWriter ? loadRef(ch).catch(() => null) : null,
-    recognize(strokes, s).catch(() => null),
+  const [ref0, cands0] = await Promise.all([
+    window.HanziWriter ? byTime(loadRef(ch).catch(() => null), until) : null,
+    byTime(read || recognize(strokes, s).catch(() => null), until),
   ]);
+  const late = cands0 === LATE || ref0 === LATE, ref = ref0 === LATE ? null : ref0, cands = cands0 === LATE ? null : cands0;
   const shape = ref ? strokeCheck(strokes, ref, s) : null;
   const rank = cands ? cands.indexOf(ch) : null;
   let ok = verdict(shape, rank);
   // The reader's first guess is another character: check your drawing against that one too.
   const other = cands?.[0], isOther = other && other !== ch && [...other].length === 1 && HAN.test(other);
-  const oref = shape && isOther && (!ok || rank !== 0) ? await loadRef(other).catch(() => null) : null, o = oref && strokeCheck(strokes, oref, s);
+  const oref0 = shape && isOther && (!ok || rank !== 0) ? await byTime(loadRef(other).catch(() => null), Math.max(until, Date.now() + 300)) : null;
+  const oref = oref0 === LATE ? null : oref0, o = oref && strokeCheck(strokes, oref, s);
   // Look-alike guard: if your drawing fits that one better, it isn't green.
   if (ok && rank !== 0 && o && o.fit < shape.fit) ok = false;
   // Only say "you wrote 快" when your drawing really is that character: closer to it than to the one asked for, about its
@@ -14390,7 +14419,7 @@ async function judgeChar(ch, strokes, s) {
   // A slip is not another character: a 伞 drawn a bit wrong was read as 拿 (10 strokes, from 7), and Shi Shi said "You wrote 拿".
   const alt = !ok && o && o.fit < shape.fit && Math.abs(strokes.length - oref.strokes.length) <= 1 && strokes.length >= .7 * ref.strokes.length && (o.ok || o.looseOk)
     ? { ch: other, sure: o.ok } : null;
-  return { shape, rank, cands: cands || [], ok, alt };
+  return { shape, rank, cands: cands || [], ok, alt, late };
 }
 function verdict(shape, rank) {
   if (!shape && rank === null) return null;                    // offline and no stroke data: the learner decides
@@ -16579,7 +16608,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.241';
+const APP_VERSION = '3.45.242';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18411,16 +18440,18 @@ const A = {
   'wpg': t => pgGo(+t.dataset.i),
   'check': async () => {
     const W = S.write; if (!W.history.length) { toast('Write something first'); return; }
-    if (W.checking || W.revealed) return; W.checking = true; const t0 = Date.now();
+    if (W.checking || W.revealed) return; W.checking = true; const t0 = Date.now(), until = t0 + READ.wait;   // never longer (see READ)
     const chars = wChars(cardById(curDeck(), W.order[W.i])), boxes = $$('#grid .tzg');
-    const judging = Promise.all(boxes.map((b, i) => judgeChar(chars[i], b._strokes || [], b._s))).then(r => rescueWithWord(null, chars, boxes, r));
+    boxes.forEach(b => clearTimeout(b._raT));
+    const judging = Promise.all(boxes.map((b, i) => judgeChar(chars[i], b._strokes || [], b._s, (b._strokes || []).length ? readBox(b) : null, until)))
+      .then(r => rescueWithWord(null, chars, boxes, r, until));
     revealFree();   // your ink starts turning into the character right away; the verdict lands while it moves
-    const [res] = await Promise.all([judging, loadParts().catch(() => null)]);   // the parts let Shi Shi name a wrong part
+    const [res] = await Promise.all([judging, byTime(loadParts().catch(() => null), until)]);   // the parts let Shi Shi name a wrong part
     if (S.write !== W || !W.revealed || !W.checking) return;   // switched mode or card meanwhile
     W.checking = false;
     W.judge = { chars: res, ok: res.some(r => r.ok === null) ? null : res.every(r => r.ok) };
     LOG.add('write-check', { hz: chars.join(''), ok: W.judge.ok, wrote_for: Math.round((t0 - W.shownAt) / 1000) + 's', check_took: (Date.now() - t0) + 'ms',
-      boxes: res.map((r, i) => ({ ok: r.ok, strokes: (boxes[i]._strokes || []).length, rank: r.rank, top: r.cands?.[0], fit: r.shape?.fit != null ? +r.shape.fit.toFixed(2) : undefined, missing: r.shape?.missing || undefined, stray: r.shape?.stray || undefined, many: r.shape?.tooMany || undefined, left: r.shape?.leftOut || undefined, joined: r.shape?.joined || undefined, part: r.shape?.badPart?.pos,
+      boxes: res.map((r, i) => ({ ok: r.ok, strokes: (boxes[i]._strokes || []).length, rank: r.rank, top: r.cands?.[0], fit: r.shape?.fit != null ? +r.shape.fit.toFixed(2) : undefined, missing: r.shape?.missing || undefined, stray: r.shape?.stray || undefined, many: r.shape?.tooMany || undefined, left: r.shape?.leftOut || undefined, joined: r.shape?.joined || undefined, late: r.late || undefined, part: r.shape?.badPart?.pos,
         ink: !r.empty ? { s: boxes[i]._s, strokes: (boxes[i]._strokes || []).map(st => st.map((p, k) => k % 2 === 0 || k >= st.length - 6 ? [Math.round(p.x), Math.round(p.y), Math.round(p.t - st[0].t)] : 0).filter(Boolean)) } : undefined })),   // every drawing, so a wrong "wrong" and a wrong "right" (Count as wrong) can both be replayed and fixed
       said: judgeNote(chars).replace(/<[^>]+>/g, '') });
     showVerdict();
