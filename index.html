@@ -13947,9 +13947,11 @@ const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
    (3.45.229): it took any bend of 20-80 degrees within 19px of a stroke's end for a slip of the thumb and laid the piece after
    it back onto the line before. A small 口 has its whole second leg inside those 19px. penEnds is gone. Instead:
    2. The lift-off slip is cut by what it is (penLift). On his phone it is one reported point, 8ms, that jumps 7-25px off to
-      the side as the thumb leaves the glass, 1.3-3.4 times faster than the stroke was going (22 of 225 logged strokes). A leg
-      he draws on purpose takes 3-7 points and is no faster than the stroke. Only that last jump is dropped, once the thumb is
-      up; nothing is turned or moved, and the start of a stroke is left as drawn (the logs show no slip there).
+      the side as the thumb leaves the glass, 1.3-3.4 times faster than the stroke was going. A leg he draws on purpose takes
+      3-7 points and is no faster than the stroke. Only that last jump is left out, and only when it goes 45-110 degrees off
+      the stroke (13 of 279 logged strokes): less is the stroke itself flicked on, more is a hook. It is held back while it is
+      the newest point, so nothing is drawn and then taken away; if the stroke goes on, it is drawn. Nothing is turned or
+      moved, and the start of a stroke is left as drawn (the logs show no slip there).
    3. Corners are kept. The string used to cut every corner about 3px on the inside (it pulls straight to the thumb). Where the
       finger's path turns 45 degrees or more within 7px each way, the ink now goes to the corner point itself and leaves from
       there, and that point is drawn as a corner, not rounded.
