@@ -13958,6 +13958,15 @@ const mid = (a, b) => ({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 });
    4. The line ends where the thumb is. It used to end a string's length (5px) behind, so 口's second stroke stopped short of
       the third. The last bit is drawn straight from the ink to the thumb while it runs on the way the line was going; a
       sideways shuffle inside the string's length still does not show.
+   3.45.241 (ilkem, four screenshots, the ends of 长's, 周's and 问's hooks circled: "dont make the ends curl in"). The phone
+   log has the 长: its hook runs up and to the left, and the last reported point, 8ms later, sits 9px back to the right, a
+   turn of 125 degrees. That is the same lift-off slip, but rule 2 let it through twice over: it kept every jump that turned
+   110 degrees or more (taken for a hook flicked in one go), and every jump not at least 1.25 times faster than the stroke.
+   In the 389 strokes logged with their times, all 15 last points that jump 5px or more and turn 80 degrees or more are
+   slips: the thumb was still going 4-12px a report when they happened. A hook drawn on purpose slows to 1-2px at its corner
+   and takes 4-8 reports (42-92ms). So a last jump that turns 80 degrees or more is now left out whenever it is as fast as
+   the stroke was (0.9 times or more), with no upper limit on the turn. 5 more strokes of the 389 lose their last point
+   (长 司 很 视 思); none that was cut before is drawn again; under 80 degrees nothing changes.
    Only the picture: the handwriting check and the Dictionary's reader still get every point the screen reported. */
 function penLift(raw) {   // how many of the stroke's points to draw: all of them, or without the lift-off slip
   let n = raw.length;
@@ -13969,7 +13978,7 @@ function penLift(raw) {   // how many of the stroke's points to draw: all of the
     let d = n - 3, far = 0; while (d > 0 && (far = Math.hypot(b.x - raw[d].x, b.y - raw[d].y)) < 10) d--;   // its direction, over 10px
     if (far < 4) break;
     const turn = Math.acos(Math.max(-1, Math.min(1, ((a.x - b.x) * (b.x - raw[d].x) + (a.y - b.y) * (b.y - raw[d].y)) / (g * far)))) * 180 / Math.PI;
-    if (turn < 45 || turn >= 110 || g / dt < 0.9 || g / dt < 1.25 * L / tb) break;   // under 45: the stroke itself, flicked on (a quick 提); 110+: it turns back on itself, a hook flicked in one go
+    if (turn < 45 || g / dt < 0.9 || g / dt < (turn < 80 ? 1.25 : 0.9) * L / tb) break;   // under 45: the stroke itself, flicked on (a quick 提). 80+: a turn that sharp at the stroke's full speed, in one report, is the thumb leaving, not the thumb moving (see 3.45.241)
     n--;
   }
   return n;
@@ -16570,7 +16579,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.240';
+const APP_VERSION = '3.45.241';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

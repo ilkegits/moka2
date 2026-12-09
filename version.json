@@ -1,1 +1,1 @@
-{"version": "3.45.240", "notes": "Writing: the brush keeps corners and short strokes after a corner (the second stroke of 口), ends where your thumb lifts, and only the slip as the thumb leaves the screen is left out"}
+{"version": "3.45.241", "notes": "Writing: stroke ends no longer curl back. The stray point the phone reports as your thumb lifts is left out, also when it turns right back on a hook"}
