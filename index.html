@@ -824,7 +824,9 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
   opacity:0;transform:translateY(10px) scale(.96);transition:opacity .2s,transform .32s cubic-bezier(.2,1.25,.4,1)}
 #dlg-root.open .dlg{opacity:1;transform:none}
 /* v4.20 the deck's options: a panel that slides in from the right */
-.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display:flex;flex-direction:column;gap:2px;padding:calc(22px + env(safe-area-inset-top)) 12px 20px;
+/* 3.45.245: aside.side, not .side: the arrow at the end of every Menu row is a span.side too, so each row carried a hidden
+   300px side panel, the arrows never showed and the panels' shadows lay as a pale band down the right of the Menu */
+aside.side{position:absolute;top:0;right:0;bottom:0;width:min(78%,300px);display:flex;flex-direction:column;gap:2px;padding:calc(22px + env(safe-area-inset-top)) 12px 20px;
   background:var(--paper);border-radius:26px 0 0 26px;box-shadow:-24px 0 50px -20px rgba(40,25,10,.45);transform:translateX(105%);transition:transform .32s cubic-bezier(.2,.9,.3,1)}
 #dlg-root.open .side{transform:none}
 /* 3.45.59 (ilkem: "the 3 dots shouldn't open a whole side bar, more of a side pop-up"): deck and group options open as a
@@ -972,7 +974,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .dw{position:relative}
 .dw > .deck{width:100%;padding-right:52px}
 .dn{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:top}
-.deck-title .dn{overflow:visible}
+.deck-title .dn{overflow:visible;overflow-wrap:anywhere}   /* 3.45.245: a long name with no spaces wraps instead of running off the page */
 .dw + .dw > .deck::before,.gw + .dw > .deck::before,.dw + .gw > .grp::before{content:"";position:absolute;top:0;right:0;left:18px;height:1px;transform:scaleY(.5);transform-origin:top;background:var(--line-2)}
 .g-in .dw > .deck::before{left:46px}
 @media (prefers-reduced-motion:reduce){.g-tw,.g-body{transition:none}}
@@ -1003,6 +1005,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .crow{display:flex;align-items:center;gap:14px;width:100%;padding:12px 16px;text-align:left;transition:background .25s}
 .crow:active{background:var(--paper-deep);transition:none}
 .crow-hz{font-family:var(--hanzi);font-size:24px;min-width:56px}
+.crow.tall{flex-wrap:wrap;row-gap:2px} .crow.tall .crow-hz{flex:0 0 100%;line-height:1.25}   /* 3.45.245: a phrase of 5 or more characters gets a line to itself, its pinyin and meaning under it (beside it they were squeezed into a sliver) */
 .crow-txt{display:flex;flex-direction:column;min-width:0;flex:1}
 .crow-py{font-size:13px;color:var(--seal)}
 .crow-en{font-size:14.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1014,7 +1017,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .progress{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
 .progress-fill{height:100%;min-width:12%;background:var(--seal);border-radius:4px;transition:width .35s ease}
 .count{font-size:13px;color:var(--muted);min-width:42px;text-align:right;font-variant-numeric:tabular-nums;padding-right:6px}
-.stage{flex:1;display:grid;place-items:center;perspective:1300px;padding:12px 0 6px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:420px}
+.stage{flex:1;display:grid;place-items:center;perspective:1300px;padding:12px 0 6px;position:relative;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:min(420px,58dvh)}   /* 3.45.245: on a short phone (568 tall) 420 pushed the answer buttons off the bottom of the screen */
 .stage-shadow{position:absolute;bottom:4%;left:50%;width:70%;height:26px;margin-left:-35%;border-radius:50%;background:radial-gradient(closest-side,rgba(60,35,15,.22),transparent);filter:blur(4px)}
 .wrap{width:min(100%,340px);aspect-ratio:3/4;max-height:62dvh;position:relative}
 .card3d{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
@@ -2072,7 +2075,7 @@ svg.sil{filter:brightness(0);opacity:.28}
 .copy-row span{flex:1;min-width:0;font-size:14px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .copy-row .btn{height:40px;padding:0 14px;border-radius:10px}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:11px 18px;border-radius:14px;font-size:14px;
-  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;white-space:nowrap;max-width:90%}
+  opacity:0;pointer-events:none;transition:opacity .25s, transform .25s;z-index:60;width:max-content;max-width:90%;text-align:center}   /* 3.45.245: a long message wraps (it ran out of the pill and off the screen) */
 #toast.show{opacity:1;transform:translate(-50%,0)}
 /* UX 5: a toast with an Undo button (deletes happen at once instead of asking first) */
 #toast.act{display:flex;align-items:center;gap:6px;padding:0 4px 0 18px}
@@ -2545,7 +2548,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
    its lunar day under it, as on a wall calendar, and Saturday and Sunday are printed in red. Streak days stay orange,
    freeze days blue, and days in a row still join up into one band. */
 .st-cal{background:var(--card);border:3px double var(--line-2);border-radius:20px;padding:10px 10px 14px;margin-bottom:28px}
-.st-mon{display:grid;grid-template-columns:42px 1fr 42px;align-items:center;text-align:center;padding-bottom:10px;border-bottom:3px double var(--line)}
+.st-mon{display:grid;grid-template-columns:42px minmax(0,1fr) 42px;align-items:center;text-align:center;padding-bottom:10px;border-bottom:3px double var(--line)}
 .st-mon b{display:flex;align-items:baseline;justify-content:center;gap:7px;white-space:nowrap}
 .st-mon b span{font-family:var(--display);font-size:18px;font-weight:600;letter-spacing:.06em}
 .st-mon b span+span{font-size:14px;letter-spacing:.14em}
@@ -2574,7 +2577,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .st-yj .ji em{color:var(--ink-2)}
 .st-yj small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the month */
-.st-wk,.st-grid{display:grid;grid-template-columns:repeat(7,1fr)}
+.st-wk,.st-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr))}   /* 3.45.245: minmax(0,…) so seven days fit a 320px phone (Sunday stuck out of the frame) */
 .st-grid{row-gap:6px}
 .st-wk span{text-align:center;font-family:var(--hanzi);font-size:14px;font-weight:600;color:var(--muted);padding:6px 0 8px}
 .st-wk span:nth-child(n+6){color:var(--seal)}
@@ -3898,7 +3901,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-chart{--obbg:#FCF0D2} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
-#ob.obs-pay .ob-dock{background:none}
+#ob.obs-pay .ob-dock{background:none;position:static}   /* 3.45.245: on a short phone the button sat on top of the Monthly plan and the reminder switch; now the page scrolls */
 #ob .ob2-in{opacity:0;transform:translateY(12px);animation:ob2Up .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
 @keyframes ob2Up{to{opacity:1;transform:none}}
 #ob .ob2-pop{opacity:0;transform:scale(.4);animation:ob2Pop .55s cubic-bezier(.3,1.6,.5,1) forwards;animation-delay:var(--d,0s)}
@@ -4069,7 +4072,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(#FF5C69,var(--seal));transform-origin:bottom;transform:scaleY(0);transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
 .ob2-bar.rev i{background:linear-gradient(#5FA27F,var(--jade))}
 .ob2-bar.on i{transform:scaleY(1)}
-.ob2-bar .val{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h) + 6px);font:700 13px/1 var(--display);background:var(--ink);color:#fff;padding:4px 6px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:1}
+.ob2-bar .val{position:absolute;right:0;bottom:calc(var(--h) + 6px);font:700 13px/1 var(--display);background:var(--ink);color:#fff;padding:4px 6px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:1}
 .ob2-bar .val.on{opacity:1}
 .ob2-flag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);opacity:0;transition:opacity .4s}
 .ob2-flag.on{opacity:1}
@@ -4405,9 +4408,33 @@ function seed() {
     ]) }],
   };
 }
-function load() { try { const d = JSON.parse(localStorage.getItem(KEY)); if (d && Array.isArray(d.decks)) return d; } catch (e) {} return seed(); }
+/* 3.45.245: one broken entry in the save (a deck without cards, an empty slot in the word bank or the finished stories)
+   left Home and Profile blank white on every start, with no way to the Menu. Such entries are dropped as the save is read;
+   everything else stays. Import backup uses the same check before it touches anything. */
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+function tidyDb(d) {
+  d.decks = d.decks.filter(k => isObj(k) && Array.isArray(k.cards));
+  for (const k of d.decks) { k.cards = k.cards.filter(c => isObj(c) && typeof c.hanzi === 'string'); if (typeof k.name !== 'string') k.name = 'Deck'; }
+  if (Array.isArray(d.bank)) d.bank = d.bank.filter(w => isObj(w) && typeof w.hanzi === 'string');
+  if (Array.isArray(d.readDone)) d.readDone = d.readDone.filter(x => isObj(x) && typeof x.zh === 'string');
+  if (isObj(d.days)) for (const k in d.days) if (!isObj(d.days[k])) delete d.days[k];
+  if (!isObj(d.prefs)) d.prefs = {};
+  if (d.hotd !== undefined && !(isObj(d.hotd) && typeof d.hotd.h === 'string')) delete d.hotd;   // the Word of the day
+  if (d.freeze !== undefined && !(isObj(d.freeze) && Array.isArray(d.freeze.days) && typeof d.freeze.have === 'number')) delete d.freeze;
+  return d;
+}
+function load() {
+  try { const d = JSON.parse(localStorage.getItem(KEY));
+    if (isObj(d) && !Array.isArray(d.decks) && Array.isArray(d.bank) && d.bank.length) d.decks = [];   // a save that lost its decks keeps its word bank and days
+    if (isObj(d) && Array.isArray(d.decks)) return tidyDb(d); } catch (e) {}
+  return seed();
+}
 let cloudHook = null, cloudLock = false;   // v4.47: the account (CLOUD, near the settings) hears about every save; locked while a download takes over
-function save() { if (cloudLock) return; let s; try { s = JSON.stringify(db); localStorage.setItem(KEY, s); } catch (e) {} if (s && cloudHook) cloudHook(s); }
+let saveHold = 0, saveWant = false;
+function save() { if (cloudLock) return; if (saveHold) { saveWant = true; return; } let s; try { s = JSON.stringify(db); localStorage.setItem(KEY, s); } catch (e) {} if (s && cloudHook) cloudHook(s); }
+/* 3.45.245: one answer used to write the whole save two to five times (the card's memory, the XP, the day, the round). With
+   thousands of words each write takes a moment on a phone, so an answer's writes are held and made once, as it finishes. */
+function saveOnce(fn) { saveHold++; try { return fn(); } finally { if (!--saveHold && saveWant) { saveWant = false; save(); } } }
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();   // first time ShiHanzi opens on this phone: show the onboarding
 let db = load();
 db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs);
@@ -4587,8 +4614,9 @@ function sysPick(from) {
     if (b.dataset.sys === sysK()) { close(); return; }
     el.querySelectorAll('.sys-opt').forEach(x => x.setAttribute('aria-pressed', x === b));
     const to = b.dataset.sys, fresh = db.prefs.sysAsked ? false : await sysAsk(to);   // 3.45.33: the first switch asks first
-    if (!await setSys(to, fresh)) return;
+    if (!await setSys(to, fresh)) { el.querySelectorAll('.sys-opt').forEach(x => x.setAttribute('aria-pressed', x.dataset.sys === sysK())); return; }   // 3.45.245
     db.prefs.sysAsked = 1; save(); close();
+    const sm = $('#sSys small'); if (sm) sm.textContent = `${SYS[sysK()].long} · ${SYS[sysK()].where}`;
     if (fresh) sysFresh();
   };
   addEventListener('popstate', close);
@@ -4683,7 +4711,17 @@ async function setSys(k, quiet) {
   return true;
 }
 
-const deckById = id => id === 'les' ? S.les?.wd : id === 'bank' ? bankDeck() : id === 'today' ? (S.today || todayDeck()) : db.decks.find(d => d.id === id);
+/* 3.45.245: Review (your missed words) and the 5-card warm-up lived only in memory, so a reload in the middle turned "1/1"
+   into the whole Today pile, "1/8". The kind of round is kept for this tab and built again after a reload. */
+function todayKind(k) { try { k ? sessionStorage.setItem('shicards2.today', k) : sessionStorage.removeItem('shicards2.today'); } catch (_) {} }
+function todayBack() {
+  let k = ''; try { k = sessionStorage.getItem('shicards2.today') || ''; } catch (_) {}
+  if (k === 'review') { const R = hdReview(); if (R.n) return S.today = { id: 'today', name: 'Review', accent: ACCENTS[0], cards: R.due, review: true }; }
+  if (k === 'warm') { const P = todayPile(); if (P.cards.length) return S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards.slice(0, 5) }; }
+  if (k) todayKind('');
+  return todayDeck();
+}
+const deckById = id => id === 'les' ? S.les?.wd : id === 'bank' ? bankDeck() : id === 'today' ? (S.today || todayBack()) : db.decks.find(d => d.id === id);
 const curDeck = () => deckById(S.deckId);
 const cardById = (d, id) => d.cards.find(c => c.id === id);
 
@@ -4695,7 +4733,7 @@ function parse() {
     history.replaceState(history.state, '', '#/'); return { view: 'home', deckId: null }; }
   if (p[0] === 'deck' && p[1] === 'bank') return p[2] === 'study' || p[2] === 'write' ? { view: p[2], deckId: 'bank' } : { view: 'bank', deckId: null };
   if (p[0] === 'deck' && p[1] === 'today') return p[2] === 'study' ? { view: 'study', deckId: 'today' } : { view: 'learn', deckId: null };
-  if (p[0] === 'deck' && deckById(p[1])) return { view: p[2] || 'deck', deckId: p[1] };
+  if (p[0] === 'deck' && deckById(p[1])) return { view: p[2] === 'study' || p[2] === 'write' ? p[2] : 'deck', deckId: p[1] };   // 3.45.245: anything else after the id is the deck page (…/map opened the removed Map, …/x a blank page)
   if (p[0] === 'lib') return { view: 'lib', deckId: null, topic: topicByKey(p[1]) ? p[1] : null };   // v3.45.130 ready-made decks
   if (p[0] === 'hsk') return { view: 'hsk', deckId: null, lv: Math.min(7, Math.max(0, +p[1] || 0)) || null };
   if (p[0] === 'basics') return { view: 'course', deckId: null, basics: true, part: p[1] || null };
@@ -8870,7 +8908,7 @@ async function streakCard(o = {}) {   // o.n / o.on: a Developer preview's day c
   c.textAlign = 'right'; c.font = '600 34px Satoshi, sans-serif'; c.fillStyle = '#4A433A'; c.fillText(`${coinFmt(pv)} ${pv === 1 ? 'word' : 'words'} proven · ${HSK_NAME(lv)}`, px + pw - 48, py + 62);
   // Shi Shi cheering beside the count
   c.drawImage(shi, W - 300, 560, 240, 240);
-  c.textAlign = 'center'; c.font = '500 34px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText('Learn Chinese with Shi Shi · ilkegits.github.io/moka', W / 2, H - 38);
+  c.textAlign = 'center'; c.font = '500 34px Satoshi, sans-serif'; c.fillStyle = 'rgba(255,255,255,.88)'; c.fillText('Learn Chinese with Shi Shi · ilkegits.github.io/moka2', W / 2, H - 38);   // 3.45.245: it said /moka, which is the other app
   return cv;
 }
 /* v3.81 sharing the streak card works like Spotify's share sheet: the card in two shapes you swipe between (Story, 9:16,
@@ -9021,7 +9059,7 @@ function wrSlides(st) {
   if (st.min >= 10) { const h = st.min / 60, per = Math.max(1, Math.round(st.min / Math.max(1, st.days)));
     add('min', `<p class="wr-k">Time well spent</p>${wrNum(st.min)}<h2 class="wr-h">minutes of practice</h2><p class="wr-zh">练习了${st.min}分钟</p>
       <p class="wr-t">${h >= 2 ? `That’s <b>${Math.round(h)} hours</b> of Chinese. ` : ''}About <b>${plural(per, 'minute')}</b> on each day you studied.${h < 2 ? ' Small steps count.' : ''}</p>`); }
-  if (st.words) add('words', `<p class="wr-k">Your word bank grew</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">${st.words}个生词</p>
+  if (st.words) add('words', `<p class="wr-k">New this year</p>${wrNum(st.words)}<h2 class="wr-h">new ${st.words === 1 ? 'word' : 'words'}</h2><p class="wr-zh">${st.words}个生词</p>
     ${st.sample.length ? `<div class="wr-tiles" aria-hidden="true">${st.sample.map((h, i) => `<span style="--r:${[-4, 3, -2, 5, -3, 2, 4, -5][i % 8]}deg;--k:${i}">${esc(h)}</span>`).join('')}</div>` : ''}
     <p class="wr-t">${st.chars ? `<b>${plural(st.chars, 'different character')}</b> in them.` : ''}${st.proven ? ` You proved <b>${plural(st.proven, 'word')}</b> in practice.` : ''}</p>`, 7500);
   if (st.decks.length && st.cards >= 10) add('decks', `<p class="wr-k">Your top ${st.decks.length === 1 ? 'deck' : 'decks'}</p>
@@ -9313,11 +9351,12 @@ function pfLevelTile(lv, left, known, f) {
 function pfStreakTile() {
   const { n, today } = practiceStreak(), act = practiceDays(), now = new Date(dayStart()), mon = dayStart(now, -((now.getDay() + 6) % 7));
   const wk = [...Array(7)].map((_, i) => { const t = dayStart(mon, i); return act.has(dayKey(new Date(t))) ? 'on' : t > now.getTime() ? 'up' : ''; });
-  return `<button class="pf-stk" data-act="streak" aria-label="${n} day streak${n && !today ? ', finish a deck today to keep it' : ''}, ${wk.filter(c => c === 'on').length} days this week. Open your calendar">
+  return `<button class="pf-stk" data-act="streak" aria-label="${n} day streak${n && !today ? ', finish a deck today to keep it' : ''}, ${plural(wk.filter(c => c === 'on').length, 'day')} this week. Open your calendar">
       <span class="pf-stk-fl${n ? ' on' : ''}">${FLAME}</span><b class="pf-tl-n">${n.toLocaleString('en')}</b><span class="pf-tl-l">day streak</span>
       <span class="pf-wk" aria-hidden="true">${wk.map(c => `<i class="${c}"></i>`).join('')}</span></button>`;
 }
 function ProfileView() {
+  if (!S.H && !S.pfH) { S.pfH = 1; loadHsk().then(() => { if (S.view === 'profile') { S.instant = true; render(); } }, () => { S.pfH = 0; }); }   // 3.45.245: opened straight after a reload it showed the level bar from rough counts (297 words, 12%) until you left and came back
   const { lv, left } = goalLevel(), total = S.H?.levels[lv]?.length || HSK_COUNT[lv], known = Math.max(0, total - left), f = total ? known / total : 0;
   const since = pfSince();   // 3.45.59: no big red button on Profile (ilkem)
   return `<div class="screen fade-in pf-pg">   <!-- not "pf": that class is the Add card typing line (40px lines, no wrapping, scrolls sideways) -->
@@ -9478,6 +9517,11 @@ function makeStory(skip, o = {}) {
   const len = o.len || readLen();
   const bank = db.bank, inBank = new Set(bank.map(w => w.hanzi)), done = {}, my = Math.min(7, db.prefs.level || 1);
   for (const s of db.readDone) done[s.zh] = (done[s.zh] || 0) + 1;
+  /* 3.45.245: a 2-minute story is two scenes, A then B; the next story used to be B then C, often with the very same
+     sentences, because only A counted as read. Every scene of the story you just finished (or are turning away from
+     with Different story), and of the covers you were just shown (o.avoid), now waits at the back of the queue. */
+  const avoid = new Set(o.avoid || []), lastDone = db.readDone.reduce((a, x) => !a || (x.done || 0) > (a.done || 0) ? x : a, null);
+  if (skip) for (const x of [db.readCur, lastDone]) for (const z of x ? x.parts || [x.zh] : []) avoid.add(z);
   const pick = (kind, taken) => {
     const pool = kind === 'any' ? shuffle(bank.map(w => w.hanzi)) : shuffle(RL.cat[kind] || []);
     const h = pool.find(h => (kind === 'any' || inBank.has(h)) && !taken.has(h));
@@ -9504,7 +9548,7 @@ function makeStory(skip, o = {}) {
     // your own words in the gaps, and how many of the story's fixed words you know
     const fixed = [...new Set(tpl[2].join(' ').split(' ').filter(t => t[0] !== '{' && !READ_PUNCT.test(t) && t !== '狮狮'))];
     const cover = fixed.filter(h => knowsTok(inBank, h)).length / Math.max(1, fixed.length);
-    return { tpl, score: (tpl[0] === o.first ? 99 : 0) + f.mine / Math.max(1, f.n) + cover * .6 + Math.random() * 0.35 - 2 * (done[tpl[0]] || 0) };
+    return { tpl, score: (tpl[0] === o.first ? 99 : 0) + f.mine / Math.max(1, f.n) + cover * .6 + Math.random() * 0.35 - 2 * (done[tpl[0]] || 0) - (avoid.has(tpl[0]) && tpl[0] !== o.first ? 9 : 0) };
   }).filter(Boolean).sort((a, b) => b.score - a.score);
   if (!ranked.length) return null;
   const taken = new Set(), keep = {}, parts = [];
@@ -9569,19 +9613,25 @@ function makeStory(skip, o = {}) {
   return { id: uid(), zh: first[0], en: first[1], started: Date.now(), len, nw: S.H ? 1 : 0, lines, ...(br.length ? { br, parts: parts.map(p => p.tpl[0]) } : {}) };
 }
 /* per word: pinyin read in its sentence (so 一, 不 and other many-sound characters come out right) and its meaning */
+const READ_ONE = { 教: 'jiāo' };   // alone in a story it is the verb, to teach
+const readBare = q => q.normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/\s+/g, '').toLowerCase();   // pinyin without tones or spaces
 function readTokens(toks) {
   let py = [];
   try { py = pinyinPro.pinyin(toks.join(''), { type: 'array' }); } catch (_) {}
   let i = 0;
   return toks.map(h => {
-    const n = [...h].length, p = READ_PUNCT.test(h) ? '' : py.slice(i, i + n).join(' ').replace(/(?<=\S) ér$/, n > 1 && h.endsWith('儿') ? 'r' : ' ér');   // 一点儿 yì diǎnr
+    const n = [...h].length; let p = READ_PUNCT.test(h) ? '' : py.slice(i, i + n).join(' ').replace(/(?<=\S) ér$/, n > 1 && h.endsWith('儿') ? 'r' : ' ér');   // 一点儿 yì diǎnr
+    /* 3.45.245: the stories said 朋友 péng yǒu, 包子 bāo zǐ and 教 jiào. A word of the HSK lists now takes the lists' reading
+       when only the tones differ (péng you, bāo zi); words with 一, 不 or 儿 keep the reading of the sentence. */
+    const hr = n > 1 ? (/[一不儿]/.test(h) ? '' : S.H?.byHz.get(h)?.p) : READ_ONE[h];
+    if (hr && p && readBare(hr) === readBare(p)) p = hr;
     i += n; return { h, p };
   });
 }
 const readTok = new WeakMap();
 function storyTokens(s) {
   let t = readTok.get(s); if (t) return t;
-  t = s.lines.map(l => readTokens(l)); if (window.pinyinPro) readTok.set(s, t);
+  t = s.lines.map(l => readTokens(l)); if (window.pinyinPro && S.H) readTok.set(s, t);
   return t;
 }
 /* a story's level is the highest HSK level among its words: the level you need to read all of it */
@@ -9835,7 +9885,7 @@ function riffleBook(from) {
    3.45.201 (ilkem: the number changed as you tapped between the minutes): every tile shows the same fixed count, 4 sentences a minute */
 function StoryCover(s, st, readToday) {
   const K = storyKnow(s), fresh = K.n - K.mine.length, reads = db.readDone.filter(x => x.zh === s.zh).length;
-  const hint = st.today ? '' : st.n ? `Finish it to keep your ${st.n}-day streak` : 'Finish it to start a streak';
+  const hint = '';   // 3.45.245: it said "Finish it to keep your streak", but since the streak counts deck rounds only (practiceDays) a story does not keep it
   const meta = [fresh && db.bank.length ? plural(fresh, 'new word') : '', reads === 1 ? 'Read it again and its book turns gold' : ''].filter(Boolean).join(' · ');
   const tile = n => { const on = readLen() === n;
     return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${plural(n * 4, 'sentence')}</span></button>`; };
@@ -9962,8 +10012,7 @@ function finishStory(words, offered) {
 /* the page after a story: its book goes on the shelf; the first practice of the day also shows the streak moving on.
    The story that fills the shelf, and the one that turns the last book gold, get their own words */
 function momentRead(s, added, was, isNew, pay) {
-  const { n } = practiceStreak(), i = Math.max(0, RL.T.findIndex(t => t[0] === s.zh)), kept = !was.today;
-  if (kept) { db.kept = dayKey(Date.now()); save(); }   // this page already shows the streak going up, so the Streak kept page skips today
+  const { n } = practiceStreak(), i = Math.max(0, RL.T.findIndex(t => t[0] === s.zh)), kept = false;   // 3.45.245: a story does not move the streak any more (practiceDays), so this page no longer says "That starts your streak", and no longer makes the real Streak kept page skip today
   const { n: reads, total, found: got, gold, full } = shelfState(), mine = reads[s.zh] || 1, toGold = !isNew && mine === 2;
   const fullNow = isNew && full, goldNow = toGold && gold === total, en = `“${esc(s.en)}”`;
   const chip = (t, v) => `<span class="ob-sig"><small>${t}</small><b>${v}</b></span>`;
@@ -10229,7 +10278,7 @@ function addReadWord(t) {   // "Add to my words" in the word bubble
   $$('.rw').forEach(x => { const [a, b] = x.dataset.k.split('.').map(Number); if (storyTokens(s)[a]?.[b]?.h === w.h) x.classList.remove('new'); });
 }
 
-const plural = (n, w) => `${n} ${w}${n === 1 ? '' : 's'}`;
+const plural = (n, w) => `${typeof n === 'number' ? n.toLocaleString('en') : n} ${w}${n === 1 ? '' : 's'}`;   // 3.45.245: 5,331 words, as the big numbers beside it are written
 /* ilkem's progress-bar rules (the car-wash trick): a bar is never empty. It starts with a head start, moves on every step and is
    full only when the goal is reached; gBar gives its width in %. goLab writes its label: what is done while that is the smaller
    number, then what is left ("2 to go"), and with nothing done yet the whole way to go rather than a 0. */
@@ -10279,7 +10328,7 @@ function BankPile() {
     : `<span class="wbp-hz none">字</span><span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
   return `<button class="wbp" style="--e:${e}" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
     <span class="wbp-face"><span class="wbp-top"><span>Word bank<span class="wbp-zh">词库</span></span><span class="chev">${I.chev}</span></span>${face}
-      <span class="wbp-foot"><span class="wbp-n">${n.toLocaleString('en')}</span><span class="wbp-l">${n === 1 ? 'word' : 'words'}</span>${today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : ''}</span></span>
+      <span class="wbp-foot"><span class="wbp-n">${n.toLocaleString('en')}</span><span class="wbp-l">${n === 1 ? 'word' : 'words'}</span>${today || week ? `<span class="wbp-new">+${(today || week).toLocaleString('en')} ${today ? 'today' : 'this week'}</span>` : ''}</span></span>
     ${Array.from({ length: e }, (_, i) => `<span class="wbp-edge" style="bottom:${(e - 1 - i) * 4}px;z-index:${4 - i}"></span>`).join('')}</button>`;
 }
 /* ---------- Word of the day (was Hanzi of the day) ----------
@@ -10361,6 +10410,8 @@ let homeDay = '';
 function dayTurn(back) {   // back: the app has just come to the front again
   const now = Date.now(), today = dayKey(now), again = ms => { clearTimeout(dayTurn.t); dayTurn.t = setTimeout(dayTurn, ms); };
   again(dayStart(now, 1) - now + 500);   // the next midnight
+  if (S.view === 'deck' && dayTurn.day && dayTurn.day !== today && !$('#sheet-root').classList.contains('open')) { dayTurn.day = today; S.instant = true; render(); return; }   // 3.45.245: a deck page open over midnight kept saying "Done today"
+  dayTurn.day = today;
   if (S.view !== 'home' || homeDay === today || !CLOUD.user || S.ob || cloudLock) return;
   const up = $('.hdx'), away = back === true || document.hidden;
   if (up && away) hdxClose(true);
@@ -10689,6 +10740,7 @@ function hdxClose(instant) {   // and shrinks back into the card
   LOG.add('hotd-shut', { hz: H.h, page: el._page + 1, revealed: !!H.rev });
   const done = db.hotd === H && H.day === dayKey(Date.now()) && !hdDone(H) && bankHas(H.h);   // closed after midnight: the card under it is a new word, which stays on top
   let card = $('#hotd'); if (card) { card.outerHTML = HotdCard(H.rev && !el._wasRev); card = $('#hotd'); }   // the card now shows the character
+  if (S.view === 'home') { const wb = $('.wbp'); if (wb) wb.outerHTML = BankPile(); renderFab(); }   // 3.45.245: and the Word bank card counts the word you just added (it said 0 words until you left the page)
   const end = () => { el.remove(); if (done) { H.done = true; save(); LOG.add('hotd-done', { hz: H.h }); if (hdOrder()[0] === 'hotd') hdRotate(1); } };
   if (instant || stillMotion()) return end();
   const box = el.querySelector('.hdx-box');
@@ -12660,7 +12712,7 @@ function DeckView(d) {
       <button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button></header>
     <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="dkh-row"><span class="muted">${plural(n, 'card')}${state}</span>${n ? `<div class="dk-side" role="group" aria-label="Show first"><span>Show first</span>${[[0, '<b lang="zh">中文</b>', 'Chinese'], [1, 'English', 'English']].map(([v, t, a]) =>
           `<button data-act="flip-front" data-v="${v}" class="${!!db.prefs.englishFirst === !!v ? 'on' : ''}" aria-label="${a} first" aria-pressed="${!!db.prefs.englishFirst === !!v}">${t}</button>`).join('<i aria-hidden="true">·</i>')}</div>` : ''}</div></section>
-    ${n ? `<ul class="cards">${d.cards.map(c => `<li><button class="crow" data-act="edit-card" data-id="${c.id}">
+    ${n ? `<ul class="cards">${d.cards.map(c => `<li><button class="crow${[...c.hanzi].length > 4 ? ' tall' : ''}" data-act="edit-card" data-id="${c.id}">
         <span class="crow-hz">${esc(c.hanzi)}</span>
         <span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${dots(c)}</button></li>`).join('')}</ul><div class="bk-fabgap"></div>`
       : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
@@ -12709,7 +12761,7 @@ function renderFab() {
   const opt = (act, hz, t, sub) => `<button class="fab-opt" data-act="${act}"><span class="fab-lab"><b>${t}</b><small>${sub}</small></span><span class="fab-tile" aria-hidden="true">${hz}</span></button>`;
   let html = '';
   if (deck) html = '';   // 3.45.43: a deck's Add sits in its bottom bar (DeckView), just above Flip and Write
-  else if ((v === 'home' && !isNewbie()) || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
+  else if ((v === 'home' && (!isNewbie() || !db.decks.some(d => d.cards.length))) || (v === 'group' && curGroup())) html = `<div class="fab-veil" data-act="fab-close"></div><div class="fab-menu">${v === 'home'
       ? opt('new-group', '组', 'Create group', 'A folder for decks') + opt('new-deck', '卡', 'Create deck', 'Cards for your words')
       : opt('group-add', '移', 'Add decks', 'Move decks you have here') + opt('new-deck', '卡', 'Create deck', 'A new deck in this group')}</div>
     <button class="fab" data-act="fab" aria-label="Create" aria-expanded="false">${I.plus}</button>`;
@@ -12818,7 +12870,7 @@ function deckGroupSheet(d) {   // pick the group this deck is in; tapping one mo
   const gs = db.groups || [];
   const row = (id, t, sub, ic) => `<button class="row ${(d.group || '') === id ? 'on' : ''}" data-g="${id}" style="--sep:52px"><span class="icon-sq">${ic}</span>
     <span class="row-main"><span class="row-t">${t}</span>${sub ? `<span class="row-s">${sub}</span>` : ''}</span><span class="tick">${I.check}</span></button>`;
-  openSheet(`<h3>Add to group</h3><div class="group" id="dgList" style="margin-bottom:8px">
+  openSheet(`<h3>${groupById(d.group) ? 'Move to another group' : 'Add to group'}</h3><div class="group" id="dgList" style="margin-bottom:8px">
     ${gs.map(g => row(g.id, esc(g.name), plural(groupDecks(g).length, 'deck'), '组')).join('')}
     ${d.group ? row('', 'No group', 'Back to Your decks', '卡') : ''}
     <button class="row" data-new style="--sep:52px"><span class="icon-sq">${I.plus}</span><span class="row-main"><span class="row-t">New group</span></span></button></div>`, sh => {
@@ -13005,15 +13057,20 @@ function showGrades(on) {
   } else if (h) { h.classList.remove('ask'); h.style.opacity = 0; }
   g.hidden = !on; if (ctrls) ctrls.hidden = on;
 }
-function gradeFlip(g) {
+const flipOk = st => Object.keys(st.graded).filter(id => st.graded[id] > 0 && !st.missed?.[id]).length;   // 3.45.245: a card you forgot and then knew when it came back still counts as forgotten: the round's score is your first answers (it used to say 100% PERFECT)
+function gradeFlip(g) { saveOnce(() => gradeFlipNow(g)); }
+function gradeFlipNow(g) {
   const st = S.study, d = curDeck(), c = cardById(d, st.order[st.i]); if (!c) return;
   st.gT = performance.now();
   if (!c.srs && !st.fresh.includes(c.id)) st.fresh.push(c.id);
+  if (g === 0) (st.missed ||= {})[c.id] = 1;
   srsGrade(c, g); st.graded[c.id] = g; noteDeck(d, c.id);
   sbHit(st, g > 0); xpAdd(XP_G[g], st); sbPaint(st, (st.i + 1) / st.order.length);   // 3.45.27
   LOG.add('card-grade', { hz: c.hanzi, said: ['forgot', 'almost', 'knew it'][g], back: whenLabel(c.srs.due) });
   if (g === 0 && st.order.filter(id => id === c.id).length < 2) st.order.push(c.id);   // forgotten: asked once more at the end
-  if (st.i + 1 >= st.order.length) return finishFlip();
+  /* 3.45.245: Previous on the first card goes to the last one, and one answer there used to end the round: "100% PERFECT,
+     1 of 1 remembered", with the round bonus and the streak day. The round now goes on with the first card not answered yet. */
+  if (st.i + 1 >= st.order.length) { const left = st.order.findIndex(id => !(id in st.graded)); if (left < 0) return finishFlip(); st.jump = left; }
   stepCard(1);
 }
 function finishFlip() {
@@ -13024,7 +13081,7 @@ function finishFlip() {
     const T = (db.deckTime ||= {})[st.deckId] ||= { ms: 0, n: 0, pace: [] }, past = T.pace;
     st.tm = { ms, avg: past.length ? past.reduce((a, b) => a + b, 0) / past.length * steps : 0, best: past.length >= 3 && pace < Math.min(...past), all: T.ms + ms };
     T.ms += Math.round(ms); T.n++; T.pace = [...past, Math.round(pace)].slice(-20); save(); }
-  LOG.add('flip-round', { remembered: ids.filter(id => st.graded[id] > 0).length, of: ids.length, new: st.fresh.length });
+  LOG.add('flip-round', { remembered: flipOk(st), of: ids.length, new: st.fresh.length });
   render(); window.scrollTo(0, 0); $('#app').scrollTop = 0;
   try { navigator.vibrate?.([10, 70, 16]); } catch (_) {}
 }
@@ -13358,14 +13415,14 @@ function tilesShow() {
   }, 1050 + 2 * 320 + 750 * .7);
 }
 function StudySummary(d) {
-  const st = S.study, ids = Object.keys(st.graded), n = ids.length, ok = ids.filter(id => st.graded[id] > 0).length;
+  const st = S.study, ids = Object.keys(st.graded), n = ids.length, ok = flipOk(st);
   const fresh = st.fresh.map(id => cardById(d, id)).filter(c => c && st.graded[c.id] > 0);
   const pct = n ? Math.round(ok / n * 100) : 0, { n: streak } = practiceStreak(), tmr = dueBy(dayStart(Date.now(), 2));
   if (!('pay' in st)) st.pay = takePay(); const P = st.pay;   // words proven in this round: their coins, once
-  const [hz, py, en] = pct === 100 ? ['太棒了！', 'tài bàng le', 'Great job!'] : pct >= 70 ? ['很好！', 'hěn hǎo', 'Well done!'] : ['加油！', 'jiā yóu', 'Keep going!'];
+  const [hz, py, en] = pct === 100 ? ['太棒了！', 'tài bàng le', 'Great job!'] : pct >= 75 ? ['很好！', 'hěn hǎo', 'Well done!'] : ['加油！', 'jiā yóu', 'Keep going!'];   // 3.45.245: 75 as the tile below (71% said "Well done!" over "KEEP GOING")
   const g = pct >= 100 ? ['完', 'PERFECT'] : pct >= 90 ? ['好', 'GREAT'] : pct >= 75 ? ['行', 'NICE'] : ['加', 'KEEP GOING'];
   const T = st.tm || { ms: Date.now() - (st.t0 || Date.now()) }, r = T.avg ? T.ms / T.avg : 0;
-  const t = !T.avg ? ['时', 'TIME'] : r <= .75 ? ['飞', 'BLAZING'] : r <= 1 ? ['快', 'QUICK'] : ['稳', 'STEADY'];
+  const t = !T.avg ? ['分', 'TIME']   /* 3.45.245: was 时, which the brush font draws as 時 */ : r <= .75 ? ['飞', 'BLAZING'] : r <= 1 ? ['快', 'QUICK'] : ['稳', 'STEADY'];
   const nf = fresh.length, tiles = lesTile(0, '新', '#C8241E', nf, nf === 1 ? 'NEW WORD' : 'NEW WORDS') + lesTile(1, g[0], '#2A2621', `${pct}%`, g[1]) + lesTile(2, t[0], '#2A2621', lesClock(T.ms), t[1]);
   const caps = [nf ? 'First time seen' : 'All reviews', `${ok} of ${n} remembered`, !T.avg ? 'Your first timed round' : T.best ? 'New best!' : `Your avg ${lesClock(T.avg)}`]
     .map((c, i) => `<span style="--i:${i}">${c}</span>`).join('');
@@ -13446,11 +13503,12 @@ function stepCard(dir) {
   stepLand();
   const st = S.study, d = curDeck(), n = st.order.length, wrap = $('#wrap');
   if (!wrap) return;
-  const ni = (st.i + dir + n) % n;
+  const jump = dir > 0 && st.jump != null ? st.jump : null; st.jump = null;
+  const ni = jump != null ? jump : (st.i + dir + n) % n;
   if (dir > 0) noteDeck(d, st.order[st.i]);   // the card you are leaving
-  if (dir > 0 && ni === 0 && Object.keys(st.graded).length) return finishFlip();   // end of a round you answered: the cheer page
+  if (dir > 0 && ni === 0 && jump == null && Object.keys(st.graded).length) return finishFlip();   // end of a round you answered: the cheer page
   LOG.add(dir > 0 ? 'card-next' : 'card-prev', { card: `${ni + 1}/${n}`, hz: cardById(d, st.order[ni])?.hanzi });
-  if (dir > 0 && ni === 0 && n > 1) toast('Round complete, back to the first card');
+  if (dir > 0 && ni === 0 && jump == null && n > 1) toast('Round complete, back to the first card');
   showGrades(false);
   wrap.getAnimations().forEach(a => a.cancel());   // the last card still sliding in: it is in place now
   const out = wrap.animate([{ transform: 'none', opacity: 1 }, { transform: `translateX(${-dir * 55}%) rotate(${-dir * 7}deg)`, opacity: 0 }], { duration: 190, easing: 'ease-in', fill: 'forwards' });
@@ -14635,7 +14693,11 @@ function initGuided(boxes, chars, s) {
     // 3.45.232 (ilkem: "make it even more opaque" = more see-through): the trace is lighter, #C2B092 to #DDD3C1; 3.45.233 ("even more opaque") #E8E1D4
     strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
     drawingWidth: freeInkW(s), showHintAfterMisses: 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
-    onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
+    /* 3.45.245: with no stroke data (a rare character such as 囧, or no internet the first time) the box showed the answer
+       and nothing else: no Continue, no way on but leaving. Now it says so and you grade yourself, as in Free. */
+    onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`;
+      if (S.write !== W || W.guidedDone) return; W.sounded = true; finishGuided(true);
+      const nt = $('#note'); if (nt) nt.textContent = 'The strokes for this word could not be loaded. Grade yourself.'; },
   })));
   boxes.forEach((b, j) => b.classList.toggle('dim', j > 0));
   startQuiz(0);
@@ -14667,7 +14729,8 @@ function finishGuided(gaveUp) {
   $('#tools').innerHTML = '';
   $('#wdock').innerHTML = writeDock();
 }
-function gradeWrite(ok) {
+function gradeWrite(ok) { return saveOnce(() => gradeWriteNow(ok)); }
+function gradeWriteNow(ok) {
   if (S.write?.les) return lesWriteGraded(ok);
   const W = S.write, d = curDeck(), id = W.order[W.i], c = cardById(d, id), first = !(id in W.results);
   if (!W.sounded) ok ? chime() : buzz();                              // graded by you (offline, or Show me): the sound now
@@ -14897,13 +14960,12 @@ function cardSheet(cardId) {
       sh.classList.add('ac-sheet');
       const $q = q => sh.querySelector(q);
       const fen = plainBox($q('#fen')), fhz = $q('#fhz'), fpy = plainBox($q('#fpy')), pyOut = $q('#fpyout'), cands = $q('#cands'), reads = $q('#reads'), means = $q('#means'), sugs = $q('#sugs'), btn = $q('#csave');
-      const rows = () => (E.D && E.hanzi && E.D.byHz.get(E.hanzi)) || [];
+      const rows = () => dictRows(E.D, E.hanzi);
       const curPy = () => E.pyDirty ? E.py : (rows()[E.reading]?.p || S.H?.byHz.get(E.hanzi)?.p || autoPinyin(E.hanzi));
       const paintBtn = () => { btn.disabled = !hanChars(E.hanzi).length || !fen.value.trim(); };
       const paintMeans = () => {
         if (E.hanzi) {   // the word's meanings from the dictionary: the first fills English unless you typed your own
-          const r = rows()[E.reading], ms = r ? [...new Set(meanings(r).map(plainMeaning))] : [], h = S.H?.byHz.get(E.hanzi);
-          if (h && !ms.length) ms.push(meanOf(h));
+          const r = rows()[E.reading], ms = dictMeans(r, E.hanzi);
           if (!E.enDirty && ms[0]) { fen.value = ms[0]; E.autoEn = true; }
           means.innerHTML = ms.length > 1 && !E.enFirst ? ms.slice(0, 8).map(m => `<button class="mean" data-m="${esc(m)}">${esc(m)}</button>`).join('') : '';
           sugs.innerHTML = '';   // the word is chosen: its meanings show instead (the row stays as room)
@@ -15127,6 +15189,7 @@ function cardSheet(cardId) {
       paintHz(); paintCands([]);
       if (!c) frontIn().focus({ preventScroll: true });   // inside the tap, so the phone's keyboard comes up at once
       loadDict().then(D => { E.D = D; if (sh.isConnected) paintHz(); }, () => {});
+      if (!S.H) loadHsk().then(() => { if (sh.isConnected) paintHz(); }, () => {});   // 3.45.245: the HSK lists say which reading is the everyday one
     });
 }
 
@@ -15135,20 +15198,62 @@ function cardSheet(cardId) {
    One line per word, most common first: simplified <TAB> pinyin <TAB> meanings. Every CC-CEDICT word is in it, so quick add
    only takes real words. Loaded on first quick add, then kept offline. */
 let dictP = null;
+/* 3.45.245: dict/zh-en.tsv kept one CC-CEDICT line per word and reading, and for many common words that was the wrong
+   one: 里, 时, 从, 最, 老板 and 340 more only said "variant of" themselves, 后 was "empress; queen" with no "after", 钟 a
+   "handleless cup" with no "clock", 面 had no "noodles". The HSK lists (dict/hsk.tsv) and the hand-written meanings
+   (dict/gloss.tsv) have these words right, so once both are loaded each HSK word's dictionary row leads with them.
+   tools/build_dict.py now joins such lines, for the next time the file is built. */
+let DICT = null;
+function dictMerge() {
+  const D = DICT, H = S.H; if (!D || !H || D.merged) return; D.merged = true;
+  const did = new Set();   // a word can be in two levels with the same reading (和: "and" in HSK 1, "mild" in 7-9): the lower level leads
+  for (const lv in H.levels) for (const hr of H.levels[lv]) {
+    const r = D.byHz.get(hr.h)?.find(x => pyFlat(x.p) === pyFlat(hr.p)); if (!r) continue;
+    const again = did.has(r), g = again ? null : H.gloss.get(hr.h); did.add(r);
+    const seen = new Set(), ms = [...(g && pyFlat(g.p || hr.p) === pyFlat(hr.p) ? g.en.split('; ') : []), ...(again ? r.e.split('; ') : []), ...hr.e.split('; '), ...(again ? [] : r.e.split('; '))]
+      .filter(m => { const k = plainMeaning(m).toLowerCase(); return m && !seen.has(k) && seen.add(k); })
+      .filter(m => !DICT_NOTE.test(plainMeaning(m)) && !/^also written /.test(m));
+    if (ms.length) r.e = ms.slice(0, 8).join('; ');
+  }
+}
 function loadDict() {
-  return dictP ||= fetch('dict/zh-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
-    const rows = [], byHz = new Map();
-    for (const l of t.split('\n')) {
+  if (!dictP && !S.H) loadHsk().catch(() => {});   // the HSK lists load beside it (dictMerge)
+  return dictP ||= fetch('dict/zh-en.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(async t => {
+    const rows = [], byHz = new Map(), lines = t.split('\n');
+    for (let i = 0; i < lines.length; i++) {
+      if (i && i % 10000 === 0) await new Promise(ok => setTimeout(ok));   // 3.45.245: a breath every 10,000 words, so taps and typing are answered while the 120,000 words are read (it was one long freeze on a phone)
+      const l = lines[i];
       if (!l || l[0] === '#') continue;
       const [h, p, e] = l.split('\t'); if (!e) continue;
       const row = { h, p, e, r: rows.length }; rows.push(row);
       const a = byHz.get(h); if (a) a.push(row); else byHz.set(h, [row]);
     }
-    return { rows, byHz };
+    DICT = { rows, byHz }; dictMerge();
+    return DICT;
   }).catch(e => { dictP = null; throw e; });
 }
 const escRe = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const meanings = row => row.e.split('; ');
+/* 3.45.245: the dictionary lists a word's readings in alphabetical order, so 说 came up as "shuì, to persuade", 鸟 as
+   "diǎo", 听 as "yǐn, smile (archaic)", and 家 as "used in 家伙 and 家俱". dictRows puts the everyday reading first: the
+   one on the HSK lists, else the one pinyin-pro gives the word, with rows that are only a note ("variant of…", "used in…")
+   last. dictMeans leaves such notes out of a row's meanings, and gives the HSK meaning when a note is all the row has. */
+const DICT_NOTE = /^(variant of|old variant of|archaic variant of|used in|see |surname )/i;
+const pyFlat = p => (p || '').toLowerCase().replace(/\s+/g, '');
+function dictRows(D, hz) {
+  const R = D && hz ? D.byHz.get(hz) : null; if (!R) return [];
+  const h = S.H?.byHz.get(hz), mark = h ? 2 : 1;
+  if (R.length < 2 || R.best === mark) return R;   // sorted once, and once more when the HSK lists have loaded
+  const want = pyFlat(h?.p), auto = pyFlat(autoPinyin(hz));
+  const rank = r => (want && pyFlat(r.p) === want ? 0 : pyFlat(r.p) === auto ? 1 : 2) + (DICT_NOTE.test(plainMeaning(meanings(r)[0])) ? 3 : 0);
+  const at = new Map(R.map((r, i) => [r, i]));
+  R.sort((a, b) => rank(a) - rank(b) || at.get(a) - at.get(b)); R.best = mark;
+  return R;
+}
+function dictMeans(row, hz) {
+  const ms = row ? [...new Set(meanings(row).map(plainMeaning))] : [], real = ms.filter(m => !DICT_NOTE.test(m)), h = S.H?.byHz.get(hz);
+  return real.length ? real : h && (!row || pyFlat(row.p) === pyFlat(h.p)) ? [meanOf(h)] : ms;
+}
 /* An abbreviation you typed, as the dictionary spells it for the word you picked: "Us" for 美国 becomes "USA" (not the word
    "us", which is 我们), "tv" for 电视 becomes "TV": the entry's longest abbreviation that starts the same. Other words stay as typed. */
 function dictSpelling(D, hz, typed) {
@@ -15281,7 +15386,9 @@ function mountDict() {
   const paintList = () => {
     const q = st.text.trim(); lrows = [];
     if (!q) { list.innerHTML = ''; return; }
-    if (!DCV.D) { list.innerHTML = '<p class="dc-lnote">Opening the dictionary…</p>'; return; }
+    if (!DCV.D) {   // 3.45.245: a failed load used to leave "Opening the dictionary…" for ever; now it says so, and typing again a few seconds later tries once more
+      const bad = DCV.err && Date.now() - DCV.err < 3000; if (DCV.err && !bad) dcOpen();
+      list.innerHTML = `<p class="dc-lnote">${bad ? 'The dictionary could not load. Check the internet and try again.' : 'Opening the dictionary…'}</p>`; return; }
     const html = dictGroups(DCV.D, q, k()).map(g => (g.head ? `<div class="dc-sec">${esc(dcT(g.head, zh))}</div>` : '')
       + g.rows.map(r => dcRowHtml(r, lrows.push(r) - 1, zh)).join('')).join('');
     list.innerHTML = lrows.length ? html : `<p class="dc-lnote">No words for ${esc(q)}</p>`;
@@ -15422,7 +15529,9 @@ function mountDict() {
   setMode(st.mode === 'list' && st.text.trim() ? 'list' : 'pad');
   size(); paintRow();
   dcLibs(zh === 'cn' ? 'tw' : zh).then(() => { if (pad.isConnected && (zh !== 'cn' || st.mode === 'list')) paintRow(); }, () => {});   // the list shows the other script in brackets
-  if (!DCV.D) loadDict().then(D => { DCV.D = D; if (pad.isConnected) paintRow(); }, () => { if (pad.isConnected && st.mode === 'list') list.innerHTML = '<p class="dc-lnote">The dictionary could not load. Check the internet and try again.</p>'; });
+  function dcOpen() { if (DCV.D || DCV.busy) return; DCV.busy = true; DCV.err = 0;
+    loadDict().then(D => { DCV.D = D; DCV.busy = false; if (pad.isConnected) paintRow(); }, () => { DCV.busy = false; DCV.err = Date.now(); if (pad.isConnected) paintRow(); }); }
+  dcOpen();
   if (!S.H) loadHsk().catch(() => {});
 }
 /* what the bar holds, looked up: characters find the word itself, then words that begin with it, then words that have it
@@ -15438,7 +15547,16 @@ function pinyinFind(D, q) {
     if (pk === key) { if (!seen.has(r.h)) { seen.add(r.h); exact.push(r); } }
     else if (pre.length < 40 && pk.startsWith(key) && !seen.has(r.h)) { seen.add(r.h); pre.push(r); }
   }
-  return exact.slice(0, 30).concat(pre).slice(0, 50);
+  /* 3.45.245: "ma" listed 吗 as má "(coll.) what?" and "lv" listed 绿 as lù "used in names": the first line of the file with
+     those letters. Each word now shows its usual reading among the ones that fit (ma, lǜ); and a tone or a ü that you
+     typed (mǎ, lü, lv) puts the words said that way first. */
+  const nf = q.toLowerCase().replace(/\s+/g, '').normalize('NFD'), toned = /[\u0300\u0301\u0304\u030c]/.test(nf), uml = /\u0308|v/.test(nf);
+  const qn = nf.normalize('NFC').replace(/v/g, 'ü'), same = x => x.p.replace(/\s+/g, '').toLowerCase() === qn, hasU = x => /[üǖǘǚǜ]/.test(x.p);
+  const top = exact.slice(0, 80).map(r => { const rs = dictRows(D, r.h).filter(x => !x.e.startsWith('erhua variant') && (x.pk ??= pyKey(x.p)) === key);
+    return (toned && rs.find(same)) || (uml && rs.find(hasU)) || rs[0] || r; });
+  const rank = x => (toned && !same(x) ? 2 : 0) + (uml && !hasU(x) ? 1 : 0) + (dictRows(D, x.h)[0] === x ? 0 : .5);   // a word's usual reading before a rare one (马 mǎ before 吗 mǎ "used in 吗啡")
+  if (toned || uml) top.sort((a, b) => rank(a) - rank(b));
+  return top.slice(0, 30).concat(pre).slice(0, 50);
 }
 /* 3.45.73: is what was typed in Chinese mode English rather than pinyin? It is when no run of pinyin syllables can spell
    it ("hell", "wat"), or when it is an English meaning in the dictionary and no pinyin word starts with it ("tea", "water");
@@ -15475,10 +15593,10 @@ function dictFind(D, q, k) {
   if (!HAN.test(q)) { const p = pinyinFind(D, q); return p.length ? p : searchEnglish(D, q); }
   const s = dcS(q, k), out = [], seen = new Set();
   const add = r => { const id = r.h + '|' + r.p; if (seen.has(id) || r.e.startsWith('erhua variant')) return; seen.add(id); out.push(r); };   // Standard Mandarin: no Beijing 儿 forms
-  (D.byHz.get(s) || []).forEach(add);
+  dictRows(D, s).forEach(add);
   for (const r of D.rows) { if (out.length >= 40) break; if (r.h !== s && r.h.startsWith(s)) add(r); }
   for (const r of D.rows) { if (out.length >= 50) break; if (!r.h.startsWith(s) && r.h.includes(s)) add(r); }
-  if (!out.length && [...s].length > 1) for (const w of dcSegment(D, s)) (D.byHz.get(w) || []).slice(0, 1).forEach(add);   // not a word: the words in it (你知道: 你, 知道), not character by character
+  if (!out.length && [...s].length > 1) for (const w of dcSegment(D, s)) dictRows(D, w).slice(0, 1).forEach(add);   // not a word: the words in it (你知道: 你, 知道), not character by character
   return out;
 }
 /* a phrase split into the dictionary's words, longest first from the left (你知道 -> 你, 知道; 我喜欢吃苹果 -> 我, 喜欢, 吃, 苹果) */
@@ -15497,7 +15615,7 @@ function dictGroups(D, q, k) {
   if (k === 'en' || !HAN.test(q)) return [{ rows: dictFind(D, q, k) }];
   const s = dcS(q, k);
   if ([...s].length === 1 || D.byHz.has(s) || D.rows.some(r => r.h !== s && r.h.startsWith(s))) return [{ rows: dictFind(D, q, k) }];
-  return dcSegment(D, s).filter(w => HAN.test(w)).map(w => ({ head: w, rows: (D.byHz.get(w) || []).filter(r => !r.e.startsWith('erhua variant')) }));
+  return dcSegment(D, s).filter(w => HAN.test(w)).map(w => ({ head: w, rows: dictRows(D, w).filter(r => !r.e.startsWith('erhua variant')) }));
 }
 /* one word in the list, like Pleco: the characters in their tone colours, the other script in brackets, the reading, and the
    meanings numbered (three lines at most; the word's page has them all) */
@@ -15591,6 +15709,18 @@ const MADE_WHEN = { yesterday: 'yesterday', today: 'today', tomorrow: 'tomorrow'
   noon: 'at noon', 'this year': 'this year', 'next year': 'next year', 'last year': 'last year', 'next week': 'next week', 'last week': 'last week', 'this week': 'this week' };
 const MADE_FEEL = new Set(('happy glad sad angry tired busy free hungry thirsty excited nervous worried afraid proud lonely bored lucky ill sick ' +
   'calm anxious satisfied disappointed embarrassed surprised moved sorry upset annoyed confident cheerful comfortable').split(' '));   // said of how you are
+/* 3.45.245: any short meaning that was not a known adjective counted as a noun, which made 聪明 "This intelligent is great.",
+   没事 "This it's not important is great.", 当然 "This only natural is great." More adjectives are known now, and a meaning
+   that starts with a preposition or pronoun, ends in one, or holds n't / not makes no sentences at all. */
+const MADE_ADJ2 = new Set(('intelligent clever smart bright amusing rapid straight overcast foreign general unusual sudden urgent cordial raw genuine direct regular original fake basic formal ' +
+  'unceasing international broken mistaken accurate complicated serious simple normal special common public private local national natural official personal real true false major minor ' +
+  'similar different various obvious ordinary strange familiar popular famous correct wrong exact clear firm stable steady slow quick convenient dangerous safe healthy poor rich ' +
+  'expensive cheap clean dirty quiet noisy tidy messy difficult easy hard heavy light thick thin deep shallow fresh sweet sour bitter spicy salty delicious tasty hot cold warm cool ' +
+  'enthusiastic sincere honest polite rude strict patient careful careless lazy diligent brave shy friendly kind cute pretty beautiful ugly handsome young old new tall short long big small ' +
+  'important necessary possible impossible certain sure ready free busy full empty open closed late early far near high low loud fast direct indirect concrete abstract typical classic ' +
+  'practical realistic ideal positive negative objective subjective reasonable logical scientific economic political cultural social physical mental medical legal illegal equal fair ' +
+  'frequent constant sufficient excessive severe slight vague precise specific complex plain pure mixed solid liquid tight loose flat steep crowded spacious distant remote urban rural').split(' '));
+const MADE_LEAD = new Set('in on at by for from with without to into about of as like due according apart this that these those every each some any not no cannot it you he she we they i one more most can must may might should ought will would could which whether else thus indeed forever together altogether afterwards everywhere somewhere within among towards regarding despite plus between below above ahead online hello goodbye other upper highest best worst final main following additional first second third next pertaining related excuse only just also even still already very too quite rather almost perhaps maybe certainly surely'.split(' '));
 const madeKind = (h, e) => {
   for (let m of e.split('; ')) {
     if (/^\((bound form|literary|old|archaic|dialect|Tw|Cantonese)/i.test(m)) continue;
@@ -15599,8 +15729,9 @@ const madeKind = (h, e) => {
     if (/^to /.test(m)) { const g = m.slice(3).split(/[,;/]/)[0].trim(); if (/ (for|with|to|of|on|at|in|about|from|into|by|well|much|badly|hard)$/.test(g) || /^(be|have|get|make|do|take) /.test(g)) continue; if (g.split(' ').length <= 4 && !/\b(sth|sb|oneself|one's)\b/.test(g)) return { k: 'v', g }; if (/\b(sth|sb)\b/.test(g)) return { k: 'vt', g }; continue; }
     const one = m.split(/[,;/]/)[0].trim();
     if (MADE_WHEN[one]) return { k: 't', g: MADE_WHEN[one] };
-    if (MADE_ADJ.has(one) || /^[a-z]+(ful|ous|ive|able|ible|less)$/.test(one)) return { k: MADE_FEEL.has(one) ? 'af' : 'a', g: one };
+    if (MADE_ADJ.has(one) || MADE_ADJ2.has(one) || /^[a-z]+(ful|ous|ive|able|ible|less)$/.test(one)) return { k: MADE_FEEL.has(one) ? 'af' : 'a', g: one };
     if (MADE_STOP.has(one) || one.split(' ').every(w => MADE_STOP.has(w)) || /ly$|-/.test(one)) return null;
+    if (MADE_LEAD.has(one.split(' ')[0]) || / (to|of|from|if|for|with|hear|seen|not)$/.test(one) || /n't\b|\b(it|you|i|let|that|won|don)'/.test(one) || /\b(not|and)\b/.test(one)) return null;
     if (/^(a|an|the) /.test(one)) return { k: 'n', g: one.replace(/^(a|an|the) /, '') };
     if (/^[a-z][a-z' -]*$/.test(one) && one.split(' ').length <= 3 && ![...h].every(c => '一二三四五六七八九十百千万零两'.includes(c))) return { k: 'n', g: one };
   }
@@ -15712,7 +15843,7 @@ function newDeckNamed(name) {
 }
 /* a second pop-up on top of the current one: every deck in a tick list, plus New deck. `sel` is the set of picked deck ids;
    `has` = decks that already have the word (shown ticked and greyed, not tappable) */
-function deckPicker(sel, onChange, has = new Set(), single = false, bank = null) {   // single: pick one deck, a tap picks it and closes
+function deckPicker(sel, onChange, has = new Set(), single = false, bank = null, ask = false) {   // ask (3.45.245): Done adds; tapping outside, dragging it down or Escape only closes (Topic decks, where the Word bank comes ticked: closing it used to add the words anyway)   // single: pick one deck, a tap picks it and closes
   /* 3.45.137 bank: a Word bank row on top. 'pick' = ticked to start, tap to untick (id 'bank' in sel); 'lock' = always added; 'has' = already in it */
   const root = $('#sheet-root');
   root.querySelector('.picker')?.remove();
@@ -15732,11 +15863,12 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null)
         <span class="row-main"><span class="row-t">${esc(d.name)}</span><span class="row-s">${plural(d.cards.length, 'card')}</span></span><span class="tick">${I.check}</span></button>`).join('')
       + `<button class="row pk-new" data-new="1">${I.plus}<span class="row-main"><span class="row-t">New deck</span></span></button>`;
   };
-  const close = () => {
+  const shut = keep => {
     if (!wrap.isConnected || !wrap.classList.contains('on')) return;
-    wrap.classList.remove('on'); LOG.add('deck-picker', { picked: sel.size });
-    setTimeout(() => wrap.remove(), 380); onChange();
+    wrap.classList.remove('on'); LOG.add('deck-picker', { picked: keep ? sel.size : 0, cancelled: !keep || undefined });
+    setTimeout(() => wrap.remove(), 380); if (keep) onChange();
   };
+  const close = () => shut(true), away = () => shut(!ask);
   list.onclick = e => {
     const b = e.target.closest('button'); if (!b) return;
     if (b.dataset.id && single) { sel.clear(); sel.add(b.dataset.id); paint(); close(); return; }
@@ -15748,8 +15880,8 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null)
     row.querySelector('button').onclick = make; inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); make(); } };
     inp.focus();
   };
-  scrim.onclick = close; if (!single) wrap.querySelector('#pkDone').onclick = close; wrap._close = close;
-  sheetDrag(sh, scrim, close);
+  scrim.onclick = away; if (!single) wrap.querySelector('#pkDone').onclick = close; wrap._close = away;
+  sheetDrag(sh, scrim, away);
   paint(); wrap.offsetHeight; wrap.classList.add('on');
 }
 
@@ -15773,7 +15905,7 @@ function quickAddSheet() {
   sh => {
     const $q = s => sh.querySelector(s);
     const hzEl = $q('#qaHz'), pyEl = $q('#qaPy'), modeEl = $q('#qaMode'), info = $q('#qaInfo'), enEl = $q('#qaEn'), addBtn = $q('#qaAdd');
-    const readings = () => (Q.D && Q.word && Q.D.byHz.get(Q.word)) || [];
+    const readings = () => dictRows(Q.D, Q.word);
     const curPinyin = () => readings()[Q.reading]?.p || S.H?.byHz.get(Q.word)?.p || autoPinyin(Q.word);
     /* only real words go in: the word must be in CC-CEDICT (or on the HSK lists), like a Pleco look-up.
        true = a word, false = not a word, null = the dictionary has not loaded yet */
@@ -15807,7 +15939,7 @@ function quickAddSheet() {
       if (info.hidden) return;
       const row = R[Q.reading];
       $q('#qaReads').innerHTML = R.length > 1 ? R.map((r, i) => `<button class="mean ${i === Q.reading ? 'on' : ''}" data-r="${i}">${esc(r.p)}</button>`).join('') : '';
-      const ms = row ? meanings(row) : [];
+      const ms = dictMeans(row, Q.word);
       if (!Q.enDirty) enEl.value = ms[0] ? plainMeaning(ms[0]) : (bankHas(Q.word)?.en || '');
       $q('#qaMeans').innerHTML = ms.length > 1 ? ms.map(m => `<button class="mean">${esc(plainMeaning(m))}</button>`).join('') : '';
       const lv = S.H?.byHz.get(Q.word)?.lv;
@@ -15980,6 +16112,7 @@ function BankView() {
   const byHsk = mode === 'hsk' && !!S.H;
   const groups = byHsk ? [1, 2, 3, 4, 5, 6, 7, 0].filter(l => pick.includes(l)).map(l => [l, db.bank.filter(w => lvOf(w) === l)])
     : [[null, mode === 'old' ? [...db.bank].reverse() : db.bank]];
+  S.bankG = { groups, byHsk };   // the words to list, in order; mountBank draws them a screenful at a time
   return `<div class="screen fade-in">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title">Word bank</div>
       <span class="icon-btn" aria-hidden="true"></span></header>
@@ -15988,38 +16121,55 @@ function BankView() {
       ${BankLadder()}
       ${searchField('bankQ', 'Search hanzi, pinyin or English')}
       ${n > 1 ? `<div class="bk-sort"><button class="bk-sort-btn" data-act="bank-sort" aria-label="Filter words: ${bankModeLabel(lvls)}. Change">${I.sort}${bankModeLabel(lvls)}</button></div>` : ''}
-      <div id="bankWords">${groups.map(([lv, ws]) => `<section class="bk-sec">${byHsk ? `<h3 class="bk-gh">${lv ? HSK_NAME(lv) : 'Not in HSK'}<span class="bk-gh-n">${ws.length}</span></h3>` : ''}
-        <div class="group word-list">${ws.map(w => `<button class="row word word-row st-${wStage(w)}" style="--sep:76px" data-act="bank-word" data-id="${w.id}" data-st="${wStage(w)}" data-s="${esc((w.hanzi + ' ' + normPy(w.pinyin || '') + ' ' + (w.pinyin || '') + ' ' + (w.en || '')).toLowerCase())}">
-          <span class="hz">${esc(w.hanzi)}<i class="w-dot ${wStage(w)}" title="${wStage(w)}"></i></span><span class="row-main"><span class="wp">${esc(PY(w.hanzi, w.pinyin))}</span><span class="we">${esc(w.en || '—')}</span></span>${w.hsk && !byHsk ? `<span class="row-val">${HSK_NAME(w.hsk)}</span>` : ''}<span class="chev">${I.chev}</span></button>`).join('')}</div></section>`).join('')}</div>
+      <div id="bankWords"></div><div id="bankMore"></div>
       <p class="bk-none" id="bankNone" hidden></p>
       <p class="muted" style="font-size:11.5px;margin:18px 2px 0">Meanings from CC-CEDICT (mdbg.net, CC BY-SA 4.0)</p>
       <div class="bk-fabgap"></div>`
-    : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Words from the lessons you finish land here by themselves. Already know some? Tick them in an HSK level below, or tap + to add one.</p></div>${BankLadder()}`}
+    : `<div class="empty bk-empty"><div class="big">字</div><h3>Your word bank is empty</h3><p>Every word you add lands here. Already know some? Tick them in an HSK level below, or tap + to add one.</p></div>${BankLadder()}`}
     <div class="dock${n ? ' bk-lone' : ''}"><button class="fab fab-ink" data-act="quick-add" aria-label="Add a word">${I.plus}</button>${n ? '' : `<button class="btn btn-seal wide" data-act="open-hsk">Tick words you know</button>`}</div>
   </div>`;
 }
+/* 3.45.245: the list is drawn 150 words at a time, more as you scroll near its end (as the HSK lists are). A bank of
+   5,000 words used to build 50,000 elements at once, which took the page seconds to open on a phone. Search and the
+   stage filter now look through the words themselves, so they still find words that are not drawn yet. */
 function mountBank() {
+  S.bankIO?.disconnect();
   const q = $('#bankQ'); if (!q) return;
-  const list = $('#bankWords'), secs = $$('#bankWords .bk-sec'), none = $('#bankNone');
+  const list = $('#bankWords'), none = $('#bankNone'), { groups, byHsk } = S.bankG;
+  const again = S.lastView === 'bank' ? S.bankShown || 0 : 0;   // the page drawn again in place (a sort, a word added or removed): as many words as were showing, so the place you scrolled to stays
   if (S.keepQ) { q.value = S.bankQv || ''; q.parentElement.querySelector('.clr').hidden = !q.value; S.keepQ = false; }   // a new sort draws the page again; the search stays
-  const apply = () => {
-    const s = zhS(q.value.trim().toLowerCase()), sp = normPy(s), f = S.bankF || 'all'; let k = 0; S.bankQv = q.value;
-    secs.forEach(sec => {   // each HSK level's heading counts the words still showing under it, and goes when none are left
-      let m = 0;
-      sec.querySelectorAll('.word-row').forEach(r => { const off = (f !== 'all' && r.dataset.st !== f) || (!!s && !r.dataset.s.includes(s) && !(sp && r.dataset.s.includes(sp))); r.hidden = off; if (!off) m++; });
-      sec.hidden = !m; k += m; const c = sec.querySelector('.bk-gh-n'); if (c) c.textContent = m;
-    });
+  const keys = new Map(), key = w => keys.get(w) ?? (keys.set(w, (w.hanzi + ' ' + normPy(w.pinyin || '') + ' ' + (w.pinyin || '') + ' ' + (w.en || '')).toLowerCase()), keys.get(w));
+  const row = w => { const st = wStage(w); return `<button class="row word word-row st-${st}" style="--sep:76px" data-act="bank-word" data-id="${w.id}">
+          <span class="hz">${esc(w.hanzi)}<i class="w-dot ${st}" title="${st}"></i></span><span class="row-main"><span class="wp">${esc(PY(w.hanzi, w.pinyin))}</span><span class="we">${esc(w.en || '—')}</span></span>${w.hsk && !byHsk ? `<span class="row-val">${HSK_NAME(w.hsk)}</span>` : ''}<span class="chev">${I.chev}</span></button>`; };
+  let secs = [], gi = 0, wi = 0, box = null;
+  const more = (n = 150) => {   // the next n words; each HSK level starts with its heading, which counts the words that match
+    while (n > 0 && gi < secs.length) {
+      const [lv, ws] = secs[gi];
+      if (!wi) { list.insertAdjacentHTML('beforeend', `<section class="bk-sec">${byHsk ? `<h3 class="bk-gh">${lv ? HSK_NAME(lv) : 'Not in HSK'}<span class="bk-gh-n">${ws.length}</span></h3>` : ''}<div class="group word-list"></div></section>`); box = list.lastElementChild.lastElementChild; }
+      const part = ws.slice(wi, wi + n); box.insertAdjacentHTML('beforeend', part.map(row).join(''));
+      wi += part.length; n -= part.length; S.bankShown += part.length;
+      if (wi >= ws.length) { gi++; wi = 0; }
+    }
+  };
+  const apply = (keep = 0) => {
+    const s = zhS(q.value.trim().toLowerCase()), sp = normPy(s), f = S.bankF || 'all'; S.bankQv = q.value;
+    const hit = w => (f === 'all' || wStage(w) === f) && (!s || key(w).includes(s) || !!sp && key(w).includes(sp));
+    secs = groups.map(([lv, ws]) => [lv, s || f !== 'all' ? ws.filter(hit) : ws]).filter(g => g[1].length);
+    const k = secs.reduce((a, g) => a + g[1].length, 0);
+    list.innerHTML = ''; gi = wi = S.bankShown = 0; more(Math.max(150, keep));
     list.hidden = !k; none.hidden = !!k;
     none.textContent = k ? '' : `No ${f === 'all' ? '' : f + ' '}word matches “${q.value.trim()}”.`;
   };
-  wireSearch(q, apply); q.oninput = apply;
+  wireSearch(q, () => apply()); q.oninput = () => apply();
   $('#bankF')?.addEventListener('click', e => {
     const b = e.target.closest('[data-f]'); if (!b) return;
     S.bankF = S.bankF === b.dataset.f ? 'all' : b.dataset.f; LOG.add('bank-filter', { stage: S.bankF });
     $$('#bankF button').forEach(x => { const on = x.dataset.f === S.bankF; x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
     apply();
   });
-  apply();
+  S.bankIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { rootMargin: '800px' });
+  S.bankIO.observe($('#bankMore'));
+  apply(again);
 }
 /* 3.45.95 (ilkem picked design 2 of five): the character wall. Every character in your words fills the top of the page:
    inked when a word it is in is proven, gold when mastered, faint while only known, red for the newest word's. The number
@@ -16126,13 +16276,15 @@ function wordSheet(id) {
       w.en = en.value.trim();
       if (sel.size && !w.en) { en.focus(); toast('Add a meaning — it goes on the back of the card'); return; }
       const into = [...sel].map(deckById).filter(Boolean).filter(d => addCardTo(d, w));
+      if (S.view === 'bank') S.instant = S.keepQ = true;   // 3.45.245: the search stays (it used to empty each time a word was opened)
       save(); closeSheet(); render();
       if (into.length) toast(`Added ${w.hanzi} to ${into.length === 1 ? into[0].name : plural(into.length, 'deck')}`);
     };
     sh.querySelector('#wDel').onclick = () => {   // UX 5: goes at once, Undo on the toast
       const i = db.bank.indexOf(w); S.onSheetClose = null; closeSheet();
-      db.bank.splice(i, 1); save(); render();
-      undoToast(`${w.hanzi} removed from word bank`, () => { if (!db.bank.some(x => x.hanzi === w.hanzi)) db.bank.splice(Math.min(i, db.bank.length), 0, w); save(); render(); });
+      const keepQ = () => { if (S.view === 'bank') S.instant = S.keepQ = true; };
+      db.bank.splice(i, 1); save(); keepQ(); render();
+      undoToast(`${w.hanzi} removed from word bank`, () => { if (!db.bank.some(x => x.hanzi === w.hanzi)) db.bank.splice(Math.min(i, db.bank.length), 0, w); save(); keepQ(); render(); });
     };
   });
 }
@@ -16211,7 +16363,7 @@ function loadHsk() {
       const w = r && db.bank.find(w => w.hanzi === H.h && w.en === bad); if (w && bad !== meanOf(r) && bad !== shortMeaning(H.e)) w.en = meanOf(r);
     }
     if (fixed) save();
-    S.H = { levels, byHz, gloss: gl }; tagBank(); return S.H;
+    S.H = { levels, byHz, gloss: gl }; tagBank(); dictMerge(); return S.H;
   }).catch(e => { hskP = null; throw e; });
 }
 /* What a single character is asked as in writing practice. The HSK list's first dictionary sense is often a rare one
@@ -16328,7 +16480,7 @@ function bankDeck() {
   const set = new Set(db.prefs.bankLevels || []);
   const cards = db.bank.filter(w => !set.size || set.has(w.hsk || 0));
   const names = [...set].sort((a, b) => (a || 9) - (b || 9)).map(l => l ? (l === 7 ? '7–9' : l) : 'other');
-  return { id: 'bank', name: set.size ? `Word bank · HSK ${names.join(', ')}` : 'Word bank', accent: ACCENTS[0], cards };
+  return { id: 'bank', name: set.size && cards.length < db.bank.length ? `Word bank · HSK ${names.join(', ')}` : 'Word bank', accent: ACCENTS[0], cards };   // 3.45.245: plain "Word bank" when every level is ticked
 }
 /* 3.45.100: the Practise sheet's two buttons are the deck page's: Write in white with its 写 square, Flip big and red */
 function PractiseBtns() {
@@ -16354,8 +16506,8 @@ function practiseSheet() {
         <span class="row-val">${plural(counts[l], 'word')}</span><span class="tick">${I.check}</span></button>`).join('');
       const n = db.bank.filter(w => sel.has(w.hsk || 0)).length;
       sum.textContent = n ? `${plural(n, 'word')} to practise.` : 'Choose at least one level.';
-      bF.querySelector('.dk-ft').innerHTML = `${I.flip}Flip ${plural(n, 'card')}`;
-      if (practiceStreak().today) bF.querySelector('small').textContent = `About ${plural(Math.max(1, Math.round(n * 7 / 60)), 'minute')}`;   // the streak is safe today: say what a round costs, as on a deck
+      bF.querySelector('.dk-ft').innerHTML = n ? `${I.flip}Flip ${plural(n, 'card')}` : `${I.flip}Flip`;
+      if (practiceStreak().today) bF.querySelector('small').textContent = n ? `About ${plural(Math.max(1, Math.round(n * 7 / 60)), 'minute')}` : 'Choose a level';   // the streak is safe today: say what a round costs, as on a deck
       bF.disabled = bW.disabled = !n;
     };
     const ready = () => {
@@ -16383,7 +16535,7 @@ function HskView() {
   const inBank = new Set(db.bank.map(w => w.hanzi));
   if (!lv) return `<div class="screen fade-in">${head}
     <section class="deck-hero"><h1 class="deck-title">HSK word lists</h1>
-      <div class="muted">Open a level and tick the words you already know. They go into your word bank as known; prove them with Prove words on the Map: each proven word earns coins for its monuments.</div></section>
+      <div class="muted">Open a level and tick the words you already know. They go into your word bank as known. Get a word right on two different days and it is proven.</div></section>
     <div class="group">${[1, 2, 3, 4, 5, 6, 7].map(l => {
       const L = H.levels[l] || [], k = L.filter(r => inBank.has(r.h)).length;
       return `<button class="row" data-act="hsk-level" data-lv="${l}" style="--sep:68px">${ring(l === 7 ? '7–9' : String(l), L.length ? k / L.length : 0)}
@@ -16394,7 +16546,7 @@ function HskView() {
   const L = H.levels[lv] || [], k = L.filter(r => inBank.has(r.h)).length;
   return `<div class="screen fade-in">${head}
     <section class="deck-hero"><div class="eyebrow">HSK 3.0 · 2026</div><h1 class="deck-title">${HSK_NAME(lv)}</h1>
-      <div class="muted">${L.length.toLocaleString('en')} words · <span id="hskHave">${k}</span> in your word bank</div></section>
+      <div class="muted">${L.length.toLocaleString('en')} words · <span id="hskHave">${k.toLocaleString('en')}</span> in your word bank</div></section>
     ${searchField('hskQ', 'Search this level')}
     <div class="group" id="hskList" style="margin-bottom:0"></div><div id="hskMore" style="height:1px"></div>
     <div class="dock hsk-dock"><button class="link-btn" id="hskAll">Select all</button><button class="btn btn-primary" id="hskAdd" disabled>Add to word bank</button></div>
@@ -16410,7 +16562,9 @@ const topicByKey = k => TOPICS.find(t => t.k === k);
 const libAdded = h => !!bankHas(h) || db.decks.some(d => d.cards.some(c => c.hanzi === h));   // 3.45.139: in the word bank or any deck = added
 /* 3.45.195 (ilkem): a word that is already in your word bank says so in the topic's list, beside its pinyin */
 const libIn = h => bankHas(h) ? `<span class="lib-in">${I.check}In word bank</span>` : '';
-const topicKnown = t => t.w.filter(w => libAdded(w[0])).length;
+const topicPy = (h, p) => [S.H?.byHz.get(h)?.p, autoPinyin(h)].find(x => x && pyFlat(x) === pyFlat(p)) || p;   // 3.45.245: the same reading, spaced as on the HSK lists and in your decks
+const libHave = () => { const s = new Set(db.bank.map(w => w.hanzi)); for (const d of db.decks) for (const c of d.cards) s.add(c.hanzi); return s; };   // 3.45.245: every word you have, gathered once (the page used to search the whole bank and every deck for each of its 2,000 words)
+const topicKnown = (t, have = libHave()) => t.w.filter(w => have.has(w[0])).length;
 const LIB_BANDS = [1, 3, 5, 7], LIB_BAND = b => `HSK ${b === 7 ? '7-9' : `${b}-${b + 1}`}`;   // 3.45.138: each topic's level, from the middle HSK level of its words. 3.45.141: a short hyphen, as on the onboarding pages (Satoshi's en dash reads as a long dash)
 function LibShelf() {
   const fan = ['animals', 'jobs', 'verbs'].map(topicByKey).filter(Boolean);
@@ -16430,13 +16584,14 @@ function LibView() {
   return `<div class="screen fade-in lib" style="--c:${t.c}"><header class="bar" id="libBar">${LibBar(t)}</header>
     <div class="lib-key">${plural(n, 'word')} · tap to hear, hold to add</div>
     <ul class="cards lib-list${sel ? ' selecting' : ''}" id="libChars">${t.w.map(([h, p, e], j) => `<li class="lib-li${sel?.has(j) ? ' on' : ''}" data-i="${j}"><button class="crow" data-act="say" data-h="${esc(h)}" data-p="${esc(p)}" aria-label="Hear ${h}">
-      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, p))}${libIn(h)}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button></li>`).join('')}</ul>
+      <span class="crow-hz" lang="zh">${h}</span><span class="crow-txt"><span class="crow-py">${esc(PY(h, topicPy(h, p)))}${libIn(h)}</span><span class="crow-en">${esc(e)}</span></span><span class="lib-snd" aria-hidden="true">${I.sound}</span></button></li>`).join('')}</ul>
     <div class="dock lib-dock" id="libDock">${LibDock(t)}</div>
   </div>`;
 }
 function LibTopics() {   // 3.45.143: the topic list under the level tabs, on its own so a tab repaints just this, not the page
+  const have = libHave();
   return [...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
-    const k = topicKnown(x), n = x.w.length;
+    const k = topicKnown(x, have), n = x.w.length;
     return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
       <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
   }).join('')}</div>`; }).join('');
@@ -16489,14 +16644,14 @@ function libAddWords(js) {   // the words at these places in the list: into the 
   const has = new Set(db.decks.filter(d => ws.every(w => d.cards.some(c => c.hanzi === w[0]))).map(d => d.id));
   deckPicker(sel, () => {
     const now = Date.now(); let nb = 0;
-    if (sel.has('bank')) ws.forEach(([hanzi, pinyin, en, lv], i) => { if (!bankHas(hanzi)) { db.bank.unshift({ id: uid(), hanzi, pinyin, en, added: now - i, hsk: lv < 9 ? lv : 0 }); nb++; } });
-    const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => ws.map(([hanzi, pinyin, en]) => addCardTo(d, { hanzi, pinyin, en })).some(Boolean));
+    if (sel.has('bank')) ws.forEach(([hanzi, pinyin, en, lv], i) => { if (!bankHas(hanzi)) { db.bank.unshift({ id: uid(), hanzi, pinyin: topicPy(hanzi, pinyin), en, added: now - i, hsk: lv < 9 ? lv : 0 }); nb++; } });
+    const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => ws.map(([hanzi, pinyin, en]) => addCardTo(d, { hanzi, pinyin: topicPy(hanzi, pinyin), en })).some(Boolean));
     if (!into.length && !nb) return;
     save(); LOG.add('lib-one', { topic: t.k, words: ws.length, decks: into.length, bank: nb });
     const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
     toast(`Added ${ws.length === 1 ? ws[0][0] : plural(ws.length, 'word')} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
     S.libSel = null; libSelPaint();
-  }, has, false, allBank ? 'has' : 'pick');
+  }, has, false, allBank ? 'has' : 'pick', true);
   const pk = $('#sheet-root .picker'); if (pk) pk.style.pointerEvents = 'auto';   // opened from a page, not from a pop-up: #sheet-root is not .open
 }
 function libAddDeck() {
@@ -16505,7 +16660,7 @@ function libAddDeck() {
   if (!d) {
     d = newDeckNamed(t.en); d.topic = t.k; if (ACCENTS.includes(t.c)) d.accent = t.c;
     const now = Date.now();
-    t.w.forEach(([hanzi, pinyin, en], i) => d.cards.push({ id: uid(), en, hanzi, pinyin, created: now + i, hist: [] }));
+    t.w.forEach(([hanzi, pinyin, en], i) => d.cards.push({ id: uid(), en, hanzi, pinyin: topicPy(hanzi, pinyin), created: now + i, hist: [] }));
     save(); LOG.add('lib-add', { topic: t.k, cards: d.cards.length }); toast(`${t.en} added to your decks`);
   }
   nav('#/deck/' + d.id);
@@ -16612,7 +16767,7 @@ function mountHsk() {
     db.bank = [...words, ...db.bank]; save();
     words.forEach(w => inBank.add(w.hanzi)); sel.clear();
     $$('.row.on', list).forEach(b => { b.classList.remove('on'); b.classList.add('has'); });
-    $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length;
+    $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length.toLocaleString('en');
     LOG.add('hsk-add', { level: HSK_NAME(lv), words: words.length });
     cheer(words.length); paint();
   };
@@ -16623,7 +16778,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.244';
+const APP_VERSION = '3.45.245';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16657,7 +16812,7 @@ function nameSheet() {
     <button class="btn btn-primary wide" id="nmSave" style="margin-top:12px">Save</button>`,
     sh => {
       const inp = sh.querySelector('#nmIn'); setTimeout(() => inp.focus(), 250);
-      const go = () => { db.prefs.name = inp.value.trim().replace(/\s+/g, ' '); save(); closeSheet(); if (S.view === 'home') render(); toast(db.prefs.name ? `Hello, ${db.prefs.name}` : 'Name removed'); };
+      const go = () => { db.prefs.name = inp.value.trim().replace(/\s+/g, ' '); save(); closeSheet(); if (S.view === 'home' || S.view === 'profile') render(); toast(db.prefs.name ? `Hello, ${db.prefs.name}` : 'Name removed'); };
       sh.querySelector('#nmSave').onclick = go;
       inp.onkeydown = e => { if (e.key === 'Enter') go(); };
     });
@@ -16991,7 +17146,7 @@ const CLOUD = (() => {
     },
     async signOut() {
       if (st.dirty) await sync().catch(() => {});
-      await lib(); await sb.auth.signOut({ scope: 'local' }).catch(() => {});
+      try { await lib(); await sb.auth.signOut({ scope: 'local' }); } catch (_) { try { localStorage.removeItem('moka2-auth'); } catch (_) {} }   // 3.45.245: offline the sign-in library cannot load, and the button did nothing at all
       LOG.add('cloud-out'); st.user = null; st.err = ''; keep();
       streakSent = ''; NAT?.streakWidget?.([]);   // the home-screen widgets go back to their empty picture
     },
@@ -17210,6 +17365,8 @@ function settingsRows(dr) {
     row('sFont', I.font, 'Font', `<small id="fontSub">${FONTS[fontK()].name}</small>`),   // 3.45.168
     row('sName', I.pen, 'Your name', db.prefs.name ? `<small>${esc(db.prefs.name)}</small>` : '<small class="opt">Shown in the menu and on your profile</small>'),
     row('sRem', I.bell, 'Daily reminder', `<small id="remSub">${remindLine()}</small>`),   // v2.91: moved here from Profile
+    row('sGoal', I.check, 'Daily goal', db.prefs.goalMin ? `<small>${db.prefs.goalMin} minutes a day</small>` : '<small class="opt">How many minutes a day you want to practise</small>'),   // 3.45.245: the goal and the level were set on the welcome pages and could never be changed after
+    row('sLvl', I.learn, 'My level', `<small>${HSK_NAME(Math.min(7, db.prefs.level || 1))}</small>`),
     isInstalled() ? '' : row('sInst', I.install, 'Install app', '<small class="opt">Put ShiHanzi on your home screen</small>'),
     NAT ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>'),
@@ -17257,15 +17414,27 @@ function bindSettings(sh, dr) {
   sh.querySelector('#sFont').onclick = leave(() => fontPick());
   sh.querySelector('#sAcct').onclick = leave(() => acctSheet());
   sh.querySelector('#sRem').onclick = leave(remindSheet);
+  sh.querySelector('#sGoal').onclick = leave(goalSheet);
+  sh.querySelector('#sLvl').onclick = leave(levelSheet);
   sh.querySelector('#sExp').onclick = () => {
     const a = document.createElement('a');
     a.href = URL.createObjectURL(new Blob([JSON.stringify(db, null, 2)], { type: 'application/json' }));
     a.download = `shihanzi-backup-${new Date().toISOString().slice(0, 10)}.json`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 1000);
   };
   sh.querySelector('#sImp').onchange = async e => {
-    const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
-    catch (_) { toast('That file isn’t a ShiHanzi backup'); }
+    /* 3.45.245: a .json file of another shape (decks without cards) was put in place of your data and saved before it was
+       checked: the toast said "isn't a ShiHanzi backup" but the decks, word bank and days were already gone, and the app
+       opened blank after that. Now the file is checked first, you are asked before anything is replaced, and if the
+       backup cannot be shown the data from before is put back. */
+    const f = e.target.files[0]; if (!f) return; e.target.value = '';   // the same file can be picked again
+    let d = null; try { d = JSON.parse(await f.text()); } catch (_) {}
+    if (!isObj(d) || !Array.isArray(d.decks) || !d.decks.every(k => isObj(k) && Array.isArray(k.cards) && k.cards.every(c => isObj(c) && typeof c.hanzi === 'string'))) { toast('That file isn’t a ShiHanzi backup'); return; }
+    const nC = d.decks.reduce((n, k) => n + k.cards.length, 0), nB = Array.isArray(d.bank) ? d.bank.filter(w => isObj(w) && typeof w.hanzi === 'string').length : 0;
+    leave(() => confirmSheet('Replace everything?', `This backup has ${plural(d.decks.length, 'deck')} with ${plural(nC, 'card')}, and ${plural(nB, 'word')} in the word bank. It takes the place of everything on this device.`, 'Replace', () => {
+      const was = db;
+      try { db = tidyDb(d); db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); history.replaceState({ d: 0 }, '', '#/'); route(); save(); toast('Backup restored'); }
+      catch (_) { db = was; try { route(); } catch (_) {} toast('That backup could not be opened. Nothing was changed'); }
+    }))();
   };
 }
 function settingsSheet() {
@@ -17315,7 +17484,7 @@ setInterval(() => {
 }, 5000);
 addEventListener('visibilitychange', () => { if (document.hidden) save(); });
 function goalToday() {
-  return { min: Math.round((db.days[dayKey(Date.now())]?.sec || 0) / 60), goal: db.prefs.goalMin || 0 };
+  return { min: Math.floor((db.days[dayKey(Date.now())]?.sec || 0) / 60), goal: db.prefs.goalMin || 0 };   // 3.45.245: floor, a 10-minute goal was "reached" at 9:30
 }
 function GoalRow(act = 'goal') {
   const { min, goal } = goalToday();
@@ -17338,6 +17507,16 @@ function GoalOpts(cur, lv, left, exW = 0) {
 function goalLevel() {   // the level you're working on now and how many of its words you don't know yet
   const lv = Math.min(7, db.prefs.level || 1), L = S.H?.levels[lv], k = knownWords();
   return { lv, left: L ? L.filter(r => !k.has(r.h)).length : HSK_COUNT[lv] };
+}
+/* 3.45.245: Menu > My level. The level decides the Word of the day, how hard the stories are and the level bar on Profile. */
+function levelSheet() {
+  const cur = Math.min(7, db.prefs.level || 1);
+  openSheet(`<h3>My level</h3><p class="muted" style="margin:-6px 0 16px;text-align:center">The Word of the day and your stories follow this level. Your decks and your word bank stay as they are.</p>
+    <div class="list-group" id="lvOpts">${[1, 2, 3, 4, 5, 6, 7].map(l => `<button class="list-btn" data-lv="${l}" aria-pressed="${l === cur}"><span>${HSK_NAME(l)}<br><small class="opt">${HSK_COUNT[l].toLocaleString('en')} words</small></span>${l === cur ? `<span style="flex:none;display:grid;color:var(--seal)">${I.check}</span>` : ''}</button>`).join('')}</div>`, sh => {
+    sh.querySelector('#lvOpts').onclick = e => { const b = e.target.closest('[data-lv]'); if (!b) return; const lv = +b.dataset.lv;
+      if (lv !== cur) { db.prefs.level = lv; save(); LOG.add('level', { lv }); toast(`Your level: ${HSK_NAME(lv)}`); setTimeout(render, 250); }
+      closeSheet(); };
+  });
 }
 function goalSheet() {
   const cur = db.prefs.goalMin || 0, { lv, left } = goalLevel();
@@ -17850,7 +18029,7 @@ function obAnim(el, step) {
     const B = [...el.querySelectorAll('.ob2-bar')], v = el.querySelector('.ob2-bar .val'), end = 600 + B.length * 170;
     B.forEach((b, k) => obLater(el, 600 + k * 170, () => { b.classList.add('on'); if (!stillMotion()) haptic(6 + Math.round(k * 8 / Math.max(1, B.length - 1))); }));   // 3.45.94: each bar ticks, a little harder as they grow
     if (v) obLater(el, 600, () => { v.classList.add('on'); const n = +v.dataset.n, t0 = performance.now(), dur = stillMotion() ? 0 : end - 600;
-      const step = t => { if (!v.isConnected) return; const f = dur ? Math.min(1, (t - t0) / dur) : 1; v.textContent = Math.round(n * (1 - (1 - f) ** 2)) + ' words'; if (f < 1) requestAnimationFrame(step); };
+      const step = t => { if (!v.isConnected) return; const f = dur ? Math.min(1, (t - t0) / dur) : 1; v.textContent = Math.round(n * (1 - (1 - f) ** 2)).toLocaleString('en') + ' words'; if (f < 1) requestAnimationFrame(step); };
       requestAnimationFrame(step); });
     obBuzz(el, end, OB_THUD, true);   // 3.45.23: a buzz as the count lands (Android; iPhone only buzzes inside a tap); 3.45.94: stronger
   }
@@ -18067,7 +18246,7 @@ function momentSaved(F) {
     <h2 class="mo-title">Streak saved</h2>
     <p class="mo-text">${F.days === 1 ? 'You missed yesterday, so a streak freeze stepped in.' : `You missed ${F.days} days, so ${F.days} streak freezes stepped in.`} Your ${n}-day streak is safe.</p>
     ${weekDots(n)}
-    <div class="mo-card">${ICE_SVG}<div><b>${F.left ? `${plural(F.left, 'freeze')} left` : 'No freezes left'}</b><small>${F.left ? 'Each one covers a day you miss.' : 'Practise 7 days in a row to earn one.'}</small></div></div>
+    <div class="mo-card">${ICE_SVG}<div><b>${F.left ? `${plural(F.left, 'freeze')} left` : 'No freezes left'}</b><small>${F.left ? 'Each one covers a day you miss.' : `Practise ${plural(7 - n % 7, 'more day')} in a row to earn one.`}</small></div></div>
     ${moDock('Keep going')}`, 'mo');
 }
 function momentMile(n, o = {}) {
@@ -18108,7 +18287,7 @@ function moments() {
   const last = lastPractice();
   if (!today && last && db.back !== tk) {
     const away = Math.round((dayStart() - last.getTime()) / DAY);
-    if (away >= 3) {
+    if (away >= 3 || (away === 2 && !n && runEnding(last) >= 3)) {   // 3.45.245: one missed day with no freeze left lost the streak without a word, while two missed days got the offer to win it back
       db.back = tk; const lost = n ? 0 : runEnding(last);
       if (lost >= 3 && away <= 8 && !db.earn) db.earn = { n: lost, from: last.getTime(), until: dayStart(Date.now(), 7) };
       save(); LOG.add('moment', { what: 'welcome-back', away, lost }); return momentBack(away, db.earn ? db.earn.n : 0);
@@ -18248,7 +18427,7 @@ const A = {
   'mo-share': () => closeLayer(() => shareStreak()),   // the milestone page steps aside so the card's sheet shows
   'mo-card': () => momentCard(S.moCard || { n: practiceStreak().n }),
   'mo-warm': () => closeLayer(() => { const P = todayPile(); if (!P.cards.length) { nav('#/read'); return; }
-    S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards.slice(0, 5) }; S.study = null; LOG.add('warm-up', { n: S.today.cards.length }); nav('#/deck/today/study'); }),
+    S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards.slice(0, 5) }; todayKind('warm'); S.study = null; LOG.add('warm-up', { n: S.today.cards.length }); nav('#/deck/today/study'); }),
   'pw-buy': () => toast('Preview only. Nothing was bought'),
   'goal': () => goalSheet(),
   'home': () => { S.instant = true; goBack('#/'); },
@@ -18347,7 +18526,7 @@ const A = {
   'pf-go': () => { LOG.add('profile-go', { to: 'decks' }); nav('#/'); },
   'pf-map': () => nav('#/map'),
   'pf-shop': () => shopSheet(),
-  'say': t => sayZh(t.dataset.h, t.dataset.p),
+  'say': (t, e) => { if (e?.detail && S.view === 'study') t.blur(); sayZh(t.dataset.h, t.dataset.p); },
   'hotd-open': () => hotdOpen(),
   'rpop-add': t => addReadWord(t),
   'read-say': t => rdPlay(+t.dataset.i),
@@ -18357,7 +18536,8 @@ const A = {
   'read-len': t => { const n = +t.dataset.n; if (n === readLen() && db.readCur?.len === n) return;   // 2, 5 or 10 minutes: the same story, with fewer or more scenes
     db.prefs.readMin = n; const was = db.readCur; if (was?.opened) { save(); return; }
     db.readCur = makeStory(undefined, { len: n, first: was?.zh }) || was; save(); haptic(); LOG.add('read-len', { len: n }); S.instant = true; render(); },
-  'read-new': () => { rdStop(); const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
+  'read-new': () => { rdStop(); const c = db.readCur, from = coverChars(c); S.readSeen = [...(S.readSeen || []), ...(c ? c.parts || [c.zh] : [])].slice(-8);   // 3.45.245: the last few covers do not come straight back (it flipped between the same two)
+    db.readCur = makeStory(c?.zh, { avoid: S.readSeen }); save(); S.instant = true; render(); riffleBook(from); },
   'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); },
   'read-shut': () => { if (!db.readCur) return; rdStop(); closeReadPop(); db.readCur.opened = 0; save(); LOG.add('read-shut', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },   // 3.45.121: back from the story to the Stories page
   'read-finish': () => { rdStop(); finishSheet(); },
@@ -18386,35 +18566,37 @@ const A = {
   'study': () => nav(`#/deck/${S.deckId}/study`),
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
-  'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; S.study = null;
+  'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; todayKind(''); S.study = null;
     LOG.add('today-start', { review: P.due.length, new: P.fresh.length }); nav('#/deck/today/study'); },
   'sgrade': t => gradeFlip(+t.dataset.g),
   'tricky-make': () => {   // 3.45.27: the words you keep missing become (or join) the Tricky words deck, and it opens
     const W = trickyWords(); if (!W.length) return;
     let T = db.decks.find(d => d.tricky); if (!T) { T = newDeckNamed('Tricky words'); T.tricky = true; }
     const n = W.filter(c => addCardTo(T, c)).length; save(); LOG.add('tricky-deck', { added: n, total: T.cards.length });
-    S.study = null; S.write = null; S.today = null; toast(`${plural(n, 'word')} in ${T.name}`); nav('#/deck/' + T.id);
+    S.study = null; S.write = null; S.today = null; todayKind(''); toast(`${plural(n, 'word')} in ${T.name}`); nav('#/deck/' + T.id);
   },
   'tricky-no': () => { db.trickyNo = roundsDone(); save(); LOG.add('tricky-not-now', {}); $('.tk-card')?.remove(); },
-  'review-start': () => { const R = hdReview(); if (!R.n) return render(); S.today = { id: 'today', name: 'Review', accent: ACCENTS[0], cards: R.due, review: true }; S.study = null;
+  'review-start': () => { const R = hdReview(); if (!R.n) return render(); S.today = { id: 'today', name: 'Review', accent: ACCENTS[0], cards: R.due, review: true }; todayKind('review'); S.study = null;
     LOG.add('review-start', { n: R.n, missed: true }); nav('#/deck/today/study'); },
-  'study-done': () => { const today = S.deckId === 'today'; S.study = null; S.today = null; goBack(today ? '#/' : '#/deck/' + S.deckId); },
+  'study-done': () => { const today = S.deckId === 'today'; S.study = null; S.today = null; todayKind(''); goBack(today ? '#/' : '#/deck/' + S.deckId); },
   'study-again': () => {
-    if (S.deckId === 'today') { const rv = S.today?.review, L = rv ? hdReview().due : todayPile().cards;   // 3.45.58: Review is the missed words if (!L.length) { toast('All done for today'); return A['study-done'](); }
-      S.today = rv ? { id: 'today', name: 'Review', accent: ACCENTS[0], cards: L, review: true } : { id: 'today', name: 'Today', accent: ACCENTS[0], cards: L }; }
+    if (S.deckId === 'today') { const rv = S.today?.review, L = rv ? hdReview().due : todayPile().cards;   // 3.45.58: Review is the missed words
+      if (!L.length) { toast('All done for today'); return A['study-done'](); }   // 3.45.245: this line had ended up inside the comment above, so Again with nothing left threw an error and looked dead
+      S.today = rv ? { id: 'today', name: 'Review', accent: ACCENTS[0], cards: L, review: true } : { id: 'today', name: 'Today', accent: ACCENTS[0], cards: L }; todayKind(rv ? 'review' : ''); }
     S.study = null; startStudy(); render(); },
-  'fsize': t => {   // 3.45.55: one tap, the next size; after the biggest, the smallest again
+  'fsize': (t, e) => {   // 3.45.55: one tap, the next size; after the biggest, the smallest again
     const k = FS_STEPS.findIndex(([x]) => x === cardScale()), v = FS_STEPS[(k + 1) % FS_STEPS.length][0];
     db.prefs.cardScale = v; save();
     $('#stage')?.style.setProperty('--fcs', v);
-    t.outerHTML = fsBtn(); $('.fs-btn')?.focus({ preventScroll: true });
+    t.outerHTML = fsBtn(); if (!e?.detail) $('.fs-btn')?.focus({ preventScroll: true });   // 3.45.245: after a mouse click the button lets go, or Space pressed it again instead of turning the card (as Next and Previous do)
     LOG.add('card-size', { size: FS_STEPS.find(([x]) => x === v)[1] });
   },
   // 3.45.104: the arrows come up where the answers were, so a double click on Knew it skipped a card; and an arrow
   // clicked with the mouse let go of the focus, or Space then pressed it again instead of turning the card
   'next': (t, e) => { if (e?.detail) t.blur(); if (performance.now() - (S.study?.gT || 0) > 400) stepCard(1); },
   'prev': (t, e) => { if (e?.detail) t.blur(); if (performance.now() - (S.study?.gT || 0) > 400) stepCard(-1); },
-  'shuffle': t => {
+  'shuffle': (t, e) => {
+    if (e?.detail) t.blur();
     const st = S.study, d = curDeck(); st.shuffled = !st.shuffled;
     st.order = st.shuffled ? shuffle(d.cards.map(c => c.id)) : d.cards.map(c => c.id); st.i = 0;
     t.classList.toggle('on', st.shuffled);
@@ -18435,7 +18617,11 @@ const A = {
     const st = S.study, d = curDeck();   // the card's sides depend on the mode, so draw it again, question side up
     $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d); st.angle = startAngle(); setAngle(false); showGrades(false);
   },
-  'wmode': t => { if (db.prefs.writeMode === t.dataset.m) return; db.prefs.writeMode = t.dataset.m; save(); resetCardState();
+  'wmode': t => { if (db.prefs.writeMode === t.dataset.m) return;
+    { const W = S.write, id = W && !W.les && !W.done ? W.order[W.i] : null;   // 3.45.245: a verdict already on screen is recorded first; switching to Guided used to wipe a wrong answer, and tracing it then counted as right first time
+      if (id != null && W.revealed && !W.checking && typeof W.judge?.ok === 'boolean' && !(id in W.results)) { const c = cardById(curDeck(), id), ok = W.judge.ok;
+        if (c) { W.results[id] = ok; c.hist = [...(c.hist || []), ok ? 1 : 0].slice(-12); proveWord(c.hanzi, ok); xpAdd(ok ? 3 : 1, W); } } }
+    db.prefs.writeMode = t.dataset.m; save(); resetCardState();
     const W = S.write, dock = $('#wdock');
     if (S.view !== 'write' || !dock || !W || W.done) return render();
     // 3.45.110 (ilkem: "there is reload lag when u switch between free and guided"): only the writing part is drawn again
@@ -18462,7 +18648,7 @@ const A = {
       .then(r => rescueWithWord(null, chars, boxes, r, until));
     revealFree();   // your ink starts turning into the character right away; the verdict lands while it moves
     const [res] = await Promise.all([judging, byTime(loadParts().catch(() => null), until)]);   // the parts let Shi Shi name a wrong part
-    if (S.write !== W || !W.revealed || !W.checking) return;   // switched mode or card meanwhile
+    if (S.write !== W || !W.revealed || !W.checking || S.view !== 'write' || !$('#note')) return;   // switched mode or card meanwhile (3.45.245: or left the round)
     W.checking = false;
     W.judge = { chars: res, ok: res.some(r => r.ok === null) ? null : res.every(r => r.ok) };
     LOG.add('write-check', { hz: chars.join(''), ok: W.judge.ok, wrote_for: Math.round((t0 - W.shownAt) / 1000) + 's', check_took: (Date.now() - t0) + 'ms',

@@ -65,27 +65,38 @@ for line in raw:
         continue
     f = freq.get(simp, 0)
     every = [clean(d) for d in defs.split('/') if d]
-    ds = [d for d in every if d and not SKIP_DEF.match(d)] or [d for d in every if d][:1]   # "variant of …" words stay, with that note
+    real = [d for d in every if d and not SKIP_DEF.match(d)]
+    ds = real or [d for d in every if d][:1]   # "variant of …" words stay, with that note
     ds = [d if len(d) < 90 else d[:86].rsplit(' ', 1)[0] + ' …' for d in ds]                # long meanings are shortened, not dropped
     if not ds:
         continue
     proper = py[:1].isupper()
+    entries.append((-f, proper, len(simp), simp, pinyin(py).lower(), ds, not real))
+
+# CC-CEDICT has one line per traditional form, so a simplified word with one reading can have several lines:
+# 里 [li3] is 裡 "inside", 裏 "variant of 裡" and 里 "li, ancient measure of length". Until 3.45.245 only the first line
+# was kept, which for 342 common words was the "variant of" note (里, 时, 从, 最, 老板) or a rare sense (后 "empress"
+# without "after", 钟 "handleless cup" without "clock"). Now the lines of one word and reading are joined: real
+# meanings first, in the file's order, each once; a note-only line counts only when there is nothing else.
+merged = {}
+for f, proper, n, simp, py, ds, note in entries:
+    m = merged.setdefault((simp, py), [f, proper, n, simp, py, [], []])
+    m[1] = m[1] and proper
+    (m[6] if note else m[5]).extend(d for d in ds if d not in m[5] and d not in m[6])
+
+rows = []
+for f, proper, n, simp, py, real, notes in merged.values():
     keep = []
-    for d in ds[:MAX_DEFS]:
+    for d in (real or notes[:1])[:MAX_DEFS]:
         if keep and len('; '.join(keep + [d])) > MAX_CHARS:
             break
         keep.append(d)
-    entries.append((-f, proper, len(simp), simp, pinyin(py).lower(), '; '.join(keep)))
+    rows.append((f, proper, n, simp, py, '; '.join(keep)))
 
-entries.sort(key=lambda e: (e[0], e[1], e[2]))
-seen = set()
+rows.sort(key=lambda e: (e[0], e[1], e[2]))
 with io.open(out, 'w', encoding='utf-8', newline='\n') as w:
     w.write('# CC-CEDICT (CC BY-SA 4.0, mdbg.net) ranked with jieba word frequencies (MIT). Built by tools/build_dict.py\n')
     n = 0
-    for _, _, _, simp, py, ds in entries:
-        k = (simp, py)
-        if k in seen:
-            continue
-        seen.add(k)
+    for _, _, _, simp, py, ds in rows:
         w.write(f'{simp}\t{py}\t{ds}\n'); n += 1
 print(n, 'entries ->', out)
