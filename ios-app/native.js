@@ -122,26 +122,32 @@ if (ANDROID && !('speechSynthesis' in window)) {
   }).catch(() => {});   // no voice engine: the app falls back to its recordings, as on a phone with no Chinese voice
 }
 
-/* ---------- daily reminder: kept by this phone, no server. The next 14 days are planned ahead, so after two weeks away it goes quiet ---------- */
-const DAYS = 14, KEY = 'shicards2.natRemind';
+/* ---------- notifications: kept by this phone, no server. The app works out the coming month's notes (index.html, notifPlan:
+   the daily nudge, Word of the day, a streak's last call, Sunday's week, the comeback notes) each time it is opened or left,
+   and this puts them in the phone's own calendar, so they come on time with the app closed. rem: { on, hour, asked, and
+   word / last / week: false when that kind is switched off } ---------- */
+const KEY = 'shicards2.natRemind';
 let rem = {};
 try { rem = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (_) {}
 const allowed = async () => (await LocalNotifications.checkPermissions()).display === 'granted';
 
-async function plan(doneToday) {
-  await LocalNotifications.cancel({ notifications: Array.from({ length: DAYS }, (_, i) => ({ id: i + 1 })) });
+async function plan(list) {   // list: [{ id, at (ms), title, body, go, kind }]; none: every note is taken back
+  const old = (await LocalNotifications.getPending()).notifications;   // all of them, also the old daily reminder's ids 1 to 14
+  if (old.length) await LocalNotifications.cancel({ notifications: old.map(n => ({ id: n.id })) });
   if (!rem.on || !await allowed()) return 0;
-  const notifications = [];
-  for (let i = 0; i < DAYS; i++) {
-    const at = new Date(); at.setDate(at.getDate() + i); at.setHours(rem.hour, 0, 0, 0);
-    if (at <= new Date() || (i === 0 && doneToday)) continue;
-    // allowWhileIdle (Android): a phone that has been lying still for hours shows it too
-    notifications.push({ id: i + 1, title: 'Shi Shi is waiting for you 🦁', body: 'A quick round keeps your streak going.', schedule: { at, allowWhileIdle: true } });
-  }
+  const soon = Date.now() + 5000;
+  // allowWhileIdle (Android): a phone that has been lying still for hours shows it too. 60 at most: an iPhone keeps 64
+  const notifications = (list || []).filter(n => n.at > soon).slice(0, 60).map(n => ({ id: n.id, title: n.title, body: n.body,
+    extra: { go: n.go, kind: n.kind }, schedule: { at: new Date(n.at), allowWhileIdle: true } }));
   if (notifications.length) await LocalNotifications.schedule({ notifications });
   return notifications.length;
 }
-let queue = Promise.resolve();   // one at a time: two plans at once could bring back a reminder the other one cancelled
+let queue = Promise.resolve();   // one at a time: two plans at once could bring back a note the other one cancelled
+// a tap on a note: where it leads ({ go, kind }), heard also for the tap that started the app, before the app was ready
+let nTapped = null, nOpen = null;
+LocalNotifications.addListener('localNotificationActionPerformed', e => {
+  const x = e?.notification?.extra || {}; if (nOpen) nOpen(x); else nTapped = x;
+}).catch?.(() => {});
 
 /* ---------- the home-screen widget, Word of the day (Android; WordWidget.java). Gold foil with a shine until the day's word
    is uncovered, in the app or by scratching the widget itself (ScratchActivity.java); then the word as a flashcard: drawn
@@ -203,9 +209,10 @@ async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame 
 window.SHI_NATIVE = {
   os: ANDROID ? 'android' : 'ios',
   get rem() { return rem; },
-  setRem(on, hour) { rem = { on, hour }; localStorage.setItem(KEY, JSON.stringify(rem)); },
+  setRem(on, hour, more) { rem = { ...rem, on, hour, ...more }; localStorage.setItem(KEY, JSON.stringify(rem)); },
   askNotify: async () => await allowed() || (await LocalNotifications.requestPermissions()).display === 'granted',
-  planReminders: doneToday => queue = queue.catch(() => {}).then(() => plan(doneToday)),
+  planReminders: list => queue = queue.catch(() => {}).then(() => plan(list)),
+  set onNotif(f) { nOpen = f; if (f && nTapped) { const x = nTapped; nTapped = null; f(x); } },   // f({ go: 'home' | 'word' | 'streak' | 'profile', kind })
   pending: async () => (await LocalNotifications.getPending()).notifications.length,
   // iPhone only (null on Android, and the app then leaves out their buttons). restore: what this Apple Account bought;
   // null when the person closes Apple's sign-in. Google Play has nothing to restore until something is sold there

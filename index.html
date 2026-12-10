@@ -8600,7 +8600,7 @@ function studyDays() {
 }
 function noteRound(d) {   // you went through this deck to the end today: the day counts for the streak
   const day = db.days[dayKey(Date.now())] ||= { decks: {} }; day.round = (day.round || 0) + 1; save();
-  LOG.add('deck-round', { deck: d?.name }); streakWidgetSync();
+  LOG.add('deck-round', { deck: d?.name }); streakWidgetSync(); notifAsk();
 }
 /* A freeze covers a day you missed so the streak lives on. You start with one, get one more for every 7 days in a row
    (keeping 2 at most), and they are used up by themselves the first time the app sees the gap. */
@@ -9174,8 +9174,101 @@ document.addEventListener('visibilitychange', () => {   // back from the phone s
   const h = $('#rHelp'); if (document.visibilityState === 'visible' && h && !notifBlocked()) h.hidden = true;
 });
 const remP = () => NAT ? NAT.rem : db.prefs.remind;   // the iPhone app keeps its own reminder on the phone; the web's goes through the log repo
-const natPlan = () => NAT?.planReminders(practiceStreak().today).catch(e => LOG.add('reminder-error', String(e?.message || e)));
-if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: today's is dropped once you practised, and the next two weeks are planned
+/* ---------- notifications in the iPhone and Android apps (3.45.246) ----------
+   ilkem: several kinds of notifications that bring people back, without spamming them. All are worked out here from what
+   the app knows and handed to the phone (ios-app/native.js), which shows them on time with the app closed. The plan is
+   made again each time the app is opened or left, so practising drops that day's nudges and the numbers stay true.
+   - Daily nudge at the hour you pick, only on a day you haven't practised: your streak, the words waiting, a word
+     milestone close by, or one of a few plain lines in turn, so it never reads the same every day.
+   - Last call at 21:30 (22:00 for a 21:00 nudge): only when a streak of 3+ days would end tonight and no freeze covers it.
+   - Word of the day at 9:00 while you are around (today's only if it is still under the gold): a hint, not the word, so
+     the scratch stays a surprise. Left out when your nudge is in the morning.
+   - Your week, Sunday 16:00: days practised, XP, words learned, against last week. Only after a week with practice.
+   - Away: the daily nudge stops after 3 days. Comeback notes at 5, 7, 14 and 30 days, the last saying Shi Shi goes quiet.
+   - Nothing before 8:00 or after 22:00. A tap opens the page the note is about. */
+const NOTE_HOURS = [8, 9, 12, 17, 18, 19, 20, 21];
+const NOTE_KINDS = [['word', 'Word of the day', '9:00, a hint at the new word under the gold'], ['last', 'Streak last call', '21:30, if a 3+ day streak would end'], ['week', 'Your week', 'Sunday 16:00, your week in numbers']];
+const noteOn = k => NAT?.rem?.[k] !== false;   // each kind is on unless switched off
+function notifPlan(now = Date.now()) {
+  const R = NAT?.rem; if (!R?.on || !CLOUD.user) return [];
+  const hour = R.hour || 19, out = [], st0 = practiceStreak(), act = practiceDays();
+  const at = (i, h, m = 0) => { const d = new Date(dayStart(now, i)); d.setHours(h, m, 0, 0); return d.getTime(); };
+  const add = (i, slot, t, kind, go, title, body) => { if (t > now) out.push({ id: i * 10 + slot, at: t, kind, go, title, body }); };
+  let last = 0;   // the last day you practised (the day the app first counted, if none yet)
+  for (const k of act) { const [y, m, d] = k.split('-').map(Number), t = new Date(y, m, d).getTime(); if (t > last) last = t; }
+  if (!last) last = dayStart(db.roundFrom || now);
+  const words = db.bank.length, pv = provenCount(), mile = WORD_MILES.find(m => m > pv);
+  const H = S.H ? hotdPick() : db.hotd?.day === dayKey(now) ? db.hotd : null;   // today's word, picked now if Decks hasn't been seen today
+  const ahead = H && S.H ? hotdAhead(H) : [], nW = h => [...h].length === 1 ? 'one-character' : 'two-character';
+  const LINES = [   // the plain nudges, one a day in turn
+    ['Shi Shi is waiting for you 🦁', 'A quick round keeps your Chinese warm.'],
+    ['今天学中文了吗？', 'Jīntiān xué Zhōngwén le ma? Did you study Chinese today?'],
+    ['Five minutes is enough', 'One round of today’s cards, and you’re done for the day.'],
+    ['A little every day', 'That’s how characters stick. Today’s cards are ready.']];
+  let mileSaid = false;   // a word milestone close by is said once, on the next nudge
+  for (let i = 0; i <= 31; i++) {
+    const away = Math.round((dayStart(now, i) - last) / 864e5), done = i === 0 && st0.today;
+    const st = i <= 6 ? streakAhead(i) : { n: 0 }, due = dueBy(at(i, hour)), dn = Math.floor(dayStart(now, i) / 864e5);
+    if (!done && away <= 3) {   // the daily nudge
+      let c;
+      if (st.n >= 2) c = [`Your ${st.n}-day streak is waiting 🔥`, due ? `${plural(due, 'word')} ready. One round keeps it going.` : 'One round keeps it going.'];
+      else if (mile && pv && mile - pv <= 5 && !mileSaid) { mileSaid = true; c = [`${plural(mile - pv, 'more word')} to reach ${mile}`, 'Today’s cards bring you closer. Shi Shi is counting.']; }
+      else if (due >= 5 && dn % 5 === 4) c = [`${due} words are ready for you`, 'Go through them now, while they’re still fresh.'];
+      else c = LINES[dn % LINES.length];
+      add(i, 1, at(i, hour), 'nudge', 'home', ...c);
+    } else if (!done && [5, 7, 14, 30].includes(away)) {   // away: a few comeback notes, then quiet
+      const c = away === 5 ? (words ? [`Your ${words} words miss you`, due ? `${due} are starting to fade. One round brings them back.` : 'One round brings them back.'] : ['Shi Shi misses you 🦁', 'Come back for one round. It takes five minutes.'])
+        : away === 7 ? ['It’s been a week', 'Start small: one card, then see how you feel.']
+        : away === 14 ? ['Your decks are where you left them', 'Nothing is lost. Pick up where you stopped.']
+        : ['Shi Shi will stop reminding you', `${words ? `Your ${plural(words, 'word')} are saved` : 'Everything is saved'} for whenever you’re back. 再见!`];
+      add(i, 1, at(i, hour), 'comeback', 'home', ...c);
+    }
+    // the last call: a streak of 3+ days that ends tonight unless you practise (a freeze would carry it: no call)
+    if (noteOn('last') && !done && hour < 22 && i <= 5 && st.n >= 3 && !streakAhead(i + 1).n)
+      add(i, 2, hour >= 21 ? at(i, 22) : at(i, 21, 30), 'last', 'streak', `Your ${st.n}-day streak ends at midnight`, 'One round saves it. There’s still time.');
+    if (noteOn('word') && hour >= 12 && away <= 3) {   // Word of the day: a hint only
+      const w = i === 0 ? (H && !H.rev ? H : null) : ahead[i - 1];
+      if (w) add(i, 3, at(i, 9), 'word', 'word', 'Today’s word is under the gold', `A ${nW(w.h)} HSK ${w.lv} word. Scratch it off to see it.`);
+    }
+  }
+  const sun = (7 - new Date(now).getDay()) % 7;   // your week: the coming Sunday (today, if it is Sunday)
+  if (noteOn('week')) {
+    const mon = dayStart(now, sun - 6), wk = a => [...Array(7)].map((_, j) => dayKey(dayStart(mon, j - a)));
+    const days = wk(0).filter(k => act.has(k)).length, xp = wk(0).reduce((a, k) => a + xpOn(k), 0), xp0 = wk(7).reduce((a, k) => a + xpOn(k), 0);
+    const learned = db.bank.filter(w => w.pf?.at >= mon).length;
+    if (days) add(sun, 4, at(sun, 16), 'week', 'profile', `Your week: ${plural(days, 'day')}, ${xp} XP`,
+      [learned ? `${plural(learned, 'new word')} learned.` : '', xp0 && xp > xp0 ? `${xp - xp0} XP more than last week.` : xp0 ? 'Next week, try one more day.' : 'Your first week with Shi Shi.'].filter(Boolean).join(' '));
+  }
+  return out;
+}
+const natPlan = () => {
+  if (!NAT) return;
+  const go = () => NAT.planReminders(notifPlan()).catch(e => LOG.add('reminder-error', String(e?.message || e)));
+  return S.H || !CLOUD.user ? go() : loadHsk().then(go, go);   // Word of the day needs the word lists
+};
+if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: the plan is made again with today's numbers
+/* the first round you finish in the app: the phone's own question about notifications, once. Yes: the nudge comes at the
+   hour closest to now, the time you study anyway. Never asked again; Menu › Notifications switches them on later */
+function notifAsk() {
+  if (!NAT || NAT.rem.asked || 'on' in NAT.rem) return;
+  const h = new Date().getHours(), hour = NOTE_HOURS.reduce((a, x) => Math.abs(x - h) < Math.abs(a - h) ? x : a, 19);
+  NAT.setRem(false, hour, { asked: Date.now() });
+  setTimeout(async () => {
+    const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, hour });
+    if (!ok) return;
+    NAT.setRem(true, hour); natPlan();
+    toast(`Shi Shi will remind you at ${hour}:00. Change it in Menu › Notifications`);
+  }, 1600);
+}
+function notifTap(x) {   // a tap on a note: the page it is about
+  LOG.add('notif-tap', x);
+  if (x?.go === 'word') return widgetTap();
+  if (x?.go === 'streak') return streakTap();
+  if (!CLOUD.user || S.ob || cloudLock || S.view === 'study' || S.view === 'write') return;
+  if ($('.hdx')) hdxClose(true);
+  closeSheet(true);
+  if (x?.go === 'profile') { if (S.view !== 'profile') nav('#/profile'); } else if (S.view === 'home') route(); else nav('#/');
+}
 async function remindSet(on, hour) {
   const r = remP() || {};
   hour = hour || r.hour || 19;
@@ -9203,14 +9296,19 @@ async function remindSet(on, hour) {
 }
 function remindLine() {
   const r = remP();
+  if (NAT) return r?.on ? `On · ${r.hour}:00, if you haven’t practised` : 'Off · Shi Shi can nudge you once a day';
   return r?.on ? `Every day at ${r.hour}:00 if you haven’t practised` : 'Off · Shi Shi can nudge you once a day';
 }
 function remindSheet() {
   const r = remP() || {}, hour = r.hour || 19;
-  openSheet(`<h3>Daily reminder</h3><p class="muted" style="margin:-6px 0 16px;text-align:center">One notification from Shi Shi at the time you pick. Skipped on days you already practised.</p>
-    <div class="group"><button class="list-btn" id="rOn"><span>Remind me<br><small id="rSub">${remindLine()}</small></span><span class="switch ${r.on ? 'on' : ''}"></span></button></div>
+  const kinds = NAT ? `<div class="day-h" style="margin-top:18px">Also from Shi Shi</div><div class="group" id="rKinds"${r.on ? '' : ' style="opacity:.45"'}>${NOTE_KINDS.map(([k, t, s]) =>
+    `<button class="list-btn" data-k="${k}"><span>${t}<br><small>${s}</small></span><span class="switch ${noteOn(k) ? 'on' : ''}"></span></button>`).join('')}</div>
+    <p class="muted" style="font-size:12.5px;margin:12px 2px 0">Away for a while? A few notes at 5, 7, 14 and 30 days, then Shi Shi goes quiet.</p>` : '';
+  openSheet(`<h3>${NAT ? 'Notifications' : 'Daily reminder'}</h3><p class="muted" style="margin:-6px 0 16px;text-align:center">${NAT ? 'A nudge from Shi Shi at the time you pick, only on days you haven’t practised yet.' : 'One notification from Shi Shi at the time you pick. Skipped on days you already practised.'}</p>
+    <div class="group"><button class="list-btn" id="rOn"><span>${NAT ? 'Daily nudge' : 'Remind me'}<br><small id="rSub">${remindLine()}</small></span><span class="switch ${r.on ? 'on' : ''}"></span></button></div>
     <div class="day-h" style="margin-top:18px">Time</div>
-    <div class="chips" id="rHr">${REMIND_HOURS.map(h => `<button class="chip${h === hour ? ' on' : ''}" data-h="${h}">${h}:00</button>`).join('')}</div>
+    <div class="chips" id="rHr">${(NAT ? NOTE_HOURS : REMIND_HOURS).map(h => `<button class="chip${h === hour ? ' on' : ''}" data-h="${h}">${h}:00</button>`).join('')}</div>
+    ${kinds}
     ${NAT ? '' : remindHelp()}
     ${NAT || SYNC.on ? '' : '<p class="remind-warn">First switch on “Send to Claude automatically” in Menu › Activity log. The reminder uses the same key to reach Shi Shi’s server.</p>'}
     <p class="muted" style="font-size:12.5px;margin:16px 2px 0">${NAT ? '' : 'It can arrive up to about half an hour late. '}Turn it off here any time.</p>`,
@@ -9224,6 +9322,15 @@ function remindSheet() {
       await remindSet(want, sel);
       sw.classList.toggle('on', !!remP()?.on); sub.textContent = remindLine(); busy = false;
       const row = $('#remSub'); if (row) row.textContent = remindLine();
+      const ks = sh.querySelector('#rKinds'); if (ks) ks.style.opacity = remP()?.on ? '' : '.45';
+    };
+    const ks = sh.querySelector('#rKinds');
+    if (ks) ks.onclick = e => {   // one kind on or off; the plan is made again at once
+      const b = e.target.closest('[data-k]'); if (!b) return;
+      const k = b.dataset.k, on = !noteOn(k), R = NAT.rem;
+      NAT.setRem(!!R.on, R.hour || 19, { [k]: on }); b.querySelector('.switch').classList.toggle('on', on);
+      LOG.add('notif-kind', { k, on }); natPlan();
+      if (on && !R.on) toast('Switch on the daily nudge too, for Shi Shi to send it');
     };
     hrs.onclick = async e => {
       const b = e.target.closest('[data-h]'); if (!b) return;
@@ -16623,7 +16730,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.245';
+const APP_VERSION = '3.45.246';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17209,7 +17316,7 @@ function settingsRows(dr) {
     row('sSys', `<span class="dr-flag">${flagSvg(sysK())}</span>`, 'Chinese', `<small>${SYS[sysK()].long} · ${SYS[sysK()].where}</small>`),   // v4.68
     row('sFont', I.font, 'Font', `<small id="fontSub">${FONTS[fontK()].name}</small>`),   // 3.45.168
     row('sName', I.pen, 'Your name', db.prefs.name ? `<small>${esc(db.prefs.name)}</small>` : '<small class="opt">Shown in the menu and on your profile</small>'),
-    row('sRem', I.bell, 'Daily reminder', `<small id="remSub">${remindLine()}</small>`),   // v2.91: moved here from Profile
+    row('sRem', I.bell, NAT ? 'Notifications' : 'Daily reminder', `<small id="remSub">${remindLine()}</small>`),   // v2.91: moved here from Profile
     isInstalled() ? '' : row('sInst', I.install, 'Install app', '<small class="opt">Put ShiHanzi on your home screen</small>'),
     NAT ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>'),
@@ -18672,6 +18779,7 @@ LOG.add('open', deviceInfo()); paintRec();
 takePairLink();
 route();
 natPlan();
+if (NAT) NAT.onNotif = notifTap;   // also hears the tap that started the app
 /* 3.45.152: new here: the welcome pages, which end on the sign-in page (also after a reload halfway through them). Not signed
    in: the sign-in page. Signed in: the app opens at once, with or without internet */
 function begin() {
