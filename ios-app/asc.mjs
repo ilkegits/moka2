@@ -12,7 +12,7 @@
 import { sign } from 'node:crypto';
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const BUNDLE = 'com.shihanzi.app';
+const BUNDLE = 'app.shihanzi.ios';  // iPhone only: com.shihanzi.app was taken on Apple's side (Android keeps it)
 const { ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID } = process.env;
 if (!ASC_KEY_P8 || !ASC_KEY_ID || !ASC_ISSUER_ID) {
   console.error('Missing ASC_KEY_P8, ASC_KEY_ID or ASC_ISSUER_ID: run ~/.shicards/apple-setup.sh first.');

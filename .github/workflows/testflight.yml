@@ -93,7 +93,7 @@ jobs:
           plutil -replace signingStyle -string manual "$E"
           plutil -insert teamID -string "$TEAM_ID" "$E"
           plutil -insert signingCertificate -string "Apple Distribution" "$E"
-          plutil -insert provisioningProfiles -json "{\"com.shihanzi.app\":\"$PROFILE_NAME\"}" "$E"
+          plutil -insert provisioningProfiles -json "{\"app.shihanzi.ios\":\"$PROFILE_NAME\"}" "$E"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ShiHanzi.xcarchive" -exportOptionsPlist "$E" \
             -exportPath "$RUNNER_TEMP/export" \
             -authenticationKeyPath "$HOME/private_keys/AuthKey_$ASC_KEY_ID.p8" \

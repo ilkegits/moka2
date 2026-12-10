@@ -2,7 +2,7 @@
 # simulator.sh <App.app> <result folder> [iphone|ipad]: runs the self-test build in a new simulator. Fails unless every
 # check passed and the test got to its end.
 set -euo pipefail
-APP=$1; OUT=$2; KIND=${3:-iphone}; ID=com.shihanzi.app; LOG=$OUT/console.log
+APP=$1; OUT=$2; KIND=${3:-iphone}; ID=app.shihanzi.ios; LOG=$OUT/console.log
 mkdir -p "$OUT"; : > "$LOG"
 # the newest iOS on this Mac, and the newest plain Pro iPhone or 11-inch iPad Pro it supports
 read -r TYPE RUNTIME < <(xcrun simctl list runtimes -j | KIND=$KIND python3 -c "
