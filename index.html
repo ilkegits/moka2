@@ -3796,7 +3796,6 @@ button.scene-tile:active svg{opacity:.92}
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
 .ob-legal button{height:44px;padding:0 10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
-.ob2-rest{min-width:42px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:#fff}   /* Restore purchases sits top right, where shoppers look for it */
 @media (max-height:620px){#ob .ob-art{width:min(120px,32vw);margin-top:4px}}   /* small phones: the sign-in page's text stays clear of its buttons */
 /* welcome */
 .ob-hi{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:20px}
@@ -3928,6 +3927,92 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
+/* 3.45.254: the ShiHanzi Plus pages, look A "Soft paper" (see pfOffer) */
+#ob.obs-plus{--pf:#B23A2C;--obbg:var(--paper)}
+.pf-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
+.pf-top .icon-btn{margin-left:-10px}
+.pf-top .icon-btn svg.i{width:24px;height:24px}
+.pf-sp{width:32px}
+.pf-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
+.pf-rest{min-width:44px;height:44px;padding:0 2px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.pf-h{margin:10px 0 0;font:700 30px/1.14 var(--ui);letter-spacing:-.025em;text-align:center;text-wrap:balance}
+.pf-h em{font-style:normal;color:var(--pf)}
+.pf-h.pf-low{margin-top:max(10px,6dvh)}
+.pf-h.pf-he{margin-top:6px}
+.pf-eye{margin:8px 0 0;text-align:center;font-size:14px;font-weight:700;color:var(--pf)}
+.pf-hero{flex:1;position:relative;display:grid;place-items:center;min-height:300px}
+.pf-box{position:relative;width:min(224px,27dvh);aspect-ratio:1;border-radius:6px;background:var(--card);border:1.5px solid rgba(192,57,43,.34);box-shadow:0 26px 36px -28px rgba(70,45,20,.5);
+  opacity:0;transform:scale(.94);animation:pfBox .6s cubic-bezier(.2,.8,.3,1) .12s forwards}
+.pf-box::before,.pf-box::after{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:1px dashed rgba(192,57,43,.3)}
+.pf-box::after{left:0;right:0;top:50%;bottom:auto;border-left:0;border-top:1px dashed rgba(192,57,43,.3)}
+.pf-box .ob2-hw{z-index:1}
+.pf-box .ob2-fb{position:absolute;inset:0;display:grid;place-items:center;font:400 min(148px,18dvh)/1 var(--hanzi)}
+@keyframes pfBox{to{opacity:1;transform:none}}
+.pf-chip{position:absolute;z-index:2;background:var(--card);border-radius:15px;padding:9px 16px 10px;text-align:center;box-shadow:0 0 0 1px rgba(120,95,60,.07),0 22px 34px -22px rgba(70,45,20,.5);
+  opacity:0;animation:pfChip .95s cubic-bezier(.2,1.15,.3,1) forwards,pfFloat 6.5s ease-in-out infinite;animation-delay:calc(.5s + var(--k) * .16s),calc(1.8s + var(--k) * .7s)}
+.pf-chip b{display:block;font:400 30px/1.1 var(--hanzi)}
+.pf-chip small{display:block;margin-top:4px;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pf-chip small i{font-style:normal;color:var(--pf);font-weight:600;margin-right:6px}
+.pf-chip.c0{top:7%;right:0;--dx:34px;--dy:-22px;--fx:-5px;--fy:5px}
+.pf-chip.c1{top:73%;left:-8px;--dx:-36px;--dy:16px;--fx:6px;--fy:-4px}
+.pf-chip.c2{bottom:1%;right:22px;--dx:26px;--dy:30px;--fx:-4px;--fy:-6px}
+@keyframes pfChip{from{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.9)}to{opacity:1;transform:none}}
+@keyframes pfFloat{0%,100%{transform:none}50%{transform:translate(var(--fx),var(--fy))}}
+.pf-nwrap{flex:1;display:flex;flex-direction:column;justify-content:center;min-height:220px}
+.pf-note{display:flex;gap:12px;padding:14px 16px 15px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.07),0 22px 34px -22px rgba(70,45,20,.5);
+  opacity:0;transform:translateY(-54px) scale(.94);animation:pfDrop .8s cubic-bezier(.2,1.2,.32,1) .5s forwards}
+@keyframes pfDrop{55%{opacity:1}to{opacity:1;transform:none}}
+.pf-note img{flex:none;width:42px;height:42px;border-radius:10px;display:block}
+.pf-note>div{flex:1;min-width:0}
+.pf-note span{display:flex;justify-content:space-between;font-size:12.5px;font-weight:500;color:var(--muted)}
+.pf-note b{display:block;margin-top:2px;font-size:15.5px;letter-spacing:-.005em}
+.pf-note p{margin:2px 0 0;font-size:14px;line-height:1.35;color:var(--ink-2)}
+.pf-nsub{margin:30px 12px 0;text-align:center;font-size:15px;line-height:1.45;color:var(--ink-2)}
+.pf-bens{margin-top:14px}
+.pf-ben{display:flex;gap:16px;align-items:flex-start;margin-top:20px}
+.pf-ck{flex:none;width:24px;height:24px;margin-top:2px;fill:none;stroke:var(--pf);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pf-ck path{stroke-dasharray:1;stroke-dashoffset:1;animation:pfDraw .45s cubic-bezier(.5,0,.2,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 300ms)}
+@keyframes pfDraw{to{stroke-dashoffset:0}}
+.pf-ben b{display:block;font-size:18px;letter-spacing:-.01em}
+.pf-ben small{display:block;margin-top:2px;font-size:14.5px;line-height:1.35;color:var(--muted)}
+#ob .pf-dock{gap:0;padding-top:22px}
+.pf-tiles{display:flex;gap:10px;margin-bottom:16px;padding-top:11px}
+.pf-tile{flex:1;position:relative;text-align:left;border-radius:18px;padding:14px 44px 13px 16px;background:var(--card);color:var(--ink);
+  box-shadow:0 0 0 1px rgba(120,95,60,.1),0 10px 18px -16px rgba(70,45,20,.45);transition:box-shadow .25s,background .25s,transform .15s}
+.pf-tile:active{transform:scale(.98)}
+.pf-tile[aria-pressed="true"]{background:#FCF3EE;box-shadow:inset 0 0 0 2px var(--pf),0 12px 20px -16px rgba(178,58,44,.5)}
+.pf-tile .t{display:block;font-size:14.5px;font-weight:500;color:var(--ink-2)}
+.pf-tile b{display:block;margin:7px 0 6px;font:700 21px/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
+.pf-tile b em{font-style:normal;font-size:14.5px;font-weight:600;letter-spacing:0}
+.pf-tile small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pf-tile .r{position:absolute;right:14px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #CFC3AF;transition:background .2s,box-shadow .2s}
+.pf-tile .r .pf-ck{width:14px;height:14px;margin:0;stroke:#fff;stroke-width:3;opacity:0}
+.pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
+.pf-tile[aria-pressed="true"] .r .pf-ck{opacity:1}
+.pf-tile .r .pf-ck path{animation-delay:.05s;animation-duration:.3s}
+.pf-t7{position:absolute;top:-11px;left:50%;height:22px;padding:0 10px;border-radius:7px;background:var(--pf);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;white-space:nowrap;
+  transform:translateX(-50%);animation:pfPop .5s cubic-bezier(.3,1.6,.5,1) .85s backwards}
+.pf-tiles.still .pf-t7{animation:none}
+@keyframes pfPop{from{opacity:0;transform:translateX(-50%) scale(.5)}}
+.pf-nopay{display:flex;align-items:center;justify-content:center;gap:9px;margin:0 0 12px;font-size:15.5px;font-weight:600}
+.pf-nopay .pf-ck{width:18px;height:18px;margin:0;stroke:var(--ink);stroke-width:2.4}
+.pf-cta{position:relative;overflow:hidden;width:100%;height:58px;border-radius:18px;background:var(--pf);color:#fff;font:700 18px/1 var(--ui);letter-spacing:-.005em;
+  box-shadow:0 16px 24px -16px rgba(178,58,44,.75);transition:transform .15s,filter .15s}
+.pf-cta:active{transform:scale(.975);filter:brightness(.94)}
+.pf-cta:disabled{opacity:.75}
+.pf-cta.sheen::after{content:"";position:absolute;top:0;bottom:0;left:-40%;width:34%;background:linear-gradient(100deg,transparent,rgba(255,255,255,.26),transparent);transform:skewX(-18deg);animation:pfSheen 1.1s cubic-bezier(.4,0,.2,1) 1.7s both}
+@keyframes pfSheen{to{left:118%}}
+.pf-under{margin:12px 0 0;text-align:center;font-size:13.5px;line-height:1.4;color:var(--muted)}
+.pf-dock .ob-link{margin-top:8px}
+.pf-fine{display:grid;margin:12px 2px 0;font-size:12px;line-height:1.45;color:var(--muted);text-align:center}
+.pf-fine>span{grid-area:1/1;visibility:hidden;display:flex;flex-direction:column}
+.pf-fine .pw-links{margin-top:auto;padding-top:2px}
+.pf-fine>span.on{visibility:visible}
+#ob .pf-dock.pf-pl{position:static;background:none}   /* the plans page: nothing floats over the benefits; a very small phone scrolls */
+@media (max-height:700px){.pf-top{height:48px}.pf-h{font-size:25px;margin-top:4px}.pf-eye{margin-top:2px}.pf-bens{margin-top:4px}.pf-ben{margin-top:11px;gap:14px}.pf-ben b{font-size:16.5px}.pf-ben small{font-size:14px;margin-top:1px}
+  #ob .pf-dock{padding-top:10px}.pf-tiles{margin-bottom:10px}.pf-tile{padding:11px 44px 10px 14px}.pf-nopay{margin-bottom:8px}.pf-cta{height:52px}.pf-fine{margin-top:8px;font-size:11.5px}.pf-fine .pw-links button{padding:5px 3px}
+  .pf-hero{min-height:240px}.pf-chip{padding:7px 13px 8px}.pf-chip b{font-size:25px}.pf-chip small{font-size:12px}}
+@media (prefers-reduced-motion:reduce){.pf-box,.pf-chip,.pf-note,.pf-t7{animation:none;opacity:1;transform:none}.pf-t7{transform:translateX(-50%)}.pf-ck path{animation:none;stroke-dashoffset:0}.pf-cta.sheen::after{display:none}}
 #ob.obs-pay .ob-dock{background:none}
 #ob .ob2-in{opacity:0;transform:translateY(12px);animation:ob2Up .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
 @keyframes ob2Up{to{opacity:1;transform:none}}
@@ -4117,29 +4202,10 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-hours button{height:36px;padding:0 13px;border-radius:11px;background:rgba(255,255,255,.7);font-weight:700;font-size:14px;color:var(--ink-2);font-variant-numeric:tabular-nums}
 .ob2-hours button[aria-pressed="true"]{background:var(--ink);color:#fff}
 /* paywall preview at the end */
-.ob2-ptop{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
 .obs-pay .icon-btn{color:#fff}
-.ob2-ptag{font-size:12px;font-weight:700;background:rgba(255,255,255,.2);padding:5px 9px;border-radius:8px}
 .obs-pay .ob2-shi{width:84px;height:84px;margin:0 auto;filter:drop-shadow(0 8px 12px rgba(90,0,10,.35))}
 .ob2-ph{margin:10px 0 6px;text-align:center;font:700 29px/1.1 var(--display);letter-spacing:-.02em}
 .ob2-ps{margin:0;text-align:center;opacity:.92;font-size:15.5px}
-.ob2-plans{margin-top:16px;padding:8px;border-radius:22px;background:#fff;color:var(--ink);display:flex;flex-direction:column;gap:6px}
-.ob2-tier{position:relative;display:flex;align-items:center;gap:12px;padding:13px 12px;border-radius:15px;text-align:left;transition:background .2s}
-.ob2-tier[aria-pressed="true"]{background:#FFE9EA}
-.ob2-tier .rd{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px #CDBFA8;transition:box-shadow .2s}
-.ob2-tier[aria-pressed="true"] .rd{box-shadow:inset 0 0 0 7px #E0283A}
-.ob2-tier .pt{flex:1}
-.ob2-tier .pt b{display:block;font-size:17px}
-.ob2-tier .pt small{display:block;color:var(--ink-2);font-size:13px}
-.ob2-tier .pr{text-align:right;font:700 19px/1 var(--display)}
-.ob2-tier .pr small{display:block;font:500 12px/1.4 var(--ui);color:var(--muted)}
-.ob2-tier .save{position:absolute;top:-8px;right:10px;font-size:11px;font-weight:800;background:#E0283A;color:#fff;padding:3px 7px;border-radius:6px}
-.ob2-trial{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:14px;font-weight:600;font-size:14.5px}
-.ob2-trial[hidden]{display:none}
-.ob2-sw{flex:none;width:48px;height:28px;border-radius:14px;background:rgba(255,255,255,.35);position:relative;transition:background .2s}
-.ob2-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
-.ob2-sw[aria-pressed="true"]{background:#2BB673}
-.ob2-sw[aria-pressed="true"]::after{transform:translateX(20px)}
 .btn-white{background:#fff;color:#C8202F;--edge:rgba(120,20,20,.18);--drop:rgba(80,0,0,.5);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:1px}
 .obs-pay .ob2-fine{margin:2px 0 0;text-align:center;font-size:13px;opacity:.9}
 .obs-pay .ob-link{color:#fff;opacity:.85}
@@ -4174,31 +4240,7 @@ button.scene-tile:active svg{opacity:.92}
 .bdg-bar{width:70%;height:5px;margin-top:6px;border-radius:3px;background:var(--fill);overflow:hidden}
 .bdg-bar i{display:block;height:100%;background:#E8A33C}
 /* paywall */
-.pw-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
-.pw-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
-.pw-head{display:flex;align-items:center;gap:14px}
-.pw-head .ob-shi{width:64px;height:64px}
-.pw-head h2{margin:0;font-size:24px;font-weight:800;letter-spacing:-.02em;line-height:1.15}
-.pw-head h2 span{color:var(--seal)}
-.pw-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
-.pw-list li{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600}
-.pw-list li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:#fff;font-style:normal}
-.pw-list li i svg.i{width:15px;height:15px;stroke-width:3}
-.pw-plans{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
-.pw-plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;background:var(--card);text-align:left;box-shadow:0 0 0 2px rgba(120,95,60,.14)}
-.pw-plan[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--seal);background:color-mix(in srgb,var(--card) 92%,var(--seal))}
-.pw-radio{flex:none;width:22px;height:22px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--line-2)}
-.pw-plan[aria-pressed="true"] .pw-radio{box-shadow:inset 0 0 0 7px var(--seal)}
-.pw-plan .pw-pt{flex:1}
-.pw-plan b{display:block;font-size:16px}
-.pw-plan small{display:block;font-size:13px;color:var(--muted)}
-.pw-price{text-align:right;font-weight:800;font-size:16px}
-.pw-price small{font-weight:500}
-.pw-save{position:absolute;top:-10px;right:14px;padding:3px 9px;border-radius:7px;background:var(--seal);color:var(--seal-ink);font-size:11.5px;font-weight:800;letter-spacing:.02em}
-.pw-fine{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
 /* 3.45.249 ShiHanzi Plus: why the paywall opened, Restore, Apple's terms, the welcome page */
-.pw-rest{min-width:44px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--ink-2)}
-.pw-why{margin:12px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
 .pw-links{display:block;margin-top:2px}
 .pw-links button{padding:8px 3px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
 .pw-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:0 8px}
@@ -16972,7 +17014,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.253';
+const APP_VERSION = '3.45.254';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17762,7 +17804,6 @@ const OB_READ = {
         q: 'What does 因材施教 mean here?', a: ['Teaching each student in the way that suits them', 'Using one method for everyone', 'Students teaching each other', 'Studying old books first'] }],
 };
 const canRemind = () => NAT ? !NAT.rem.on : 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
-const obBuyWord = plan => plan === 'year' ? plusPrices().trial ? 'Start my free week' : 'Continue with Yearly' : 'Continue with Monthly';
 const obFine = plan => store() ? plusFine(plan, plusPrices()) : plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time';   // 3.45.249: Apple's terms under the button
 function obStart(replay, demo, night) {
   if (!plusProducts) plusLoad();   // 3.45.249: the App Store's prices are ready by the time the paywall page comes   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
@@ -18043,14 +18084,13 @@ function obShow() {
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
-  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button>${store() === NAT && NAT ? '<span></span>' : `<span class="ob2-ptag">${store() ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="ob2-rest" data-ob="restore">Restore</button></div>
-      <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
-      <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
-      <div class="ob2-plans ob2-in" style="--i:4">${(LP => [['year', 'Yearly', LP.trial ? `${LP.trial} days free · only ${LP.perMonth} a month` : `Only ${LP.perMonth} a month`, LP.year, 'a year', LP.save ? `SAVE ${LP.save}%` : ''], ['month', 'Monthly', LP.trial ? 'No free trial' : 'Billed every month', LP.month, 'a month', '']])(plusPrices()).map(([k, t, s, pr, per, sv]) =>
-        `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' && plusPrices().trial ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
-      <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${obBuyWord(O.plan)}</button>
-        <p class="ob2-fine">${obFine(O.plan)}</p><button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
+  else if (step === 'pay') {   // 3.45.254: the offer, the reminder, the plans (O.pp); with no free week to give, the plans alone
+    const PP = plusPrices(), rest = 'data-ob="restore"'; if (!PP.trial) O.pp = 2;
+    O.pp = Math.min(2, Math.max(0, O.pp || 0));
+    html = O.pp === 0 ? pfOffer(PP, rest) : O.pp === 1 ? pfRemind(PP, rest)
+      : pfPlans(O.plan, PP, { left: PP.trial ? pfBack : '', rest, buy: 'data-ob="buy"', head: PP.trial ? 'Start your free week<br>of <em>ShiHanzi Plus</em>.' : 'Learn without limits<br>with <em>ShiHanzi Plus</em>.',
+        link: PP.trial ? '' : `<button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button>` });
+  }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
@@ -18110,7 +18150,7 @@ function obShow() {
         <div class="ob-dock"><button class="btn btn-seal" data-ob="install">Add to home screen</button><button class="ob-link" data-ob="done">Not now</button></div>`;
   }
   html = html.replace(/[–—]/g, '-');   // short dashes only on these pages (HSK 7-9, HSK 1-2)
-  const el = layer(html, 'obs-' + step + (O.night ? ' night' : ''));
+  const el = layer(html, 'obs-' + (step === 'pay' ? 'plus' : step) + (O.night ? ' night' : ''));   // 3.45.254: the Plus pages are paper now; obs-pay (red) is the welcome page after buying
   el.querySelector('.ob-in').addEventListener('click', obClick);
   if (step === 'check' && !O.chk) obCheckStart();
   if (step === 'save') CLOUD.warm();   // 3.45.23: the sign-in library loads now, not after the Google tap
@@ -18362,7 +18402,7 @@ function obAnim(el, step) {
   const O = S.ob;
   if (step === 'hi') { obDraw(el, '学'); obBuzz(el, 2150, OB_THUD); }   // 3.45.94: Shi Shi pops up
   if (step === 'hello') { obBuzz(el, 260, 18); obType(el, el.querySelector('#ob2Bub'), 'Thousands of characters, not much time? | I’ll help you keep every one.'); }
-  if (step === 'pay') obBuzz(el, 280, 18);
+  if (step === 'pay') pfAnim(el, O.pp || 0);
   if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
   if (step === 'plan') { obBuzz(el, 520, 10); obBuzz(el, 640, 12); obBuzz(el, 1650, OB_THUD, true); }   // 3.45.25: the card lands face up; 3.45.94: the two cards under it land first, and the landing is stronger
   if (step === 'plan-old') {   // 3.45.24: the stamped deck is gone (the new page has no animation)
@@ -18497,12 +18537,9 @@ async function obClick(e) {
     b.setAttribute('aria-pressed', R.on.has(h)); $('#ob [data-ob="next"]').textContent = R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'; return;
   }
   if (b.dataset.plan) {   // paywall preview: the plan you pick changes the button's words and the trial line
-    O.plan = b.dataset.plan; const yr = O.plan === 'year';
-    $$('#ob [data-plan]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#ob .ob2-trial').hidden = !yr || !plusPrices().trial; $('#ob [data-ob="buy"]').textContent = obBuyWord(O.plan);
-    $('#ob .ob2-fine').innerHTML = obFine(O.plan); return;
+    if (O.plan !== b.dataset.plan) { O.plan = b.dataset.plan; pfPlanSet($('#ob'), O.plan); } return;
   }
-  if (b.hasAttribute('data-trial')) { O.trial = !O.trial; b.setAttribute('aria-pressed', O.trial); return; }
+  if (b.dataset.ob === 'pf-next' || b.dataset.ob === 'pf-back') { O.pp = (O.pp || 0) + (b.dataset.ob === 'pf-next' ? 1 : -1); LOG.add('onboarding', { step: 'pay', page: O.pp }); obShow(); return; }   // 3.45.254: the Plus pages
   if (b.dataset.h) { O.hour = +b.dataset.h; $$('#ob [data-h]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ob [data-ob="remind"]').textContent = `Remind me at ${O.hour}:00`; return; }
   if (b.dataset.v) {   // a choice: mark it (reasons: any number), wake the button
     const k = b.closest('[data-pick]').dataset.pick;
@@ -18524,7 +18561,7 @@ async function obClick(e) {
     else if (a === 'buy') {   // 3.45.249: Apple's pay sheet; closed or turned down: you stay on this page
       if (!await plusBuy(O.plan, b) || S.ob !== O) return;
       O.how = 'bought'; toast('Welcome to ShiHanzi Plus');
-      if (O.plan === 'year' && O.trial && db.prefs.trialEnd) trialRemindOn();
+      if (O.plan === 'year' && db.prefs.trialEnd) trialRemindOn();   // 3.45.254: the reminder is promised on its own page, so it is always on
     }
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
@@ -18766,7 +18803,7 @@ function localPrices() {
   const fmt = v => nf(v, Number.isInteger(v) ? 0 : 2);
   let perDec = 2; try { perDec = new Intl.NumberFormat('en', { style: 'currency', currency: cur }).resolvedOptions().maximumFractionDigits; } catch (_) {}
   const pm = y / 12, perMonth = perDec ? nf(Math.floor(pm * 100) / 100, 2) : nf(Math.floor(pm), 0);
-  return { cur, month: fmt(m), year: fmt(y), perMonth, save: Math.floor((1 - y / (m * 12)) * 100) };   // save is rounded down, never more than it is
+  return { cur, month: fmt(m), year: fmt(y), perMonth, zero: perDec ? nf(0, 2) : nf(0, 0), save: Math.floor((1 - y / (m * 12)) * 100) };   // save is rounded down, never more than it is
 }
 
 /* ---------- ShiHanzi Plus (3.45.249) ----------
@@ -18830,13 +18867,63 @@ const PW_WHY = {
   draw: ['You drew 3 characters today', `Free has ${FREE.draw} drawn look-ups a day. Typing a search is always free.`, 'happy'],
   freeze: ['Streak freezes come with Plus', 'Miss a day and a freeze keeps your streak alive.', 'focus'],
 };
-const PW_HEAD = { travel: 'Read menus and signs on your trip', family: 'Talk with your family in Chinese', work: 'Chinese that works for you',
-  exam: 'Walk into the HSK ready', culture: 'Watch and read in Chinese', fun: 'Learn Chinese your way' };
 function plusPrices() {   // the shop's prices, or the buyer's country's list until it answers
   const P = plusProducts, y = P?.find(p => p.id === PLUS_ID.year), m = P?.find(p => p.id === PLUS_ID.month);
-  if (!y || !m) { const LP = localPrices(); return { ready: false, year: LP.year, month: LP.month, perMonth: LP.perMonth, save: LP.save, trial: 7 }; }
+  if (!y || !m) { const LP = localPrices(); return { ready: false, year: LP.year, month: LP.month, perMonth: LP.perMonth, zero: LP.zero, save: LP.save, trial: 7 }; }
   const cur = y.currency || 'USD', nf = v => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }).format(v); } catch (_) { return cur + ' ' + v.toFixed(2); } };
-  return { ready: true, year: y.price, month: m.price, perMonth: nf(Math.floor(y.value / 12 * 100) / 100), save: Math.max(0, Math.floor((1 - y.value / (m.value * 12)) * 100)), trial: y.trial || 0 };
+  return { ready: true, year: y.price, month: m.price, perMonth: nf(Math.floor(y.value / 12 * 100) / 100), zero: nf(0), save: Math.max(0, Math.floor((1 - y.value / (m.value * 12)) * 100)), trial: y.trial || 0 };
+}
+/* ---------- the ShiHanzi Plus pages (3.45.254) ----------
+   ilkem found the old pages "too gimmicky" (the mascot, six green ticks, the SAVE badge, the glossy button) and picked look A,
+   "Soft paper", after another app's free-week slides: paper, one flat seal-red button with a soft shadow, soft shadows under
+   the cards. A new learner gets three pages: the offer ("Try for €0.00"), the reminder (the real notification, as it will
+   look) and the plans. A daily limit opens the plans page alone, with the limit as its red top line.
+   ilkem asked for Yearly as its monthly number ("so it seems less"): the tile says €3.33/mo with the billed €39.99 a year
+   under it, and the line under the button says the billed price again. (Apple asks for the billed amount to be the clearest
+   price: if a review turns this down, swap the two numbers in pfTiles.)
+   Motion (ilkem: "make it look premium"): 好 writes itself, the word cards drift in and keep floating a little, the
+   notification drops in like a real one, each tick draws itself, the "7 days free" tag pops. */
+const PF_BENS = [['No daily limits', 'Cards, writing and dictionary drawing, as much as you like'], ['Every deck', 'Your own decks and all 77 topic decks'], ['A new story every day', 'And streak freezes for the days you miss']];
+const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
+const pfIn = i => `ob2-in" style="--i:${i}`;
+const pfTop = (left, rest) => { const st = store();
+  return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : `<span class="pf-tag">${st ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="pf-rest" ${rest}>Restore</button></div>`; };
+const pfBack = '<button class="icon-btn" data-ob="pf-back" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
+const pfShort = PP => `${PP.trial} days free, then ${esc(PP.year)} a year (${esc(PP.perMonth)} a month)`;
+function pfOffer(PP, rest) {   // page 1: the offer
+  const chip = (k, h, p, en) => { const z = tryHz(h); return `<div class="pf-chip c${k}" style="--k:${k}"><b lang="zh">${esc(z)}</b><small><i>${esc(PY(z, p))}</i>${en}</small></div>`; };
+  return pfTop('', rest) + `<h2 class="pf-h ${pfIn(0)}">We want you to try<br><em>ShiHanzi Plus</em> for free.</h2>
+    <div class="pf-hero" aria-hidden="true"><div class="pf-box"><div class="ob2-hw"></div></div>${chip(0, '谢谢', 'xiè xie', 'thank you')}${chip(1, '老师', 'lǎo shī', 'teacher')}${chip(2, '朋友', 'péng you', 'friend')}</div>
+    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta sheen ${pfIn(5)}" data-ob="pf-next">Try for ${esc(PP.zero)}</button>
+      <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p><button class="ob-link ${pfIn(7)}" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
+}
+function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notification notifPlan really sends
+  return pfTop(pfBack, rest) + `<h2 class="pf-h pf-low ${pfIn(0)}">We’ll remind you before<br>your free week ends.</h2>
+    <div class="pf-nwrap"><div class="pf-note"><img src="icons/icon-192.png" alt=""><div><span><span>ShiHanzi</span><span>now</span></span><b>Your free week ends in 2 days</b>
+      <p>Then ShiHanzi Plus is ${esc(PP.year)} a year. To cancel: Settings › your name › Subscriptions.</p></div></div>
+      <p class="pf-nsub ${pfIn(12)}">One notification, 2 days before.<br>Cancel any time until then.</p></div>
+    <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
+}
+const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, 'Billed every month', ''], ['year', 'Yearly', PP.perMonth, `${PP.year} a year`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>/mo</em></b><small>${esc(sub)}</small><i class="r">${PF_CK}</i></button>`).join('');
+const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
+const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
+const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch
+function pfPlans(plan, PP, o) {   // page 3, and the page a daily limit opens. o: { left, rest, buy, eye, head, link }
+  return pfTop(o.left, o.rest) + (o.eye ? `<p class="pf-eye ${pfIn(0)}">${esc(o.eye)}</p>` : '') + `<h2 class="pf-h${o.eye ? ' pf-he' : ''} ${pfIn(0)}">${o.head}</h2>
+    <div class="pf-bens">${PF_BENS.map(([t, d], i) => `<div class="pf-ben ${pfIn(2 + i)}">${PF_CK}<div><b>${t}</b><small>${d}</small></div></div>`).join('')}</div>
+    <div class="ob-dock pf-dock pf-pl"><div class="pf-tiles ${pfIn(5)}">${pfTiles(plan, PP)}</div><p class="pf-nopay ${pfIn(6)}">${PF_CK}<span>${pfNoPay(plan, PP)}</span></p>
+      <button class="pf-cta ${pfIn(7)}" ${o.buy}>${esc(pfBuyWord(plan, PP))}</button><p class="pf-fine ${pfIn(8)}">${pfFine(plan, PP)}</p>${o.link || ''}</div>`;
+}
+function pfPlanSet(el, plan) {   // another plan picked, or the shop's own prices arrived: the tiles, the tick line, the button and the small print
+  const PP = plusPrices(), q = x => el.querySelector(x); if (!q('.pf-tiles')) return;
+  q('.pf-tiles').innerHTML = pfTiles(plan, PP); q('.pf-tiles').classList.add('still');
+  q('.pf-nopay span').textContent = pfNoPay(plan, PP); q('.pf-cta').textContent = pfBuyWord(plan, PP); q('.pf-fine').innerHTML = pfFine(plan, PP);
+}
+function pfAnim(el, page) {   // page: 0 the offer, 1 the reminder, 2 the plans
+  if (page === 0) obDraw(el, '好');
+  if (page === 1) obBuzz(el, 900, [10, 40, 16], true);   // the notification lands
+  if (page === 2) obBuzz(el, 280, 14);
 }
 const plusFine = (plan, PP) => `${plan === 'year' ? PP.trial ? `Free for ${PP.trial} days, then ${PP.year} a year.` : `${PP.year} a year.` : `${PP.month} a month.`}
   Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.
@@ -18882,28 +18969,19 @@ function paywall(why) {   // why: a key of PW_WHY (the limit you just hit), or n
   if (!s) { toast('ShiHanzi Plus is in the iPhone app'); return; }
   if ($('#ob.pw')) return;   // already up
   closeSheet?.(true); $('#sysPop')?.remove();
-  let plan = 'year', el = null;
-  const paint = () => {
-    const PP = plusPrices(), tr = plan === 'year' && PP.trial;
-    // Apple: the amount billed is the biggest price on the page; the monthly share of the yearly plan stays small
-    const P = [['year', 'Yearly', PP.trial ? `${PP.trial} days free · only ${PP.perMonth} a month` : `Only ${PP.perMonth} a month`, PP.year, '/year', PP.save ? `SAVE ${PP.save}%` : ''],
-      ['month', 'Monthly', PP.trial ? 'No free trial' : 'Billed every month', PP.month, '/month', '']];
-    const html = `<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button>${s === FAKE_STORE ? '<span class="pw-tag">Test · nothing is charged</span>' : '<span></span>'}<button class="pw-rest" data-pw="restore">Restore</button></div>
-      <div class="pw-head"><span class="ob-shi">${shiFace(W?.[2] || 'cheer')}</span><h2>${W ? esc(W[0]) : `${esc(PW_HEAD[head] || 'Learn Chinese faster')} with <span>ShiHanzi Plus</span>`}</h2></div>
-      ${W ? `<p class="pw-why">${esc(W[1])}</p>` : ''}
-      <ul class="pw-list">${['Unlimited writing, every word you have', 'Unlimited cards, every day', 'Unlimited decks, and all 77 topic decks', 'A new story every day, up to 10 minutes', 'Unlimited drawing in the dictionary', 'Streak freezes for the days you miss'].map(t => `<li><i>${I.check}</i>${t}</li>`).join('')}</ul><div style="height:14px"></div>   ${''/* 3.45.250 (ilkem): what you get, with ticks, for both plans; the Today / Day 5 / Day 7 trial timeline is gone. The free week is still on the Yearly row, the button and the line under it */}
-      <div class="pw-plans">${P.map(([k, t, sub, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
-        <span class="pw-pt"><b>${t}</b><small>${esc(sub)}</small></span><span class="pw-price">${esc(pr)}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob-dock"><button class="btn btn-seal" data-pw="buy">${tr ? 'Start my free week' : plan === 'year' ? 'Continue with Yearly' : 'Continue with Monthly'}</button>
-        <p class="pw-fine">${plusFine(plan, PP)}</p>
-        <button class="ob-link" data-act="mo-close">Not now</button></div>`;
-    if (el) el.querySelector('.ob-in').innerHTML = html; else el = layer(html, 'pw');
+  let plan = 'year', el = null, had = null;
+  const paint = () => {   // 3.45.254: one page in the new look: the limit as the red top line, three benefits, two tiles, one button
+    const PP = plusPrices(); had = !!PP.trial;
+    const html = pfPlans(plan, PP, { left: `<button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button>`, rest: 'data-pw="restore"', buy: 'data-pw="buy"', eye: W?.[0],
+      head: W ? `Keep going with<br><em>ShiHanzi Plus</em>${PP.trial ? ', free' : ''}.` : PP.trial ? 'Start your free week<br>of <em>ShiHanzi Plus</em>.' : 'Learn without limits<br>with <em>ShiHanzi Plus</em>.' });
+    if (el) el.querySelector('.ob-in').innerHTML = html; else el = layer(html, 'pw obs-plus');
+    pfAnim(el, 2);
   };
   LOG.add('paywall', { why: why || 'open', head });
   paint();
-  if (!plusProducts) plusLoad().then(() => { if (el?.isConnected) paint(); });
+  if (!plusProducts) plusLoad().then(() => { if (!el?.isConnected) return; if (!!plusPrices().trial !== had) paint(); else pfPlanSet(el, plan); });   // the shop's own prices; the page is drawn again only if the free week turned out to be used up
   el.onclick = async e => {
-    const p = e.target.closest('[data-plan]'); if (p) { if (p.dataset.plan !== plan) { plan = p.dataset.plan; haptic(10); paint(); } return; }
+    const p = e.target.closest('[data-plan]'); if (p) { if (p.dataset.plan !== plan) { plan = p.dataset.plan; haptic(10); pfPlanSet(el, plan); } return; }
     const b = e.target.closest('[data-pw]'); if (!b) return;
     const k = b.dataset.pw;
     if (k === 'terms') open(TERMS_URL, '_blank', 'noopener');
