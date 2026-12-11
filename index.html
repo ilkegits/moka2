@@ -4153,7 +4153,7 @@ button.scene-tile:active svg{opacity:.92}
 .bdg.off b{color:var(--ink-2)}
 .bdg-bar{width:70%;height:5px;margin-top:6px;border-radius:3px;background:var(--fill);overflow:hidden}
 .bdg-bar i{display:block;height:100%;background:#E8A33C}
-/* paywall (preview only) */
+/* paywall */
 .pw-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
 .pw-tag{padding:5px 10px;border-radius:8px;background:var(--fill);font-size:12.5px;font-weight:700;color:var(--ink-2)}
 .pw-head{display:flex;align-items:center;gap:14px}
@@ -4185,6 +4185,71 @@ button.scene-tile:active svg{opacity:.92}
 .pw-price small{font-weight:500}
 .pw-save{position:absolute;top:-10px;right:14px;padding:3px 9px;border-radius:7px;background:var(--seal);color:var(--seal-ink);font-size:11.5px;font-weight:800;letter-spacing:.02em}
 .pw-fine{margin:2px 0 0;font-size:12.5px;line-height:1.4;color:var(--muted);text-align:center}
+/* 3.45.249 ShiHanzi Plus: why the paywall opened, Restore, Apple's terms, the welcome page */
+.pw-rest{min-width:44px;height:44px;padding:0 4px;font-size:14px;font-weight:600;color:var(--ink-2)}
+.pw-why{margin:12px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink-2)}
+.pw-links{display:block;margin-top:2px}
+.pw-links button{padding:8px 3px;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px}
+.pw-welcome{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:6px;padding:0 8px}
+.pw-welcome .ob2-shi{width:120px;height:120px}
+.pw-wnote{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-size:14.5px;font-weight:600}
+.dr-plus{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--seal);color:#fff;font-family:var(--hanzi);font-size:14px;line-height:1}
+/* 3.45.249 the first lesson in the onboarding (tryHTML): the real lesson bar, card, writing box and grade buttons */
+.tl-top{display:flex;align-items:center;gap:10px;height:60px;margin-top:14px;flex:none}
+.tl-dock [hidden]{display:none!important}
+.tl-tzg.judged-ok .quiz svg path{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
+.tl-top .les-bar{height:16px}
+.tl-body{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
+.tl-say{width:100%}
+.tl-say .ob-say{margin:4px 0 10px;gap:10px}
+.tl-say .ob-shi{width:56px;height:56px}
+.tl-say .ob-bub{margin-bottom:10px;font-size:16.5px}
+.tl-stage{width:100%;display:grid;place-items:center;perspective:1300px;padding:4px 0}
+.tl-wrap{width:min(100%,290px);aspect-ratio:307/320;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.tl-card{transition:transform .55s cubic-bezier(.3,.9,.3,1)}
+.tl-card.on{transform:rotateY(180deg)}
+.tl-small{font-size:15px;color:var(--muted);font-family:var(--hanzi)}
+.tl-hint{margin:12px 0 0;min-height:22px;text-align:center;font-size:14.5px;color:var(--muted)}
+.tl-ok{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font-weight:700;font-size:15.5px}
+.tl-ok svg.i{width:18px;height:18px;stroke-width:2.6}
+.tl-prompt{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px}
+.tl-prompt b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.tl-prompt span{font-size:16px;color:var(--ink-2)}
+.tl-wbox{display:grid;place-items:center}
+.tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
+.tl-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin-top:6px}
+.tl-pick button{aspect-ratio:1;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 4px 0 rgba(120,95,60,.13);font-family:var(--hanzi);font-size:52px;color:var(--ink);transition:transform .15s}
+.tl-pick button:active{transform:translateY(2px)}
+.tl-pick button.yes{box-shadow:0 0 0 4px var(--jade),0 4px 0 rgba(120,95,60,.13);color:var(--jade)}
+.tl-pick button.no{box-shadow:0 0 0 3px var(--seal);animation:tlNo .4s}
+.tl-pick button:disabled{opacity:.4}
+@keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.tl-dock .grades{padding:0}
+.tl-dock .grades[hidden]{display:none}
+.tl-end{width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
+.tl-end .tl-fly{margin-top:auto}
+.tl-end .tl-xpl{margin-bottom:auto}
+.tl-end .ob-say{width:100%}
+.tl-fly{display:flex;justify-content:center;gap:12px;margin:14px 0 34px}
+.tl-mini{width:86px;height:104px;border-radius:14px;background:var(--card);box-shadow:var(--ring),0 4px 0 rgba(120,95,60,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+  animation:tlDeal .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
+.tl-mini b{font-family:var(--hanzi);font-weight:400;font-size:40px;line-height:1}
+.tl-mini small{font-size:12px;color:var(--muted);max-width:76px;text-align:center;line-height:1.2}
+@keyframes tlDeal{from{transform:translateY(24px) scale(.9);opacity:0}}
+.tl-bank{display:flex;align-items:center;gap:12px;width:min(100%,320px);padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--ring),var(--shadow-sm)}
+.tl-bank.bump{animation:tlBump .35s cubic-bezier(.3,1.5,.5,1)}
+@keyframes tlBump{40%{transform:scale(1.05)}}
+.tl-bk-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--seal-soft);color:var(--seal)}
+.tl-bk-ic svg.i{width:24px;height:24px}
+.tl-bk-t{flex:1;display:flex;flex-direction:column}
+.tl-bk-t b{font-size:16.5px}
+.tl-bk-t small{font-size:13.5px;color:var(--muted)}
+.tl-bk-n{font:800 22px/1 var(--ui);color:var(--jade);font-variant-numeric:tabular-nums}
+.tl-xpl{display:flex;align-items:center;gap:6px;margin:22px 0 0;font-size:15px;color:var(--ink-2);opacity:0;transform:translateY(6px);transition:opacity .4s,transform .4s}
+.tl-xpl.on{opacity:1;transform:none}
+.tl-xpl .coin{width:22px;height:22px}
+.tl-xpl b{color:#9A6412;font-weight:800}
+@media (prefers-reduced-motion:reduce){.tl-card,.tl-mini,.tl-xpl{transition:none;animation:none}}
 #ob.mo .ob-top{height:9vh}
 @media (prefers-reduced-motion:reduce){#ob,#ob.out,.ob-hi .ob-big,.ob-hi .ob-big .shi-face{animation:none}}
 
@@ -4400,7 +4465,7 @@ function seed() {
   const mk = rows => rows.map(([en, hanzi, pinyin]) => ({ id: uid(), en, hanzi, pinyin, created: now, hist: [] }));
   return {
     prefs: { englishFirst: true, writeMode: 'free', outline: true, outlineDefault: 1 },
-    decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, cards: mk([
+    decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, seed: true, cards: mk([
       ['hello', '你好', 'nǐ hǎo'], ['thank you', '谢谢', 'xiè xie'], ['friend', '朋友', 'péng you'],
       ['to study', '学习', 'xué xí'], ['cat', '猫', 'māo'], ['tea', '茶', 'chá'],
       ['library', '图书馆', 'tú shū guǎn'], ['have a safe trip', '一路平安', 'yí lù píng ān'],
@@ -4574,6 +4639,7 @@ sysBoot();
 const sysSub = k => `${SYS[k].sound}<br><i>${SYS[k].zh}</i>`;
 function sysPick(from) {
   $('#sysPop')?.remove();
+  if (!freeOff() && !S.ob && !plusNeed('sys')) return;   // 3.45.249: Free keeps the Chinese picked in the onboarding
   const k = sysK(), r = from?.getBoundingClientRect?.(), top = r ? Math.round(r.bottom + 10) : 70, ax = r ? Math.round(r.left + r.width / 2) : null;
   const el = document.createElement('div'); el.className = 'sys-pop'; el.id = 'sysPop'; el.dataset.zhKeep = '';
   el.innerHTML = `<div class="sys-card" role="dialog" aria-modal="true" aria-label="Which Chinese are you learning?" style="top:${top}px">${ax ? '<i class="sys-arrow"></i>' : ''}
@@ -4727,6 +4793,12 @@ function route() {
   if ((S.view === 'study' || S.view === 'write') && (!d || !d.cards.length)) {
     if (S.deckId === 'today') { history.replaceState(history.state, '', '#/'); S.view = 'home'; S.deckId = null; }
     else S.view = S.deckId === 'bank' ? 'bank' : 'deck';
+  }
+  { // 3.45.249: today's free cards or characters are used up: back to the deck, and the paywall says why
+    const fk = S.view === 'study' ? 'cards' : S.view === 'write' ? 'write' : null;
+    if (fk && freeLeft(fk) === 0 && !(fk === 'write' && S.write?.deckId === S.deckId)) {
+      if (S.deckId === 'today') { history.replaceState(history.state, '', '#/'); S.view = 'home'; S.deckId = null; } else S.view = S.deckId === 'bank' ? 'bank' : 'deck';
+      setTimeout(() => paywall(fk), 80); }
   }
   if (S.view === 'study') startStudy();
   if (S.view === 'write') startWrite();
@@ -8607,6 +8679,7 @@ function noteRound(d) {   // you went through this deck to the end today: the da
 /* A freeze covers a day you missed so the streak lives on. You start with one, get one more for every 7 days in a row
    (keeping 2 at most), and they are used up by themselves the first time the app sees the gap. */
 function applyFreezes() {
+  if (!isPlus()) return;   // 3.45.249: streak freezes come with Plus
   const F = db.freeze, act = practiceDays(), d = new Date(), gap = [];
   d.setDate(d.getDate() - 1);
   while (!act.has(dayKey(d)) && !F.days.includes(dayKey(d))) { gap.push(dayKey(d)); d.setDate(d.getDate() - 1); if (gap.length > 3) return; }
@@ -8624,7 +8697,7 @@ function practiceStreak() {
   if (db.earn && earnBack(n, startD)) { const r = practiceStreak(); db.earnDone = r.n; save(); return r; }   // a lost streak won back
   if (n && F.run !== start) { F.run = start; F.given = 0; save(); }
   const m = Math.floor(n / 7);
-  if (n && m > F.given) { const before = F.have; F.have = Math.min(2, F.have + m - F.given); F.given = m; if (F.have > before && !F.notice) F.notice = `${n} days in a row! You earned a streak freeze`; save(); }
+  if (n && m > F.given && isPlus()) { const before = F.have; F.have = Math.min(2, F.have + m - F.given); F.given = m; if (F.have > before && !F.notice) F.notice = `${n} days in a row! You earned a streak freeze`; save(); }
   return { n, today };
 }
 /* 3.45.180: the streak widgets on the Android home screen (ios-app/widget-art.js streakArt, StreakWidget.java). A widget
@@ -9241,7 +9314,16 @@ function notifPlan(now = Date.now()) {
     if (days) add(sun, 4, at(sun, 16), 'week', 'profile', `Your week: ${plural(days, 'day')}, ${xp} XP`,
       [learned ? `${plural(learned, 'new word')} learned.` : '', xp0 && xp > xp0 ? `${xp - xp0} XP more than last week.` : xp0 ? 'Next week, try one more day.' : 'Your first week with Shi Shi.'].filter(Boolean).join(' '));
   }
+  const te = db.prefs.trialEnd;   // 3.45.249: the free week's end, 2 days before, as the paywall promised
+  if (te && db.prefs.trialNote !== false) { const d = new Date(te - 2 * 864e5); d.setHours(10, 0, 0, 0);
+    if (d.getTime() > now) out.push({ id: 9001, at: d.getTime(), kind: 'trial', go: 'profile', title: 'Your free week ends in 2 days',
+      body: `Then ShiHanzi Plus is ${db.prefs.trialPrice || 'charged'} a year. To cancel: Settings › your name › Subscriptions.` }); }
   return out;
+}
+function trialRemindOn() {   // 3.45.249: the trial reminder needs notifications; asking now is asking for what you just chose
+  if (!NAT) return;
+  setTimeout(async () => { const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, trial: true });
+    if (ok && !NAT.rem.on) NAT.setRem(true, NAT.rem.hour || 19, { asked: Date.now() }); natPlan(); }, 900);
 }
 const natPlan = () => {
   if (!NAT) return;
@@ -9576,7 +9658,7 @@ const READ_PUNCT = /^[，。！？：、“”"'…（）]+$/;
 /* 3.45.127: the length is asked as time. One scene (about four short sentences) is about a minute of reading for a
    learner, so a 2-minute story strings 2 scenes together, a 5-minute one 5 and a 10-minute one 10 */
 const READ_MINS = [2, 5, 10];
-const readLen = () => READ_MINS.includes(db.prefs.readMin) ? db.prefs.readMin : READ_MINS[0];   // scenes in a story = its minutes
+const readLen = () => !isPlus() ? READ_MINS[0] : READ_MINS.includes(db.prefs.readMin) ? db.prefs.readMin : READ_MINS[0];   // 3.45.249: Free reads 2 minutes   // scenes in a story = its minutes
 const READ_WHEN = new Set(['今天', '周末', '星期六', '早上', '明天', '今年', '晚上', '下午', '后来']);
 /* len: how many scenes the story strings together, one after the other, with the same people and pets in each (the
    friend who comes to the park is the one at the restaurant later), and 后来 (later) leading into each new scene that
@@ -12834,6 +12916,7 @@ function closeDlg(instant) {
 /* Create deck / Create group (and Rename): a card in the middle, like Anki's, with the keyboard up at once.
    Create stays grey until there is a name. A new deck opens straight away, with Add in the corner; a new group opens empty */
 function nameDialog(kind, it, forDeck, inGroup) {   // it = a deck or group to rename (no colours); forDeck = put that deck in the new group; inGroup = make the new deck there
+  if (kind === 'deck' && !it && !freeDeckGo()) return;   // 3.45.249: Free has one deck
   const grp = kind === 'group', list = grp ? db.groups || [] : db.decks;
   const accent = it?.accent || ACCENTS[list.length % ACCENTS.length];
   const title = it ? grp ? 'Rename group' : 'Rename deck' : grp ? 'Create group' : 'Create deck', root = $('#dlg-root');
@@ -13052,9 +13135,9 @@ function dueBy(t) {   // how many different words are waiting by time t
 /* ---------- study (flip) ---------- */
 function startStudy() {
   const d = curDeck();
-  const ids = d.cards.map(c => c.id), base = ids.join();
+  const ids = d.cards.map(c => c.id), base = ids.join(), left = freeLeft('cards');   // 3.45.249: Free flips FREE.cards a day
   // v4.10: opening the cards always starts from the first one, never where you left off
-  S.study = { deckId: d.id, base, order: ids, i: 0, shuffled: false, angle: 0, hinted: false, flipped: false, graded: {}, fresh: [], done: false, t0: Date.now() };
+  S.study = { deckId: d.id, base, order: left < ids.length ? ids.slice(0, Math.max(1, left)) : ids, cap: isFinite(left) && left <= ids.length, i: 0, shuffled: false, angle: 0, hinted: false, flipped: false, graded: {}, fresh: [], done: false, t0: Date.now() };
 }
 const startAngle = () => db.prefs.englishFirst ? 180 : 0;
 /* 3.45.55: Aa, how big the words on the cards are; kept in db.prefs.cardScale, the same for every deck. Small is the
@@ -13118,6 +13201,7 @@ function gradeFlip(g) {
   const st = S.study, d = curDeck(), c = cardById(d, st.order[st.i]); if (!c) return;
   st.gT = performance.now();
   if (!c.srs && !st.fresh.includes(c.id)) st.fresh.push(c.id);
+  if (!(c.id in st.graded)) freeUse('cards');
   srsGrade(c, g); st.graded[c.id] = g; noteDeck(d, c.id);
   sbHit(st, g > 0); xpAdd(XP_G[g], st); sbPaint(st, (st.i + 1) / st.order.length);   // 3.45.27
   LOG.add('card-grade', { hz: c.hanzi, said: ['forgot', 'almost', 'knew it'][g], back: whenLabel(c.srs.due) });
@@ -13136,6 +13220,7 @@ function finishFlip() {
   LOG.add('flip-round', { remembered: ids.filter(id => st.graded[id] > 0).length, of: ids.length, new: st.fresh.length });
   render(); window.scrollTo(0, 0); $('#app').scrollTop = 0;
   try { navigator.vibrate?.([10, 70, 16]); } catch (_) {}
+  if (st.cap && !freeOff() && !freeLeft('cards')) setTimeout(() => { if (S.study === st && S.view === 'study') paywall('cards'); }, 1600);   // 3.45.249: that was today's free round
 }
 /* moka2: the red envelope (利是) from the real app (v3.82-v4.35), for the reading card on Read */
 /* v3.82, the red envelope (利是) is a little 3D envelope, turned to the side so its paper edge shows (ilkem: "slightly 3d
@@ -13583,10 +13668,16 @@ function startWrite(ids) {
   const d = curDeck();
   const one = !!(ids && S.write?.deckId === d.id && S.write.one);   // 3.45.166: Again / the missed one after writing one card stays one card
   if (ids || !S.write || S.write.deckId !== d.id || !S.write.order.every(id => cardById(d, id)))
-    S.write = { deckId: d.id, order: ids || writePick(d), i: 0, results: {}, tries: {}, last: {}, done: false, one };
+    S.write = { deckId: d.id, ...freeWriteCap(d, ids || writePick(d)), i: 0, results: {}, tries: {}, last: {}, done: false, one };
   S.write.main ??= S.write.order.length;
   resetCardState();
   if (!S.H) loadHsk().then(() => { const W = S.write; if (S.view === 'write' && W && !W.done && $('#wprompt')) $('#wprompt').innerHTML = promptHtml(cardById(curDeck(), W.order[W.i])); }, () => {});
+}
+function freeWriteCap(d, order) {   // 3.45.249: Free writes FREE.write characters a day; a round takes the words that fit (one at least)
+  const left = freeLeft('write'); if (!isFinite(left)) return { order, cap: false };
+  const out = []; let n = 0;
+  for (const id of order) { const k = Math.max(1, hanChars(cardById(d, id)?.hanzi || '').length); if (out.length && n + k > left) break; out.push(id); n += k; }
+  return { order: out, cap: true };
 }
 function writePick(d) {   // word bank: N words, the ones you missed before today and the ones never practised first
   const ids = shuffle(d.cards.map(c => c.id)), n = db.prefs.writeN ?? 10;
@@ -13757,6 +13848,7 @@ function writeEndShow() {
   if (!lion) return;
   if (W.cheered) { lion.style.cssText = 'transform:none;opacity:1'; bub.style.opacity = 1; return; }   // drawn again (rotation): no second show
   W.cheered = true;
+  if (W.cap && !freeOff() && !freeLeft('write')) setTimeout(() => { if (S.write === W && S.view === 'write') paywall('write'); }, 1700);   // 3.45.249: that was today's free writing
   chime(); setTimeout(() => S.write === W && chime(), 260);
   try { navigator.vibrate?.([10, 70, 16]); } catch (_) {}
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -14780,7 +14872,7 @@ function gradeWrite(ok) {
   if (S.write?.les) return lesWriteGraded(ok);
   const W = S.write, d = curDeck(), id = W.order[W.i], c = cardById(d, id), first = !(id in W.results);
   if (!W.sounded) ok ? chime() : buzz();                              // graded by you (offline, or Show me): the sound now
-  if (first) { W.results[id] = ok; c.hist = [...(c.hist || []), ok ? 1 : 0].slice(-12); proveWord(c.hanzi, ok); xpAdd(ok ? 3 : 1, W); }   // the score and the memory count first tries
+  if (first) { W.results[id] = ok; c.hist = [...(c.hist || []), ok ? 1 : 0].slice(-12); proveWord(c.hanzi, ok); xpAdd(ok ? 3 : 1, W); freeUse('write', Math.max(1, hanChars(c.hanzi).length)); }   // the score and the memory count first tries
   sbHit(W, ok);   // 3.45.27: the bar's run
   save(); noteDeck(d, c.id);
   W.tries[id] = (W.tries[id] || 0) + 1; W.last[id] = ok;
@@ -15174,6 +15266,7 @@ function cardSheet(cardId) {
         if (!hanChars(hz).length) { fpy.focus(); toast(`Add the ${enFront() ? 'back' : 'front'} first`); return false; }
         if (!en) { fen.focus(); toast(`Add the ${enFront() ? 'front' : 'back'} first`); return false; }
         if (d.cards.some(x => x !== c && x.hanzi === hz)) { toast(`${hz} is already in this deck`); return false; }
+        if (!c && deckFull(d)) { closeSheet(); paywall('deckCards'); return false; }   // 3.45.249: Free decks hold FREE.deckCards
         const pinyin = curPy();
         LOG.add(c ? 'card-edit' : 'card-add', { en, hz, pinyin });
         if (c) Object.assign(c, { en, hanzi: hz, pinyin });
@@ -15488,6 +15581,9 @@ function mountDict() {
     if (multi) return;
     const last = s[s.length - 1], still = Math.hypot(last.x - down.x, last.y - down.y) < 8 && last.t - down.t < 300;
     if (down.empty && still) { st.strokes.pop(); draw(); back(); haptic(6); return; }   // tap when clear: delete
+    if (st.strokes.length === 1) {   // 3.45.249: a new drawing is one of Free's drawn look-ups
+      if (!freeLeft('draw')) { st.strokes.length = 0; draw(); paintBox(); paywall('draw'); return; }
+      freeUse('draw'); }
     recog(); paintBox();
   };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', e => {   // the phone took the touch away (a swipe in from the screen's edge, say). 3.45.237: what was drawn stays; until now the whole stroke was deleted
@@ -15810,8 +15906,10 @@ function bankCharList() {   // oldest first
   return [...seen];
 }
 const bankHas = hz => db.bank.find(w => w.hanzi === hz);
+const deckFull = d => !freeOff() && d && d.id !== 'bank' && !d.topic && d.cards.length >= FREE.deckCards;   // 3.45.249
 function addCardTo(d, w) {
   if (d.cards.some(c => c.hanzi === w.hanzi)) return false;
+  if (deckFull(d)) { if (!$('#ob.pw')) setTimeout(() => paywall('deckCards'), 250); return false; }
   d.cards.push({ id: uid(), en: w.en, hanzi: w.hanzi, pinyin: w.pinyin, created: Date.now(), hist: [] });
   return true;
 }
@@ -15851,6 +15949,7 @@ function deckPicker(sel, onChange, has = new Set(), single = false, bank = null)
     if (b.dataset.id && single) { sel.clear(); sel.add(b.dataset.id); paint(); close(); return; }
     if (b.dataset.id) { sel.has(b.dataset.id) ? sel.delete(b.dataset.id) : sel.add(b.dataset.id); b.classList.toggle('on'); return; }
     if (!b.dataset.new) return;
+    if (!freeDeckGo()) return;   // 3.45.249: Free has one deck
     b.outerHTML = `<div class="row pk-make"><input class="input" placeholder="New deck name" maxlength="40" autocomplete="off"><button class="btn btn-primary">Create</button></div>`;
     const row = list.querySelector('.pk-make'), inp = row.querySelector('input');
     const make = () => { const name = inp.value.trim(); if (!name) { inp.focus(); return; } const d = newDeckNamed(name); if (single) sel.clear(); sel.add(d.id); LOG.add('deck-new', { name, from: 'picker' }); paint(); if (single) close(); };
@@ -16732,7 +16831,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.248';
+const APP_VERSION = '3.45.249';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -16810,7 +16909,8 @@ function devSheet() {
       ${p('devWords', 'Play: words milestone', 'The celebration at 25, 50, 75, 100, 150 proven words and on')}
       ${p('devCard', 'Play: 7-day streak card', 'The one-week celebration, then the streak card you can share')}
       ${p('devBack', 'Play: welcome back', 'After 3 or more days away, with the win-back offer')}
-      ${p('devPay', 'Show: paywall layout', 'Preview only. Nothing can be bought')}
+      ${p('devPay', 'Show: paywall', 'The ShiHanzi Plus page as it opens from Settings')}
+      ${p('devFree', db.prefs.payTest ? 'Test: free version · on' : 'Test: free version · off', db.prefs.payTest ? `Free limits on, with a pretend App Store (nothing is charged). ${isPlus() ? 'Pretend Plus is bought.' : 'Plus not bought.'} Tap to switch off` : 'Turns on the free limits and the paywall, with a pretend App Store, as on the iPhone')}
       ${p('devLixi', 'Play: open the red envelope', 'The reading card’s 利是 opening. Preview only: no XP is added')}
       ${p('devWr', 'Play: ShiHanzi Wrapped', 'Your own year so far, as the story and the card')}
       ${p('devWrDemo', 'Play: ShiHanzi Wrapped, sample year', 'Every page with made-up numbers. Nothing is saved')}
@@ -16831,7 +16931,10 @@ function devSheet() {
     sh.querySelector('#devCard').onclick = play(function card7() { momentMile(7, { on: lastDays(7) }); });
     sh.querySelector('#devMile').onclick = play(function milestone() { const { n } = practiceStreak(); momentMile(MILES.includes(n) ? n : 7); });
     sh.querySelector('#devBack').onclick = play(function welcomeBack() { momentBack(4, 12); });
-    sh.querySelector('#devPay').onclick = play(function paywallPreview() { paywall(); });
+    sh.querySelector('#devPay').onclick = play(function paywallPreview() { if (!store()) { db.prefs.payTest = true; save(); } paywall(); });
+    sh.querySelector('#devFree').onclick = () => {   // 3.45.249: switching it on starts with nothing bought and nothing used today
+      db.prefs.payTest = !db.prefs.payTest; if (db.prefs.payTest) { [FAKE_KEY, FAKE_KEY + 'T', PLUS_KEY].forEach(k => localStorage.removeItem(k)); plusOwned = []; db.free = {}; }
+      save(); LOG.add('dev', 'free version ' + (db.prefs.payTest ? 'on' : 'off')); closeSheet(); toast(db.prefs.payTest ? 'Free version on' : 'Free version off'); render(); };
     sh.querySelector('#devLixi').onclick = play(function redEnvelope() { lxShow('fu', RC_XP, null, () => render(), true); });   // 3.45.59
     sh.querySelector('#devWr').onclick = play(function wrapped() { wrOpen({ y: wrSeason() || new Date().getFullYear() }); });   // 3.45.170
     sh.querySelector('#devWrDemo').onclick = play(function wrappedSample() { wrOpen({ demo: 1 }); });
@@ -17328,7 +17431,8 @@ function settingsRows(dr) {
     NAT || !own ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     own ? row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>') : '',
     own ? row('', I.upload, 'Import backup', '<small>Replaces everything on this device</small>', undefined, 'label', '<input type="file" id="sImp" accept="application/json,.json" hidden>') : '',
-    NAT?.restore ? row('sRest', I.refresh, 'Restore purchases', '<small class="opt">Get back what you bought with this Apple Account</small>') : '',
+    store() ? row('sPlus', '<span class="dr-plus">狮</span>', 'ShiHanzi Plus', isPlus() ? '<small>On · Manage your subscription</small>' : '<small class="opt">Free version · see what Plus opens</small>') : '',   // 3.45.249
+    store() || NAT?.restore ? row('sRest', I.refresh, 'Restore purchases', '<small class="opt">Get back what you bought with this Apple Account</small>') : '',
     row('sHelp', I.help, 'Help & support', '<small class="opt">Answers, and how to reach us</small>'),
     row('sRep', I.flag, 'Report a problem', '<small class="opt">A mistake, or something that shouldn’t be here</small>'),
     row('sPriv', I.eye, 'Privacy', `<small class="opt">What ShiHanzi stores${NAT ? ` · version ${APP_VERSION}` : ' and how to delete it'}</small>`),
@@ -17353,7 +17457,10 @@ function bindSettings(sh, dr) {
   sh.querySelector('#sPriv').onclick = () => webPage('privacy.html');
   sh.querySelector('#sHelp').onclick = () => webPage('support.html');
   sh.querySelector('#sRep').onclick = leave(() => reportSheet());
-  if (NAT?.restore) sh.querySelector('#sRest').onclick = e => restorePurchases(e.currentTarget);
+  if (store()) sh.querySelector('#sRest').onclick = e => plusRestore(e.currentTarget);
+  else if (NAT?.restore) sh.querySelector('#sRest').onclick = e => restorePurchases(e.currentTarget);
+  const plusRow = sh.querySelector('#sPlus');   // 3.45.249: Plus on: Apple's own subscriptions page (cancel or change plan there); off: the paywall
+  if (plusRow) plusRow.onclick = isPlus() ? () => open('https://apps.apple.com/account/subscriptions', '_blank', 'noopener') : leave(() => paywall());
   const del = sh.querySelector('#sDel'); if (del) del.onclick = leave(deleteSheet);
   if (sub) sh.querySelector('#sUpd').onclick = async () => {
     if (latest && isNewer(latest.version, APP_VERSION)) { applyUpdate(); return; }
@@ -17483,8 +17590,8 @@ const OB_FOR = [['exam', '考', 'The HSK exam', 'Words from the exam lists, plan
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'sys', 'why', 'level', 'plan', 'how1', 'how2', 'how3', 'how4', 'goal', 'chart', 'pay', 'save'];   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
-const OB_PROG = { sys: .06, why: .12, level: .24, plan: .34, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
+const OB_STEPS = ['hi', 'hello', 'sys', 'why', 'level', 'plan', 'try', 'goal', 'chart', 'pay', 'save'];   // 3.45.249: 'try', the first lesson, played, in place of how1-how4   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
+const OB_PROG = { sys: .06, why: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
 const OB_READ = {
@@ -17514,14 +17621,17 @@ const OB_READ = {
         q: 'What does 因材施教 mean here?', a: ['Teaching each student in the way that suits them', 'Using one method for everyone', 'Students teaching each other', 'Studying old books first'] }],
 };
 const canRemind = () => NAT ? !NAT.rem.on : 'PushManager' in window && 'Notification' in window && SYNC.on && !(db.prefs.remind?.on);
-function obStart(replay, demo, night) {   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
+const obBuyWord = plan => plan === 'year' ? plusPrices().trial ? 'Start my free week' : 'Continue with Yearly' : 'Continue with Monthly';
+const obFine = plan => store() ? plusFine(plan, plusPrices()) : plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time';   // 3.45.249: Apple's terms under the button
+function obStart(replay, demo, night) {
+  if (!plusProducts) plusLoad();   // 3.45.249: the App Store's prices are ready by the time the paywall page comes   // demo: shown once on moka2 to try the new pages; it changes nothing. night: onboarding (black), Developer only
   S.ob = { i: 0, hist: [], why: [], level: null, goal: null, replay: !!replay || !!demo, demo: !!demo, for: null, exam: null, how: null, plan: 'year', trial: true, hour: 19, prog: 0, night: !!night, sys: replay || demo || db.prefs.sys ? sysK() : null };
   loadHsk().catch(() => {});
   LOG.add('onboarding', { step: 'hi', replay: !!replay });
   obShow();
 }
 function obGo(step) {
-  if (NAT && step === 'pay') { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in the iPhone app: Apple turns down prices for things that aren't sold
+  if (step === 'pay' && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
   S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
@@ -17733,6 +17843,7 @@ function obShow() {
       <p class="ob2-note ob2-c ob2-in" style="animation-delay:1.75s">Turn a card, say how well you knew it, and ShiHanzi picks the day it comes back.</p>
       <div class="ob-dock ob2-in" style="animation-delay:1.9s"><button class="btn btn-primary" data-ob="next">Next</button></div>`;   // 3.45.25: dealt, then turned over
   }
+  else if (step === 'try') html = tryHTML();
   else if (step === 'how1') {
     const W = obTeach(), w = W.wall, rows = [[w[0], W.easy.h, W.hard.h, w[1], w[2]], [w[3], w[4], w[5], w[6], w[7]], [w[8], w[9], w[10], w[11], w[12]]];
     html = obTop() + `<h2 class="ob2-q ob2-in">You don’t review every word</h2>
@@ -17781,14 +17892,14 @@ function obShow() {
         : '<h2>Save your progress</h2><p>Your level, words and streak stay safe, on every device</p>'}</div>
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
-  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button><span class="ob2-ptag">Preview · nothing is sold</span><button class="ob2-rest" data-ob="restore">Restore</button></div>
+  else if (step === 'pay') html = `<div class="ob2-ptop"><button class="icon-btn" data-ob="done" aria-label="Close">${I.close}</button>${store() === NAT && NAT ? '<span></span>' : `<span class="ob2-ptag">${store() ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="ob2-rest" data-ob="restore">Restore</button></div>
       <div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
       <h2 class="ob2-ph ob2-in" style="--i:2">Read Chinese in a few minutes a day</h2><p class="ob2-ps ob2-in" style="--i:3">A new story every day, writing for every word, all HSK levels.</p>
-      <div class="ob2-plans ob2-in" style="--i:4">${(LP => [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, 'a month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, 'a month', '']])(localPrices()).map(([k, t, s, pr, per, sv]) =>
+      <div class="ob2-plans ob2-in" style="--i:4">${(LP => [['year', 'Yearly', LP.trial ? `${LP.trial} days free · only ${LP.perMonth} a month` : `Only ${LP.perMonth} a month`, LP.year, 'a year', LP.save ? `SAVE ${LP.save}%` : ''], ['month', 'Monthly', LP.trial ? 'No free trial' : 'Billed every month', LP.month, 'a month', '']])(plusPrices()).map(([k, t, s, pr, per, sv]) =>
         `<button class="ob2-tier" data-plan="${k}" aria-pressed="${O.plan === k}">${sv ? `<span class="save">${sv}</span>` : ''}<span class="rd"></span><span class="pt"><b>${t}</b><small>${s}</small></span><span class="pr">${pr}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
-      <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${O.plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="ob2-fine">${O.plan === 'year' ? 'Nothing is charged during the free week' : 'Cancel any time'}</p><button class="ob-link" data-ob="done">Not now</button></div>`;
+      <div class="ob2-trial ob2-in" style="--i:5"${O.plan === 'year' && plusPrices().trial ? '' : ' hidden'}><span>Remind me 2 days before the trial ends</span><button class="ob2-sw" data-trial aria-pressed="${O.trial}" aria-label="Trial reminder"></button></div>
+      <div class="ob-dock ob2-in" style="--i:6"><button class="btn btn-white" data-ob="buy">${obBuyWord(O.plan)}</button>
+        <p class="ob2-fine">${obFine(O.plan)}</p><button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
@@ -17894,6 +18005,171 @@ function obTeach() {   // the words the how-it-works pages show: one you know, o
   for (const h of ['经过', '照顾', '节目', '必须', '季节', '猫', '换', '爱好', '灵活', '山', '促进', '被', '把']) { if (wall.length >= 13) break; if (!wall.includes(h)) wall.push(h); }
   return O.tw = { easy, hard, wall, hits: [easy.h, hard.h, wall[4]] };
 }
+/* ---------- 3.45.249: the first lesson, played in the onboarding (ilkem: "not a rundown, the user actually plays ... one
+   level with the taskbar up ... and when he finishes, the new words are already in the word bank"). Three words of the level
+   you picked: you meet each on a card, trace the first, write the second from memory (checked stroke by stroke), say how well
+   you knew the third, pick the right one in a quick quiz, then watch the three cards go into your word bank. The real app's
+   pieces (the lesson bar with its XP and flame, the cards, the writing box, the grade buttons), so the app feels familiar
+   the moment the onboarding ends. About a minute. It replaces the four how-it-works pages, which only told the same thing */
+const TRY_WORDS = {   // per level: [the word you trace, the word you write from memory, the word on a card]; short, common, clear meanings
+  1: [['人', 'person'], ['大', 'big'], ['好', 'good']], 2: [['走', 'to walk'], ['手', 'hand'], ['笑', 'to smile']],
+  3: [['变', 'to change'], ['加', 'to add'], ['信', 'letter']], 4: [['美', 'beautiful'], ['心', 'heart'], ['活', 'to live']],
+  5: [['红', 'red'], ['力', 'strength'], ['眼', 'eye']], 6: [['网', 'net'], ['皮', 'skin'], ['雷', 'thunder']],
+  7: [['钟', 'clock'], ['文', 'writing'], ['铁', 'iron']],
+};
+const TRY_STEPS = ['meet0', 'trace0', 'meet1', 'write1', 'meet2', 'quiz', 'bank'];
+function tryWords() {
+  const O = S.ob, lv = obLv();
+  if (O.tryW?.lv === lv) return O.tryW.w;
+  const w = TRY_WORDS[lv] || TRY_WORDS[1];
+  O.tryW = { lv, w: w.map(([h, en]) => ({ h, en, p: S.H?.byHz.get(h)?.p || pinyinOf(h), lv })) };
+  return O.tryW.w;
+}
+const pinyinOf = h => ({ 人: 'rén', 大: 'dà', 好: 'hǎo' })[h] || '';
+const tryHz = h => zhChars(h).join('');   // in the Chinese you picked (Traditional: 變, 紅, 網, 鐘, 鐵)
+function tryHTML() {
+  const O = S.ob, T = O.les ||= { k: 0, xp: 0, combo: 0, grade: null };
+  return `<div class="tl-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button>${sbHtml(T, T.k / TRY_STEPS.length)}</div>
+    <div class="tl-body" id="tlBody"></div><div class="ob-dock tl-dock" id="tlDock"></div>`;
+}
+function tryCard(w, flipped) {   // the real flashcard: the character and its sound on the front, the meaning on the back
+  const hz = tryHz(w.h), n = [...hz].length;
+  return `<div class="tl-stage"><div class="wrap tl-wrap" data-tl="flip"><div class="card3d tl-card${flipped ? ' on' : ''}">
+    <div class="face front"><div class="face-in"><div class="fc-ch" style="font-size:${hzSize(n)}px">${esc(hz)}</div>
+      <span class="fc-py">${esc(w.p)}<button class="icon-btn" data-act="say" data-h="${esc(w.h)}" data-p="${esc(w.p)}" aria-label="Hear it">${I.sound}</button></span>
+      <span class="foot">HSK ${w.lv === 7 ? '7-9' : w.lv}</span></div></div>
+    <div class="face back"><div class="face-in"><div class="fc-q" style="font-size:${enSize(w.en)}px">${esc(w.en)}</div><span class="tl-small">${esc(hz)} · ${esc(w.p)}</span></div></div>
+  </div></div></div>`;
+}
+function tryPage(el) {
+  const O = S.ob, T = O.les, W = tryWords(), step = TRY_STEPS[T.k], body = el.querySelector('#tlBody'), dock = el.querySelector('#tlDock');
+  if (!body) return;
+  T.writer = null; T.ready = false;
+  const say = (mood, txt) => `<div class="tl-say ob2-in">${obSay(mood, txt)}</div>`;
+  const next = (t = 'Continue', on = false) => `<button class="btn btn-primary tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
+  const meet = i => { const w = W[i];
+    body.innerHTML = say(i ? 'happy' : 'cheer', i === 0 ? 'Your first word. Tap the card to see what it means.' : i === 1 ? 'Word two. Tap to turn it.' : 'Last one. Tap it, then tell me if you knew it.') + tryCard(w)
+      + `<p class="tl-hint" id="tlHint">Tap to flip</p>`;
+    dock.innerHTML = i === 2 ? `<div class="grades tl-grades" id="tlGrades" hidden>${[['Forgot', 'g-no', 'again soon'], ['Almost', 'g-mid', 'tomorrow'], ['Knew it', 'g-yes', 'in 3 days']].map(([t, c, s], g) =>
+      `<button class="gbtn ${c}" data-tl="grade" data-g="${g}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>` : next('Next'); };
+  const box = (i, memory) => { const w = W[i], hz = tryHz(w.h), s = Math.min(270, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 80));
+    body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
+      + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
+      <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
+      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the grey strokes with your finger.'}</p>`;
+    dock.innerHTML = next() + (memory ? '<button class="ob-link" data-tl="show">Show me</button>' : '');
+    tryWrite(el, hz, s, memory); };
+  if (step === 'meet0') meet(0);
+  else if (step === 'trace0') box(0, false);
+  else if (step === 'meet1') meet(1);
+  else if (step === 'write1') box(1, true);
+  else if (step === 'meet2') meet(2);
+  else if (step === 'quiz') { const ask = W[2], opts = shuffle([...W]);
+    body.innerHTML = say('focus', 'Quick check. Which one means…') + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(ask.en)}</b></div>
+      <div class="tl-pick ob2-in" style="--i:2">${opts.map(w => `<button data-tl="pick" data-w="${esc(w.h)}">${esc(tryHz(w.h))}</button>`).join('')}</div>`;
+    dock.innerHTML = next(); }
+  else if (step === 'bank') tryBank(el);
+}
+function tryWrite(el, hz, s, memory) {
+  const O = S.ob, T = O.les, boxEl = el.querySelector('#tlBox'), host = boxEl.querySelector('.quiz');
+  const done = () => { boxEl.classList.add('judged-ok'); T.ready = true; tryRight(el, memory ? 'Correct! From memory, too.' : 'Nice strokes.'); };
+  if (!window.HanziWriter) { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); return; }
+  let misses = 0;
+  const w = T.writer = HanziWriter.create(host, hz, writerOpts(s, {
+    showCharacter: false, showOutline: !memory, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
+    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : 3, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+    charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
+    onLoadCharDataError: () => { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
+  }));
+  w.quiz({
+    onMistake: () => { misses++; haptic(40); if (memory && misses === 2) { const h = el.querySelector('#tlHint'); if (h) h.textContent = 'The red stroke shows where to go next.'; } },
+    onCorrectStroke: () => haptic(10),
+    onComplete: () => { LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
+  });
+}
+function tryRight(el, line) {   // a right answer: the bar fills, the run grows, +3 XP, the button wakes
+  const O = S.ob, T = O.les;
+  sbHit(T, true); T.xp += 3; T.xpUp = true; T.k++;
+  tryBar(el); T.k--;
+  chime(); haptic([12, 50, 24]);
+  const h = el.querySelector('#tlHint'); if (h) { h.innerHTML = `<span class="tl-ok">${I.check}${esc(line)}</span>`; }
+  const n = el.querySelector('[data-tl="next"]'); if (n) n.hidden = false;
+  el.querySelector('[data-tl="show"]')?.remove();
+}
+function tryBar(el) {
+  const T = S.ob.les, a = el.querySelector('#sbar'), x = el.querySelector('#sxp'); if (!a || !x) return;
+  const tmp = document.createElement('div'); tmp.innerHTML = sbHtml(T, T.k / TRY_STEPS.length);
+  a.replaceWith(tmp.children[0]); x.replaceWith(tmp.children[0]);
+}
+function tryGo(el) {   // the next part of the lesson, in place (the page itself stays, so the bar moves on smoothly)
+  const T = S.ob.les; T.k = Math.min(TRY_STEPS.length - 1, T.k + 1);
+  T.flash = false; tryBar(el); tryPage(el);
+  LOG.add('onboarding-try', { step: TRY_STEPS[T.k] });
+}
+function tryClick(e, el) {
+  const b = e.target.closest('[data-tl]'); if (!b || !S.ob) return;
+  const O = S.ob, T = O.les, a = b.dataset.tl, W = tryWords();
+  if (a === 'flip') {
+    if (e.target.closest('[data-act="say"]')) return;
+    const card = el.querySelector('.tl-card'); if (!card) return;
+    const on = !card.classList.contains('on'); card.classList.toggle('on', on); haptic(16);
+    const i = TRY_STEPS[T.k] === 'meet0' ? 0 : TRY_STEPS[T.k] === 'meet1' ? 1 : 2;
+    if (on && !T.heard?.[i]) { (T.heard ||= {})[i] = 1; sayZh(W[i].h, W[i].p); }
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = on ? (i === 2 ? 'Did you know it?' : 'Tap again to turn it back') : 'Tap to flip';
+    if (on && i < 2) el.querySelector('[data-tl="next"]').hidden = false;
+    if (on && i === 2) el.querySelector('#tlGrades').hidden = false;
+    return;
+  }
+  if (a === 'next') { haptic(24); tryGo(el); return; }
+  if (a === 'show') {   // the trace appears for this word, and the next stroke is shown
+    haptic(14); T.writer?.showOutline(); b.remove(); const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Follow the grey strokes.';
+    LOG.add('onboarding-try-show', {}); return; }
+  if (a === 'grade') {
+    const g = +b.dataset.g; T.grade = g; haptic(g === 2 ? [12, 50, 24] : 24);
+    el.querySelectorAll('#tlGrades .gbtn').forEach(x => { x.disabled = true; x.style.opacity = x === b ? 1 : .35; });
+    sbHit(T, g > 0); if (g > 0) { T.xp += [1, 2, 3][g]; T.xpUp = true; chime(); }
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = ['It comes back again soon, until it sticks.', 'It comes back tomorrow.', 'It comes back in 3 days. Shi Shi waits until just before you’d forget.'][g];
+    setTimeout(() => { if (S.ob === O && TRY_STEPS[T.k] === 'meet2') tryGo(el); }, 1700);
+    return;
+  }
+  if (a === 'pick') {
+    if (T.picked) return;
+    const ok = b.dataset.w === W[2].h;
+    if (!ok) { b.classList.add('no'); haptic(55); buzz(); sbHit(T, false); tryBar(el); setTimeout(() => b.classList.remove('no'), 600); T.missed = true; return; }
+    T.picked = true; b.classList.add('yes'); el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) x.disabled = true; });
+    tryRight(el, T.missed ? 'That’s the one.' : 'Right!'); return;
+  }
+  if (a === 'end') { haptic(24); obGo(OB_STEPS[O.i + 1]); }
+}
+function tryBank(el) {   // the payoff: the three cards go into your word bank, the count goes up, the XP lands
+  const O = S.ob, T = O.les, W = tryWords(), body = el.querySelector('#tlBody'), dock = el.querySelector('#tlDock'), now = Date.now();
+  if (!O.replay && !T.saved) {   // the words are yours now, due back as you graded them (the two you wrote: tomorrow)
+    T.saved = true; const have = new Set(db.bank.map(w => w.hanzi)), due = [1, 1, [0, 1, 3][T.grade ?? 1]];
+    W.forEach((w, i) => { if (have.has(w.h)) return;
+      db.bank.push({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.en, added: now + i, hsk: w.lv,
+        srs: { first: now, seen: now, iv: due[i], n: 1, miss: due[i] ? 0 : 1, due: due[i] ? dayStart(now, due[i]) : now } }); });
+    xpAdd(T.xp + XP_ROUND); save();
+    LOG.add('onboarding-try-done', { lv: W[0].lv, words: W.map(w => w.h), grade: T.grade, xp: T.xp + XP_ROUND });
+  }
+  if (!T.endXp) { T.endXp = true; T.xp += XP_ROUND; T.xpUp = true; }
+  T.k = TRY_STEPS.length; tryBar(el); T.k = TRY_STEPS.length - 1;
+  const total = db.bank.length;
+  body.innerHTML = `<div class="tl-end">${obSay('cheer', 'Lesson done! These are yours now.')}
+    <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="zh">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
+    <div class="tl-bank" id="tlBank"><span class="tl-bk-ic">${I.decks}</span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
+    <p class="tl-xpl" id="tlXp">${xpSvg()}<b>+${T.xp} XP</b> in your first lesson</p></div>`;
+  dock.innerHTML = '<button class="btn btn-primary" data-tl="end" hidden>Continue</button>';
+  const cards = [...body.querySelectorAll('.tl-mini')], bank = body.querySelector('#tlBank'), btn = dock.querySelector('[data-tl="end"]');
+  let got = 0;
+  const land = () => { got++; body.querySelector('#tlBkC').textContent = '+' + got; body.querySelector('#tlBkN').textContent = plural(Math.max(0, total - 3) + got, 'word');
+    bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
+  if (stillMotion()) { cards.forEach(c => c.style.opacity = 0); for (let i = 0; i < 3; i++) land(); return; }
+  cards.forEach((c, i) => obLater(el, 900 + i * 420, () => {
+    const a = c.getBoundingClientRect(), b = bank.getBoundingClientRect(), dx = b.left + 34 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .45 - 40}px) rotate(${(i - 1) * 8}deg) scale(.8)`, opacity: 1, offset: .55 },
+      { transform: `translate(${dx}px,${dy}px) scale(.18)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' }).onfinish = land;
+  }));
+}
 function obType(el, bub, text, speed = 85) {   // the speech bubble types itself out, word by word
   if (!bub) return;
   bub.innerHTML = text.split(' ').map(w => w === '|' ? '<br>' : `<span class="w">${esc(w)}</span>`).join(' ');
@@ -17947,6 +18223,7 @@ function obAnim(el, step) {
     obLater(el, 100, hop);
   }
   if (step === 'how4') obDraw(el, [...obTeach().hard.h][0], true);
+  if (step === 'try') { el.querySelector('.ob-in').addEventListener('click', e => tryClick(e, el)); tryPage(el); }
   if (step === 'date') {
     const col = c => el.querySelector(`[data-col="${c}"]`), C = { m: col('m'), d: col('d'), y: col('y') }, y0 = new Date().getFullYear();
     C.m.scrollTop = O.exam.getMonth() * 40; C.d.scrollTop = (O.exam.getDate() - 1) * 40; C.y.scrollTop = Math.max(0, O.exam.getFullYear() - y0) * 40;
@@ -18037,6 +18314,9 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (another
   S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); });
 }
 async function obClick(e) {
+  if (e.target.closest('[data-tl],[data-act="say"]')) return;   // 3.45.249: the first lesson's own buttons (tryClick) and the sound button
+  const lk = e.target.closest('#ob [data-pw="terms"],#ob [data-pw="privacy"]');   // 3.45.249: the links in the paywall's fine print
+  if (lk && S.ob) { lk.dataset.pw === 'terms' ? open(TERMS_URL, '_blank', 'noopener') : webPage('privacy.html'); return; }
   const b = e.target.closest('[data-ob],[data-v],[data-c],[data-qo],[data-so],[data-plan],[data-trial],[data-h]'); if (!b || !S.ob || b.disabled) return;
   const O = S.ob, step = OB_STEPS[O.i];
   haptic(b.dataset.ob && b.dataset.ob !== 'back' ? 24 : b.dataset.ob ? 10 : 14);   // moka2 3.45.23: every tap here buzzes (iPhone: the system tick, from inside the tap); 3.45.94: stronger
@@ -18065,8 +18345,8 @@ async function obClick(e) {
   if (b.dataset.plan) {   // paywall preview: the plan you pick changes the button's words and the trial line
     O.plan = b.dataset.plan; const yr = O.plan === 'year';
     $$('#ob [data-plan]').forEach(x => x.setAttribute('aria-pressed', x === b));
-    $('#ob .ob2-trial').hidden = !yr; $('#ob [data-ob="buy"]').textContent = yr ? 'Start my free week' : 'Continue with Monthly';
-    $('#ob .ob2-fine').textContent = yr ? 'Nothing is charged during the free week' : 'Cancel any time'; return;
+    $('#ob .ob2-trial').hidden = !yr || !plusPrices().trial; $('#ob [data-ob="buy"]').textContent = obBuyWord(O.plan);
+    $('#ob .ob2-fine').innerHTML = obFine(O.plan); return;
   }
   if (b.hasAttribute('data-trial')) { O.trial = !O.trial; b.setAttribute('aria-pressed', O.trial); return; }
   if (b.dataset.h) { O.hour = +b.dataset.h; $$('#ob [data-h]').forEach(x => x.setAttribute('aria-pressed', x === b)); $('#ob [data-ob="remind"]').textContent = `Remind me at ${O.hour}:00`; return; }
@@ -18078,12 +18358,20 @@ async function obClick(e) {
     b.closest('[data-pick]').querySelectorAll('.ob-opt').forEach(x => x.setAttribute('aria-pressed', x === b));
     $('#ob [data-ob="next"]').disabled = false; return;
   }
-  const a = b.dataset.ob;
+  let a = b.dataset.ob;
   if (a === 'skip') { if (CLOUD.user) { obFinish('skipped'); return; } O.join = true; obUnder(() => acctSheet(true)); return; }   // v4.47: bring your progress back; 3.45.152: this page stays until you are signed in (acctGate)
-  if (a === 'restore') { toast('Preview only. There is nothing to restore'); return; }   // the real one is in the iPhone app's menu
+  if (a === 'restore') {   // 3.45.249: the App Store's own restore; Plus found: on to the account page
+    if (!store()) { toast('Preview only. There is nothing to restore'); return; }
+    await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored';
+  }
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
-  if (a === 'done' || a === 'buy') {   // the paywall preview ends the pages
-    if (a === 'buy') toast('Preview only. Nothing was bought');
+  if (a === 'done' || a === 'buy') {   // the paywall ends the pages
+    if (a === 'buy' && !store()) toast('Preview only. Nothing was bought');
+    else if (a === 'buy') {   // 3.45.249: Apple's pay sheet; closed or turned down: you stay on this page
+      if (!await plusBuy(O.plan, b) || S.ob !== O) return;
+      O.how = 'bought'; toast('Welcome to ShiHanzi Plus');
+      if (O.plan === 'year' && O.trial && db.prefs.trialEnd) trialRemindOn();
+    }
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
@@ -18327,29 +18615,153 @@ function localPrices() {
   return { cur, month: fmt(m), year: fmt(y), perMonth, save: Math.floor((1 - y / (m * 12)) * 100) };   // save is rounded down, never more than it is
 }
 
+/* ---------- ShiHanzi Plus (3.45.249) ----------
+   ilkem: "make the free version feel almost unusable, so they buy it". Free is a taste of every part of the app with small
+   daily limits, and each limit opens the paywall right at the moment you want more (a limit that hits right after a win
+   sells; one before it just looks like a locked door). Hard paywalls turn about 5x more downloads into buyers than loose
+   freemium (RevenueCat, State of Subscription Apps 2026: 10.7% vs 2.1%).
+   The limits only apply where Plus can be bought: the iPhone app (Apple's own payment, ios-app SystemPlugin.swift), or on
+   the web with the Developer menu's "Free version" test, which buys from a pretend shop. The website and Android stay open.
+   Never limited: the onboarding and its demo lesson, typing a dictionary search, the word bank itself, the account and
+   Export backup. Flipping cards is limited too (ilkem: "flipping cards, maybe 5"). */
+const PLUS_IDS = ['app.shihanzi.ios.plus.yearly', 'app.shihanzi.ios.plus.monthly'];
+const PLUS_ID = { year: PLUS_IDS[0], month: PLUS_IDS[1] };
+const FREE = { write: 3, cards: 5, draw: 3, decks: 1, deckCards: 15, stories: 1 };   // write, cards, draw: a day; the rest: in all
+const TERMS_URL = 'https://www.apple.com/legal/internet-services/itunes/dev/stdeula/';   // Apple's standard licence (App Store Connect uses it)
+const PLUS_KEY = 'shicards2.plus', FAKE_KEY = 'shicards2.plusFake';
+const fakeOwned = () => { try { return JSON.parse(localStorage.getItem(FAKE_KEY)) || []; } catch (_) { return []; } };
+const FAKE_STORE = {   // the Developer test: works like the App Store, with the prices of the buyer's country and no money
+  products: async ids => { await new Promise(ok => setTimeout(ok, 250)); const LP = localPrices(), [m, y] = PRICE_CUR[LP.cur] || PRICE_CUR.USD;
+    return [{ id: PLUS_ID.year, price: LP.year, value: y, currency: LP.cur, period: 'year', trial: localStorage.getItem(FAKE_KEY + 'T') ? 0 : 7 },
+      { id: PLUS_ID.month, price: LP.month, value: m, currency: LP.cur, period: 'month', trial: 0 }].filter(p => ids.includes(p.id)); },
+  buy: async id => { await new Promise(ok => setTimeout(ok, 700));
+    if (!confirm(`Pretend App Store\n\nBuy ${id === PLUS_ID.year ? 'Yearly' : 'Monthly'}? Nothing is charged.`)) return null;
+    if (id === PLUS_ID.year) localStorage.setItem(FAKE_KEY + 'T', '1');
+    localStorage.setItem(FAKE_KEY, JSON.stringify([id])); return [id]; },
+  owned: async () => fakeOwned(), restore: async () => fakeOwned(),
+};
+const store = () => NAT?.buy ? NAT : db.prefs.payTest ? FAKE_STORE : null;
+let plusOwned = (() => { try { return JSON.parse(localStorage.getItem(PLUS_KEY)) || []; } catch (_) { return []; } })();   // known at once, also offline
+const isPlus = () => !store() || plusOwned.some(id => PLUS_IDS.includes(id));
+function plusSet(ids) {
+  if (!Array.isArray(ids)) return;
+  const was = isPlus(); plusOwned = ids.filter(id => PLUS_IDS.includes(id));
+  try { localStorage.setItem(PLUS_KEY, JSON.stringify(plusOwned)); } catch (_) {}
+  if (was !== isPlus()) { LOG.add('plus', { on: isPlus(), ids: plusOwned }); if (!S.ob) render(); }
+}
+function plusStart() {   // at every start: what this Apple Account owns now (a renewal, a refund or a purchase on another phone)
+  const s = store(); if (!s) return;
+  s.owned().then(plusSet, e => LOG.add('plus-error', String(e?.message || e).slice(0, 120)));
+  if (s === NAT) NAT.onOwned = plusSet;
+}
+let plusProducts = null;   // [{ id, price, value, currency, period, trial }] once the shop answered
+const plusLoad = () => { const s = store(); return s ? s.products(PLUS_IDS).then(l => (plusProducts = l), e => { LOG.add('plus-error', String(e?.message || e).slice(0, 120)); return []; }) : Promise.resolve([]); };
+/* the free limits: what is left today (Infinity with Plus, in the onboarding and its demo lesson) and counting a use */
+function freeDay() { const k = dayKey(Date.now()), F = db.free ||= {}; if (F.day !== k) Object.assign(F, { day: k, write: 0, cards: 0, draw: 0 }); return F; }
+const freeOff = () => isPlus() || !!S.ob || !!S.demo;
+const freeLeft = k => freeOff() ? Infinity : Math.max(0, FREE[k] - (freeDay()[k] || 0));
+function freeUse(k, n = 1) { if (freeOff()) return; freeDay()[k] = (freeDay()[k] || 0) + n; save(); }
+const ownDecks = () => db.decks.filter(d => !d.seed && !d.topic);   // the starter deck doesn't count; topic decks are Plus anyway
+const plusNeed = why => { if (isPlus()) return true; paywall(why); return false; };   // true: go on; false: the paywall is up
+/* why the paywall opened: its title and line (each says what Free has, then what Plus adds) */
+const PW_WHY = {
+  write: ['You wrote 3 characters today', `Free has ${FREE.write} a day. With Plus, write every word you have, as often as you like.`, 'happy'],
+  cards: ['That’s your 5 cards for today', `Free flips ${FREE.cards} cards a day. Plus has no limit, so nothing waits until tomorrow.`, 'happy'],
+  deck: ['Free has one deck', 'With Plus, make as many decks as you like and sort them into groups.', 'focus'],
+  deckCards: ['This deck is full', `Free decks hold ${FREE.deckCards} cards. With Plus, a deck holds as many as you like.`, 'focus'],
+  topics: ['Topic decks come with Plus', '77 ready-made decks: animals, jobs, food, verbs and more, sorted by HSK level.', 'cheer'],
+  story: ['You read your free story', 'Plus brings a new story every day, made from the words you know, at 2, 5 or 10 minutes.', 'happy'],
+  storyLen: ['Longer stories come with Plus', 'Free stories are 2 minutes. Plus adds 5 and 10-minute stories.', 'focus'],
+  sys: ['Switching comes with Plus', 'Free keeps the Chinese you picked. With Plus, switch between Simplified, Traditional and Cantonese any time.', 'focus'],
+  draw: ['You drew 3 characters today', `Free has ${FREE.draw} drawn look-ups a day. Typing a search is always free.`, 'happy'],
+  freeze: ['Streak freezes come with Plus', 'Miss a day and a freeze keeps your streak alive.', 'focus'],
+};
 const PW_HEAD = { travel: 'Read menus and signs on your trip', family: 'Talk with your family in Chinese', work: 'Chinese that works for you',
   exam: 'Walk into the HSK ready', culture: 'Watch and read in Chinese', fun: 'Learn Chinese your way' };
-function paywall() {
-  const why = [].concat(db.prefs.ob?.why || [])[0], LP = localPrices(), P = [['year', 'Yearly', `7 days free, then ${LP.year} a year`, LP.perMonth, '/month', `SAVE ${LP.save}%`], ['month', 'Monthly', 'No free trial', LP.month, '/month', '']];
+function plusPrices() {   // the shop's prices, or the buyer's country's list until it answers
+  const P = plusProducts, y = P?.find(p => p.id === PLUS_ID.year), m = P?.find(p => p.id === PLUS_ID.month);
+  if (!y || !m) { const LP = localPrices(); return { ready: false, year: LP.year, month: LP.month, perMonth: LP.perMonth, save: LP.save, trial: 7 }; }
+  const cur = y.currency || 'USD', nf = v => { try { return new Intl.NumberFormat(navigator.language || 'en', { style: 'currency', currency: cur, currencyDisplay: 'narrowSymbol' }).format(v); } catch (_) { return cur + ' ' + v.toFixed(2); } };
+  return { ready: true, year: y.price, month: m.price, perMonth: nf(Math.floor(y.value / 12 * 100) / 100), save: Math.max(0, Math.floor((1 - y.value / (m.value * 12)) * 100)), trial: y.trial || 0 };
+}
+const plusFine = (plan, PP) => `${plan === 'year' ? PP.trial ? `Free for ${PP.trial} days, then ${PP.year} a year.` : `${PP.year} a year.` : `${PP.month} a month.`}
+  Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.
+  <span class="pw-links"><button data-pw="terms">Terms of Use</button> · <button data-pw="privacy">Privacy Policy</button></span>`;
+async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on afterwards
+  const s = store(); if (!s || btn?.disabled) return false;
+  const label = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Opening the App Store…'; }
+  const trial = plusPrices().trial;
+  LOG.add('plus-buy', { plan, trial });
+  try {
+    const r = await s.buy(PLUS_ID[plan]);
+    if (r === 'pending') { toast('Waiting for approval. Plus opens once it’s approved'); return false; }
+    if (!r) return false;   // closed
+    plusSet(r);
+    if (isPlus()) { if (plan === 'year' && trial) { db.prefs.trialEnd = Date.now() + trial * 864e5; db.prefs.trialPrice = plusPrices().year; save(); } LOG.add('plus-bought', { plan, trial }); return true; }
+    return false;
+  } catch (e) {
+    LOG.add('plus-error', String(e?.message || e).slice(0, 120));
+    toast(e?.code === 'MISSING' ? 'Plus isn’t in the App Store yet. Try again later' : 'The App Store didn’t answer. Try again');
+    return false;
+  } finally { if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
+}
+async function plusRestore(btn) {
+  const s = store(); if (!s || btn?.disabled) return;
+  if (btn) btn.disabled = true; toast('Checking with the App Store…');
+  try { const ids = await s.restore(); if (ids) { plusSet(ids); toast(isPlus() ? 'Plus is back on' : 'No Plus found for this Apple Account'); if (isPlus() && $('#ob.pw')) closeLayer(() => render()); } }
+  catch (e) { LOG.add('restore-error', String(e?.message || e).slice(0, 120)); toast('Couldn’t reach the App Store. Try again'); }
+  if (btn) btn.disabled = false;
+}
+function plusWelcome(then) {   // after buying: one calm page, then back to what you were doing
+  const end = db.prefs.trialEnd && db.prefs.trialEnd > Date.now() ? new Date(db.prefs.trialEnd) : null;
+  const when = end && end.toLocaleDateString(navigator.language || 'en', { day: 'numeric', month: 'long' });
+  const el = layer(`<div class="pw-welcome"><div class="ob2-shi ob2-pop">${shiFace('cheer')}</div>
+      <h2 class="ob2-ph ob2-in" style="--i:2">Welcome to ShiHanzi Plus</h2>
+      <p class="ob2-ps ob2-in" style="--i:3">Everything is open: every word to write, all your cards, a new story every day and all 77 topic decks.</p>
+      ${when ? `<p class="pw-wnote ob2-in" style="--i:4">Your free week ends on ${esc(when)}. We remind you 2 days before.</p>` : ''}</div>
+    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-white" data-pw="go">Let’s go</button></div>`, 'obs-pay pw-done');
+  chime(); haptic([12, 60, 24]);
+  el.querySelector('[data-pw="go"]').onclick = () => closeLayer(() => { render(); then?.(); });
+}
+function paywall(why) {   // why: a key of PW_WHY (the limit you just hit), or nothing (opened from Settings or the Developer menu)
+  const s = store(), W = PW_WHY[why], head = [].concat(db.prefs.ob?.why || [])[0];
+  if (!s) { toast('ShiHanzi Plus is in the iPhone app'); return; }
+  if ($('#ob.pw')) return;   // already up
+  closeSheet?.(true); $('#sysPop')?.remove();
   let plan = 'year', el = null;
   const paint = () => {
-    const html = (`<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button><span class="pw-tag">Preview · nothing is sold</span><span style="width:42px"></span></div>
-      <div class="pw-head"><span class="ob-shi">${shiFace('cheer')}</span><h2>${esc(PW_HEAD[why] || 'Learn Chinese faster')} with <span>ShiHanzi Plus</span></h2></div>
-      ${plan === 'year' ? `<div class="pw-tl"><h3>How your free trial works</h3>
-        <div class="pw-step now"><span class="pw-dot">${I.check}</span><div><b>Today</b><small>A new story every day, writing for every word and all HSK levels unlock.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.bell}</span><div><b>Day 5</b><small>We remind you that the trial is ending.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day 7</b><small>You pay ${LP.year} for the year. Cancel any time before.</small></div></div></div>`
-      : `<ul class="pw-list"><li><i>读</i>A new story every day at your level</li><li><i>写</i>Writing practice for every word, stroke by stroke</li>
-        <li><i>级</i>All HSK levels, 1 to 9</li><li><i>冰</i>An extra streak freeze each week</li></ul><div style="height:18px"></div>`}
-      <div class="pw-plans">${P.map(([k, t, s, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
-        <span class="pw-pt"><b>${t}</b><small>${s}</small></span><span class="pw-price">${pr}<small>${per}</small></span></button>`).join('')}</div>
-      <div class="ob-dock"><button class="btn btn-seal" data-act="pw-buy">${plan === 'year' ? 'Start my free week' : 'Continue with Monthly'}</button>
-        <p class="pw-fine">${plan === 'year' ? `Free for 7 days, then ${LP.year} a year. We remind you 2 days before.` : `${LP.month} every month.`} Cancel any time.</p>
-        <button class="ob-link" data-act="mo-close">Not now</button></div>`);
+    const PP = plusPrices(), tr = plan === 'year' && PP.trial;
+    // Apple: the amount billed is the biggest price on the page; the monthly share of the yearly plan stays small
+    const P = [['year', 'Yearly', PP.trial ? `${PP.trial} days free · only ${PP.perMonth} a month` : `Only ${PP.perMonth} a month`, PP.year, '/year', PP.save ? `SAVE ${PP.save}%` : ''],
+      ['month', 'Monthly', PP.trial ? 'No free trial' : 'Billed every month', PP.month, '/month', '']];
+    const html = `<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button>${s === FAKE_STORE ? '<span class="pw-tag">Test · nothing is charged</span>' : '<span></span>'}<button class="pw-rest" data-pw="restore">Restore</button></div>
+      <div class="pw-head"><span class="ob-shi">${shiFace(W?.[2] || 'cheer')}</span><h2>${W ? esc(W[0]) : `${esc(PW_HEAD[head] || 'Learn Chinese faster')} with <span>ShiHanzi Plus</span>`}</h2></div>
+      ${W ? `<p class="pw-why">${esc(W[1])}</p>` : ''}
+      ${tr ? `<div class="pw-tl"><h3>How your free trial works</h3>
+        <div class="pw-step now"><span class="pw-dot">${I.check}</span><div><b>Today</b><small>Everything opens: every word to write, all your cards, a story every day, all 77 topic decks.</small></div></div>
+        <div class="pw-step"><span class="pw-dot">${I.bell}</span><div><b>Day ${PP.trial - 2}</b><small>We remind you that the trial is ending.</small></div></div>
+        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day ${PP.trial}</b><small>You pay ${esc(PP.year)} for the year. Cancel any time before.</small></div></div></div>`
+      : `<ul class="pw-list"><li><i>写</i>Write every word, as often as you like</li><li><i>卡</i>Flip all your cards, every day</li>
+        <li><i>读</i>A new story every day, at 2, 5 or 10 minutes</li><li><i>组</i>Unlimited decks and all 77 topic decks</li><li><i>冰</i>Streak freezes</li></ul><div style="height:10px"></div>`}
+      <div class="pw-plans">${P.map(([k, t, sub, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
+        <span class="pw-pt"><b>${t}</b><small>${esc(sub)}</small></span><span class="pw-price">${esc(pr)}<small>${per}</small></span></button>`).join('')}</div>
+      <div class="ob-dock"><button class="btn btn-seal" data-pw="buy">${tr ? 'Start my free week' : plan === 'year' ? 'Continue with Yearly' : 'Continue with Monthly'}</button>
+        <p class="pw-fine">${plusFine(plan, PP)}</p>
+        <button class="ob-link" data-act="mo-close">Not now</button></div>`;
     if (el) el.querySelector('.ob-in').innerHTML = html; else el = layer(html, 'pw');
-    el.querySelector('.pw-plans').onclick = e => { const b = e.target.closest('[data-plan]'); if (b && b.dataset.plan !== plan) { plan = b.dataset.plan; paint(); } };
   };
-  LOG.add('paywall', { why }); paint();
+  LOG.add('paywall', { why: why || 'open', head });
+  paint();
+  if (!plusProducts) plusLoad().then(() => { if (el?.isConnected) paint(); });
+  el.onclick = async e => {
+    const p = e.target.closest('[data-plan]'); if (p) { if (p.dataset.plan !== plan) { plan = p.dataset.plan; haptic(10); paint(); } return; }
+    const b = e.target.closest('[data-pw]'); if (!b) return;
+    const k = b.dataset.pw;
+    if (k === 'terms') open(TERMS_URL, '_blank', 'noopener');
+    else if (k === 'privacy') webPage('privacy.html');
+    else if (k === 'restore') plusRestore(b);
+    else if (k === 'buy' && await plusBuy(plan, b)) { if (plan === 'year' && db.prefs.trialEnd > Date.now()) trialRemindOn(); plusWelcome(); }
+  };
 }
 
 const A = {
@@ -18363,7 +18775,6 @@ const A = {
   'mo-card': () => momentCard(S.moCard || { n: practiceStreak().n }),
   'mo-warm': () => closeLayer(() => { const P = todayPile(); if (!P.cards.length) { nav('#/read'); return; }
     S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards.slice(0, 5) }; S.study = null; LOG.add('warm-up', { n: S.today.cards.length }); nav('#/deck/today/study'); }),
-  'pw-buy': () => toast('Preview only. Nothing was bought'),
   'goal': () => goalSheet(),
   'home': () => { S.instant = true; goBack('#/'); },
   'open-deck': t => { S.instant = true; nav('#/deck/' + t.dataset.id); },   // 3.45.98: at once, no glide and no fade-in
@@ -18600,6 +19011,27 @@ const A = {
   'write-again': () => { startWrite(shuffle(S.write.order.slice(0, S.write.main))); render(); },
   'write-next': () => { startWrite(writePick(curDeck())); render(); },   // word bank: the next N (the ones just written right go to the back)
 };
+/* 3.45.249: the free limits at the taps that start something (ShiHanzi Plus). false: the paywall opened instead.
+   Paths that don't go through these taps check for themselves: practiseSheet, cardSheet, newDeckNamed, addCardTo, the
+   dictionary's drawing pad, sysPick, the streak freeze */
+const freeGo = k => freeLeft(k) > 0 || (paywall(k), false);
+const freeDeckGo = () => freeOff() || ownDecks().length < FREE.decks || (paywall('deck'), false);
+function freeStoryGo() {   // the first story is free; it stays open until it is finished, others wait for Plus
+  const F = db.free ||= {}, cur = db.readCur?.zh;
+  if (freeOff() || !cur || F.storyAt === cur) return true;
+  if ((F.stories || 0) >= FREE.stories) { paywall('story'); return false; }
+  F.stories = (F.stories || 0) + 1; F.storyAt = cur; save(); return true;
+}
+const PLUS_GATE = {
+  write: () => freeGo('write'), 'learn-write': () => freeGo('write'), 'retry-missed': () => freeGo('write'), 'write-again': () => freeGo('write'), 'write-next': () => freeGo('write'),
+  study: () => freeGo('cards'), 'learn-study': () => freeGo('cards'), 'study-again': () => freeGo('cards'), 'today-start': () => freeGo('cards'),
+  'review-start': () => freeGo('cards'), 'mo-warm': () => freeGo('cards'),
+  'new-deck': () => freeDeckGo() || (fabShut(), false), 'tricky-make': () => db.decks.some(d => d.tricky) || freeDeckGo(),
+  'open-lib': () => plusNeed('topics'), 'lib-topic': () => plusNeed('topics'), 'lib-add': () => plusNeed('topics'), 'lib-add-sel': () => plusNeed('topics'),
+  'add-card': () => !deckFull(curDeck()) || (paywall('deckCards'), false),
+  'read-start': () => freeStoryGo(), 'read-new': () => (db.free?.stories || 0) < FREE.stories || plusNeed('story'),
+  'read-len': t => +t.dataset.n <= READ_MINS[0] || plusNeed('storyLen'),
+};
 /* 3.45.98: the flashcard buttons buzz (ms). In a flip round every button does; these also do outside one. */
 const TAP_BUZZ = { sgrade: 24, 'open-deck': 14, home: 14, study: 18, write: 18, 'learn-study': 18, 'learn-write': 18, 'today-start': 18, 'review-start': 18,
   'flip-front': 16, 'back-deck': 14, 'study-done': 18, 'study-again': 18, check: 18, grade: 24, undo: 14, clear: 14, skip: 14, giveup: 14,
@@ -18608,6 +19040,7 @@ document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const act = t.dataset.act, ms = TAP_BUZZ[act] || (S.view === 'study' && A[act] ? 16 : 0);
   if (ms) haptic(ms);   // before the action, so a longer buzz of its own (the end of a round) takes over
+  if (PLUS_GATE[act] && !freeOff() && !PLUS_GATE[act](t)) return;   // 3.45.249: a free limit reached: the paywall instead
   A[act]?.(t, e);
 });
 
@@ -18795,6 +19228,7 @@ LOG.add('open', deviceInfo()); paintRec();
 takePairLink();
 route();
 natPlan();
+plusStart();   // 3.45.249
 if (NAT) NAT.onNotif = notifTap;   // also hears the tap that started the app
 /* 3.45.152: new here: the welcome pages, which end on the sign-in page (also after a reload halfway through them). Not signed
    in: the sign-in page. Signed in: the app opens at once, with or without internet */

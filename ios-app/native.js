@@ -217,6 +217,13 @@ window.SHI_NATIVE = {
   // iPhone only (null on Android, and the app then leaves out their buttons). restore: what this Apple Account bought;
   // null when the person closes Apple's sign-in. Google Play has nothing to restore until something is sold there
   restore: ANDROID ? null : () => System.restore().then(r => r.ids, cancelled),
+  // ShiHanzi Plus (iPhone only, null on Android). products: [{ id, price, value, currency, period, trial }] as Apple sells
+  // them here (trial: free days this account can still get). buy: Apple's pay sheet; what the account owns after it, null
+  // when closed, 'pending' when it waits for a parent's OK. owned: what it owns now. onOwned: told whenever that changes
+  products: ANDROID ? null : ids => System.products({ ids }).then(r => r.list),
+  buy: ANDROID ? null : id => System.buy({ id }).then(r => r.ids, e => e?.code === 'PENDING' ? 'pending' : cancelled(e)),
+  owned: ANDROID ? null : () => System.owned().then(r => r.ids),
+  set onOwned(f) { if (!ANDROID) System.addListener('owned', r => f(r.ids)); },
   apple: ANDROID ? null : () => SignIn.apple().catch(cancelled),
   // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,

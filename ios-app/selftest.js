@@ -17,6 +17,10 @@
   await check('native', () => must(NAT && isInstalled(), 'no native part'));
   await check('signInPlugin', () => must(Capacitor.isPluginAvailable('SignIn'), 'not registered'));
   await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
+  if (!AND) await check('store', async () => {   // StoreKit answers (an empty list until Plus is on sale in App Store Connect)
+    const list = await within(NAT.products(PLUS_IDS), 20000, 'no answer'), ids = await within(NAT.owned(), 20000, 'no answer');
+    return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
+  });
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
   await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '600 20px "Noto Serif SC"', '600 20px "Noto Serif TC"'])
     { if (f.includes('TC')) { sysFont('tw'); await wait(1500); for (let i = 0; i < 10 && !(await document.fonts.load(f, '你')).length; i++) await wait(1000); }   // its style sheet is fetched when asked for: a slow emulator needs a moment
