@@ -733,6 +733,35 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .dk-side button.on b{font-weight:600}
 /* 3.45.43 the deck page's bottom bar: Write (black since 3.45.103, with a 写 square) and Flip (red, the main button) */
 .dk-dock{display:flex;gap:10px}
+/* 3.45.251: the deck's Practise sheet rows, and the Test page */
+.ps-sub{text-align:center;margin:0 0 18px;font-size:13.5px}
+.ps-row{display:flex;align-items:center;gap:14px;width:100%;min-height:74px;padding:10px 12px 10px 14px;margin-bottom:10px;border-radius:16px;background:var(--card);box-shadow:var(--ring),0 3px 0 rgba(120,95,60,.1);text-align:left;color:var(--ink)}
+.ps-row:active{transform:translateY(2px)}
+.ps-row:disabled{opacity:.5}
+.ps-ic{flex:none;width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(178,58,44,.1);color:var(--seal)}
+.ps-ic svg.i{width:24px;height:24px}
+.ps-ic.tz{font:400 25px/1 var(--hanzi);background:var(--card);box-shadow:0 0 0 1.5px rgba(178,58,44,.32);background-image:linear-gradient(rgba(178,58,44,.2),rgba(178,58,44,.2)),linear-gradient(rgba(178,58,44,.2),rgba(178,58,44,.2));background-size:100% 1px,1px 100%;background-position:center;background-repeat:no-repeat}
+.ps-t{flex:1;min-width:0}
+.ps-t b{display:block;font-size:16.5px;line-height:1.25}
+.ps-t small{display:block;margin-top:2px;font-size:13.5px;line-height:1.3;color:var(--ink-2)}
+.ps-row em{flex:none;font-style:normal;font-size:12.5px;font-weight:600;color:var(--muted);white-space:nowrap}
+.ps-row>svg.i{flex:none;width:18px;height:18px;color:var(--line-2)}
+.tq-body{flex:1;display:flex;flex-direction:column;align-items:center;min-height:0}
+.tq-count{margin:2px 0 0;font-size:13px;font-weight:600;color:var(--muted);font-variant-numeric:tabular-nums}
+.tq-ask{margin-top:auto;padding:14px 8px 0;text-align:center}
+.tq-ask b{font:700 30px/1.15 var(--ui);letter-spacing:-.02em}
+.tq-ask b.zh{font:400 76px/1.1 var(--hanzi);letter-spacing:0}
+.tq-hint{margin:8px 0 14px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14.5px;color:var(--muted)}
+.tq .qb-grid{margin-bottom:auto}
+.tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
+.tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
+.tq-sum{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:10px;text-align:center}
+.tq-sum .ob-shi{width:112px;height:112px}
+.tq-sum h2{margin:14px 0 4px;font:600 28px/1.15 var(--display);letter-spacing:-.01em}
+.tq-xp{display:flex;align-items:center;gap:6px;margin:0;font-size:17px;color:#9A6508}
+.tq-xp svg{width:22px;height:22px}
+.tq-lab{margin:22px 0 8px;font-size:14.5px;font-weight:600;color:var(--ink-2)}
+.tq-sum .cards{width:100%;text-align:left}
 #frame.tabs .dock.dk-dock,#frame.tabs .dock.rd-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}   /* rows scrolling under the bar fade out instead of showing between the buttons */
 .dk-dock .btn{height:62px;border-radius:18px}
 .dk-write{flex:0 0 auto;gap:9px;padding:0 16px 4px 9px}
@@ -3897,7 +3926,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-ftz span{position:relative;font:400 76px/1 var(--hanzi);letter-spacing:.08em;margin-right:-.08em}
 .ob2-pile .py{margin-top:18px;font:500 20px var(--ui);color:var(--ink-2)} .ob2-pile .en{color:var(--muted);font-size:15px;text-align:center;padding:0 20px}
 .ob2-note{color:var(--muted);font-size:14px;line-height:1.45;margin:18px 4px 0;text-wrap:pretty}
-#ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-chart{--obbg:#FCF0D2} #ob.obs-habit{--obbg:#E3EDF2}
+#ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
 #ob.obs-pay .ob-dock{background:none}
 #ob .ob2-in{opacity:0;transform:translateY(12px);animation:ob2Up .5s cubic-bezier(.2,.8,.3,1) forwards;animation-delay:calc(var(--i,0) * 70ms + 60ms)}
@@ -3987,9 +4016,7 @@ button.scene-tile:active svg{opacity:.92}
 /* signin-night: the pages in between keep their light paper but take the sign-in page's warm dark as the accent, where they were red */
 #ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay){--seal:#2B2420;--seal-soft:rgba(43,36,32,.08)}
 #ob.night.obs-how1,#ob.night.obs-how2,#ob.night.obs-how3,#ob.night.obs-how4{--obbg:#F1E9DF;--jade:#2B2420}
-#ob.night.obs-chart{--obbg:#F4ECDD}
 #ob.night:not(.obs-hi):not(.obs-save):not(.obs-pay) .btn-primary:not(:disabled){background:#2B2420}
-#ob.night .ob2-bar i{background:linear-gradient(#6B5A50,var(--seal))}
 #ob.night .ob-gopt[aria-pressed="true"]{background:color-mix(in srgb,var(--card) 90%,#2B2420);box-shadow:0 0 0 2.5px #2B2420,0 3px 0 #2B2420}
 #ob.night .ob-gopt[aria-pressed="true"] .gopt-bar i{background:#2B2420}
 #ob.night .ob-opt[aria-pressed="true"] .gopt-when small{color:#2B2420}
@@ -4063,25 +4090,18 @@ button.scene-tile:active svg{opacity:.92}
 .gopt-when.after small,.gopt-when.after b,.ob-opt[aria-pressed="true"] .gopt-when.after small{color:var(--seal)}
 /* your plan chart */
 .ob2-chart{margin-top:14px;padding:18px 14px 12px;border-radius:22px;background:#fff;box-shadow:var(--ring),var(--shadow-sm)}
-.ob2-bars{position:relative;display:flex;align-items:flex-end;gap:7px;height:190px;padding-top:26px}
-.ob2-goal{position:absolute;left:0;right:0;top:26px;border-top:2px dashed #D9B45A}
-.ob2-key i.d{width:14px;height:0;border-radius:0;background:none;border-top:2px dashed #D9B45A}
-.ob2-bar{position:relative;flex:1;height:100%;display:flex;align-items:flex-end}
-.ob2-bar i{display:block;width:100%;border-radius:8px 8px 4px 4px;background:linear-gradient(#FF5C69,var(--seal));transform-origin:bottom;transform:scaleY(0);transition:transform .5s cubic-bezier(.3,1.25,.5,1)}
-.ob2-bar.rev i{background:linear-gradient(#5FA27F,var(--jade))}
-.ob2-bar.on i{transform:scaleY(1)}
-.ob2-bar .val{position:absolute;left:50%;transform:translateX(-50%);bottom:calc(var(--h) + 6px);font:700 13px/1 var(--display);background:var(--ink);color:#fff;padding:4px 6px;border-radius:7px;white-space:nowrap;opacity:0;transition:opacity .3s;z-index:1}
-.ob2-bar .val.on{opacity:1}
+/* 3.45.251: the plan as one stepped line on the normal paper page (no yellow) */
+.obs-chart .ob2-chart,.obs-chart .ob2-proof{background:var(--card)}
+.ob2-climb svg{display:block;width:100%;height:auto;overflow:visible;font-family:var(--ui)}
+.ob2-climb .ln{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.1s cubic-bezier(.4,0,.2,1)}
+.ob2-climb .ar{opacity:0;transition:opacity .5s .7s}
+.ob2-climb .fl{opacity:0;transform:translateY(6px);transition:opacity .3s 1.05s,transform .35s 1.05s cubic-bezier(.3,1.3,.5,1)}
+.ob2-climb.on .ln{stroke-dashoffset:0}.ob2-climb.on .ar,.ob2-climb.on .fl{opacity:1;transform:none}
+.ob2-axis{display:flex;justify-content:space-between;margin-top:6px;padding:0 2px;font-size:12px;font-weight:600;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){.ob2-climb .ln,.ob2-climb .ar,.ob2-climb .fl{transition:none}}
 .ob2-flag{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);opacity:0;transition:opacity .4s}
 .ob2-flag.on{opacity:1}
 .ob2-flag b{display:grid;place-items:center;width:30px;height:30px;border-radius:8px;background:var(--seal);color:#fff;font:600 17px/1 var(--hanzi)}
-.ob2-wk{display:flex;gap:7px;margin-top:8px}
-.ob2-wk span{flex:1;text-align:center;font-size:11.5px;color:var(--muted);font-weight:600}
-.ob2-key{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;margin-top:10px;font-size:12.5px;color:var(--ink-2);font-weight:600}
-.ob2-key span{display:inline-flex;align-items:center;gap:6px}
-.ob2-key i{width:11px;height:11px;border-radius:3px;background:var(--seal)}
-.ob2-key i.j{background:var(--jade)}
-.ob2-key b{color:var(--seal);font-family:var(--hanzi)}
 /* reminder: a practice prompt first */
 .ob2-perm{margin:20px 6px 0;padding:18px 18px 14px;border-radius:20px;background:#fff;box-shadow:0 20px 40px -20px rgba(20,50,70,.4)}
 .ob2-perm b{display:block;font-size:17px;line-height:1.3}
@@ -4209,12 +4229,26 @@ button.scene-tile:active svg{opacity:.92}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
 .tl-wbox{display:grid;place-items:center}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
-.tl-pick{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%;margin-top:6px}
-.tl-pick button{aspect-ratio:1;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 4px 0 rgba(120,95,60,.13);font-family:var(--hanzi);font-size:52px;color:var(--ink);transition:transform .15s}
-.tl-pick button:active{transform:translateY(2px)}
-.tl-pick button.yes{box-shadow:0 0 0 4px var(--jade),0 4px 0 rgba(120,95,60,.13);color:var(--jade)}
-.tl-pick button.no{box-shadow:0 0 0 3px var(--seal);animation:tlNo .4s}
-.tl-pick button:disabled{opacity:.4}
+/* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
+.qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
+.qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
+  box-shadow:var(--ring),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);transition:transform .15s,opacity .25s;-webkit-tap-highlight-color:transparent}
+.qb-card b{font:400 74px/1 var(--hanzi);transition:font-size .2s}
+.qb-card b.en{font:700 19px/1.2 var(--ui);padding:0 12px;letter-spacing:-.01em}
+.qb-card:not(:disabled):active{transform:translateY(3px)}
+.qb-card.yes{box-shadow:0 0 0 3px var(--jade),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF;opacity:1}
+.qb-card.yes b{color:var(--jade)}
+.qb-card.yes b:not(.en){font-size:58px}
+.qb-card .py{margin-top:10px;font:600 16px/1 var(--ui);color:var(--jade)}
+.qb-card .en{margin-top:5px;font-size:14px;color:var(--muted)}
+.qb-card span[lang]{font-family:var(--hanzi);font-size:20px}
+.qb-card.no,.qb-card.bad{box-shadow:0 0 0 3px var(--seal),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
+.qb-card.bad{opacity:1}.qb-card.bad b{color:var(--seal)}
+.qb-card b.en{color:var(--ink);margin:0}.qb-card.yes b.en{color:var(--jade)}.qb-card.bad b.en{color:var(--seal)}
+.tl-body>.qb-ask{margin-top:auto}.tl-body>.qb-grid{margin-bottom:auto}   /* the quick check sits in the middle of the page */
+.qb-card b.en{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
+.qb-card.no{animation:tlNo .4s}
+.qb-card:disabled:not(.yes):not(.bad),.qb-card.off{opacity:.4}
 @keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tl-dock .grades{padding:0}
 .tl-dock .grades[hidden]{display:grid!important;visibility:hidden;animation:none}.tl-dock .tl-next[hidden]{display:inline-flex!important;visibility:hidden}   /* 3.45.250: hidden buttons keep their room, so the card in the middle doesn't jump when they appear */
@@ -4782,23 +4816,24 @@ function route() {
   if ((r.topic || null) !== S.topic || r.view !== 'lib') S.libSel = null; S.topic = r.topic || null;
   S.hskLevel = r.lv || null; S.groupId = r.groupId || null; S.readId = r.readId || null; S.cPart = r.part || null; S.cBasics = !!r.basics; S.cUnit = r.unit || null; S.cLv = r.clv || 1;
   const d = curDeck();
-  if ((S.view === 'study' || S.view === 'write') && (!d || !d.cards.length)) {
+  if ((S.view === 'study' || S.view === 'write' || S.view === 'test') && (!d || !d.cards.length)) {
     if (S.deckId === 'today') { history.replaceState(history.state, '', '#/'); S.view = 'home'; S.deckId = null; }
     else S.view = S.deckId === 'bank' ? 'bank' : 'deck';
   }
   { // 3.45.249: today's free cards or characters are used up: back to the deck, and the paywall says why
-    const fk = S.view === 'study' ? 'cards' : S.view === 'write' ? 'write' : null;
+    const fk = S.view === 'study' || S.view === 'test' ? 'cards' : S.view === 'write' ? 'write' : null;
     if (fk && freeLeft(fk) === 0 && !(fk === 'write' && S.write?.deckId === S.deckId)) {
       if (S.deckId === 'today') { history.replaceState(history.state, '', '#/'); S.view = 'home'; S.deckId = null; } else S.view = S.deckId === 'bank' ? 'bank' : 'deck';
       setTimeout(() => paywall(fk), 80); }
   }
   if (S.view === 'study') startStudy();
   if (S.view === 'write') startWrite();
+  if (S.view === 'test') startTest();
   if (S.view === 'lesson') r.test ? utRoute(r.test) : lesRoute(r.les);
   if (S.view === 'build') { if (!S.fb || S.fb.lv !== r.city || S.fb.done) fbStart(r.city); }   // Fast build: a round of known words to prove
   else if (S.fb) { clearTimeout(S.fb.timer); S.fb = null; }
   // what you used last, for the slot under the word bank on the Decks page
-  if (d && S.deckId !== 'bank' && S.deckId !== 'today' && ['deck', 'study', 'write'].includes(S.view)) { db.last = { t: 'deck', id: S.deckId }; save(); }
+  if (d && S.deckId !== 'bank' && S.deckId !== 'today' && ['deck', 'study', 'write', 'test'].includes(S.view)) { db.last = { t: 'deck', id: S.deckId }; save(); }
   if (S.view === 'read' && !S.readId && db.readCur?.opened) { db.last = { t: 'read' }; save(); }
   render();
   LOG.add('page', S.deckId ? { deck: d?.name } : undefined);
@@ -5095,6 +5130,13 @@ function paintSide(on) {
     ${stat('pf-xp', xpSvg(), xp + ' XP', `${xpOn(dayKey(Date.now()))} today`)}</section>`);   // Profile shows these itself
 }
 matchMedia('(min-width:900px)').addEventListener('change', () => paintSide());
+/* desktop keys in a Test: 1 2 3 4 pick a card, Enter or Space goes on after a wrong answer (3.45.251) */
+addEventListener('keydown', e => {
+  const T = S.test; if (S.view !== 'test' || !T || T.done || e.ctrlKey || e.metaKey || e.altKey || S.ob) return;
+  if (document.querySelector('#sheet-root').classList.contains('open')) return;
+  if (/^[1-4]$/.test(e.key) && T.pick == null) { const b = document.querySelectorAll('#tqBody .qb-card')[+e.key - 1]; if (b) { e.preventDefault(); testPick(b); } }
+  else if ((e.key === 'Enter' || e.key === ' ') && T.pick != null && !T.ok) { e.preventDefault(); testNext(); }
+});
 /* desktop keys in a flip round: Space or Enter turns the card, 1 2 3 answer, the arrow keys go back and on */
 addEventListener('keydown', e => {
   if (S.view !== 'study' || S.study?.done || !$('#card3d') || e.ctrlKey || e.metaKey || e.altKey) return;
@@ -5120,6 +5162,7 @@ function render() {
   else if (S.view === 'deck') { app.innerHTML = DeckView(d); }
   else if (S.view === 'group') { app.innerHTML = GroupView(curGroup()); }
   else if (S.view === 'study') { app.innerHTML = StudyView(d); if (!S.study.done) mountStudy(); else { setTimeout(() => coinRain($('.done-hero'), S.study?.pay), 900); tilesShow(); } }
+  else if (S.view === 'test') { app.innerHTML = TestView(d); }
   else if (S.view === 'write') { app.innerHTML = WriteView(d); mountWrite(); if (S.write?.done) setTimeout(() => coinRain($('.ws-end'), S.write?.pay), 700); }
   else if (S.view === 'learn') { app.innerHTML = LearnView(); }
   else if (S.view === 'map') { S.mapFresh = S.lastView !== 'map'; app.innerHTML = MapView(); mountMap(); }   // mapFresh: the Map was just opened, not drawn again
@@ -9340,7 +9383,7 @@ function notifTap(x) {   // a tap on a note: the page it is about
   LOG.add('notif-tap', x);
   if (x?.go === 'word') return widgetTap();
   if (x?.go === 'streak') return streakTap();
-  if (!CLOUD.user || S.ob || cloudLock || S.view === 'study' || S.view === 'write') return;
+  if (!CLOUD.user || S.ob || cloudLock || S.view === 'study' || S.view === 'write' || S.view === 'test') return;
   if ($('.hdx')) hdxClose(true);
   closeSheet(true);
   if (x?.go === 'profile') { if (S.view !== 'profile') nav('#/profile'); } else if (S.view === 'home') route(); else nav('#/');
@@ -12849,8 +12892,7 @@ function DeckView(d) {
       : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
     <div class="dock dk-dock">${n
       ? `<button class="dk-add" data-act="add-card">${I.plus}Add</button>
-        <button class="btn btn-ink dk-write" data-act="write" aria-label="Write: English to hanzi"><span class="dk-tz" aria-hidden="true">写</span>Write</button>
-        <button class="btn btn-seal dk-flip" data-act="study"><span class="dk-ft">${I.flip}Flip ${plural((fl => fl > 0 && fl < n ? fl : n)(freeLeft('cards')), 'card')}</span><small>${sub}</small></button>`
+        <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, write or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
       : `<button class="btn btn-seal wide" data-act="add-card">${I.plus}Add your first card</button>`}</div>
   </div>`;
 }
@@ -16530,6 +16572,101 @@ function bankDeck() {
   const names = [...set].sort((a, b) => (a || 9) - (b || 9)).map(l => l ? (l === 7 ? '7–9' : l) : 'other');
   return { id: 'bank', name: set.size ? `Word bank · HSK ${names.join(', ')}` : 'Word bank', accent: ACCENTS[0], cards };
 }
+/* 3.45.251: a deck's Practise sheet: three ways to practise, each one row. On Free a row says what is left of today's allowance */
+function deckPractise() {
+  const d = curDeck(); if (!d?.cards.length) return;
+  const can = testPool(d).length >= 2;
+  const left = k => { const n = freeLeft(k); return isFinite(n) ? `<em>${n ? n + ' left today' : 'Plus'}</em>` : ''; };
+  const row = (act, ic, tz, t, sub, k, off) => `<button class="ps-row" data-go="${act}"${off ? ' disabled' : ''}><span class="ps-ic${tz ? ' tz' : ''}"${tz ? ' lang="zh"' : ''}>${ic}</span><span class="ps-t"><b>${t}</b><small>${sub}</small></span>${left(k)}${I.chev}</button>`;
+  openSheet(`<h3 style="margin-bottom:4px">Practise ${esc(d.name)}</h3><p class="muted ps-sub">${plural(d.cards.length, 'card')} · pick how</p>
+    <div class="ps-rows">${row('study', I.flip, 0, 'Flip', 'Turn each card, then say if you knew it', 'cards')}${row('write', '写', 1, 'Write', 'See the English, write the character', 'write')}${row('test', '测', 1, 'Test', can ? 'Pick the right answer out of four' : 'Needs at least two cards', 'cards', !can)}</div>`,
+  sh => { sh.querySelector('.ps-rows').onclick = e => {
+    const b = e.target.closest('[data-go]'); if (!b || b.disabled) return; const act = b.dataset.go; haptic(16);
+    if (!freeOff() && !PLUS_GATE[act](b)) return;   // today's allowance is used up: the Plus page, which closes this sheet
+    closeSheet(true); A[act](b); }; });
+}
+/* ---------- Test: pick the right answer out of four (3.45.251) ----------
+   A round over a deck's cards in a random order. Each question shows one side of a card (the side "Show first" says) and four
+   little flashcards with the other side: the right one and three others, from the same deck first, then your other words.
+   The first tap counts. Right: XP, and on to the next card by itself. Wrong: the right card is shown and a card you had learned
+   comes back soon (like Forgot). A right answer leaves the card's day alone: picking from four is easier than remembering.
+   A finished round counts for the streak. On Free every question is one of the day's cards. */
+function testPool(d) {
+  const seen = new Set(), out = [];
+  for (const c of [...d.cards, ...db.decks.flatMap(x => x.id === d.id ? [] : x.cards), ...db.bank]) { if (!c.hanzi || !c.en || seen.has(c.hanzi)) continue; seen.add(c.hanzi); out.push(c); }
+  return out;
+}
+function startTest() {
+  const d = curDeck(), left = freeLeft('cards');
+  let order = shuffle(d.cards.filter(c => c.hanzi && c.en).map(c => c.id));
+  const cap = isFinite(left) && left <= order.length; if (left < order.length) order = order.slice(0, Math.max(1, left));
+  S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
+  if (order.length) testOpts(d);
+}
+function testOpts(d) {   // the four cards of this question: same deck first, then the same number of characters, so the answer doesn't stand out
+  const T = S.test, c = cardById(d, T.order[T.i]), own = new Set(d.cards.map(x => x.hanzi)), n = [...c.hanzi].length;
+  const rank = x => (own.has(x.hanzi) ? 0 : 2) + ([...x.hanzi].length === n ? 0 : 1);
+  const others = shuffle(testPool(d).filter(x => x.hanzi !== c.hanzi && x.en !== c.en)).sort((a, b) => rank(a) - rank(b));
+  T.opts = shuffle([c, ...others.slice(0, 3)].map(x => ({ h: x.hanzi, p: x.pinyin, en: x.en }))); T.pick = null; T.ok = false;
+}
+function testCard(o, k, c) {
+  const T = S.test, done = T.pick != null, right = o.h === c.hanzi, cls = !done ? '' : right ? ' yes' : k === T.pick ? ' bad' : ' off';
+  const sz = [74, 74, 54, 40, 31][Math.min(4, [...o.h].length)] * (done && right ? .8 : 1);
+  const face = T.en ? `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>` : `<b class="en">${esc(o.en)}</b>`;
+  return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${face}${done && right ? `<span class="py">${esc(PY(o.h, o.p))}</span>${T.en ? `<span class="en">${esc(o.en)}</span>` : `<span class="en" lang="zh">${esc(o.h)}</span>`}` : ''}</button>`;
+}
+function testBody(d) {
+  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null;
+  return `<p class="tq-count">${T.i + 1} / ${n}</p>
+    <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
+    <p class="tq-hint">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green card is the right one.'}</p>
+    <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>
+    <div class="tq-dock"><button class="btn btn-primary wide" data-act="tnext"${done && !T.ok ? '' : ' hidden'}>Continue</button></div>`;
+}
+function TestView(d) {
+  const T = S.test;
+  if (T.done) return TestSummary(d);
+  return `<div class="screen fade-in tq" style="--accent:${d.accent}">
+    <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button>${sbHtml(T, (T.i + 1) / T.order.length)}</header>
+    <div class="tq-body" id="tqBody">${testBody(d)}</div></div>`;
+}
+function testPick(t) {
+  const T = S.test, d = curDeck(); if (!T || T.done || T.pick != null) return;
+  const c = cardById(d, T.order[T.i]), k = +t.dataset.k, ok = T.opts[k].h === c.hanzi;
+  T.pick = k; T.ok = ok; freeUse('cards');
+  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([12, 50, 24]); }
+  else { T.missed.push(c.id); buzz(); haptic(55); if (c.srs) srsGrade(c, 0); }
+  noteDeck(d, c.id); sbHit(T, ok); save();
+  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
+  const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
+  sbPaint(T, (T.i + 1) / T.order.length);
+  if (ok) setTimeout(() => { if (S.test === T && S.view === 'test' && T.pick === k && !T.done) testNext(); }, stillMotion() ? 500 : 950);
+}
+function testNext() {
+  const T = S.test, d = curDeck(); if (!T || T.done || T.pick == null) return;
+  if (T.i + 1 >= T.order.length) { testEnd(); return; }
+  T.i++; testOpts(d); T.flash = false;
+  const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
+  sbPaint(T, (T.i + 1) / T.order.length);
+}
+function testEnd() {
+  const T = S.test, d = curDeck();
+  T.done = true; noteRound(d); xpAdd(XP_ROUND, T);
+  LOG.add('test-round', { deck: d.name, right: T.right, of: T.order.length });
+  render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; haptic([10, 70, 16]);
+  if (T.cap && !freeOff() && !freeLeft('cards')) setTimeout(() => { if (S.test === T && S.view === 'test') paywall('cards'); }, 1600);   // that was today's free round
+}
+function TestSummary(d) {
+  const T = S.test, n = T.order.length, miss = [...new Set(T.missed)].map(id => cardById(d, id)).filter(Boolean);
+  return `<div class="screen fade-in tq tq-end" style="--accent:${d.accent}">
+    <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button></header>
+    <div class="tq-sum"><span class="ob-shi">${shiFace(miss.length ? 'happy' : 'cheer')}</span>
+      <h2>${T.right} of ${n} right</h2><p class="tq-xp">${xpSvg()}<b>+${T.xp} XP</b></p>
+      ${miss.length ? `<p class="tq-lab">${miss.length === 1 ? 'One to look at again' : 'Ones to look at again'}</p>
+        <ul class="cards">${miss.map(c => `<li><div class="crow"><span class="crow-hz">${esc(c.hanzi)}</span><span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span></div></li>`).join('')}</ul>`
+      : `<p class="tq-lab">Every card right.</p>`}</div>
+    <div class="tq-dock"><button class="btn btn-seal wide" data-act="back-deck">Done</button><button class="ob-link" data-act="test-again">Test again</button></div></div>`;
+}
 /* 3.45.100: the Practise sheet's two buttons are the deck page's: Write in white with its 写 square, Flip big and red */
 function PractiseBtns() {
   const { n: streak, today } = practiceStreak(), sub = today ? '' : streak ? `Keeps your ${streak}-day streak` : 'Starts your streak';
@@ -16823,7 +16960,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.250';
+const APP_VERSION = '3.45.251';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17520,7 +17657,7 @@ const GOALS = [[5, 'Casual'], [10, 'Regular'], [15, 'Serious'], [20, 'Intense']]
 const newPerDay = () => db.prefs.goalMin ? Math.max(2, Math.round(db.prefs.goalMin * .4)) : NEW_PER_DAY;
 let actT = 0;
 ['pointerdown', 'keydown'].forEach(t => addEventListener(t, () => { actT = Date.now(); }, { capture: true, passive: true }));
-const practising = () => S.view === 'study' || S.view === 'write' || S.view === 'lesson' || S.view === 'build' || !!$('.story') || !!$('.hdx') || !!(S.ob && ['check', 'words', 'read'].includes(OB_STEPS[S.ob.i]));
+const practising = () => S.view === 'study' || S.view === 'write' || S.view === 'test' || S.view === 'lesson' || S.view === 'build' || !!$('.story') || !!$('.hdx') || !!(S.ob && ['check', 'words', 'read'].includes(OB_STEPS[S.ob.i]));
 setInterval(() => {
   if (document.hidden || Date.now() - actT > 6e4 || !practising()) return;
   const d = db.days[dayKey(Date.now())] ||= { decks: {} }; d.sec = (d.sec || 0) + 5;
@@ -17867,14 +18004,24 @@ function obShow() {
   }
   else if (step === 'chart') {
     const lv = obLv(), left = obLeft(lv), m = O.goal || 10, per = Math.max(2, Math.round(m * .4)), wk = Math.max(1, Math.round(left / per / 7));
-    // 3.45.23: no exam any more; a plan longer than 10 weeks shows 10 bars spread over it, so the last bar is the week you finish
-    const n = Math.min(10, wk), wAt = k => wk > n ? Math.round((k + 1) * wk / n) : k + 1;
+    // 3.45.251 (ilkem picked A, and no yellow page): one red line steps up week by week to a jade flag with your word count. A long plan is drawn as 12 even steps
+    const CW = 318, CH = 220, n = Math.min(12, wk), cx = k => 6 + k / n * (CW - 12), cy = v => CH - 8 - v / left * (CH - 44);
+    let ln = `M${cx(0)} ${cy(0)}`; for (let k = 1; k <= n; k++) ln += `H${cx(k).toFixed(1)}V${cy(k === n ? left : wk > n ? left * k / n : Math.min(left, k * per * 7)).toFixed(1)}`;
+    const words = left.toLocaleString('en') + ' words', fw = Math.round(words.length * 6.7 + 20), fx = cx(n), fy = cy(left);
+    const ticks = [...new Set([Math.round(wk / 3), Math.round(wk * 2 / 3)])].filter(k => k > 0 && k < wk);
     html = obTop() + `<h2 class="ob2-q ob2-in">${HSK_NAME(lv)} done in about ${plural(wk, 'week')}</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">${m} minutes a day · ${per} new words a day</p>
-      <div class="ob2-chart ob2-in" style="--i:2"><div class="ob2-bars"><div class="ob2-goal"></div>
-        ${Array.from({ length: n }, (_, k) => { const h = Math.round(wAt(k) / wk * 100);
-          return `<div class="ob2-bar" style="--h:${h}%"><i style="height:${h}%"></i>${k === n - 1 ? `<span class="val" data-n="${left}">0</span>` : ''}</div>`; }).join('')}</div>
-        <div class="ob2-wk">${Array.from({ length: n }, (_, k) => `<span>W${wAt(k)}</span>`).join('')}</div>
-        <div class="ob2-key"><span><i class="d"></i>All of ${HSK_NAME(lv)}</span><span><i></i>New words</span></div></div>
+      <div class="ob2-chart ob2-climb ob2-in" style="--i:2"><svg viewBox="0 0 ${CW} ${CH}" aria-hidden="true">
+        ${[0, 1, 2, 3].map(i => `<path d="M0 ${cy(left * i / 3).toFixed(1)}H${CW}" stroke="#C0392B" stroke-opacity=".16" stroke-dasharray="3 4"/>`).join('')}
+        ${Array.from({ length: n - 1 }, (_, k) => `<path d="M${cx(k + 1).toFixed(1)} ${cy(0)}V${cy(left)}" stroke="#C0392B" stroke-opacity=".07"/>`).join('')}
+        <path class="ar" d="${ln}V${cy(0)}Z" fill="rgba(178,58,44,.08)"/>
+        <path class="ln" pathLength="1" d="${ln}" fill="none" stroke="#B23A2C" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+        <circle cx="${cx(0)}" cy="${cy(0)}" r="5" fill="#B23A2C" stroke="#FEFCF9" stroke-width="2"/>
+        <g class="fl"><path d="M${fx} ${fy}V${fy - 34}" stroke="#3F7A5F" stroke-width="2.5" stroke-linecap="round"/>
+          <path d="M${fx} ${fy - 34}h-${fw - 5}a5 5 0 0 0-5 5v16a5 5 0 0 0 5 5h${fw - 5}z" fill="#3F7A5F"/>
+          <text x="${fx - fw / 2}" y="${fy - 21}" text-anchor="middle" font-weight="700" font-size="12" fill="#fff">${words}</text>
+          <circle cx="${fx}" cy="${fy}" r="5.5" fill="#3F7A5F" stroke="#FEFCF9" stroke-width="2"/></g>
+        <text x="${cx(0) + 2}" y="${cy(left) - 8}" font-weight="600" font-size="11.5" fill="#978C7C">${per * 7} new words a week</text>
+      </svg><div class="ob2-axis"><span>Today</span>${ticks.map(k => `<span>Week ${k}</span>`).join('')}<span>Week ${wk}</span></div></div>
       <div class="ob2-proof ob2-in" style="--i:3"><b>A little every day beats cramming</b><p>In a flashcard study, spreading reviews out worked better than cramming for 90% of learners, even though most of them guessed cramming worked better.</p><small>Kornell, 2009, Applied Cognitive Psychology</small></div>
       <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
   }
@@ -18018,6 +18165,12 @@ function tryWords() {
   return O.tryW.w;
 }
 const pinyinOf = h => ({ 人: 'rén', 大: 'dà', 好: 'hǎo' })[h] || '';
+function tryExtra() {   // 3.45.251: a fourth card for the quick check: another one-character word of your level (none while the word lists haven't loaded)
+  const O = S.ob, lv = obLv(), W = tryWords(); if (O.tryW.x) return O.tryW.x;
+  const pool = (S.H?.levels[lv] || []).filter(r => [...r.h].length === 1 && HAN.test(r.h) && obMean(r) && !W.some(w => w.h === r.h));
+  const r = pool[Math.random() * pool.length | 0];
+  return O.tryW.x = r ? [{ h: r.h, en: obMean(r), p: r.p, lv }] : [];
+}
 const tryHz = h => zhChars(h).join('');   // in the Chinese you picked (Traditional: 變, 紅, 網, 鐘, 鐵)
 function tryHTML() {
   const O = S.ob, T = O.les ||= { k: 0, xp: 0, combo: 0, grade: null };
@@ -18056,9 +18209,9 @@ function tryPage(el) {
   else if (step === 'meet1') meet(1);
   else if (step === 'write1') box(1, true);
   else if (step === 'meet2') meet(2);
-  else if (step === 'quiz') { const ask = W[2], opts = shuffle([...W]);
-    body.innerHTML = say('focus', 'Quick check. Which one means…') + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(ask.en)}</b></div>
-      <div class="tl-pick ob2-in" style="--i:2">${opts.map(w => `<button data-tl="pick" data-w="${esc(w.h)}">${esc(tryHz(w.h))}</button>`).join('')}</div>`;
+  else if (step === 'quiz') { const ask = W[2], opts = shuffle([...W, ...tryExtra()]);   // 3.45.251 (ilkem picked B): four little flashcards in a 2 by 2 grid
+    body.innerHTML = say('focus', 'Quick check. Which card means…') + `<div class="tl-prompt qb-ask ob2-in" style="--i:1"><b>${esc(ask.en)}</b></div>
+      <div class="qb-grid tl-pick ob2-in" style="--i:2">${opts.map(w => `<button class="qb-card" data-tl="pick" data-w="${esc(w.h)}"><b lang="zh">${esc(tryHz(w.h))}</b></button>`).join('')}</div>`;
     dock.innerHTML = next(); }
   else if (step === 'bank') tryBank(el);
 }
@@ -18129,6 +18282,7 @@ function tryClick(e, el) {
     const ok = b.dataset.w === W[2].h;
     if (!ok) { b.classList.add('no'); haptic(55); buzz(); sbHit(T, false); tryBar(el); setTimeout(() => b.classList.remove('no'), 600); T.missed = true; return; }
     T.picked = true; b.classList.add('yes'); el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) x.disabled = true; });
+    b.insertAdjacentHTML('beforeend', `<span class="py">${esc(W[2].p)}</span><span class="en">${esc(W[2].en)}</span>`);   // the right card shows its sound and meaning
     tryRight(el, T.missed ? 'That’s the one.' : 'Right!'); return;
   }
   if (a === 'end') { haptic(24); obGo(OB_STEPS[O.i + 1]); }
@@ -18230,12 +18384,8 @@ function obAnim(el, step) {
     paint();
   }
   if (step === 'chart') {
-    const B = [...el.querySelectorAll('.ob2-bar')], v = el.querySelector('.ob2-bar .val'), end = 600 + B.length * 170;
-    B.forEach((b, k) => obLater(el, 600 + k * 170, () => { b.classList.add('on'); if (!stillMotion()) haptic(6 + Math.round(k * 8 / Math.max(1, B.length - 1))); }));   // 3.45.94: each bar ticks, a little harder as they grow
-    if (v) obLater(el, 600, () => { v.classList.add('on'); const n = +v.dataset.n, t0 = performance.now(), dur = stillMotion() ? 0 : end - 600;
-      const step = t => { if (!v.isConnected) return; const f = dur ? Math.min(1, (t - t0) / dur) : 1; v.textContent = Math.round(n * (1 - (1 - f) ** 2)) + ' words'; if (f < 1) requestAnimationFrame(step); };
-      requestAnimationFrame(step); });
-    obBuzz(el, end, OB_THUD, true);   // 3.45.23: a buzz as the count lands (Android; iPhone only buzzes inside a tap); 3.45.94: stronger
+    obLater(el, 500, () => el.querySelector('.ob2-climb')?.classList.add('on'));   // 3.45.251: the line draws itself, then the flag lands
+    obBuzz(el, 1750, OB_THUD, true);
   }
 }
 /* count the level up one number at a time: quick ticks first, the last ones slower, every number landing whole */
@@ -18896,6 +19046,7 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
+  'practise': () => deckPractise(), 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => testNext(), 'test-again': () => route(),   // 3.45.251
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
   'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; S.study = null;
@@ -19011,6 +19162,7 @@ function freeStoryGo() {   // the first story is free; it stays open until it is
 }
 const PLUS_GATE = {
   write: () => freeGo('write'), 'learn-write': () => freeGo('write'), 'retry-missed': () => freeGo('write'), 'write-again': () => freeGo('write'), 'write-next': () => freeGo('write'),
+  test: () => freeGo('cards'), 'test-again': () => freeGo('cards'),
   study: () => freeGo('cards'), 'learn-study': () => freeGo('cards'), 'study-again': () => freeGo('cards'), 'today-start': () => freeGo('cards'),
   'review-start': () => freeGo('cards'), 'mo-warm': () => freeGo('cards'),
   'new-deck': () => freeDeckGo() || (fabShut(), false), 'tricky-make': () => db.decks.some(d => d.tricky) || freeDeckGo(),
