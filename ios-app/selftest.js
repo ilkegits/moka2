@@ -98,6 +98,9 @@
       console.log('ADB widget-scratch');   // android.sh: the home screen, a tap on the gold, then rubbing until the phone says it is off
       for (let i = 0; i < 150 && NAT.widgetSeen?.h !== word.h; i++) await wait(500);
       must(NAT.widgetSeen?.h === word.h && NAT.widgetSeen.day === word.day, 'the phone did not say it was scratched off: ' + JSON.stringify(NAT.widgetSeen));
+      // since 3.45.217 a brand-new learner's Decks shows only the Start card, no Word of the day: a little XP on a day long
+      // ago makes this one a learner past the start, without touching the streak the checks below count
+      db.days['2020-0-1'] = { decks: {}, xp: 5 }; save();
       nav('#/'); await wait(1500);
       const H = db.hotd;
       must(H?.h === word.h && H.rev && H.day === word.day, 'today’s word in the app: ' + JSON.stringify(H && { h: H.h, rev: H.rev }));
