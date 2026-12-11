@@ -143,11 +143,10 @@ html{overscroll-behavior-y:none}
 /* 3.45.217: a new learner's one thing to do on Decks */
 .fs-card{margin:14px 0 24px;padding:16px 16px 14px;border-radius:20px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.13),0 14px 26px -18px rgba(110,45,20,.35)}
 .fs-lbl{color:var(--seal);font-size:13.5px;font-weight:700}
-.fs-lbl .hd-zh{margin-left:6px;font-size:12.5px;opacity:.75;font-weight:600}
 .fs-t{margin:4px 0 12px;font:600 22px/1.15 var(--display);color:var(--ink)}
 .fs-words{display:flex;gap:8px;margin-bottom:16px;overflow:hidden}
 .fs-w,.fs-more{display:grid;place-items:center;flex:none;min-width:50px;height:50px;padding:0 8px;border-radius:10px;font:500 23px/1 var(--hanzi);color:var(--ink);
-  background:linear-gradient(rgba(178,58,44,.13),rgba(178,58,44,.13)) center/100% 1px no-repeat,linear-gradient(rgba(178,58,44,.13),rgba(178,58,44,.13)) center/1px 100% no-repeat,var(--card-2);box-shadow:inset 0 0 0 1px rgba(178,58,44,.22)}
+  background:var(--card-2);box-shadow:inset 0 0 0 1px rgba(120,95,60,.14)}   /* 3.45.271 (ilkem: the tianzige on these words "isnt my fav"): plain tiles like the +N one, no red grid */
 .fs-more{font:600 15px/1 var(--ui);color:var(--muted);background:var(--card-2);box-shadow:inset 0 0 0 1px rgba(120,95,60,.14)}
 .fs-go{width:100%;height:54px;font-size:17.5px}
 .fs-sub{margin:10px 0 0;text-align:center;font-size:13px;color:var(--muted)}
@@ -10571,7 +10570,7 @@ function FirstStart() {
   const d = db.decks.find(x => x.cards?.length); if (!d) return '';
   const n = d.cards.length, show = d.cards.slice(0, 3), more = n - show.length;
   return `<div class="fs-card">
-    <div class="fs-lbl">Start here<span class="hd-zh">从这里开始</span></div>
+    <div class="fs-lbl">Start here</div>
     <h3 class="fs-t">${esc(d.name)}</h3>
     <div class="fs-words" aria-label="${esc(d.cards.map(c => c.hanzi).join(', '))}">${show.map(c => `<span class="fs-w">${esc(zhT(c.hanzi))}</span>`).join('')}${more > 0 ? `<span class="fs-more">+${more}</span>` : ''}</div>
     <button class="btn btn-seal fs-go" data-act="learn-study" data-id="${d.id}">Start your first ${plural(n, 'card')}</button>
@@ -17094,7 +17093,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.270';
+const APP_VERSION = '3.45.271';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
