@@ -2488,14 +2488,15 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rg{display:inline-flex;align-items:flex-start}
 .rw.new{background:radial-gradient(circle,color-mix(in srgb,var(--seal) 80%,transparent) 0.8px,transparent 1.1px) left calc(100% - 2px)/4px 4px repeat-x}
 .rw.hl{background:rgba(255,209,92,.6);transition:none}
-/* 3.45.265 (ilkem picked E): while a paragraph is read aloud, the sentence being said stays dark ink, the rest of the story
-   fades back, and the word being said turns red. No yellow box any more */
-.story-line{transition:color .35s}
-.story.rd-live .story-line{color:#C2B7A6}
-.story.rd-live .story-line .ry{transition:opacity .35s;opacity:.5}
-.story.rd-live .story-line.rd-cur{color:var(--ink)}
-.story.rd-live .story-line.rd-cur .ry{opacity:1}
-.rw.rd{color:var(--seal);transition:color .12s}
+/* 3.45.272 (ilkem, on second thought, picked D "soft paper box"): while a paragraph is read aloud, one soft paper-coloured box
+   sits behind the word being said and glides along the line to the next word; to a new line it hops (no sweep back across
+   the text) and fades in. One box (.rd-hl) moved by rdMark, so it can travel instead of blinking word to word */
+.story-line{position:relative;z-index:1}
+.rd-hl{position:absolute;left:0;top:0;z-index:0;border-radius:7px;background:#E9DFCC;opacity:0;pointer-events:none;
+  transition:transform .16s cubic-bezier(.3,.7,.4,1),width .16s cubic-bezier(.3,.7,.4,1),height .16s,opacity .14s}
+.rd-hl.on{opacity:1}
+.rd-hl.hop{transition:opacity .14s}
+@media (prefers-reduced-motion:reduce){.rd-hl{transition:opacity .1s}}
 .ry{display:none;font-family:var(--ui);font-size:calc(8px + var(--rd-fs,28px)*.22);font-weight:500;color:var(--seal);line-height:1.1;margin:-3px 0 5px;white-space:nowrap}
 .story.st-py .ry{display:block}   /* not .py: the app's .py style (red, 14px top margin) would move the card down */
 .rpop{position:absolute;z-index:6;min-width:128px;max-width:250px;background:var(--ink);color:var(--paper);border-radius:13px;padding:9px 14px 10px;
@@ -9962,7 +9963,7 @@ function StoryCard(s, foot) {
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
   let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
   const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
-  return `<article class="story${on ? ' st-py' : ''}${RD.par >= 0 ? ' rd-live' : ''}" style="--rd-fs:${sz}px">
+  return `<article class="story${on ? ' st-py' : ''}" style="--rd-fs:${sz}px"><span class="rd-hl" aria-hidden="true"></span>
       <div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>
       ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}${!li || s.br?.includes(li) ? say() : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
       ${foot || ''}
@@ -10445,25 +10446,41 @@ function sayZh(text, p) {
    these that works: the phone's Chinese voice (its word events mark the words; a voice that sends none is timed by its own
    speed, learned from each sentence it says), else Google Translate's voice over the internet (marked by how far the sound
    is), else, for Mandarin, the recorded words one after another. */
-const RD = { par: -1, at: '', cps: 3.7, skip: {}, evs: {}, met: false, u: null };   // par: the paragraph being read; cps: characters a second of the phone's voice
+const RD = { par: -1, at: '', cps: 3.7, skip: {}, evs: {}, met: false, u: null, tl: [] };
+/* 3.45.272: how long a word takes to say, in syllables, a toneless one (子, 的, 了) counted as .6 (the voice slurs it). Falls
+   back to its characters when the pinyin does not match them one to one */
+function sylLen(t) {
+  const n = [...t.h].length, S = pySyls(t.p || '');
+  return S.length === n ? S.reduce((a, [, tone]) => a + (tone ? 1 : .6), 0) : n;
+}   // par: the paragraph being read; cps: characters a second of the phone's voice
 const rdPars = s => s.lines.reduce((o, _, i) => { if (i && s.br?.includes(i)) o.push([]); o[o.length - 1].push(i); return o; }, [[]]);
 function webVoice(text, k) {   // Google Translate's voice saying a sentence (it answers only requests without a Referer: see yueSay)
   if (!document.querySelector('meta[name="referrer"]')) { const m = document.createElement('meta'); m.name = 'referrer'; m.content = 'no-referrer'; document.head.append(m); }
   const a = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${k === 'hk' ? 'yue' : SYS[k].lang}&q=${encodeURIComponent(zhT(text).slice(0, 180))}`);
   a.preload = 'auto'; return a;
 }
-function rdBtns() { $('.story')?.classList.toggle('rd-live', RD.par >= 0); $$('.rd-say').forEach(b => { const on = +b.dataset.i === RD.par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = on ? 'Stop' : 'Listen'; }); }
+function rdBtns() { $$('.rd-say').forEach(b => { const on = +b.dataset.i === RD.par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = on ? 'Stop' : 'Listen'; }); }
 function rdMark(li, wi) {
   const k = li == null ? '' : li + '.' + wi; if (k === RD.at) return; RD.at = k;
   $$('.rw.rd').forEach(x => x.classList.remove('rd'));
-  const w = k && $(`.rw[data-k="${k}"]`), line = w && w.closest('.story-line');
-  $$('.story-line.rd-cur').forEach(x => x !== line && x.classList.remove('rd-cur'));
-  if (!w) return;
-  w.classList.add('rd'); line.classList.add('rd-cur');
+  const w = k && $(`.rw[data-k="${k}"]`), hl = $('.rd-hl');
+  if (!w) { if (hl) { hl.classList.remove('on'); hl.dataset.y = ''; } return; }
+  w.classList.add('rd');
+  if (hl) {   // the paper box: glides along a line, hops to a new one
+    const b = hl.parentElement.getBoundingClientRect(), r = w.getBoundingClientRect(), x = r.left - b.left - 2, y = r.top - b.top;
+    const hop = !hl.classList.contains('on') || hl.dataset.y !== String(Math.round(y));
+    if (hop) { hl.classList.add('hop'); hl.classList.remove('on'); }
+    hl.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`; hl.style.width = r.width + 4 + 'px'; hl.style.height = r.height + 'px'; hl.dataset.y = Math.round(y);
+    if (hop) { hl.offsetWidth; hl.classList.remove('hop'); hl.classList.add('on'); }
+  }
   const r = w.getBoundingClientRect();   // the word stays on the page, clear of the top bar and the button at the bottom
   if (r.top < 64 || r.bottom > innerHeight - 170) w.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
 }
-function rdOff() { if (RD.par < 0) return; RD.par = -1; RD.u = null; rdMark(); rdBtns(); }
+function rdOff() {
+  if (RD.par < 0) return;
+  if (RD.tl.length) LOG.add('read-timing', RD.tl.join(' | ').slice(0, 900)); RD.tl = [];
+  RD.par = -1; RD.u = null; rdMark(); rdBtns();
+}
 const rdStop = () => { if (RD.par >= 0) sayStop(); };   // leaving the story
 function rdPlay(pi) {
   const s = readStory(), was = RD.par; sayStop();
@@ -10473,7 +10490,7 @@ function rdPlay(pi) {
   let eng = RD.skip[k] ? 1 : 0, by = '';
   const said = b => { if (!by) LOG.add('read-listen', { par: pi, by: by = b }); };
   const fail = () => { if (n !== sayN) return; toast(navigator.onLine ? 'The voice didn’t answer. Try again' : 'Reading aloud needs the internet'); sayStop(); };
-  RD.par = pi; rdBtns();
+  RD.par = pi; RD.tl = []; rdBtns();
   const line = i => {
     if (n !== sayN) return;
     if (i >= lines.length) return sayStop();
@@ -10481,24 +10498,26 @@ function rdPlay(pi) {
     // is 1, a comma's breath 1.6: the internet voice rests .45 s there)
     const li = lines[i], L = toks[li], text = textOf(i), W = []; let c = 0, u = 0;
     L.forEach((t, wi) => {
-      if (READ_PUNCT.test(t.h)) u += /[，、：…]/.test(t.h) ? 1.6 : 0; else W.push({ wi, c0: c, c1: c + t.h.length, u0: u, u1: u += [...t.h].length });
+      if (READ_PUNCT.test(t.h)) u += /[，、：…]/.test(t.h) ? 1.6 : 0; else W.push({ wi, c0: c, c1: c + t.h.length, u0: u, u1: u += sylLen(t) });
       c += t.h.length;
     });
     if (!W.length) return line(i + 1);
     const U = W[W.length - 1].u1;
     const mark = f => { let w = W[0]; for (const y of W) if (y.u0 <= f * U) w = y; rdMark(li, w.wi); };
     const voice = () => {
-      let t0 = 0, tick = 0, dog = 0, ev = false, sync = false, fin = false, subs = [];
+      let t0 = 0, tS = 0, tick = 0, dog = 0, ev = false, sync = false, fin = false, subs = [];
+      const evl = [];   // for the log: each word event the voice sent, as character@ms after it started
       const end = () => {
         if (fin) return; fin = true; clearInterval(tick); clearTimeout(dog); subs.forEach(clearTimeout); if (n !== sayN) return;
         const d = (performance.now() - t0) / 1000;
+        RD.tl.push(`${RD.evs[k] ? 'events' : 'clock'} ${text.length}ch ${U.toFixed(1)}syl ${((performance.now() - tS) / 1000).toFixed(2)}s cps${RD.cps.toFixed(2)}${evl.length ? ' ' + evl.slice(0, 14).join(',') : ''}`);
         if (t0 && !ev && d < .15 + U * .09) { RD.skip[k] = eng = 1; by = ''; return web(); }   // "said" in no time: a voice without a sound (a phone with no Chinese voice installed)
         if (t0 && (!ev || sync) && d > .5) RD.cps = Math.min(7, Math.max(2, (RD.cps + U / d) / 2));
         setTimeout(() => line(i + 1), 120);
       };
       RD.u = ttsSay(text, k, n, () => { RD.skip[k] = eng = 1; if (n === sayN) web(); }, {   // RD.u keeps the utterance alive: Chrome drops the events of one nobody holds
         start() {
-          if (n !== sayN || t0) return; t0 = performance.now(); said('voice'); mark(0);
+          if (n !== sayN || t0) return; t0 = tS = performance.now(); said('voice'); mark(0);
           // the first sentence from an internet voice: its sound starts late, so the clock waits 2 s for the first event
           const late = !RD.met && RD.u?.voice?.localService === false; RD.met = true;
           tick = setInterval(() => { if (n !== sayN || fin || RD.evs[k]) return clearInterval(tick); if (late && !sync && performance.now() - t0 < 2000) return; mark((performance.now() - t0) / 1000 * RD.cps / U); }, 50);
@@ -10510,6 +10529,7 @@ function rdPlay(pi) {
         bound(e) {
           if (n !== sayN || fin || e.name === 'sentence') return;
           const ci = e.charIndex, to = ci + (e.charLength || 1);
+          evl.push(`${ci}${e.charLength ? '+' + e.charLength : ''}@${tS ? Math.round(performance.now() - tS) : '?'}`);
           if (ci) ev = RD.evs[k] = true; else if (!ev) { t0 = performance.now(); sync = true; }
           if (!RD.evs[k]) return;
           subs.forEach(clearTimeout); subs = [];
@@ -10525,7 +10545,7 @@ function rdPlay(pi) {
         if (n !== sayN || tick) return; said('web'); mark(0);
         tick = setInterval(() => { if (n !== sayN || fin) return clearInterval(tick); if (a.duration > 0) mark((a.currentTime - WEB_LEAD) / Math.max(.2, a.duration - WEB_LEAD - WEB_TAIL)); }, 50);
       };
-      a.onended = () => { fin = true; clearInterval(tick); if (n === sayN) line(i + 1); };   // each sentence ends with its own quiet
+      a.onended = () => { fin = true; clearInterval(tick); RD.tl.push(`web ${text.length}ch ${(a.duration || 0).toFixed(2)}s`); if (n === sayN) line(i + 1); };   // each sentence ends with its own quiet
       a.onerror = bad; a.play().catch(e => { if (e?.name !== 'AbortError') bad(); });
     };
     const words = () => {
@@ -17091,7 +17111,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.273';
+const APP_VERSION = '3.45.274';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
