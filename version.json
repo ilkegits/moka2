@@ -1,1 +1,1 @@
-{"version": "3.45.278", "notes": "Opening the app shows ShiHanzi on seal red while Shi Shi pops up from the bottom edge to peek at the name. It never makes you wait: it goes as soon as the app is ready, and a tap skips it."}
+{"version": "3.45.279", "notes": "Test: a card you get wrong no longer comes back at the end of the round. The wrong-answer screen (your card next to the right one) stays."}

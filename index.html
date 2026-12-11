@@ -777,7 +777,6 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
 /* 3.45.276 a wrong pick: your card and the right one side by side (testMiss) */
 .tq-hint.no{color:var(--seal);font-weight:700;font-size:15.5px}
-.tq-again{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:7px;background:var(--seal-soft);color:var(--seal);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
 .tqm{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .tqm-card{position:relative;min-height:min(236px,28dvh);padding:14px 10px 16px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-align:center;
   box-shadow:0 0 0 3px var(--seal),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);-webkit-tap-highlight-color:transparent}
@@ -16926,7 +16925,7 @@ function startTest() {
   const d = curDeck(), left = freeLeft('cards');
   let order = writePick(d).filter(id => { const c = cardById(d, id); return c.hanzi && c.en; });   // a deck: every card, shuffled; the word bank: N words, missed and new ones first
   const cap = isFinite(left) && left <= order.length; if (left < order.length) order = order.slice(0, Math.max(1, left));
-  S.test = { deckId: d.id, order, n0: order.length, back: {}, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
+  S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
   if (order.length) testOpts(d);
 }
 function testOpts(d) {   // the four cards of this question: same deck first, then the same number of characters, so the answer doesn't stand out
@@ -16943,21 +16942,21 @@ function testCard(o, k, c) {
 }
 /* 3.45.276 (ilkem: a wrong pick needs more than Continue and the right card in green): the four cards give way to two, side
    by side: the one you picked, in red, and the right one, in green, each with its pinyin and meaning, so you see what you
-   mixed up. The right word is said out loud (tap it to hear it again), and the card comes back at the end of the round
-   (twice at most), so the round ends on getting it right. The button says Got it */
+   mixed up. The right word is said out loud (tap it to hear it again). The button says Got it.
+   3.45.279 (ilkem: "keep it as it was before"): a missed card no longer comes back at the end of the round */
 function testMiss(c) {
-  const T = S.test, o = T.opts[T.pick], back = T.order.indexOf(c.id, T.i + 1) > T.i;
+  const T = S.test, o = T.opts[T.pick];
   const card = (x, right) => `<${right ? `button class="tqm-card yes" data-act="say" data-h="${esc(x.h)}" data-p="${esc(x.p || '')}" aria-label="Hear ${esc(x.h)}"` : 'div class="tqm-card bad"'}>
       <small>${right ? 'Right answer' : 'You picked'}</small><b lang="zh" style="font-size:${[60, 60, 46, 34, 27][Math.min(4, [...x.h].length)]}px">${esc(x.h)}</b>
       <span class="py">${esc(PY(x.h, x.p || ''))}${right ? I.sound : ''}</span><span class="en">${esc(x.en)}</span></${right ? 'button' : 'div'}>`;
   return `<div class="tqm">${card(o, false)}${card({ h: c.hanzi, p: c.pinyin, en: c.en }, true)}</div>
-    <p class="tqm-note"><span class="tqm-shi" aria-hidden="true">${shiFace('oops')}</span><span>${back ? 'This one comes back at the end of the round.' : 'Have a good look. It will come back in your daily cards.'}</span></p>`;
+    <p class="tqm-note"><span class="tqm-shi" aria-hidden="true">${shiFace('oops')}</span><span>Have a good look at the right one, then go on.</span></p>`;
 }
 function testBody(d) {
-  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null, miss = done && !T.ok, again = T.i >= T.n0;
-  return `<p class="tq-count">${again ? '<span class="tq-again">Again</span>' : ''}${T.i + 1} / ${n}</p>
+  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null, miss = done && !T.ok;
+  return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
-    <p class="tq-hint${miss ? ' no' : ''}">${!done ? (again ? 'You missed this one. Which is it?' : T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'Not quite'}</p>
+    <p class="tq-hint${miss ? ' no' : ''}">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'Not quite'}</p>
     ${miss ? testMiss(c) : `<div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>`}
     <div class="tq-dock"><button class="btn btn-seal wide" data-act="tnext"${miss ? '' : ' hidden'}>Got it</button></div>`;
 }
@@ -16971,16 +16970,14 @@ function TestView(d) {
 function testPick(t) {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick != null) return;
   const c = cardById(d, T.order[T.i]), k = +t.dataset.k, ok = T.opts[k].h === c.hanzi;
-  const again = T.i >= T.n0;   // 3.45.276: a card you missed, asked again at the end (it counts once, on its first go)
-  T.pick = k; T.ok = ok; if (!again) freeUse('cards');
-  if (ok) { if (!again) T.right++; xpAdd(again ? 1 : 2, T); chime(); haptic([12, 50, 24]); }
+  T.pick = k; T.ok = ok; freeUse('cards');
+  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([12, 50, 24]); }
   else {
-    if (!again) T.missed.push(c.id); buzz(); haptic(55); if (c.srs && !again) srsGrade(c, 0);
-    if ((T.back[c.id] || 0) < 2) { T.back[c.id] = (T.back[c.id] || 0) + 1; T.order.push(c.id); }   // back at the end of the round, twice at most
+    T.missed.push(c.id); buzz(); haptic(55); if (c.srs) srsGrade(c, 0);
     setTimeout(() => { if (S.test === T && T.pick === k && S.view === 'test') sayZh(c.hanzi, c.pinyin); }, 600);   // the right word, out loud
   }
   noteDeck(d, c.id); sbHit(T, ok); save();
-  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h, again });
+  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
   const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
   sbPaint(T, (T.i + 1) / T.order.length);
   if (ok) setTimeout(() => { if (S.test === T && S.view === 'test' && T.pick === k && !T.done) testNext(); }, stillMotion() ? 500 : 950);
@@ -16995,7 +16992,7 @@ function testNext() {
 function testEnd() {
   const T = S.test, d = curDeck();
   T.done = true; noteRound(d); xpAdd(XP_ROUND, T);
-  LOG.add('test-round', { deck: d.name, right: T.right, of: T.n0, asked: T.order.length });
+  LOG.add('test-round', { deck: d.name, right: T.right, of: T.order.length });
   render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; haptic([10, 70, 16]);
   if (T.cap && !freeOff() && !freeLeft('cards')) setTimeout(() => { if (S.test === T && S.view === 'test') paywall('cards'); }, 1600);   // that was today's free round
 }
@@ -17004,7 +17001,7 @@ function TestSummary(d) {
   return `<div class="screen fade-in tq tq-end" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button></header>
     <div class="tq-sum"><span class="ob-shi">${shiFace(miss.length ? 'happy' : 'cheer')}</span>
-      <h2>${T.right} of ${T.n0 || n} right</h2><p class="tq-xp">${xpSvg()}<b>+${T.xp} XP</b></p>
+      <h2>${T.right} of ${n} right</h2><p class="tq-xp">${xpSvg()}<b>+${T.xp} XP</b></p>
       ${miss.length ? `<p class="tq-lab">${miss.length === 1 ? 'One to look at again' : 'Ones to look at again'}</p>
         <ul class="cards">${miss.map(c => `<li><div class="crow"><span class="crow-hz">${esc(c.hanzi)}</span><span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span></div></li>`).join('')}</ul>`
       : `<p class="tq-lab">Every card right.</p>`}</div>
@@ -17296,7 +17293,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.278';
+const APP_VERSION = '3.45.279';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
