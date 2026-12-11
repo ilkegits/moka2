@@ -775,6 +775,27 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq .qb-grid{margin-bottom:auto}
 .tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
+/* 3.45.276 a wrong pick: your card and the right one side by side (testMiss) */
+.tq-hint.no{color:var(--seal);font-weight:700;font-size:15.5px}
+.tq-again{display:inline-block;margin-right:8px;padding:2px 8px;border-radius:7px;background:var(--seal-soft);color:var(--seal);font-size:11.5px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;vertical-align:1px}
+.tqm{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
+.tqm-card{position:relative;min-height:min(236px,28dvh);padding:14px 10px 16px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-align:center;
+  box-shadow:0 0 0 3px var(--seal),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);-webkit-tap-highlight-color:transparent}
+.tqm-card small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--seal)}
+.tqm-card b{margin:6px 0 4px;font-family:var(--hanzi);font-weight:400;line-height:1.05;color:var(--seal)}
+.tqm-card .py{display:inline-flex;align-items:center;gap:6px;font:600 16px/1.2 var(--ui);color:var(--ink-2)}
+.tqm-card .py svg.i{width:17px;height:17px}
+.tqm-card .en{margin-top:4px;font-size:14px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tqm-card.bad{animation:tlNo .4s}
+.tqm-card.bad b{opacity:.85;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(178,58,44,.45)}
+.tqm-card.yes{box-shadow:0 0 0 3px var(--jade),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);animation:tqmIn .45s cubic-bezier(.3,1.5,.5,1) .12s both}
+.tqm-card.yes small,.tqm-card.yes b,.tqm-card.yes .py{color:var(--jade)}
+.tqm-card.yes:active{transform:translateY(3px)}
+@keyframes tqmIn{from{transform:scale(.86);opacity:0}}
+.tqm-note{display:flex;align-items:center;gap:10px;margin:20px 4px auto;font-size:14.5px;line-height:1.35;color:var(--ink-2);animation:tqmUp .35s ease-out .3s both}
+.tqm-shi{flex:none;width:44px;height:44px}.tqm-shi svg{width:100%;height:100%;display:block}
+@keyframes tqmUp{from{transform:translateY(8px);opacity:0}}
+@media (prefers-reduced-motion:reduce){.tqm-card.bad,.tqm-card.yes,.tqm-note{animation:none}}
 .tq-sum{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:10px;text-align:center}
 .tq-sum .ob-shi{width:112px;height:112px}
 .tq-sum h2{margin:14px 0 4px;font:600 28px/1.15 var(--display);letter-spacing:-.01em}
@@ -5884,6 +5905,78 @@ function buzz() {
     }
   } catch (_) {}
 }
+/* 3.45.276 (ilkem asked for sounds and buzzes): a short burst of noise shaped by a filter, the base of the papery sounds below */
+function noiseHit(c, t, len, f0, f1, g, q = 1, type = 'bandpass') {
+  const n = Math.max(1, c.sampleRate * len | 0), b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+  for (let k = 0; k < n; k++) d[k] = Math.random() * 2 - 1;
+  const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = type; f.Q.value = q;
+  f.frequency.setValueAtTime(f0, t); f.frequency.exponentialRampToValueAtTime(f1, t + len);
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g, t + Math.min(.02, len * .2)); v.gain.exponentialRampToValueAtTime(.0001, t + len);
+  s.connect(f).connect(v).connect(c.destination); s.start(t); s.stop(t + len + .02);
+}
+const bell = (c, t, f, len, g) => { for (const [m, k] of [[1, 1], [2, .25], [3, .08]]) {
+  const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+  v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(g * k, t + .008); v.gain.exponentialRampToValueAtTime(.0001, t + len);
+  o.connect(v).connect(c.destination); o.start(t); o.stop(t + len + .05); } };
+/* the streak going up (the Streak kept page): timed to its animation. The flame flares up with a rush of air (.55s),
+   the number rolls over with a quick run of rising ticks and lands on a bright two-note bell (.6s to 1.15s), then today's
+   dot pops in (1.1s) and gets its tick (1.4s). Each beat has its own small buzz */
+function streakUpSfx() {
+  try { const c = acx(), t = c.currentTime + .02;
+    noiseHit(c, t + .5, .42, 300, 2400, .2, 1.2);   // the flame flares
+    [0, .07, .14, .21, .28].forEach((d, i) => bell(c, t + .6 + d, 1046.5 * 2 ** (i * 2 / 12), .08, .045));   // the digits roll
+    bell(c, t + .92, 1318.5, .7, .16); bell(c, t + 1.02, 1975.5, 1.1, .13);   // and land: E6 then B6
+    noiseHit(c, t + 1.12, .07, 1800, 900, .14, 2);   // the dot pops in
+    bell(c, t + 1.42, 2637, .25, .05);   // its tick
+  } catch (_) {}
+  const at = [[550, [20, 40, 20]], [950, [35]], [1120, [14]], [1420, [10]]];
+  at.forEach(([ms, p]) => setTimeout(() => { try { navigator.vibrate ? navigator.vibrate(p) : haptic(); } catch (_) {} }, ms));
+}
+/* scratching the foil off: a scratchy rasp that plays while the finger moves, louder and brighter the faster it rubs.
+   One looping noise, its filter and volume follow the speed; it dies away a moment after the finger stops */
+function scratchSfx() {
+  let c, f, v, s;
+  try { c = acx(); const n = c.sampleRate, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let k = 0, y = 0; k < n; k++) { const x = Math.random() * 2 - 1; y = .6 * y + .4 * x; d[k] = Math.random() < .03 ? x * 2 : y; }   // grainy: rough noise with little clicks in it
+    s = c.createBufferSource(); s.buffer = b; s.loop = true; f = c.createBiquadFilter(); f.type = 'bandpass'; f.Q.value = .9; f.frequency.value = 2200;
+    const hp = c.createBiquadFilter(); hp.type = 'highpass'; hp.frequency.value = 700;
+    v = c.createGain(); v.gain.value = 0; s.connect(hp).connect(f).connect(v).connect(c.destination); s.start();
+  } catch (_) { return { move() {}, stop() {}, end() {} }; }
+  return {
+    move(speed) {   // speed: px per ms
+      const t = c.currentTime, k = Math.min(1, speed / 1.6);
+      v.gain.cancelScheduledValues(t); v.gain.setTargetAtTime(.05 + .28 * k, t, .015); v.gain.setTargetAtTime(0, t + .07, .05);
+      f.frequency.setTargetAtTime(1600 + 2600 * k + Math.random() * 400, t, .02);
+    },
+    stop() { try { const t = c.currentTime; v.gain.cancelScheduledValues(t); v.gain.setTargetAtTime(0, t, .03); } catch (_) {} },
+    end() { this.stop(); try { s.stop(c.currentTime + .3); } catch (_) {} },
+  };
+}
+/* the character uncovered: the last of the foil whooshes away, a run of sparkles rises, and a warm bell chord rings out */
+function revealSfx() {
+  try { const c = acx(), t = c.currentTime + .01;
+    noiseHit(c, t, .38, 600, 5200, .18, 1.1);
+    [1568, 1760, 2093, 2349, 2637, 3136, 3520].forEach((f, i) => bell(c, t + .05 + i * .045, f, .35, .035));
+    [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => bell(c, t + .2 + i * .012, f, 1.5, .1));
+  } catch (_) {}
+}
+/* one stroke of the brush, as long as the stroke takes to draw: the bristles touch the paper (a soft tap), drag across it
+   (a papery hiss that dulls as the ink runs out), and lift off */
+function brushSfx(ms) {
+  try { const c = acx(), t = c.currentTime + .005, len = Math.max(.12, ms / 1000);
+    noiseHit(c, t, .05, 900, 500, .16, 1.4);   // the touch
+    const n = c.sampleRate * len | 0, b = c.createBuffer(1, n, c.sampleRate), d = b.getChannelData(0);
+    for (let k = 0, y = 0; k < n; k++) { y = .8 * y + .2 * (Math.random() * 2 - 1); d[k] = y * 2.4; }   // a soft, darker noise: paper, not hiss
+    const s = c.createBufferSource(), f = c.createBiquadFilter(), v = c.createGain(); s.buffer = b; f.type = 'bandpass'; f.Q.value = .7;
+    f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(800, t + len);
+    v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.2, t + .04); v.gain.setValueAtTime(.2, t + len * .55); v.gain.exponentialRampToValueAtTime(.0001, t + len);
+    s.connect(f).connect(v).connect(c.destination); s.start(t); s.stop(t + len + .02);
+  } catch (_) {}
+}
+/* a word going into the word bank: a firm double tap you feel (iPhone: two of its ticks) */
+function bankBuzz() {
+  try { if (navigator.vibrate) { navigator.vibrate([18, 60, 30]); return; } haptic(); setTimeout(() => haptic(), 90); } catch (_) {}
+}
 
 /* radicals: the building blocks inside characters, by stroke count, each with characters that contain it */
 const RADICALS = [
@@ -10604,7 +10697,7 @@ const WEB_LEAD = .13, WEB_TAIL = .45;   // the quiet before and after the words 
 function addReadWord(t) {   // "Add to my words" in the word bubble
   const [li, wi] = t.dataset.k.split('.').map(Number), s = readStory(), w = s && storyTokens(s)[li]?.[wi]; if (!w || bankHas(w.h)) return;
   db.bank.unshift({ id: uid(), hanzi: w.h, pinyin: w.p, en: readMeaning(w.h), added: Date.now(), hsk: S.H ? S.H.byHz.get(w.h)?.lv || 0 : undefined }); save();
-  LOG.add('read-add', { hz: w.h });
+  LOG.add('read-add', { hz: w.h }); bankBuzz();
   t.outerHTML = '<div class="rpop-tag">Added to your word bank ✓</div>';
   $$('.rw').forEach(x => { const [a, b] = x.dataset.k.split('.').map(Number); if (storyTokens(s)[a]?.[b]?.h === w.h) x.classList.remove('new'); });
 }
@@ -11168,6 +11261,14 @@ function hdxScratch(el, H) {   // page 1: rub the gold off the big tianzige
   box.querySelector('.hdx-ch').textContent = H.h;   // only now, under the foil
   document.fonts?.ready.then(() => { if (!box.classList.contains('going')) { ctx.clearRect(0, 0, w, h); paintFoil(ctx, w, h); } });
   let last = null, moved = 0, done = false, sinceFlake = 0, checkT = 0;
+  /* 3.45.276 (ilkem): a scratchy sound while you rub, and a buzz all the way through: a short pulse for every bit of foil
+     the finger crosses, so it feels grainy, like scratching a real card */
+  let sfx = null, lastT = 0, sinceBuzz = 0, buzzT = 0;
+  const feel = (dist, dt) => {
+    (sfx ||= scratchSfx()).move(dist / Math.max(8, dt));
+    sinceBuzz += dist; const now = performance.now();
+    if (sinceBuzz > 9 && now - buzzT > 38) { sinceBuzz = 0; buzzT = now; try { navigator.vibrate ? navigator.vibrate(13) : haptic(); } catch (_) {} }
+  };
   const pt = e => { const b = cv.getBoundingClientRect(); return { x: (e.clientX - b.left) * w / b.width, y: (e.clientY - b.top) * h / b.height }; };
   const toFx = p => { const b = cv.getBoundingClientRect(), f = fx.getBoundingClientRect(); return { x: b.left - f.left + p.x * b.width / w, y: b.top - f.top + p.y * b.height / h }; };
   const rub = (a, b) => {
@@ -11177,7 +11278,7 @@ function hdxScratch(el, H) {   // page 1: rub the gold off the big tianzige
     if (sinceFlake > 12) { sinceFlake = 0; const q = toFx(b); hdFlake(fx, q.x, q.y); }
   };
   const cleared = () => { const d = ctx.getImageData(0, 0, cv.width, cv.height).data; let n = 0, t = 0; for (let i = 3; i < d.length; i += 64) { t++; if (d[i] < 50) n++; } return n / t; };
-  const reveal = how => { if (done) return; done = true; hdxReveal(el, H, box, how); };
+  const reveal = how => { if (done) return; done = true; sfx?.end(); sfx = null; hdxReveal(el, H, box, how); };
   const auto = () => {   // keyboard: Enter scratches the foil off in a quick zigzag
     if (done) return; box.classList.add('going');
     if (stillMotion()) return reveal('key');
@@ -11186,24 +11287,24 @@ function hdxScratch(el, H) {   // page 1: rub the gold off the big tianzige
     const step = () => { if (i >= P.length) return reveal('key');
       const to = P[i++], from = prev, s0 = performance.now();
       const seg = now => { const f = Math.min(1, (now - s0) / 90), q = { x: from.x + (to.x - from.x) * f, y: from.y + (to.y - from.y) * f };
-        rub(prev, q); prev = q; if (f < 1) requestAnimationFrame(seg); else step(); };
+        feel(Math.hypot(q.x - prev.x, q.y - prev.y), 16); rub(prev, q); prev = q; if (f < 1) requestAnimationFrame(seg); else step(); };
       requestAnimationFrame(seg); };
     step();
   };
-  cv.addEventListener('pointerdown', e => { if (done) return; e.preventDefault(); cv.setPointerCapture?.(e.pointerId); last = pt(e); box.classList.add('going'); rub(last, last); });
+  cv.addEventListener('pointerdown', e => { if (done) return; e.preventDefault(); cv.setPointerCapture?.(e.pointerId); last = pt(e); lastT = e.timeStamp; box.classList.add('going'); rub(last, last); haptic(12); });
   cv.addEventListener('pointermove', e => {
     if (!last || done) return;
-    const p = pt(e); moved += Math.hypot(p.x - last.x, p.y - last.y); rub(last, p); last = p;
+    const p = pt(e), dd = Math.hypot(p.x - last.x, p.y - last.y); moved += dd; feel(dd, e.timeStamp - lastT); lastT = e.timeStamp; rub(last, p); last = p;
     if (moved > w * .8 && Date.now() - checkT > 150) { checkT = Date.now(); if (cleared() > .55) reveal('rub'); }
   });
-  cv.addEventListener('pointerup', () => { if (!last || done) return; last = null; if (cleared() > .45) reveal('rub'); });
-  cv.addEventListener('pointercancel', () => { last = null; });
+  cv.addEventListener('pointerup', () => { sfx?.end(); sfx = null; if (!last || done) return; last = null; if (cleared() > .45) reveal('rub'); });
+  cv.addEventListener('pointercancel', () => { sfx?.end(); sfx = null; last = null; });
   box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); auto(); } });
 }
 function hdxReveal(el, H, box, how) {
   H.rev = true; save(); widgetSync(H);
   LOG.add('hotd-reveal', { hz: H.h, how });
-  try { navigator.vibrate?.(18); } catch (_) {}
+  revealSfx(); try { navigator.vibrate ? navigator.vibrate([30, 50, 18]) : haptic(); } catch (_) {}   // 3.45.276: the reveal is heard
   box.classList.add('pop'); box.removeAttribute('role'); box.removeAttribute('tabindex'); box.removeAttribute('aria-label');
   const fx = el.querySelector('.hd-fx'), b = box.getBoundingClientRect(), f = fx.getBoundingClientRect();
   for (let i = 0; i < 34; i++) hdFlake(fx, b.left - f.left + b.width * (.2 + Math.random() * .6), b.top - f.top + b.height * (.2 + Math.random() * .6), true);
@@ -11256,12 +11357,12 @@ function mountHotdSheet(sh, H) {
     const b = e.currentTarget; if (bankHas(H.h)) return;
     H.mine = true;   // added from today's card, so it stays today's character (hotdPick)
     db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
-    LOG.add('hotd-add', { hz: H.h });
+    LOG.add('hotd-add', { hz: H.h }); bankBuzz();   // 3.45.276: felt
     b.outerHTML = HdxAdd(true, true);
     say(`${H.h} is in your word bank now. It will come back in your daily cards.`, 'cheer');
   };
   const cs = [...H.h], two = cs.length > 1;
-  strokeFilm(sh, H, { log: 'hotd-play', auto: true, onCount: total => {
+  strokeFilm(sh, H, { log: 'hotd-play', auto: true, sound: true, onCount: total => {
     if (H.n !== total) { H.n = total; save(); }
     const nEl = sh.querySelector('#hsN'); if (nEl) nEl.textContent = plural(total, 'stroke');
     say(two ? `${cs.length} characters, ${total} strokes. Watch them, then write them yourself.`
@@ -11309,7 +11410,9 @@ function strokeFilm(sh, H, o = {}) {
       const m = ref.medians[i], len = m.reduce((a, q, j) => j ? a + Math.hypot(q[0] - m[j - 1][0], q[1] - m[j - 1][1]) : 0, 0) + 220;
       ink.setAttribute('d', 'M' + m.map(q => q.join(' ')).join('L')); ink.setAttribute('clip-path', `url(#${ink.dataset.id}c${i})`);
       ink.style.strokeDasharray = `${len} ${len}`;
-      anim = ink.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: stillMotion() ? 1 : 170 + len * .34, easing: 'cubic-bezier(.4,.1,.45,1)', fill: 'both' });
+      const ms = stillMotion() ? 1 : 170 + len * .34;
+      if (o.sound && ms > 1) brushSfx(ms);   // 3.45.276 Word of the day (ilkem): each stroke is heard as the brush draws it
+      anim = ink.animate([{ strokeDashoffset: len }, { strokeDashoffset: 0 }], { duration: ms, easing: 'cubic-bezier(.4,.1,.45,1)', fill: 'both' });
       anim.onfinish = () => { anim = null; ink.removeAttribute('d'); show(i + 1); res(true); };
       anim.oncancel = () => res(false);
     });
@@ -15963,7 +16066,7 @@ function dictEntry(r) {
     wrap.onclick = e => {
       if (!e.target.closest('#dcAdd') || has()) return;
       db.bank.unshift({ id: uid(), hanzi: r.h, pinyin: r.p, en: shortMeaning(r.e), added: Date.now(), hsk: S.H ? S.H.byHz.get(r.h)?.lv || 0 : undefined }); save();
-      LOG.add('dict-add', { hz: r.h }); haptic(10); toast(`Added ${hz} to your word bank`); paint();
+      LOG.add('dict-add', { hz: r.h }); bankBuzz(); toast(`Added ${hz} to your word bank`); paint();
     };
     sh.querySelector('#dcSay').onclick = () => {
       if (k === 'hk') { sayStop(); const n = sayN; ttsSay(r.h, 'hk', n, () => yueSay(r.h, n)); } else sayZh(r.h, r.p);
@@ -16369,6 +16472,7 @@ function quickAddSheet() {
       const into = [...sel].map(deckById).filter(Boolean).filter(d => addCardTo(d, card));
       save();
       LOG.add('quick-add', { hz, pinyin, en, via: Q.mode, new_in_bank: isNew, decks: into.map(d => d.name) });
+      if (isNew || into.length) bankBuzz();
       toast(`${isNew ? `Added ${hz} to your word bank` : `${hz} is already in your word bank`}${into.length ? ` · ${into.length === 1 ? into[0].name : plural(into.length, 'deck')}` : ''}`);
       setWord(''); Q.reset?.(); render();
     };
@@ -16793,7 +16897,7 @@ function startTest() {
   const d = curDeck(), left = freeLeft('cards');
   let order = writePick(d).filter(id => { const c = cardById(d, id); return c.hanzi && c.en; });   // a deck: every card, shuffled; the word bank: N words, missed and new ones first
   const cap = isFinite(left) && left <= order.length; if (left < order.length) order = order.slice(0, Math.max(1, left));
-  S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
+  S.test = { deckId: d.id, order, n0: order.length, back: {}, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
   if (order.length) testOpts(d);
 }
 function testOpts(d) {   // the four cards of this question: same deck first, then the same number of characters, so the answer doesn't stand out
@@ -16808,13 +16912,25 @@ function testCard(o, k, c) {
   const face = T.en ? `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>` : `<b class="en">${esc(o.en)}</b>`;
   return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${face}${done && right ? `<span class="py">${esc(PY(o.h, o.p))}</span>${T.en ? `<span class="en">${esc(o.en)}</span>` : `<span class="en" lang="zh">${esc(o.h)}</span>`}` : ''}</button>`;
 }
+/* 3.45.276 (ilkem: a wrong pick needs more than Continue and the right card in green): the four cards give way to two, side
+   by side: the one you picked, in red, and the right one, in green, each with its pinyin and meaning, so you see what you
+   mixed up. The right word is said out loud (tap it to hear it again), and the card comes back at the end of the round
+   (twice at most), so the round ends on getting it right. The button says Got it */
+function testMiss(c) {
+  const T = S.test, o = T.opts[T.pick], back = T.order.indexOf(c.id, T.i + 1) > T.i;
+  const card = (x, right) => `<${right ? `button class="tqm-card yes" data-act="say" data-h="${esc(x.h)}" data-p="${esc(x.p || '')}" aria-label="Hear ${esc(x.h)}"` : 'div class="tqm-card bad"'}>
+      <small>${right ? 'Right answer' : 'You picked'}</small><b lang="zh" style="font-size:${[60, 60, 46, 34, 27][Math.min(4, [...x.h].length)]}px">${esc(x.h)}</b>
+      <span class="py">${esc(PY(x.h, x.p || ''))}${right ? I.sound : ''}</span><span class="en">${esc(x.en)}</span></${right ? 'button' : 'div'}>`;
+  return `<div class="tqm">${card(o, false)}${card({ h: c.hanzi, p: c.pinyin, en: c.en }, true)}</div>
+    <p class="tqm-note"><span class="tqm-shi" aria-hidden="true">${shiFace('oops')}</span><span>${back ? 'This one comes back at the end of the round.' : 'Have a good look. It will come back in your daily cards.'}</span></p>`;
+}
 function testBody(d) {
-  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null;
-  return `<p class="tq-count">${T.i + 1} / ${n}</p>
+  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null, miss = done && !T.ok, again = T.i >= T.n0;
+  return `<p class="tq-count">${again ? '<span class="tq-again">Again</span>' : ''}${T.i + 1} / ${n}</p>
     <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
-    <p class="tq-hint">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green card is the right one.'}</p>
-    <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>
-    <div class="tq-dock"><button class="btn btn-primary wide" data-act="tnext"${done && !T.ok ? '' : ' hidden'}>Continue</button></div>`;
+    <p class="tq-hint${miss ? ' no' : ''}">${!done ? (again ? 'You missed this one. Which is it?' : T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'Not quite'}</p>
+    ${miss ? testMiss(c) : `<div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>`}
+    <div class="tq-dock"><button class="btn btn-seal wide" data-act="tnext"${miss ? '' : ' hidden'}>Got it</button></div>`;
 }
 function TestView(d) {
   const T = S.test;
@@ -16826,11 +16942,16 @@ function TestView(d) {
 function testPick(t) {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick != null) return;
   const c = cardById(d, T.order[T.i]), k = +t.dataset.k, ok = T.opts[k].h === c.hanzi;
-  T.pick = k; T.ok = ok; freeUse('cards');
-  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([12, 50, 24]); }
-  else { T.missed.push(c.id); buzz(); haptic(55); if (c.srs) srsGrade(c, 0); }
+  const again = T.i >= T.n0;   // 3.45.276: a card you missed, asked again at the end (it counts once, on its first go)
+  T.pick = k; T.ok = ok; if (!again) freeUse('cards');
+  if (ok) { if (!again) T.right++; xpAdd(again ? 1 : 2, T); chime(); haptic([12, 50, 24]); }
+  else {
+    if (!again) T.missed.push(c.id); buzz(); haptic(55); if (c.srs && !again) srsGrade(c, 0);
+    if ((T.back[c.id] || 0) < 2) { T.back[c.id] = (T.back[c.id] || 0) + 1; T.order.push(c.id); }   // back at the end of the round, twice at most
+    setTimeout(() => { if (S.test === T && T.pick === k && S.view === 'test') sayZh(c.hanzi, c.pinyin); }, 600);   // the right word, out loud
+  }
   noteDeck(d, c.id); sbHit(T, ok); save();
-  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
+  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h, again });
   const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
   sbPaint(T, (T.i + 1) / T.order.length);
   if (ok) setTimeout(() => { if (S.test === T && S.view === 'test' && T.pick === k && !T.done) testNext(); }, stillMotion() ? 500 : 950);
@@ -16845,7 +16966,7 @@ function testNext() {
 function testEnd() {
   const T = S.test, d = curDeck();
   T.done = true; noteRound(d); xpAdd(XP_ROUND, T);
-  LOG.add('test-round', { deck: d.name, right: T.right, of: T.order.length });
+  LOG.add('test-round', { deck: d.name, right: T.right, of: T.n0, asked: T.order.length });
   render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; haptic([10, 70, 16]);
   if (T.cap && !freeOff() && !freeLeft('cards')) setTimeout(() => { if (S.test === T && S.view === 'test') paywall('cards'); }, 1600);   // that was today's free round
 }
@@ -16854,7 +16975,7 @@ function TestSummary(d) {
   return `<div class="screen fade-in tq tq-end" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button></header>
     <div class="tq-sum"><span class="ob-shi">${shiFace(miss.length ? 'happy' : 'cheer')}</span>
-      <h2>${T.right} of ${n} right</h2><p class="tq-xp">${xpSvg()}<b>+${T.xp} XP</b></p>
+      <h2>${T.right} of ${T.n0 || n} right</h2><p class="tq-xp">${xpSvg()}<b>+${T.xp} XP</b></p>
       ${miss.length ? `<p class="tq-lab">${miss.length === 1 ? 'One to look at again' : 'Ones to look at again'}</p>
         <ul class="cards">${miss.map(c => `<li><div class="crow"><span class="crow-hz">${esc(c.hanzi)}</span><span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span></div></li>`).join('')}</ul>`
       : `<p class="tq-lab">Every card right.</p>`}</div>
@@ -17015,7 +17136,7 @@ function libAddWords(js) {   // the words at these places in the list: into the 
     if (sel.has('bank')) ws.forEach(([hanzi, pinyin, en, lv], i) => { if (!bankHas(hanzi)) { db.bank.unshift({ id: uid(), hanzi, pinyin, en, added: now - i, hsk: lv < 9 ? lv : 0 }); nb++; } });
     const into = [...sel].filter(id => id !== 'bank').map(deckById).filter(Boolean).filter(d => ws.map(([hanzi, pinyin, en]) => addCardTo(d, { hanzi, pinyin, en })).some(Boolean));
     if (!into.length && !nb) return;
-    save(); LOG.add('lib-one', { topic: t.k, words: ws.length, decks: into.length, bank: nb });
+    save(); LOG.add('lib-one', { topic: t.k, words: ws.length, decks: into.length, bank: nb }); bankBuzz();
     const names = [...(nb ? ['your word bank'] : []), ...into.map(d => d.name)];
     toast(`Added ${ws.length === 1 ? ws[0][0] : plural(ws.length, 'word')} to ${names.length <= 2 ? names.join(' and ') : `${names[0]} and ${plural(names.length - 1, 'deck')}`}`);
     S.libSel = null; libSelPaint();
@@ -17136,7 +17257,7 @@ function mountHsk() {
     words.forEach(w => inBank.add(w.hanzi)); sel.clear();
     $$('.row.on', list).forEach(b => { b.classList.remove('on'); b.classList.add('has'); });
     $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length;
-    LOG.add('hsk-add', { level: HSK_NAME(lv), words: words.length });
+    LOG.add('hsk-add', { level: HSK_NAME(lv), words: words.length }); bankBuzz();
     cheer(words.length); paint();
   };
   S.hskIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { rootMargin: '800px' });
@@ -17146,7 +17267,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.276';
+const APP_VERSION = '3.45.277';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18900,6 +19021,7 @@ function momentKept(n, o = {}) {
     <p class="mo-text">${n === 1 ? 'You practised today. Come back tomorrow to make it 2.' : `You practised today, so your streak went up to ${n}. Come back tomorrow for day ${n + 1}.`}</p>
     ${weekDots(n, [], { on: o.on, now: 1 })}
     ${moDock('Continue')}`, 'mo');
+  streakUpSfx();   // 3.45.276: the roll-up is heard and felt
 }
 /* v3.54 the streak card you earn at 7 days and every milestone after. v3.81: the share studio right on the page (shape,
    colour, Instagram, WhatsApp and the rest), so you share it from here without tapping a Share button first */
@@ -19265,13 +19387,13 @@ const A = {
   'goal': () => goalSheet(),
   'home': () => { S.instant = true; goBack('#/'); },
   'open-deck': t => { S.instant = true; nav('#/deck/' + t.dataset.id); },   // 3.45.98: at once, no glide and no fade-in
-  'new-deck': () => { fabShut(); nameDialog('deck'); },
-  'new-group': () => { fabShut(); nameDialog('group'); },
+  'new-deck': () => { haptic(14); fabShut(); nameDialog('deck'); },   // 3.45.276: the + and its choices are felt
+  'new-group': () => { haptic(14); fabShut(); nameDialog('group'); },
   'group-add': () => { fabShut(); groupPicker(curGroup()); },
   'toggle-group': t => groupToggle(t.dataset.id),
   'group-menu': t => groupSide(curGroup(), t),
   'group-side': t => groupSide(groupById(t.dataset.id), t),
-  'fab': () => { const r = $('#fab-root'); if (fabShut()) return; r.classList.add('open'); $('.fab', r)?.setAttribute('aria-expanded', 'true'); LOG.add('fab-open', S.view); },
+  'fab': () => { haptic(16); const r = $('#fab-root'); if (fabShut()) return; r.classList.add('open'); $('.fab', r)?.setAttribute('aria-expanded', 'true'); LOG.add('fab-open', S.view); },
   'fab-close': () => fabShut(),
   'quick-add': () => quickAddSheet(),
   'open-bank': () => nav('#/bank'),
@@ -19333,7 +19455,7 @@ const A = {
   'c1-stroke': t => { t.classList.remove('draw'); void t.offsetWidth; t.classList.add('draw'); sayZh(t.dataset.h); },
   'c1-rule': t => { const w = ruleWriters.get(t.dataset.h); if (w) w.animateCharacter(); },
   'hsk-back': () => goBack(S.hskLevel ? '#/hsk' : '#/bank'),
-  'practise-bank': () => practiseSheet(),
+  'practise-bank': () => { haptic(16); practiseSheet(); },
   'decks-sheet': () => decksSheet(),
   'bank-word': t => wordSheet(t.dataset.id),
   'deck-menu': t => deckSide(curDeck(), t),
@@ -19404,7 +19526,7 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'practise': () => deckPractise(), 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => testNext(), 'test-again': () => route(),   // 3.45.251
+  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => testNext(), 'test-again': () => route(),   // 3.45.251
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
   'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; S.study = null;
