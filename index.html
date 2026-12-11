@@ -4036,6 +4036,22 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-hw{position:absolute;inset:0}
 .ob2-fb{position:absolute;inset:0;display:grid;place-items:center;font:600 150px/1 var(--hanzi);color:var(--ink)}
 .ob2-hero .ob2-shi{position:absolute;right:-30px;bottom:-28px;width:42%;aspect-ratio:1;filter:drop-shadow(0 8px 10px rgba(80,30,10,.25))}
+/* 3.45.254: the welcome page's mahjong tile (obTile) */
+.ob2-hero.ob2-mj{width:min(196px,50vw);aspect-ratio:196/206;perspective:900px}
+.ob2-mj .ob2-shi{right:-29.6%;bottom:auto;top:-3%;width:46%;z-index:0;opacity:0;transform:translate(-62px,34px) rotate(-6deg) scale(.85)}
+.ob2-mj.still .ob2-shi{opacity:1}
+.ob2-mj-wg{width:100%;height:100%;transform-origin:50% 92%}
+.ob2-mj-sh{position:absolute;left:8%;right:8%;bottom:-22px;height:26px;border-radius:50%;background:radial-gradient(closest-side,rgba(60,40,20,.28),transparent);opacity:0}
+.ob2-mj.still .ob2-mj-sh,.ob2-mj.still .ob2-mj-drop{opacity:1}
+.ob2-mj-tilt{position:absolute;inset:0;z-index:1;transform:rotate(-4deg);transform-style:preserve-3d}
+.ob2-mj-drop{position:absolute;inset:0;transform-style:preserve-3d;opacity:0}
+.ob2-mj-tile{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(180deg)}
+.ob2-mj-tile>i,.ob2-mj-face,.ob2-mj-back{position:absolute;inset:0;border-radius:24px}
+.ob2-mj-face{background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(120,95,60,.2),inset 0 -6px 10px -6px rgba(120,95,60,.16)}
+.ob2-mj-back{background:#3F7A5F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ob2-mj-in{position:absolute;inset:8%}
+.ob2-mj-in svg.g{position:absolute;inset:0;width:100%;height:100%}
+.ob2-mj-in .ob2-hw{position:absolute;inset:0}
 .ob2-wm{margin:44px 0 10px;text-align:center;font:800 22px/1 'Baloo 2',var(--ui);color:var(--seal)}
 .ob2-h1{margin:0 0 10px;text-align:center;font:700 32px/1.1 var(--display);letter-spacing:-.02em}
 .ob2-lead{margin:0 8px;text-align:center;color:var(--ink-2);font-size:16px}
@@ -18003,7 +18019,7 @@ function obShow() {
   let html = '';
   const inn = i => `class="ob2-in" style="--i:${i}"`;
   if (step === 'hi') html = (O.night ? obWall() : '') + (O.replay ? `<div class="ob-top"><button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button></div>` : '') + `<div class="ob2-start">
-      <div class="ob2-hero"><div class="ob2-tzg">${obGrid('rgba(178,58,44,.55)')}<div class="ob2-hw"></div></div><div class="ob2-shi ob2-pop" style="--d:1.9s">${shiFace('cheer')}</div></div>
+      ${obTile()}
       <div class="ob2-wm ob2-in" style="--i:9">ShiHanzi</div><h1 class="ob2-h1 ob2-in" style="--i:10">Read Chinese in a few minutes a day</h1>
       <p class="ob2-lead ob2-in" style="--i:11">Shi Shi brings each character back just before you forget it.</p></div>
     <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay ? '' : '<button class="ob-link" data-ob="skip">I’ve used ShiHanzi before</button>'}</div>`;
@@ -18378,20 +18394,65 @@ const obLater = (el, ms, f) => setTimeout(() => { if (el.isConnected) f(); }, st
    With reduced motion nothing moves, so only the buzzes marked land (the moment it all comes to rest) play */
 const obBuzz = (el, ms, pat, land) => { if (land || !stillMotion()) obLater(el, ms, () => haptic(pat)); };
 const OB_THUD = [22, 45, 38];   // the big landing: a knock, then a firmer one
-function obDraw(el, ch, loop) {   // a character drawing itself, stroke by stroke
+/* 3.45.254: the first welcome page is a mahjong tile (ilkem's pick D from HANZI/welcome-hero-options/anim.html). A real 3D tile: 14 one-pixel
+   slices give it its thickness (ivory by the face, a beige layer, the jade back), so its edge shows as it turns. It drops in face down,
+   turns over, 学 writes itself in seal red on the face, and Shi Shi peeks out from behind it. Written once, no loop */
+const OB_TILE_T = 14;
+function obTile() {
+  let sl = '';
+  for (let i = 0; i < OB_TILE_T; i++) sl += `<i style="transform:translateZ(${OB_TILE_T / 2 - .5 - i}px);background:${i < 5 ? '#EFE5D1' : i < 8 ? '#E0D2B6' : i < 10 ? '#3F7A5F' : '#2F5E48'}"></i>`;
+  return `<div class="ob2-hero ob2-mj"><div class="ob2-mj-sh"></div><div class="ob2-shi"><div class="ob2-mj-wg">${shiFace('cheer')}</div></div>
+    <div class="ob2-mj-tilt"><div class="ob2-mj-drop"><div class="ob2-mj-tile">${sl}<b class="ob2-mj-back" style="transform:translateZ(${-OB_TILE_T / 2}px) rotateY(180deg)"></b>
+    <b class="ob2-mj-face" style="transform:translateZ(${OB_TILE_T / 2}px)"><span class="ob2-mj-in"><svg class="g" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100" stroke="rgba(178,58,44,.3)" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" fill="none"/></svg><span class="ob2-hw"></span></span></b></div></div></div></div>`;
+}
+function obTileGo(el) {
+  const hero = el.querySelector('.ob2-mj'); if (!hero) return;
+  const tile = hero.querySelector('.ob2-mj-tile'), drop = hero.querySelector('.ob2-mj-drop'), sh = hero.querySelector('.ob2-mj-sh'),
+    shi = hero.querySelector('.ob2-shi'), wg = hero.querySelector('.ob2-mj-wg'), red = css('--seal') || '#B23A2C';
+  const UP = 'rotateX(16deg) rotateY(0deg)', OUT = 'translate(0,0) rotate(14deg)';
+  if (stillMotion()) {   // nothing moves: the tile lies face up, 学 is written, Shi Shi is already peeking
+    hero.classList.add('still'); tile.style.transform = UP; shi.style.transform = OUT;
+    obDraw(el, '学', false, { color: red, outline: false }); return;
+  }
+  // each step waits for the one before (not a fixed clock), so a slow first launch can't make 学 start writing while the tile is still turning
+  const keep = a => a.finished.then(() => { a.commitStyles?.(); a.cancel(); }).catch(() => {});
+  const pause = ms => new Promise(r => obLater(el, ms, r));
+  let faceUp; const flipped = new Promise(r => { faceUp = r; });
+  obDraw(el, '学', false, { color: red, outline: false, start: flipped.then(() => pause(150)), done: () => obLater(el, 150, () => {
+    shi.style.opacity = 1; haptic(16);   // Shi Shi peeks out from behind the tile, then a little wiggle
+    keep(shi.animate([{ transform: 'translate(-62px,34px) rotate(-6deg) scale(.85)' }, { transform: 'translate(4px,-4px) rotate(18deg) scale(1.03)', offset: .7 }, { transform: OUT }],
+      { duration: 560, easing: 'cubic-bezier(.3,1.3,.5,1)', fill: 'forwards' }));
+    obLater(el, 560, () => wg.animate([{ transform: 'rotate(0)' }, { transform: 'rotate(-9deg)' }, { transform: 'rotate(8deg)' }, { transform: 'rotate(-4deg)' }, { transform: 'rotate(0)' }], { duration: 720, easing: 'ease-in-out' }));
+  }) });
+  (async () => {
+    await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // the page is on screen
+    await pause(150);
+    obBuzz(el, 340, OB_THUD);   // the tile lands
+    keep(sh.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, easing: 'ease-out', fill: 'forwards' }));
+    const d = drop.animate([{ transform: 'translateY(-70px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .6 }, { transform: 'translateY(-8px)', opacity: 1, offset: .8 }, { transform: 'translateY(0)', opacity: 1 }],
+      { duration: 560, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    keep(d); await d.finished; await pause(260);
+    const f = tile.animate([   // it turns over, lifting a little as it goes
+      { transform: 'rotateX(16deg) rotateY(180deg) translateZ(0)' }, { transform: 'rotateX(16deg) rotateY(90deg) translateZ(40px)', offset: .5 }, { transform: UP + ' translateZ(0)' }],
+      { duration: 780, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+    keep(f); await f.finished; haptic(12); faceUp();
+  })().catch(() => {});
+}
+function obDraw(el, ch, loop, o = {}) {   // a character drawing itself, stroke by stroke. o: color, outline (false: none), delay, start (a promise: begin once it settles), done (once it's written)
   const box = el.querySelector('.ob2-hw'); if (!box) return;
-  const fall = () => { box.innerHTML = `<span class="ob2-fb">${esc(ch)}</span>`; };
+  const done = () => o.done && o.done();
+  const fall = () => { box.innerHTML = `<span class="ob2-fb"${o.color ? ` style="color:${o.color}"` : ''}>${esc(ch)}</span>`; done(); };
   if (!window.HanziWriter) { fall(); return; }
   let n = 0;   // strokes, once the character's data has loaded
-  const w = HanziWriter.create(box, ch, writerOpts(box.clientWidth || 200, { showCharacter: stillMotion(), showOutline: true, outlineColor: '#EDE4D4', strokeColor: css('--ink'),
+  const w = HanziWriter.create(box, ch, writerOpts(box.clientWidth || 200, { showCharacter: stillMotion(), showOutline: o.outline !== false, outlineColor: '#EDE4D4', strokeColor: o.color || css('--ink'),
     strokeAnimationSpeed: 1.5, delayBetweenStrokes: 70, onLoadCharDataError: fall, onLoadCharDataSuccess: d => { n = d?.strokes?.length || 0; } }));
-  if (stillMotion()) return;
+  if (stillMotion()) { done(); return; }
   const again = () => { if (loop) obLater(el, 1400, () => { w.hideCharacter(); obLater(el, 300, run); }); };
   // 3.45.94: drawn one stroke at a time so each stroke gives a small buzz as it starts, and a firmer one when the character is done
-  const stroke = k => { if (!box.isConnected) return; if (k >= n) { haptic([14, 40, 22]); again(); return; }
+  const stroke = k => { if (!box.isConnected) return; if (k >= n) { haptic([14, 40, 22]); done(); again(); return; }
     haptic(10); w.animateStroke(k, { onComplete: () => obLater(el, 70, () => stroke(k + 1)) }); };
-  const run = () => { if (!box.isConnected) return; if (n) stroke(0); else w.animateCharacter({ onComplete: again }); };
-  obLater(el, loop ? 500 : 300, run);
+  const run = () => { if (!box.isConnected) return; if (n) stroke(0); else w.animateCharacter({ onComplete: () => { done(); again(); } }); };
+  if (o.start) o.start.then(() => obLater(el, 0, run)); else obLater(el, o.delay ?? (loop ? 500 : 300), run);
 }
 function obArc(el, path, done, fast) {   // the dashed arc draws from one review to the next; fast: 3.45.190 (ilkem: "quicker") the three hops of Tricky words
   const L = path.getTotalLength(), wait = fast ? 120 : 500, draw = fast ? 420 : 900; path.style.strokeDasharray = L; path.style.strokeDashoffset = L;
@@ -18400,7 +18461,7 @@ function obArc(el, path, done, fast) {   // the dashed arc draws from one review
 }
 function obAnim(el, step) {
   const O = S.ob;
-  if (step === 'hi') { obDraw(el, '学'); obBuzz(el, 2150, OB_THUD); }   // 3.45.94: Shi Shi pops up
+  if (step === 'hi') obTileGo(el);   // 3.45.254: the mahjong tile drops, turns over, 学 writes itself, Shi Shi peeks out
   if (step === 'hello') { obBuzz(el, 260, 18); obType(el, el.querySelector('#ob2Bub'), 'Thousands of characters, not much time? | I’ll help you keep every one.'); }
   if (step === 'pay') pfAnim(el, O.pp || 0);
   if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
