@@ -4331,8 +4331,22 @@ button.scene-tile:active svg{opacity:.92}
 .tl-bank{display:flex;align-items:center;gap:12px;width:min(100%,320px);padding:14px 16px;border-radius:18px;background:var(--card);box-shadow:var(--ring),var(--shadow-sm)}
 .tl-bank.bump{animation:tlBump .35s cubic-bezier(.3,1.5,.5,1)}
 @keyframes tlBump{40%{transform:scale(1.05)}}
-.tl-bk-ic{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:var(--seal-soft);color:var(--seal)}
-.tl-bk-ic svg.i{width:24px;height:24px}
+/* 3.45.262 (ilkem picked D: "like in D, but it's too big for the bubble, make it coherent"): the icon is the Decks Word bank pile (.wbp) in
+   small, in the same 44px spot the old icon had: the newest word on a plain card, straight, and under it the edges of the cards beneath
+   (up to three, as the bank grows), the same paper tints. Each word that flies in lands on top */
+.tl-bk-pile{flex:none;position:relative;width:44px;height:44px}
+.tl-bk-pile .e,.tl-bk-pile .f{position:absolute;left:4px;right:4px;top:3px;height:30px;border-radius:7px}
+.tl-bk-pile .e{background:#F6F0E4;box-shadow:0 0 0 1px rgba(120,95,60,.12);transform:translateY(calc(var(--k) * 3.5px));transition:opacity .3s}
+.tl-bk-pile .e:nth-child(2){background:#EFE7D8}
+.tl-bk-pile .e:nth-child(3){background:#E8DECC;box-shadow:0 0 0 1px rgba(120,95,60,.14),0 4px 6px -4px rgba(70,45,20,.35)}
+.tl-bk-pile .e.off{opacity:0}
+.tl-bk-pile .f{z-index:3;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.13),0 1px 0 rgba(255,255,255,.9) inset;
+  font:400 19px/1 var(--hanzi);color:var(--ink)}
+.tl-bk-pile .f.l2{font-size:14px;letter-spacing:-.02em}
+.tl-bk-pile .f.l3{font-size:10.5px;letter-spacing:-.04em}
+.tl-bk-pile .f.none{background:none;box-shadow:inset 0 0 0 1.2px var(--line-2)}
+.tl-bk-pile .f.drop{animation:tlPileDrop .38s cubic-bezier(.3,1.4,.5,1)}
+@keyframes tlPileDrop{0%{transform:translateY(-7px) scale(1.12);opacity:.3}}
 .tl-bk-t{flex:1;display:flex;flex-direction:column}
 .tl-bk-t b{font-size:16.5px}
 .tl-bk-t small{font-size:13.5px;color:var(--muted)}
@@ -17038,7 +17052,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.261';
+const APP_VERSION = '3.45.262';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18455,16 +18469,23 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
   const total = db.bank.length;
   body.innerHTML = `<div class="tl-end">${obSay('cheer', 'Lesson done! These are yours now.')}
     <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="zh">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
-    <div class="tl-bank" id="tlBank"><span class="tl-bk-ic">${I.decks}</span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
+    <div class="tl-bank" id="tlBank"><span class="tl-bk-pile" aria-hidden="true"><i class="e" style="--k:3"></i><i class="e" style="--k:2"></i><i class="e" style="--k:1"></i><b class="f" lang="zh"></b></span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
     <p class="tl-xpl" id="tlXp">${xpSvg()}<b>+${T.xp} XP</b> in your first lesson</p></div>`;
   dock.innerHTML = '<button class="btn btn-primary" data-tl="end" hidden>Continue</button>';
   const cards = [...body.querySelectorAll('.tl-mini')], bank = body.querySelector('#tlBank'), btn = dock.querySelector('[data-tl="end"]');
   let got = 0;
-  const land = () => { got++; body.querySelector('#tlBkC').textContent = '+' + got; body.querySelector('#tlBkN').textContent = plural(Math.max(0, total - 3) + got, 'word');
+  const before = Math.max(0, total - 3), pf = body.querySelector('.tl-bk-pile .f'), edges = [...body.querySelectorAll('.tl-bk-pile .e')].reverse();
+  const old = db.bank.filter(b => !W.some(w => w.h === b.hanzi)).sort((a, b) => (b.added || 0) - (a.added || 0))[0];
+  const pile = (n, hz, drop) => {   // n words in the bank; hz on the top card
+    edges.forEach((e, k) => e.classList.toggle('off', k >= Math.min(3, n - 1)));
+    const len = [...(hz || '')].length; pf.textContent = len > 3 ? [...hz].slice(0, 3).join('') : hz || ''; pf.className = 'f' + (!n ? ' none' : len === 2 ? ' l2' : len > 2 ? ' l3' : '');
+    if (drop) { void pf.offsetWidth; pf.classList.add('drop'); } };
+  pile(before, before ? old?.hanzi && tryHz(old.hanzi) : '');
+  const land = () => { got++; pile(before + got, tryHz(W[got - 1].h), true); body.querySelector('#tlBkC').textContent = '+' + got; body.querySelector('#tlBkN').textContent = plural(Math.max(0, total - 3) + got, 'word');
     bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
   if (stillMotion()) { cards.forEach(c => c.style.opacity = 0); for (let i = 0; i < 3; i++) land(); return; }
   cards.forEach((c, i) => obLater(el, 900 + i * 420, () => {
-    const a = c.getBoundingClientRect(), b = bank.getBoundingClientRect(), dx = b.left + 34 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
+    const a = c.getBoundingClientRect(), pr = body.querySelector('.tl-bk-pile').getBoundingClientRect(), dx = pr.left + pr.width / 2 - (a.left + a.width / 2), dy = pr.top + pr.height / 2 - (a.top + a.height / 2);
     c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .45 - 40}px) rotate(${(i - 1) * 8}deg) scale(.8)`, opacity: 1, offset: .55 },
       { transform: `translate(${dx}px,${dy}px) scale(.18)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' }).onfinish = land;
   }));

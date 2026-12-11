@@ -1,1 +1,1 @@
-{"version": "3.45.261", "notes": "The first lesson's progress bar now does what it does in lessons: each card you turn over counts toward your run, so it turns orange at 2 in a row, catches fire with a buzz at 3, and blazes with sparks at 5."}
+{"version": "3.45.262", "notes": "At the end of the first lesson, the Word bank row shows a small pile of cards instead of the pink icon: the newest word on top and the edges of the cards beneath, like the Word bank card on Decks. Each new word lands on the pile as it flies in."}
