@@ -1,1 +1,1 @@
-{"version": "3.45.260", "notes": "The English side of the flashcards is lighter: the meaning is in medium weight instead of bold, on deck cards and in the first lesson. The card itself is unchanged."}
+{"version": "3.45.261", "notes": "The first lesson's progress bar now does what it does in lessons: each card you turn over counts toward your run, so it turns orange at 2 in a row, catches fire with a buzz at 3, and blazes with sparks at 5."}

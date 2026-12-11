@@ -17038,7 +17038,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.260';
+const APP_VERSION = '3.45.261';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18390,9 +18390,10 @@ function tryBar(el) {
   const tmp = document.createElement('div'); tmp.innerHTML = sbHtml(T, T.k / TRY_STEPS.length);
   a.replaceWith(tmp.children[0]); x.replaceWith(tmp.children[0]);
 }
-function tryGo(el) {   // the next part of the lesson, in place (the page itself stays, so the bar moves on smoothly)
+function tryGo(el, hit) {   // the next part of the lesson, in place (the page itself stays, so the bar moves on smoothly)
   const T = S.ob.les; T.k = Math.min(TRY_STEPS.length - 1, T.k + 1);
-  T.flash = false; tryBar(el); tryPage(el);
+  if (hit) sbHit(T, true); else T.flash = false;   // hit: a card met counts toward the run, so the bar does what it does in lessons
+  tryBar(el); tryPage(el);
   LOG.add('onboarding-try', { step: TRY_STEPS[T.k] });
 }
 function tryClick(e, el) {
@@ -18409,7 +18410,10 @@ function tryClick(e, el) {
     if (on && i === 2) el.querySelector('#tlGrades').hidden = false;
     return;
   }
-  if (a === 'next') { haptic(24); tryGo(el); return; }
+  /* 3.45.261 (ilkem: "keep the bar as it is, I just want to see the animations also in the onboarding game"): with only four answers the
+     run never reached the flame. Each card you turn over and move on from now counts too: 2 in a row turns it orange, 3 lights the
+     flame (with its buzz), 5 blazes with sparks, the same bar and buzzes as in lessons */
+  if (a === 'next') { haptic(24); tryGo(el, /^meet[01]$/.test(TRY_STEPS[T.k])); return; }
   if (a === 'check') { haptic(24); tryCheck(el); return; }
   if (a === 'undo' || a === 'clear') { const F = T.free; if (!F || F.busy || T.ready) return; haptic(10);
     if (a === 'undo') F.box._strokes.pop(); else F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); F.tools(); return; }
@@ -18421,6 +18425,7 @@ function tryClick(e, el) {
     const g = +b.dataset.g; T.grade = g; haptic(g === 2 ? [12, 50, 24] : 24);
     el.querySelectorAll('#tlGrades .gbtn').forEach(x => { x.disabled = true; x.style.opacity = x === b ? 1 : .35; });
     sbHit(T, g > 0); if (g > 0) { T.xp += [1, 2, 3][g]; T.xpUp = true; chime(); }
+    T.k++; tryBar(el); T.k--;   // 3.45.261: the bar answers the grade at once (at 5 in a row: the blaze and its sparks), as tryRight does
     const h = el.querySelector('#tlHint'); if (h) h.textContent = ['It comes back again soon, until it sticks.', 'It comes back tomorrow.', 'It comes back in 3 days. Shi Shi waits until just before you’d forget.'][g];
     setTimeout(() => { if (S.ob === O && TRY_STEPS[T.k] === 'meet2') tryGo(el); }, 1700);
     return;
