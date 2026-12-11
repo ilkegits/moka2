@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content">
-<meta name="theme-color" content="#F6F1E8">
+<meta name="theme-color" content="#FAF7F1">
 <meta name="google" content="notranslate">
 <meta name="color-scheme" content="only light">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -36,7 +36,7 @@
 /* ǖ ǘ ǚ ǜ (lǜ, nǚ) from a system font: Satoshi has no ü with tone marks and would show the mark beside the letter */
 @font-face{font-family:"PyMarks";src:local("Segoe UI"),local("SegoeUI"),local("Helvetica Neue"),local("HelveticaNeue"),local("Roboto"),local("Arial");unicode-range:U+01D5-01DC}
 :root{
-  --paper:#F6F1E8; --paper-deep:#EAE1D0; --card:#FEFCF9; --card-2:#F7F1E6;
+  --paper:#FAF7F1; --paper-deep:#EAE1D0; --card:#FEFCF9; --card-2:#F7F1E6;
   --ink:#1E1A15; --ink-2:#4A433A; --muted:#978C7C; --line:#E3D8C6; --line-2:#D2C4AD;
   --seal:#B23A2C; --seal-btn:#FF3040; --seal-btn-top:#FF5C69; --seal-ink:#FFF8F2; --seal-soft:rgba(178,58,44,.09);
   --jade:#3F7A5F; --jade-soft:rgba(63,122,95,.12);
@@ -4131,7 +4131,7 @@ button.scene-tile:active svg{opacity:.92}
    app screens in their own colours on the app's cream paper; red only in the seal, the word ShiHanzi and the email button */
 #ob.obs-save:not(.night){--obbg:var(--paper);overflow-x:hidden}
 #ob.obs-save:not(.night) .ob-bg{position:absolute;inset:0;overflow:hidden;pointer-events:none}
-#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) 450px,rgba(246,241,232,.92) 500px,rgba(246,241,232,.08) 640px,rgba(246,241,232,0) 100%)}
+#ob.obs-save:not(.night) .ob-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--obbg) 0,var(--obbg) 450px,rgba(250,247,241,.92) 500px,rgba(250,247,241,.08) 640px,rgba(250,247,241,0) 100%)}
 #ob.obs-save:not(.night) .ob-wall img{box-shadow:0 10px 24px -12px rgba(60,40,20,.35),0 0 0 1px rgba(120,95,60,.12)}
 #ob.obs-save:not(.night) .ob-in>:not(.ob-bg){position:relative;z-index:1}
 #ob.obs-save:not(.night) .ob-dock{position:sticky;z-index:2;margin-top:0;padding-top:24px;gap:10px}
@@ -17304,7 +17304,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.282';
+const APP_VERSION = '3.45.283';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
