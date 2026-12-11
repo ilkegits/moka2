@@ -1040,7 +1040,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .fc-py .icon-btn{width:34px;height:34px;color:var(--ink-2);background:rgba(30,26,21,.06)}
 .face .fc-en{font-family:var(--display);font-weight:500;letter-spacing:0;color:var(--muted);padding:0 8px}
 .fc-en{font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
-.fc-q{font-weight:800;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
+.fc-q{font-weight:700;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}
 /* 3.45.55: the Aa button in the cards' top bar: each tap makes the card's words the next size up, and after the biggest
    back to the smallest (db.prefs.cardScale). 3.45.121 (ilkem: "i only want Aa, no grey box, no dots"): just the letters */
 .bar .fs-btn{flex:none;width:40px;height:40px;color:var(--ink-2)}
@@ -4120,7 +4120,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-sw::after{content:"";position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:transform .2s}
 .ob2-sw[aria-pressed="true"]{background:#2BB673}
 .ob2-sw[aria-pressed="true"]::after{transform:translateX(20px)}
-.btn-white{background:#fff;color:#C8202F;--edge:rgba(120,20,20,.18);--drop:rgba(80,0,0,.5);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:4px}
+.btn-white{background:#fff;color:#C8202F;--edge:rgba(120,20,20,.18);--drop:rgba(80,0,0,.5);box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);padding-bottom:1px}
 .obs-pay .ob2-fine{margin:2px 0 0;text-align:center;font-size:13px;opacity:.9}
 .obs-pay .ob-link{color:#fff;opacity:.85}
 @media (prefers-reduced-motion:reduce){
@@ -4162,17 +4162,8 @@ button.scene-tile:active svg{opacity:.92}
 .pw-head h2 span{color:var(--seal)}
 .pw-list{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
 .pw-list li{display:flex;align-items:center;gap:12px;font-size:15.5px;font-weight:600}
-.pw-list li i{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:var(--jade-soft);color:var(--jade);font-style:normal;font-family:var(--hanzi);font-size:16px}
-.pw-tl{position:relative;margin:18px 0 6px;padding:4px 0 0 0}
-.pw-tl h3{margin:0 0 12px;font-size:16px;font-weight:800}
-.pw-step{position:relative;display:flex;gap:14px;padding-bottom:12px}
-.pw-step:not(:last-child)::before{content:"";position:absolute;left:15px;top:30px;bottom:0;width:3px;border-radius:2px;background:var(--line)}
-.pw-step:first-of-type:not(:last-child)::before{background:linear-gradient(var(--seal),var(--line))}
-.pw-dot{flex:none;width:33px;height:33px;border-radius:50%;display:grid;place-items:center;background:var(--fill);color:var(--ink-2)}
-.pw-dot svg.i{width:18px;height:18px}
-.pw-step.now .pw-dot{background:var(--seal);color:var(--seal-ink)}
-.pw-step b{display:block;font-size:15px}
-.pw-step small{display:block;font-size:13.5px;color:var(--ink-2)}
+.pw-list li i{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:#fff;font-style:normal}
+.pw-list li i svg.i{width:15px;height:15px;stroke-width:3}
 .pw-plans{display:flex;flex-direction:column;gap:10px;margin:6px 0 0}
 .pw-plan{position:relative;display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border-radius:16px;background:var(--card);text-align:left;box-shadow:0 0 0 2px rgba(120,95,60,.14)}
 .pw-plan[aria-pressed="true"]{box-shadow:0 0 0 2.5px var(--seal);background:color-mix(in srgb,var(--card) 92%,var(--seal))}
@@ -4204,7 +4195,8 @@ button.scene-tile:active svg{opacity:.92}
 .tl-say .ob-say{margin:4px 0 10px;gap:10px}
 .tl-say .ob-shi{width:56px;height:56px}
 .tl-say .ob-bub{margin-bottom:10px;font-size:16.5px}
-.tl-stage{width:100%;display:grid;place-items:center;perspective:1300px;padding:4px 0}
+.tl-stage{width:100%;display:grid;place-items:center;perspective:1300px;padding:4px 0;margin-top:auto}
+.tl-stage+.tl-hint{margin-bottom:auto}   /* 3.45.250: the card sits in the middle of the space under the bubble, not right under it */
 .tl-wrap{width:min(100%,290px);aspect-ratio:307/320;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .tl-card{transition:transform .55s cubic-bezier(.3,.9,.3,1)}
 .tl-card.on{transform:rotateY(180deg)}
@@ -4213,7 +4205,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-ok{display:inline-flex;align-items:center;gap:6px;color:var(--jade);font-weight:700;font-size:15.5px}
 .tl-ok svg.i{width:18px;height:18px;stroke-width:2.6}
 .tl-prompt{display:flex;flex-direction:column;align-items:center;gap:2px;margin:0 0 12px}
-.tl-prompt b{font-size:26px;font-weight:800;letter-spacing:-.01em}
+.tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
 .tl-wbox{display:grid;place-items:center}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
@@ -4225,7 +4217,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-pick button:disabled{opacity:.4}
 @keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tl-dock .grades{padding:0}
-.tl-dock .grades[hidden]{display:none}
+.tl-dock .grades[hidden]{display:grid!important;visibility:hidden;animation:none}.tl-dock .tl-next[hidden]{display:inline-flex!important;visibility:hidden}   /* 3.45.250: hidden buttons keep their room, so the card in the middle doesn't jump when they appear */
 .tl-end{width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
 .tl-end .tl-fly{margin-top:auto}
 .tl-end .tl-xpl{margin-bottom:auto}
@@ -4468,7 +4460,7 @@ function seed() {
     decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, seed: true, cards: mk([
       ['hello', '你好', 'nǐ hǎo'], ['thank you', '谢谢', 'xiè xie'], ['friend', '朋友', 'péng you'],
       ['to study', '学习', 'xué xí'], ['cat', '猫', 'māo'], ['tea', '茶', 'chá'],
-      ['library', '图书馆', 'tú shū guǎn'], ['have a safe trip', '一路平安', 'yí lù píng ān'],
+      ['teacher', '老师', 'lǎo shī'], ['house', '房子', 'fáng zi'],
     ]) }],
   };
 }
@@ -12858,7 +12850,7 @@ function DeckView(d) {
     <div class="dock dk-dock">${n
       ? `<button class="dk-add" data-act="add-card">${I.plus}Add</button>
         <button class="btn btn-ink dk-write" data-act="write" aria-label="Write: English to hanzi"><span class="dk-tz" aria-hidden="true">写</span>Write</button>
-        <button class="btn btn-seal dk-flip" data-act="study"><span class="dk-ft">${I.flip}Flip ${plural(n, 'card')}</span><small>${sub}</small></button>`
+        <button class="btn btn-seal dk-flip" data-act="study"><span class="dk-ft">${I.flip}Flip ${plural((fl => fl > 0 && fl < n ? fl : n)(freeLeft('cards')), 'card')}</span><small>${sub}</small></button>`
       : `<button class="btn btn-seal wide" data-act="add-card">${I.plus}Add your first card</button>`}</div>
   </div>`;
 }
@@ -16831,7 +16823,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.249';
+const APP_VERSION = '3.45.250';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17590,8 +17582,8 @@ const OB_FOR = [['exam', '考', 'The HSK exam', 'Words from the exam lists, plan
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'sys', 'why', 'level', 'plan', 'try', 'goal', 'chart', 'pay', 'save'];   // 3.45.249: 'try', the first lesson, played, in place of how1-how4   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
-const OB_PROG = { sys: .06, why: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
+const OB_STEPS = ['hi', 'hello', 'why', 'sys', 'level', 'plan', 'try', 'goal', 'chart', 'pay', 'save'];   // 3.45.249: 'try', the first lesson, played, in place of how1-how4   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
+const OB_PROG = { why: .06, sys: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
 const OB_READ = {
@@ -18566,7 +18558,7 @@ function iconBadge() {
 addEventListener('visibilitychange', () => { if (document.hidden) iconBadge(); });
 
 /* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
-   The tested parts: a "how your free trial works" timeline with a reminder before any charge, the yearly plan picked
+   The tested parts: what Plus gives as a ticked list (3.45.250, in place of the trial timeline), the yearly plan picked
    first with its monthly price, a headline about your own goal, a close button and "Not now" in plain sight. */
 /* Prices in the buyer's own money (3.45.184). $5.99 a month, $39.99 a year. Like the app stores, each currency has its own
    round price point, not a live conversion (₺249.99, not ₺251.37). The country comes from the phone's time zone (where you
@@ -18737,12 +18729,7 @@ function paywall(why) {   // why: a key of PW_WHY (the limit you just hit), or n
     const html = `<div class="pw-top"><button class="icon-btn" data-act="mo-close" aria-label="Close">${I.close}</button>${s === FAKE_STORE ? '<span class="pw-tag">Test · nothing is charged</span>' : '<span></span>'}<button class="pw-rest" data-pw="restore">Restore</button></div>
       <div class="pw-head"><span class="ob-shi">${shiFace(W?.[2] || 'cheer')}</span><h2>${W ? esc(W[0]) : `${esc(PW_HEAD[head] || 'Learn Chinese faster')} with <span>ShiHanzi Plus</span>`}</h2></div>
       ${W ? `<p class="pw-why">${esc(W[1])}</p>` : ''}
-      ${tr ? `<div class="pw-tl"><h3>How your free trial works</h3>
-        <div class="pw-step now"><span class="pw-dot">${I.check}</span><div><b>Today</b><small>Everything opens: every word to write, all your cards, a story every day, all 77 topic decks.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.bell}</span><div><b>Day ${PP.trial - 2}</b><small>We remind you that the trial is ending.</small></div></div>
-        <div class="pw-step"><span class="pw-dot">${I.read}</span><div><b>Day ${PP.trial}</b><small>You pay ${esc(PP.year)} for the year. Cancel any time before.</small></div></div></div>`
-      : `<ul class="pw-list"><li><i>写</i>Write every word, as often as you like</li><li><i>卡</i>Flip all your cards, every day</li>
-        <li><i>读</i>A new story every day, at 2, 5 or 10 minutes</li><li><i>组</i>Unlimited decks and all 77 topic decks</li><li><i>冰</i>Streak freezes</li></ul><div style="height:10px"></div>`}
+      <ul class="pw-list">${['Unlimited writing, every word you have', 'Unlimited cards, every day', 'Unlimited decks, and all 77 topic decks', 'A new story every day, up to 10 minutes', 'Unlimited drawing in the dictionary', 'Streak freezes for the days you miss'].map(t => `<li><i>${I.check}</i>${t}</li>`).join('')}</ul><div style="height:14px"></div>   ${''/* 3.45.250 (ilkem): what you get, with ticks, for both plans; the Today / Day 5 / Day 7 trial timeline is gone. The free week is still on the Yearly row, the button and the line under it */}
       <div class="pw-plans">${P.map(([k, t, sub, pr, per, save]) => `<button class="pw-plan" data-plan="${k}" aria-pressed="${plan === k}">${save ? `<span class="pw-save">${save}</span>` : ''}<span class="pw-radio"></span>
         <span class="pw-pt"><b>${t}</b><small>${esc(sub)}</small></span><span class="pw-price">${esc(pr)}<small>${per}</small></span></button>`).join('')}</div>
       <div class="ob-dock"><button class="btn btn-seal" data-pw="buy">${tr ? 'Start my free week' : plan === 'year' ? 'Continue with Yearly' : 'Continue with Monthly'}</button>
