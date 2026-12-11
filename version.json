@@ -1,1 +1,1 @@
-{"version": "3.45.265", "notes": "The top-left corner of Decks says ShiHanzi, with Shi in red, in place of the small red seal."}
+{"version": "3.45.266", "notes": "The Word bank card shows your newest word on a small pile of cards, centred on the top card. When a story is read aloud, the sentence being said stays dark, the rest fades, and the word being said turns red (no more yellow box). Words in a deck no longer have dots; instead, Edit deck in the deck's ··· menu puts a red minus before each card to delete it, with Undo."}

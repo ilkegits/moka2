@@ -692,6 +692,25 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .wbp-l{font-size:14px;color:var(--ink-2)}
 .wbp-new{margin-left:auto;padding:3px 8px;border-radius:7px;background:var(--jade-soft);color:var(--jade);font-size:12.5px;font-weight:600;white-space:nowrap}
 .wbp-edge{position:absolute;left:0;right:0;height:24px;border-radius:0 0 16px 16px;background:#F6F0E4;box-shadow:0 0 0 1px rgba(120,95,60,.12)}
+/* 3.45.265 (ilkem picked B, "the hanzi should look centered on the tile"): the newest word sits on the pile mark (the first
+   lesson's Word bank pile, bigger), so the card itself is flat. The tile trims its word to the character's own square
+   (text-box), so it sits in the middle in any phone's Chinese font */
+.wbp.pl{padding-bottom:0}
+.wbp-pile{flex:none;position:relative;width:64px;height:62px}
+.wbp-pile .e,.wbp-pile .f{position:absolute;left:3px;right:3px;top:2px;height:48px;border-radius:10px}
+.wbp-pile .e{background:#F6F0E4;box-shadow:0 0 0 1px rgba(120,95,60,.12);transform:translateY(calc(var(--k) * 4px))}
+.wbp-pile .e:nth-child(2){background:#EFE7D8}
+.wbp-pile .e:nth-child(3){background:#E8DECC;box-shadow:0 0 0 1px rgba(120,95,60,.14),0 4px 6px -4px rgba(70,45,20,.35)}
+.wbp-pile .f{z-index:3;display:block;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.16),0 1px 2px rgba(70,45,20,.08);
+  font:400 30px/1 var(--hanzi);color:var(--ink);white-space:nowrap}
+/* .ink-c: a word centred by its ink, not its font box (inkFit measures each one; 信 sat 2.4px low by the box alone) */
+.ink-c{position:absolute;left:0;right:0;top:50%;height:0;line-height:0;text-align:center;white-space:nowrap}
+.ink-b{display:inline-block;width:0;height:0;vertical-align:baseline}
+.wbp-pile .f.l2{font-size:22px;letter-spacing:-.02em}
+.wbp-pile .f.l3{font-size:16px;letter-spacing:-.02em}
+.wbp-pile .f.l4{font-size:12.5px;letter-spacing:-.03em}
+.wbp-pile .f.none{background:none;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.wbp.pl .wbp-w b{font-size:19px;color:var(--ink)}
 .wbp-edge:nth-of-type(even){background:#EFE7D8}
 .wbp-edge:last-child{background:#E8DECC;box-shadow:0 0 0 1px rgba(120,95,60,.14),0 8px 12px -8px rgba(70,45,20,.35)}
 .dk-new{margin:-8px 0 30px}
@@ -1035,9 +1054,21 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .crow-txt{display:flex;flex-direction:column;min-width:0;flex:1}
 .crow-py{font-size:13px;color:var(--seal)}
 .crow-en{font-size:14.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.dots{display:flex;gap:3px}
-.dots i{width:6px;height:6px;border-radius:50%;background:var(--line-2)}
-.dots i.ok{background:var(--jade)} .dots i.no{background:var(--seal)}
+/* 3.45.265 (ilkem: no dots on the words, "the 3 dots ... add edit deck, so u can also get like minus symbols to delete cards"):
+   Edit deck from the deck's ··· puts a red minus before every card; a tap on it takes the card out at once (Undo on the toast).
+   Done, top right, ends it, and so does leaving the deck */
+.crow-del{flex:none;display:grid;place-items:center;width:26px;height:26px;margin:0 -2px 0 -4px;border-radius:50%;background:var(--seal);color:#fff;position:relative}
+.cards.editing.in .crow-del{animation:dkDelIn .22s cubic-bezier(.3,1.3,.5,1) both}   /* only as Edit deck opens, not after each delete */
+.crow-del::before{content:"";width:11px;height:2.4px;border-radius:2px;background:currentColor}
+.crow-del::after{content:"";position:absolute;inset:-9px}
+@keyframes dkDelIn{from{transform:scale(.4);opacity:0}}
+.cards.editing .crow{cursor:default}
+.cards.editing .crow:active{background:none}
+.cards.editing li+li::before{left:120px}
+.cards li.gone{overflow:hidden;animation:dkGone .24s ease-in forwards}
+@keyframes dkGone{to{height:0;opacity:0}}
+.dk-done{height:44px;padding:0 6px 0 14px;font-size:16.5px;font-weight:700;color:var(--seal)}
+@media (prefers-reduced-motion:reduce){.crow-del,.cards li.gone{animation:none}}
 
 /* ---------- study ---------- */
 .progress{flex:1;height:4px;border-radius:4px;background:var(--line);overflow:hidden}
@@ -2353,9 +2384,9 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rd-say::after{content:"";position:absolute;inset:-6px -4px}   /* 44px to tap */
 .rd-say svg.i{width:17px;height:17px;color:var(--seal)}
 .rd-say b{display:none;width:10px;height:10px;margin:0 4px 0 3px;border-radius:2.5px;background:var(--ink)}
-.rd-say.on{background:rgba(255,209,92,.6);box-shadow:none}
+.rd-say.on{background:var(--ink);color:var(--paper);box-shadow:none}
 .rd-say.on svg.i{display:none}
-.rd-say.on b{display:block}
+.rd-say.on b{display:block;background:var(--paper)}
 .rd-say:active{opacity:.6}
 .rd-say:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
 .rd-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;margin:0 0 26px}
@@ -2456,7 +2487,15 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rw{border-radius:6px;padding:0 1px;font:inherit;line-height:inherit;transition:background .2s}
 .rg{display:inline-flex;align-items:flex-start}
 .rw.new{background:radial-gradient(circle,color-mix(in srgb,var(--seal) 80%,transparent) 0.8px,transparent 1.1px) left calc(100% - 2px)/4px 4px repeat-x}
-.rw.hl,.rw.rd{background:rgba(255,209,92,.6);transition:none}   /* .rd: the word being read aloud */
+.rw.hl{background:rgba(255,209,92,.6);transition:none}
+/* 3.45.265 (ilkem picked E): while a paragraph is read aloud, the sentence being said stays dark ink, the rest of the story
+   fades back, and the word being said turns red. No yellow box any more */
+.story-line{transition:color .35s}
+.story.rd-live .story-line{color:#C2B7A6}
+.story.rd-live .story-line .ry{transition:opacity .35s;opacity:.5}
+.story.rd-live .story-line.rd-cur{color:var(--ink)}
+.story.rd-live .story-line.rd-cur .ry{opacity:1}
+.rw.rd{color:var(--seal);transition:color .12s}
 .ry{display:none;font-family:var(--ui);font-size:calc(8px + var(--rd-fs,28px)*.22);font-weight:500;color:var(--seal);line-height:1.1;margin:-3px 0 5px;white-space:nowrap}
 .story.st-py .ry{display:block}   /* not .py: the app's .py style (red, 14px top margin) would move the card down */
 .rpop{position:absolute;z-index:6;min-width:128px;max-width:250px;background:var(--ink);color:var(--paper);border-radius:13px;padding:9px 14px 10px;
@@ -4500,6 +4539,7 @@ const ACCENTS = ['#B23A2C', '#3F7A5F', '#3E5C80', '#B5893A', '#7B4B67'];
 const ic = p => `<svg class="i" viewBox="0 0 24 24">${p}</svg>`;
 const I = {
   back: ic('<path d="M15 5l-7 7 7 7"/>'),
+  minus: ic('<circle cx="12" cy="12" r="9"/><path d="M8 12h8"/>'),
   close: ic('<path d="M6 6l12 12M18 6L6 18"/>'),
   share: ic('<path d="M12 3.5v11M7.5 8L12 3.5 16.5 8"/><path d="M5.5 12.5v6a2 2 0 0 0 2 2h9a2 2 0 0 0 2-2v-6"/>'),
   more: ic('<circle cx="5" cy="12" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="19" cy="12" r="1.3" fill="currentColor"/>'),
@@ -4888,6 +4928,7 @@ function route() {
   closeSheet(true); closeDlg(true); $('#cheer')?.remove(); closeDrawer(); rdStop();
   const fromCity = S.view === 'map' && S.mapLv;   // leaving a temple for the map: the map pulls out of that city
   const r = parse(); S.view = r.view; S.deckId = r.deckId;
+  if (r.view !== 'deck' || r.deckId !== S.dkEdit) S.dkEdit = null;   // 3.45.265: leaving a deck ends Edit deck
   S.mapLv = r.view === 'map' ? r.city || null : null; if (S.view === 'map' && !S.mapLv && fromCity) S.mapFrom = fromCity;
   if ((r.lv || null) !== S.hskLevel || !S.hskSel) S.hskSel = new Set();   // words ticked on an HSK level page, kept while you stay on it
   if ((r.topic || null) !== S.topic || r.view !== 'lib') S.libSel = null; S.topic = r.topic || null;
@@ -5232,7 +5273,7 @@ function render() {
   if (ZH.k !== sysK()) sysBoot();   // v4.68: a backup or your account brought another system
   fontApply();   // 3.45.168: and another font
   const app = $('#app'); const d = curDeck();
-  if (S.view === 'home') { app.innerHTML = Home(); mountHotd(); hdSinkReview();
+  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd(); hdSinkReview();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
       const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); }
       const tm = $('#hotd.rev .tk-mean'); if (tm && db.hotd?.h) { tm.textContent = hotdMean(db.hotd).split(/\s*;\s*/)[0]; widgetSync(db.hotd); } }, () => {}); }
@@ -9943,7 +9984,7 @@ function StoryCard(s, foot) {
   const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
   let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
   const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
-  return `<article class="story${on ? ' st-py' : ''}" style="--rd-fs:${sz}px">
+  return `<article class="story${on ? ' st-py' : ''}${RD.par >= 0 ? ' rd-live' : ''}" style="--rd-fs:${sz}px">
       <div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>
       ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}${!li || s.br?.includes(li) ? say() : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
       ${foot || ''}
@@ -10433,12 +10474,14 @@ function webVoice(text, k) {   // Google Translate's voice saying a sentence (it
   const a = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=${k === 'hk' ? 'yue' : SYS[k].lang}&q=${encodeURIComponent(zhT(text).slice(0, 180))}`);
   a.preload = 'auto'; return a;
 }
-function rdBtns() { $$('.rd-say').forEach(b => { const on = +b.dataset.i === RD.par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = on ? 'Stop' : 'Listen'; }); }
+function rdBtns() { $('.story')?.classList.toggle('rd-live', RD.par >= 0); $$('.rd-say').forEach(b => { const on = +b.dataset.i === RD.par; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); b.lastElementChild.textContent = on ? 'Stop' : 'Listen'; }); }
 function rdMark(li, wi) {
   const k = li == null ? '' : li + '.' + wi; if (k === RD.at) return; RD.at = k;
   $$('.rw.rd').forEach(x => x.classList.remove('rd'));
-  const w = k && $(`.rw[data-k="${k}"]`); if (!w) return;
-  w.classList.add('rd');
+  const w = k && $(`.rw[data-k="${k}"]`), line = w && w.closest('.story-line');
+  $$('.story-line.rd-cur').forEach(x => x !== line && x.classList.remove('rd-cur'));
+  if (!w) return;
+  w.classList.add('rd'); line.classList.add('rd-cur');
   const r = w.getBoundingClientRect();   // the word stays on the page, clear of the top bar and the button at the bottom
   if (r.top < 64 || r.bottom > innerHeight - 170) w.scrollIntoView({ block: 'center', behavior: stillMotion() ? 'auto' : 'smooth' });
 }
@@ -10572,19 +10615,40 @@ function Home() {
    newest word big with its pinyin, meaning and when it came in; the foot says how many words and how many came in today,
    or else this week. Under the card sit the edges of the cards beneath: 1 edge from the first word, 2 from 20, 3 from 100,
    4 from 300. Tap it for the word bank page. (It replaced the v3.53 counter with rolling digits.) */
+/* 3.45.265: puts a word's ink in the middle of its box. Each character's ink sits a little differently inside its font's
+   box (信 hangs low), so centring the box is not enough. The page gives where the word's baseline and advance box are
+   (a 0-size mark on the baseline, a range round the text); the canvas, in the same font, gives where the ink sits
+   around them; the gap between the ink's centre and the box's centre becomes a small shift */
+function inkFit(root) {
+  const c = inkFit.c ||= document.createElement('canvas').getContext('2d');
+  root.querySelectorAll('.ink-c').forEach(g => {
+    const t = g.firstChild, mk = g.querySelector('.ink-b'); if (!t || !mk) return;
+    const cs = getComputedStyle(g), k = parseFloat(cs.fontSize) / 300; c.font = `${cs.fontWeight} 300px ${cs.fontFamily}`;   // measured big: at 30px the canvas rounds the ink to whole pixels
+    const M = c.measureText(t.textContent); if (!M.actualBoundingBoxAscent) return;
+    const m = { actualBoundingBoxAscent: M.actualBoundingBoxAscent * k, actualBoundingBoxDescent: M.actualBoundingBoxDescent * k, actualBoundingBoxLeft: M.actualBoundingBoxLeft * k, actualBoundingBoxRight: M.actualBoundingBoxRight * k };
+    g.style.transform = '';
+    const f = g.parentElement.getBoundingClientRect(), base = mk.getBoundingClientRect().top, rg = document.createRange(); rg.selectNodeContents(t);
+    const tb = rg.getBoundingClientRect(); if (!f.height) return;
+    const dy = f.top + f.height / 2 - (base + (m.actualBoundingBoxDescent - m.actualBoundingBoxAscent) / 2);
+    const dx = f.left + f.width / 2 - (tb.left + (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2);
+    g.style.transform = `translate(${dx.toFixed(2)}px,${dy.toFixed(2)}px)`;
+  });
+}
 function BankPile() {
   const n = db.bank.length, t0 = new Date().setHours(0, 0, 0, 0);
   const today = db.bank.filter(w => w.added >= t0).length, week = today ? 0 : db.bank.filter(w => w.added >= t0 - 6 * 864e5).length;
   const w = db.bank.reduce((a, x) => !a || (x.added || 0) > (a.added || 0) ? x : a, null);   // the newest word
   const e = n >= 300 ? 4 : n >= 100 ? 3 : n >= 20 ? 2 : n ? 1 : 0, len = w ? [...w.hanzi].length : 1;
   const when = w ? (w.added >= t0 ? 'added today' : w.added >= t0 - 864e5 ? 'added yesterday' : w.added ? `added ${shortDate(w.added)}` : '') : '';
-  const face = w ? `<span class="wbp-hz${len >= 4 ? ' l4' : len === 3 ? ' l3' : ''}">${esc(w.hanzi)}</span>
+  const k = Math.min(3, Math.max(0, n - 1));   // the edges of up to three cards under the top one (inkFit centres its word)
+  const pile = `<span class="wbp-pile" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 4 ? ' l4' : len === 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="zh">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
+  const face = w ? `${pile}
       <span class="wbp-w"><b>${esc(PY(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
-    : `<span class="wbp-hz none">字</span><span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
-  return `<button class="wbp" style="--e:${e}" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
+    : `${pile}<span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
+  return `<button class="wbp pl" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
     <span class="wbp-face"><span class="wbp-top"><span>Word bank</span><span class="chev">${I.chev}</span></span>${face}
       <span class="wbp-foot"><span class="wbp-n">${n.toLocaleString('en')}</span><span class="wbp-l">${n === 1 ? 'word' : 'words'}</span>${today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : ''}</span></span>
-    ${Array.from({ length: e }, (_, i) => `<span class="wbp-edge" style="bottom:${(e - 1 - i) * 4}px;z-index:${4 - i}"></span>`).join('')}</button>`;
+  </button>`;
 }
 /* ---------- Word of the day (was Hanzi of the day) ----------
    One word a day, a single character or a two-character word, from the HSK lists at your level, one you don't know yet.
@@ -12941,11 +13005,6 @@ function DeckTile(d) {
     <span class="deck-name"><span class="dn">${esc(d.name)}</span></span><span class="dl-n">${plural(d.cards.length, 'card')}</span></button>
     <button class="g-more" data-act="deck-side" data-id="${d.id}" aria-label="${esc(d.name)} options">${I.more}</button></div>`;
 }
-function dots(c) {
-  const h = (c.hist || []).slice(-4);
-  if (!h.length) return '';
-  return `<span class="dots">${h.map(x => `<i class="${x ? 'ok' : 'no'}"></i>`).join('')}</span>`;
-}
 /* 3.45.43: the deck page, built for one thumb. The two round buttons sat at the top, out of reach; now they sit in a
    bar at the bottom: one big red Flip (the main thing to do here), Write beside it in white, and Add as a small black
    button above them. Under the title, how many cards are left for today ("2 to go today"), and the red button says
@@ -12955,20 +13014,22 @@ function deckToday(d) {   // cards of this deck you already went over today
   return d.cards.filter(c => seen.has(c.id)).length;
 }
 function DeckView(d) {
+  if (S.dkEdit && (S.dkEdit !== d.id || !d.cards.length)) S.dkEdit = null;
+  const ed = S.dkEdit === d.id, edIn = ed && S.dkEditIn; S.dkEditIn = false;
   const n = d.cards.length, g = groupById(d.group), had = n ? deckToday(d) : 0, left = n - had;
   const { n: streak, today } = practiceStreak(), mins = Math.max(1, Math.round(n * 7 / 60));
   const sub = !today ? (streak ? `Keeps your ${streak}-day streak` : 'Starts your streak') : !left ? 'Done today' : `About ${plural(mins, 'minute')}`;
   const state = '';   // 3.45.264 (ilkem: "I don't want to see X to go today anymore"): the card count only
   return `<div class="screen fade-in dk-page" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title"></div>
-      <button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button></header>
+      ${ed ? `<button class="dk-done" data-act="deck-edit-done">Done</button>` : `<button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button>`}</header>
     <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="dkh-row"><span class="muted">${plural(n, 'card')}${state}</span>${n ? `<div class="dk-side" role="group" aria-label="Show first"><span>Show first</span>${[[0, '<b lang="zh">中文</b>', 'Chinese'], [1, 'English', 'English']].map(([v, t, a]) =>
           `<button data-act="flip-front" data-v="${v}" class="${!!db.prefs.englishFirst === !!v ? 'on' : ''}" aria-label="${a} first" aria-pressed="${!!db.prefs.englishFirst === !!v}">${t}</button>`).join('<i aria-hidden="true">·</i>')}</div>` : ''}</div></section>
-    ${n ? `<ul class="cards">${d.cards.map(c => `<li><button class="crow" data-act="edit-card" data-id="${c.id}">
-        <span class="crow-hz">${esc(c.hanzi)}</span>
-        <span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${dots(c)}</button></li>`).join('')}</ul><div class="bk-fabgap"></div>`
+    ${n ? `<ul class="cards${ed ? ' editing' : ''}${edIn ? ' in' : ''}">${d.cards.map(c => `<li>${ed ? `<div class="crow">` : `<button class="crow" data-act="edit-card" data-id="${c.id}">`}
+        ${ed ? `<button class="crow-del" data-act="deck-card-del" data-id="${c.id}" aria-label="Delete ${esc(c.hanzi)}"></button>` : ''}<span class="crow-hz">${esc(c.hanzi)}</span>
+        <span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${ed ? '</div>' : '</button>'}</li>`).join('')}</ul><div class="bk-fabgap"></div>`
       : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
-    <div class="dock dk-dock">${n
+    <div class="dock dk-dock">${ed ? '' : n
       ? `<button class="dk-add" data-act="add-card">${I.plus}Add</button>
         <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, write or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
       : `<button class="btn btn-seal wide" data-act="add-card">${I.plus}Add your first card</button>`}</div>
@@ -13070,6 +13131,7 @@ function deckSide(d, at) {
   if (!d) return; const root = $('#dlg-root'), g = groupById(d.group);
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Deck options">
     <div class="side-top"><b>${esc(d.name)}</b><small>${plural(d.cards.length, 'card')}${g ? ` · in ${esc(g.name)}` : ''}</small></div>
+    ${d.cards.length ? `<button class="side-row" data-side="edit">${I.minus}<span>Edit deck</span></button>` : ''}
     <button class="side-row" data-side="rename">${I.pen}<span>Rename</span></button>
     <button class="side-row" data-side="group">${I.folder}<span>${g ? 'Move to another group' : 'Add to group'}</span></button>
     <button class="side-row side-del" data-side="del">${I.trash}<span>Delete deck</span></button></aside>`;
@@ -13077,7 +13139,8 @@ function deckSide(d, at) {
   root.querySelector('.dlg-scrim').onclick = () => closeDlg();
   root.querySelector('.side').onclick = e => {
     const b = e.target.closest('[data-side]'); if (!b) return; const k = b.dataset.side;
-    if (k === 'rename') { closeDlg(true); nameDialog('deck', d); }
+    if (k === 'edit') { closeDlg(true); S.dkEdit = d.id; S.dkEditIn = true; S.instant = true; LOG.add('deck-edit', { name: d.name }); render(); }
+    else if (k === 'rename') { closeDlg(true); nameDialog('deck', d); }
     else if (k === 'group') { closeDlg(true); deckGroupSheet(d); }
     else { closeDlg(true);   // UX 5: goes at once, Undo on the toast
       const i = db.decks.indexOf(d); db.decks.splice(i, 1); save(); LOG.add('deck-delete', { name: d.name });
@@ -17050,7 +17113,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.265';
+const APP_VERSION = '3.45.266';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19241,6 +19304,15 @@ const A = {
   'decks-sheet': () => decksSheet(),
   'bank-word': t => wordSheet(t.dataset.id),
   'deck-menu': t => deckSide(curDeck(), t),
+  'deck-edit-done': () => { S.dkEdit = null; S.instant = true; render(); },
+  'deck-card-del': t => {   // 3.45.265 Edit deck: the card goes at once, Undo on the toast
+    const d = curDeck(), c = d && d.cards.find(x => String(x.id) === t.dataset.id); if (!c) return;
+    haptic(14); const li = t.closest('li'), go = () => {
+      const i = d.cards.indexOf(c); if (i < 0) return; d.cards.splice(i, 1); save(); LOG.add('card-delete', { from: 'edit' }); S.instant = true; render();
+      undoToast('Card deleted', () => { if (!d.cards.includes(c)) d.cards.splice(Math.min(i, d.cards.length), 0, c); save(); S.instant = true; render(); });
+    };
+    if (li && !stillMotion()) { li.style.height = li.offsetHeight + 'px'; li.classList.add('gone'); setTimeout(go, 230); } else go();
+  },
   'deck-side': t => deckSide(db.decks.find(d => d.id === t.dataset.id), t),
   'add-card': () => cardSheet(null),
   'edit-card': t => cardSheet(t.dataset.id),
