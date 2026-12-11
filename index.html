@@ -764,7 +764,6 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-sum .cards{width:100%;text-align:left}
 #frame.tabs .dock.dk-dock,#frame.tabs .dock.rd-dock{background:linear-gradient(rgba(244,238,227,0),var(--paper) 22px)}   /* rows scrolling under the bar fade out instead of showing between the buttons */
 .dk-dock .btn{height:62px;border-radius:18px}
-.dk-write{flex:0 0 auto;gap:9px;padding:0 16px 4px 9px}
 .dk-tz{display:grid;place-items:center;width:38px;height:38px;border-radius:10px;background:var(--tzg) center/100% 100% no-repeat,var(--card);font:400 24px/1 var(--hanzi);color:var(--seal);box-shadow:0 0 0 1px rgba(120,95,60,.12)}
 .dk-flip{flex:1;flex-direction:column;gap:3px;min-width:0}
 .dk-ft{display:flex;align-items:center;gap:8px;font-size:18px}
@@ -4787,7 +4786,7 @@ function parse() {
   const p = location.hash.replace(/^#\/?/, '').split('/');
   if (['map', 'build', 'learn', 'course', 'basics'].includes(p[0]) || p[0] === 'deck' && p[1] === 'today' && p[2] !== 'study') {   // moka2: no Map and no Lessons, only Decks and Read
     history.replaceState(history.state, '', '#/'); return { view: 'home', deckId: null }; }
-  if (p[0] === 'deck' && p[1] === 'bank') return p[2] === 'study' || p[2] === 'write' ? { view: p[2], deckId: 'bank' } : { view: 'bank', deckId: null };
+  if (p[0] === 'deck' && p[1] === 'bank') return p[2] === 'study' || p[2] === 'write' || p[2] === 'test' ? { view: p[2], deckId: 'bank' } : { view: 'bank', deckId: null };
   if (p[0] === 'deck' && p[1] === 'today') return p[2] === 'study' ? { view: 'study', deckId: 'today' } : { view: 'learn', deckId: null };
   if (p[0] === 'deck' && deckById(p[1])) return { view: p[2] || 'deck', deckId: p[1] };
   if (p[0] === 'lib') return { view: 'lib', deckId: null, topic: topicByKey(p[1]) ? p[1] : null };   // v3.45.130 ready-made decks
@@ -16573,13 +16572,15 @@ function bankDeck() {
   return { id: 'bank', name: set.size ? `Word bank · HSK ${names.join(', ')}` : 'Word bank', accent: ACCENTS[0], cards };
 }
 /* 3.45.251: a deck's Practise sheet: three ways to practise, each one row. On Free a row says what is left of today's allowance */
-function deckPractise() {
-  const d = curDeck(); if (!d?.cards.length) return;
+function practiseRows(d) {   // 3.45.252: the same three rows in the word bank's Practise sheet
   const can = testPool(d).length >= 2;
   const left = k => { const n = freeLeft(k); return isFinite(n) ? `<em>${n ? n + ' left today' : 'Plus'}</em>` : ''; };
   const row = (act, ic, tz, t, sub, k, off) => `<button class="ps-row" data-go="${act}"${off ? ' disabled' : ''}><span class="ps-ic${tz ? ' tz' : ''}"${tz ? ' lang="zh"' : ''}>${ic}</span><span class="ps-t"><b>${t}</b><small>${sub}</small></span>${left(k)}${I.chev}</button>`;
-  openSheet(`<h3 style="margin-bottom:4px">Practise ${esc(d.name)}</h3><p class="muted ps-sub">${plural(d.cards.length, 'card')} · pick how</p>
-    <div class="ps-rows">${row('study', I.flip, 0, 'Flip', 'Turn each card, then say if you knew it', 'cards')}${row('write', '写', 1, 'Write', 'See the English, write the character', 'write')}${row('test', '测', 1, 'Test', can ? 'Pick the right answer out of four' : 'Needs at least two cards', 'cards', !can)}</div>`,
+  return `<div class="ps-rows">${row('study', I.flip, 0, 'Flip', 'Turn each card, then say if you knew it', 'cards')}${row('write', '写', 1, 'Write', 'See the English, write the character', 'write')}${row('test', '测', 1, 'Test', can ? 'Pick the right answer out of four' : 'Needs at least two cards', 'cards', !can)}</div>`;
+}
+function deckPractise() {
+  const d = curDeck(); if (!d?.cards.length) return;
+  openSheet(`<h3 style="margin-bottom:4px">Practise ${esc(d.name)}</h3><p class="muted ps-sub">${plural(d.cards.length, 'card')} · pick how</p>${practiseRows(d)}`,
   sh => { sh.querySelector('.ps-rows').onclick = e => {
     const b = e.target.closest('[data-go]'); if (!b || b.disabled) return; const act = b.dataset.go; haptic(16);
     if (!freeOff() && !PLUS_GATE[act](b)) return;   // today's allowance is used up: the Plus page, which closes this sheet
@@ -16598,7 +16599,7 @@ function testPool(d) {
 }
 function startTest() {
   const d = curDeck(), left = freeLeft('cards');
-  let order = shuffle(d.cards.filter(c => c.hanzi && c.en).map(c => c.id));
+  let order = writePick(d).filter(id => { const c = cardById(d, id); return c.hanzi && c.en; });   // a deck: every card, shuffled; the word bank: N words, missed and new ones first
   const cap = isFinite(left) && left <= order.length; if (left < order.length) order = order.slice(0, Math.max(1, left));
   S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
   if (order.length) testOpts(d);
@@ -16667,21 +16668,16 @@ function TestSummary(d) {
       : `<p class="tq-lab">Every card right.</p>`}</div>
     <div class="tq-dock"><button class="btn btn-seal wide" data-act="back-deck">Done</button><button class="ob-link" data-act="test-again">Test again</button></div></div>`;
 }
-/* 3.45.100: the Practise sheet's two buttons are the deck page's: Write in white with its 写 square, Flip big and red */
-function PractiseBtns() {
-  const { n: streak, today } = practiceStreak(), sub = today ? '' : streak ? `Keeps your ${streak}-day streak` : 'Starts your streak';
-  return `<button class="btn btn-ink dk-write" id="pWrite" aria-label="Write: English to hanzi"><span class="dk-tz" aria-hidden="true">写</span>Write</button>
-    <button class="btn btn-seal dk-flip" id="pFlip"><span class="dk-ft">${I.flip}Flip cards</span><small>${sub}</small></button>`;
-}
+/* 3.45.252: the word bank's Practise sheet ends in the deck sheet's three rows (Flip, Write, Test), in place of the Write and Flip buttons */
 function practiseSheet() {
   openSheet(`<h3>Practise your word bank</h3><p class="muted" style="margin:-6px 0 16px">Choose the levels you want to be asked about.</p>
     <div class="group" id="pLv" style="margin-bottom:24px"><div class="row"><span class="row-s">Loading levels…</span></div></div>
     <p class="group-foot" id="pSum">&nbsp;</p>
-    <div class="pick-n"><span>Write, at a time</span><div class="seg" id="pN">${[5, 10, 15, 20, 0].map(k => `<button data-n="${k}" class="${(db.prefs.writeN ?? 10) === k ? 'on' : ''}">${k || 'All'}</button>`).join('')}</div></div>
+    <div class="pick-n"><span>Write or test, at a time</span><div class="seg" id="pN">${[5, 10, 15, 20, 0].map(k => `<button data-n="${k}" class="${(db.prefs.writeN ?? 10) === k ? 'on' : ''}">${k || 'All'}</button>`).join('')}</div></div>
     <p class="group-foot" style="margin-top:0">Ones you get wrong come back first next time.</p>
-    <div class="dk-dock">${PractiseBtns()}</div>`,
+    ${practiseRows(bankDeck())}`,
   sh => {
-    const box = sh.querySelector('#pLv'), sum = sh.querySelector('#pSum'), bF = sh.querySelector('#pFlip'), bW = sh.querySelector('#pWrite');
+    const box = sh.querySelector('#pLv'), sum = sh.querySelector('#pSum'), rows = [...sh.querySelectorAll('.ps-row')];
     sh.querySelector('#pN').onclick = e => { const b = e.target.closest('[data-n]'); if (!b) return; db.prefs.writeN = +b.dataset.n; save();
       sh.querySelectorAll('#pN button').forEach(x => x.classList.toggle('on', x === b)); };
     let sel = new Set(), counts = {};
@@ -16691,9 +16687,7 @@ function practiseSheet() {
         <span class="row-val">${plural(counts[l], 'word')}</span><span class="tick">${I.check}</span></button>`).join('');
       const n = db.bank.filter(w => sel.has(w.hsk || 0)).length;
       sum.textContent = n ? `${plural(n, 'word')} to practise.` : 'Choose at least one level.';
-      bF.querySelector('.dk-ft').innerHTML = `${I.flip}Flip ${plural(n, 'card')}`;
-      if (practiceStreak().today) bF.querySelector('small').textContent = `About ${plural(Math.max(1, Math.round(n * 7 / 60)), 'minute')}`;   // the streak is safe today: say what a round costs, as on a deck
-      bF.disabled = bW.disabled = !n;
+      rows.forEach(b => b.disabled = !n || b.dataset.go === 'test' && testPool(bankDeck()).length < 2);
     };
     const ready = () => {
       counts = {}; for (const w of db.bank) counts[w.hsk || 0] = (counts[w.hsk || 0] || 0) + 1;
@@ -16708,8 +16702,8 @@ function practiseSheet() {
       if (mode === 'write') S.write = null;
       nav(`#/deck/bank/${mode}`);
     };
-    bF.onclick = () => go('study'); bW.onclick = () => go('write');
-    bF.disabled = bW.disabled = true;
+    sh.querySelector('.ps-rows').onclick = e => { const b = e.target.closest('[data-go]'); if (b && !b.disabled) { haptic(16); go(b.dataset.go); } };
+    rows.forEach(b => b.disabled = true);
     loadHsk().then(ready, ready);   // offline and never loaded: practise with the levels already known
   });
 }
@@ -16960,7 +16954,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.251';
+const APP_VERSION = '3.45.252';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
