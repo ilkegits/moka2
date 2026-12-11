@@ -17030,7 +17030,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.256';
+const APP_VERSION = '3.45.257';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17083,6 +17083,8 @@ function devLvRestore() {
   if (K.unlocked == null) delete db.prefs.unlocked; else db.prefs.unlocked = K.unlocked;
   delete db.devLv;
 }
+const DEV_LIMITS = ['cards', 'write', 'draw', 'deck', 'deckCards', 'topics', 'story', 'storyLen', 'sys', 'freeze'];   // 3.45.257: the reasons the Developer's limit page steps through
+let devLimitN = 0;
 function devSheet() {
   const H = hotdPick();
   const now = !H ? 'Today’s character is not picked yet (the HSK list is still loading).'
@@ -17100,7 +17102,7 @@ function devSheet() {
     <p class="muted dev-now">${esc(now)}</p>
     <div class="day-h" style="margin-top:20px">Proven patterns</div>
     <div class="list-group">
-      ${p('devOb', 'Play: onboarding', 'The first-run pages. Your words and goal stay as they are; the level it finds becomes yours')}
+      ${p('devOb', 'Play: onboarding', 'All the first-run pages, with the three ShiHanzi Plus pages before the sign-in, even if you have Plus. Buying here is pretend. Your words and goal stay as they are; the level it finds becomes yours')}
       ${p('devObNight', 'Play: onboarding (black)', 'The same pages in the darker look: app screens on a warm night behind the first and last page, dark accents between. Only here')}
       ${p('devSaved', 'Play: streak saved', 'What you see after a freeze covers a missed day')}
       ${p('devKept', 'Play: streak kept today', 'After your first practice of the day: the count goes up by one, today’s dot fills in')}
@@ -17108,7 +17110,9 @@ function devSheet() {
       ${p('devWords', 'Play: words milestone', 'The celebration at 25, 50, 75, 100, 150 proven words and on')}
       ${p('devCard', 'Play: 7-day streak card', 'The one-week celebration, then the streak card you can share')}
       ${p('devBack', 'Play: welcome back', 'After 3 or more days away, with the win-back offer')}
-      ${p('devPay', 'Show: paywall', 'The ShiHanzi Plus page as it opens from Settings')}
+      ${p('devPlus', 'Play: ShiHanzi Plus pages', 'Just the three pages a new learner sees before the sign-in: the offer (好 writes itself, word cards float in), the reminder, the plans. Buying here is pretend')}
+      ${p('devLimit', 'Show: daily limit page', `The Plus page as a free limit opens it, with the limit as the red line on top. Next: ${esc(PW_WHY[DEV_LIMITS[devLimitN % DEV_LIMITS.length]][0])}`)}
+      ${p('devPay', 'Show: Plus page from Settings', 'The ShiHanzi Plus page with no limit reached')}
       ${p('devFree', db.prefs.payTest ? 'Test: free version · on' : 'Test: free version · off', db.prefs.payTest ? `Free limits on, with a pretend App Store (nothing is charged). ${isPlus() ? 'Pretend Plus is bought.' : 'Plus not bought.'} Tap to switch off` : 'Turns on the free limits and the paywall, with a pretend App Store, as on the iPhone')}
       ${p('devLixi', 'Play: open the red envelope', 'The reading card’s 利是 opening. Preview only: no XP is added')}
       ${p('devWr', 'Play: ShiHanzi Wrapped', 'Your own year so far, as the story and the card')}
@@ -17122,8 +17126,12 @@ function devSheet() {
       'Everything you learned and made on this device is wiped, as if ShiHanzi was just installed, and the app restarts with the first-run pages. This can’t be undone. To keep a copy, use Export backup first.',
       'Reset', () => { LOG.add('dev', 'reset progress'); save = () => {}; try { localStorage.removeItem(KEY); } catch (_) {} location.replace(location.pathname); });
     const play = f => () => { LOG.add('dev', f.name); closeSheet(); setTimeout(f, 320); };
-    sh.querySelector('#devOb').onclick = play(function onboarding() { obStart(true); });
-    sh.querySelector('#devObNight').onclick = play(function onboardingBlack() { obStart(true, false, true); });
+    sh.querySelector('#devOb').onclick = play(function onboarding() { obStart(true); S.ob.dev = true; });   // 3.45.257: dev: the Plus pages always show, buying is pretend
+    sh.querySelector('#devObNight').onclick = play(function onboardingBlack() { obStart(true, false, true); S.ob.dev = true; });
+    sh.querySelector('#devPlus').onclick = play(function plusPages() {   // 3.45.257: straight to the Plus pages; they close at the end
+      obStart(true); Object.assign(S.ob, { dev: true, only: 'plus', pp: 0 }); S.ob.i = OB_STEPS.indexOf('pay'); obShow(); });
+    sh.querySelector('#devLimit').onclick = play(function limitPage() {   // each tap the next limit
+      const why = DEV_LIMITS[devLimitN++ % DEV_LIMITS.length]; if (!store()) { db.prefs.payTest = true; save(); } paywall(why); });
     sh.querySelector('#devSaved').onclick = play(function saved() { momentSaved({ days: 1, left: db.freeze.have }); });
     sh.querySelector('#devKept').onclick = play(function kept() { const { n, today } = practiceStreak(); momentKept(today ? Math.max(1, n) : n + 1, { on: lastDays(1) }); });
     sh.querySelector('#devWords').onclick = play(function wordsMilestone() { wordMileMoment(null, wordMileAt(provenCount()) || 25); });
@@ -17829,7 +17837,7 @@ function obStart(replay, demo, night) {
   obShow();
 }
 function obGo(step) {
-  if (step === 'pay' && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
+  if (step === 'pay' && !S.ob.dev && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
   S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
@@ -18101,10 +18109,10 @@ function obShow() {
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
   else if (step === 'pay') {   // 3.45.254: the offer, the reminder, the plans (O.pp); with no free week to give, the plans alone
-    const PP = plusPrices(), rest = 'data-ob="restore"'; if (!PP.trial) O.pp = 2;
+    const PP = plusPrices(), rest = 'data-ob="restore"', x = O.only ? `<button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button>` : ''; if (!PP.trial) O.pp = 2;
     O.pp = Math.min(2, Math.max(0, O.pp || 0));
-    html = O.pp === 0 ? pfOffer(PP, rest) : O.pp === 1 ? pfRemind(PP, rest)
-      : pfPlans(O.plan, PP, { left: PP.trial ? pfBack : '', rest, buy: 'data-ob="buy"', head: PP.trial ? 'Start your free week<br>of <em>ShiHanzi Plus</em>.' : 'Learn without limits<br>with <em>ShiHanzi Plus</em>.',
+    html = O.pp === 0 ? pfOffer(PP, rest, x) : O.pp === 1 ? pfRemind(PP, rest)
+      : pfPlans(O.plan, PP, { left: PP.trial ? pfBack : x, rest, buy: 'data-ob="buy"', head: PP.trial ? 'Start your free week<br>of <em>ShiHanzi Plus</em>.' : 'Learn without limits<br>with <em>ShiHanzi Plus</em>.',
         link: PP.trial ? '' : `<button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button>` });
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
@@ -18427,14 +18435,14 @@ function obTileGo(el) {
   (async () => {
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));   // the page is on screen
     await pause(150);
-    obBuzz(el, 340, OB_THUD);   // the tile lands
-    keep(sh.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 520, easing: 'ease-out', fill: 'forwards' }));
+    obBuzz(el, 250, OB_THUD);   // the tile lands
+    keep(sh.animate([{ opacity: 0, transform: 'scale(.6)' }, { opacity: 1, transform: 'scale(1)' }], { duration: 400, easing: 'ease-out', fill: 'forwards' }));
     const d = drop.animate([{ transform: 'translateY(-70px)', opacity: 0 }, { transform: 'translateY(0)', opacity: 1, offset: .6 }, { transform: 'translateY(-8px)', opacity: 1, offset: .8 }, { transform: 'translateY(0)', opacity: 1 }],
-      { duration: 560, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
-    keep(d); await d.finished; await pause(260);
+      { duration: 420, easing: 'cubic-bezier(.4,0,.6,1)', fill: 'forwards' });
+    keep(d); await d.finished; await pause(40);   // 3.45.257 (ilkem: the green back shows too long): quicker drop, almost no wait, quicker turn
     const f = tile.animate([   // it turns over, lifting a little as it goes
       { transform: 'rotateX(16deg) rotateY(180deg) translateZ(0)' }, { transform: 'rotateX(16deg) rotateY(90deg) translateZ(40px)', offset: .5 }, { transform: UP + ' translateZ(0)' }],
-      { duration: 780, easing: 'cubic-bezier(.55,0,.25,1)', fill: 'forwards' });
+      { duration: 540, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
     keep(f); await f.finished; haptic(12); faceUp();
   })().catch(() => {});
 }
@@ -18618,12 +18626,13 @@ async function obClick(e) {
   }
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall ends the pages
-    if (a === 'buy' && !store()) toast('Preview only. Nothing was bought');
+    if (a === 'buy' && (!store() || O.dev && (store() === NAT || isPlus()))) toast('Preview only. Nothing was bought');   // 3.45.257: in the Developer replay too
     else if (a === 'buy') {   // 3.45.249: Apple's pay sheet; closed or turned down: you stay on this page
       if (!await plusBuy(O.plan, b) || S.ob !== O) return;
       O.how = 'bought'; toast('Welcome to ShiHanzi Plus');
       if (O.plan === 'year' && db.prefs.trialEnd) trialRemindOn();   // 3.45.254: the reminder is promised on its own page, so it is always on
     }
+    if (O.only) { LOG.add('onboarding-done', { how: a, dev: 'plus' }); S.ob = null; closeLayer(); return; }   // the Developer's Plus pages on their own end here
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
@@ -18951,9 +18960,9 @@ const pfTop = (left, rest) => { const st = store();
   return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : `<span class="pf-tag">${st ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="pf-rest" ${rest}>Restore</button></div>`; };
 const pfBack = '<button class="icon-btn" data-ob="pf-back" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 const pfShort = PP => `${PP.trial} days free, then ${esc(PP.year)} a year (${esc(PP.perMonth)} a month)`;
-function pfOffer(PP, rest) {   // page 1: the offer
+function pfOffer(PP, rest, left) {   // page 1: the offer. left: the Developer's close X
   const chip = (k, h, p, en) => { const z = tryHz(h); return `<div class="pf-chip c${k}" style="--k:${k}"><b lang="zh">${esc(z)}</b><small><i>${esc(PY(z, p))}</i>${en}</small></div>`; };
-  return pfTop('', rest) + `<h2 class="pf-h ${pfIn(0)}">We want you to try<br><em>ShiHanzi Plus</em> for free.</h2>
+  return pfTop(left || '', rest) + `<h2 class="pf-h ${pfIn(0)}">We want you to try<br><em>ShiHanzi Plus</em> for free.</h2>
     <div class="pf-hero" aria-hidden="true"><div class="pf-box"><div class="ob2-hw"></div></div>${chip(0, '谢谢', 'xiè xie', 'thank you')}${chip(1, '老师', 'lǎo shī', 'teacher')}${chip(2, '朋友', 'péng you', 'friend')}</div>
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta sheen ${pfIn(5)}" data-ob="pf-next">Try for ${esc(PP.zero)}</button>
       <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p><button class="ob-link ${pfIn(7)}" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
