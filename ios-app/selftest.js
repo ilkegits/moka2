@@ -18,7 +18,7 @@
   await check('signInPlugin', () => must(Capacitor.isPluginAvailable('SignIn'), 'not registered'));
   await check('systemPlugin', () => must(Capacitor.isPluginAvailable('System'), 'not registered'));
   if (!AND) await check('store', async () => {   // StoreKit answers (an empty list until Plus is on sale in App Store Connect)
-    const list = await within(NAT.products(PLUS_IDS), 20000, 'no answer'), ids = await within(NAT.owned(), 20000, 'no answer');
+    const list = await within(NAT.products(PLUS_IDS), 40000, 'no answer'), ids = await within(NAT.owned(), 40000, 'no answer');
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
@@ -45,7 +45,11 @@
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
-  await shot('2-save-progress', async () => { obGo('pay'); await check('noPaywall', () => must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the paywall preview shows')); });
+  // 3.45.249: the iPhone app sells ShiHanzi Plus, so its page comes before the sign-in (Android has no store and skips it)
+  await shot('2-plus', async () => { obGo('pay'); await wait(600); await check('plusPage', () => AND
+    ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the Plus page shows on Android')
+    : must(OB_STEPS[S.ob.i] === 'pay' && document.querySelectorAll('.ob2-plans [data-plan]').length === 2 && document.querySelector('#ob [data-ob="restore"]') && document.querySelector('#ob [data-pw="terms"]') && document.querySelector('#ob [data-pw="privacy"]') && document.querySelector('#ob .ob-link[data-ob="done"]'), 'plans, Restore, Terms, Privacy or Continue with Free missing')); });
+  if (!AND) await shot('2b-save-progress', async () => { document.querySelector('#ob .ob-link[data-ob="done"]').click(); await wait(800); await check('freeGoesOn', () => must(OB_STEPS[S.ob.i] === 'save', 'Continue with Free did not lead to the sign-in')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
   // the app needs an account (3.45.152): look as if signed in, without making one
