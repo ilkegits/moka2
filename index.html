@@ -4506,6 +4506,35 @@ button.scene-tile:active svg{opacity:.92}
 </style>
 </head>
 <body>
+<!-- 3.45.278 the opening screen (ilkem picked B of six in HANZI/splash-options): seal red, the name, and Shi Shi rising from the
+     bottom edge to peek up at it, as on the app icon. It sits first in <body>, so it is drawn before the app's script even starts, and
+     the rise runs on the graphics side while that script loads underneath. It never makes you wait: it goes 0.72 s after it appears or
+     as soon as the app is ready, whichever is later (about 0.95 s in all), a tap ends it at once, and a reload in the same session
+     skips it. The phone's own still before it (iPhone launch picture, Android splash, the installed website's splash) is plain red -->
+<style>
+#splash{position:fixed;inset:0;z-index:2147483000;background:#B23A2C;overflow:hidden;-webkit-user-select:none;user-select:none}
+#splash .sp-name{position:absolute;left:0;right:0;top:30%;text-align:center;color:#FFF8F2;animation:spName .36s cubic-bezier(.2,.7,.2,1) .18s both}
+#splash .sp-name i{display:block;font:normal 500 21px/1 var(--hanzi);letter-spacing:.32em;padding-left:.32em;color:rgba(255,248,242,.72);margin-bottom:12px}
+#splash .sp-name b{display:block;font:900 44px/1 "Satoshi",var(--ui);letter-spacing:-.025em}
+#splash svg{--spw:min(137vw,74vh,672px);position:absolute;left:50%;bottom:calc(var(--spw) * -.1167);width:var(--spw);height:auto;transform:translate(-50%,0);animation:spUp .46s cubic-bezier(.34,1.5,.64,1) .06s both}
+#splash.out{opacity:0;transition:opacity .22s ease-in}
+#splash.out svg{animation:spDown .22s ease-in both}
+@keyframes spUp{from{transform:translate(-50%,100%)}to{transform:translate(-50%,0)}}
+@keyframes spDown{from{transform:translate(-50%,0)}to{transform:translate(-50%,22%)}}   /* the drawing goes 28 units below the edge, hidden, so the bounce never shows a gap under Shi Shi */
+@keyframes spName{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){#splash .sp-name,#splash svg,#splash.out svg{animation:none}}
+</style>
+<div id="splash" aria-hidden="true"><div class="sp-name"><i>狮汉字</i><b>ShiHanzi</b></div><svg viewBox="-20 0 240 228" xmlns="http://www.w3.org/2000/svg"><g transform="translate(100 138) scale(1.42) translate(-100 -100)"><circle cx="100" cy="44" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="124.3" cy="49.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="143.8" cy="65.1" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="154.6" cy="87.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="154.6" cy="112.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="143.8" cy="134.9" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="124.3" cy="150.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="100" cy="156" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="75.7" cy="150.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="56.2" cy="134.9" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="45.4" cy="112.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="45.4" cy="87.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="56.2" cy="65.1" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="75.7" cy="49.5" r="17" fill="#FFD15C" stroke="#A86A0C" stroke-width="8"/><circle cx="100" cy="44" r="17" fill="#FFD15C"/><circle cx="124.3" cy="49.5" r="17" fill="#FFD15C"/><circle cx="143.8" cy="65.1" r="17" fill="#FFD15C"/><circle cx="154.6" cy="87.5" r="17" fill="#FFD15C"/><circle cx="154.6" cy="112.5" r="17" fill="#FFD15C"/><circle cx="143.8" cy="134.9" r="17" fill="#FFD15C"/><circle cx="124.3" cy="150.5" r="17" fill="#FFD15C"/><circle cx="100" cy="156" r="17" fill="#FFD15C"/><circle cx="75.7" cy="150.5" r="17" fill="#FFD15C"/><circle cx="56.2" cy="134.9" r="17" fill="#FFD15C"/><circle cx="45.4" cy="112.5" r="17" fill="#FFD15C"/><circle cx="45.4" cy="87.5" r="17" fill="#FFD15C"/><circle cx="56.2" cy="65.1" r="17" fill="#FFD15C"/><circle cx="75.7" cy="49.5" r="17" fill="#FFD15C"/><circle cx="100" cy="100" r="50" fill="#E5483F" stroke="#7E1D19" stroke-width="5"/><path d="M60 116Q56 130 66 138M140 116Q144 130 134 138" fill="none" stroke="#FFD15C" stroke-width="4" stroke-linecap="round"/><path d="M91 56Q100 22 109 56Z" fill="#F4C14E" stroke="#A86A0C" stroke-width="4" stroke-linejoin="round"/><circle cx="100" cy="64" r="7" fill="#D8F2FF" stroke="#A86A0C" stroke-width="3.5"/><path d="M62 74Q75 58 89 68" fill="none" stroke="#7E1D19" stroke-width="11" stroke-linecap="round"/><path d="M62 74Q75 58 89 68" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M138 74Q125 58 111 68" fill="none" stroke="#7E1D19" stroke-width="11" stroke-linecap="round"/><path d="M138 74Q125 58 111 68" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/><ellipse cx="60" cy="105.5" rx="9.2" ry="5.5" fill="#FF9AA6" opacity=".72"/><ellipse cx="140" cy="105.5" rx="9.2" ry="5.5" fill="#FF9AA6" opacity=".72"/><ellipse cx="71" cy="95" rx="8" ry="9.5" fill="#2A0E0C"/><circle cx="68" cy="91" r="3.8" fill="#fff"/><circle cx="74" cy="98" r="1.8" fill="#fff"/><ellipse cx="119" cy="95" rx="8" ry="9.5" fill="#2A0E0C"/><circle cx="116" cy="91" r="3.8" fill="#fff"/><circle cx="122" cy="98" r="1.8" fill="#fff"/><ellipse cx="100" cy="127" rx="6.5" ry="7.5" fill="#7E1D19"/><ellipse cx="100" cy="130" rx="3.6" ry="2.6" fill="#FF8A96"/><circle cx="100" cy="110" r="9" fill="#FF8A7E" stroke="#7E1D19" stroke-width="3"/><circle cx="97" cy="107" r="2.6" fill="#fff" opacity=".8"/></g></svg></div>
+<script>
+(function () {
+  var s = document.getElementById('splash'), t0 = performance.now(), MIN = 720;
+  try { if (sessionStorage.getItem('shiSplash')) { s.remove(); return; } sessionStorage.setItem('shiSplash', '1'); } catch (e) {}
+  function out() { if (!s.isConnected || s.classList.contains('out')) return; s.classList.add('out'); setTimeout(function () { s.remove(); }, 240); }
+  window.splashDone = function () { requestAnimationFrame(function () { setTimeout(out, Math.max(0, MIN - (performance.now() - t0))); }); };
+  s.addEventListener('pointerdown', out);
+  setTimeout(out, 4000);   // never stuck on it, even if the app's script failed
+})();
+</script>
 
 <!-- colours for the streak flame (see .flame in the styles); kept out of view but not display:none, which would break the gradients -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -17267,7 +17296,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.277';
+const APP_VERSION = '3.45.278';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19878,6 +19907,7 @@ if (NAT?.widget) NAT.onWidget = what => what === 'streak' ? streakTap() : widget
 // today's word was scratched off the widget while the app was away: Decks shows it uncovered (hotdPick takes it in)
 if (NAT?.widget) NAT.onWidgetSeen = () => { if (S.view === 'home' && CLOUD.user && !S.ob && !cloudLock && !$('.hdx')) route(); };
 if ('serviceWorker' in navigator && location.hostname !== 'localhost') navigator.serviceWorker.register('sw.js').catch(() => {});
+window.splashDone?.();   // 3.45.278: the app is drawn, so the opening screen may go (see #splash)
 </script>
 </body>
 </html>

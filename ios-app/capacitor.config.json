@@ -2,7 +2,7 @@
   "appId": "com.shihanzi.app",
   "appName": "ShiHanzi",
   "webDir": "www",
-  "backgroundColor": "#F4EEE3",
+  "backgroundColor": "#B23A2C",
   "ios": { "contentInset": "never", "scrollEnabled": true },
   "plugins": {
     "LocalNotifications": { "presentationOptions": ["banner", "list", "sound"], "smallIcon": "ic_stat_seal", "iconColor": "#B23A2C" },
