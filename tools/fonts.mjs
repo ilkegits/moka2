@@ -34,6 +34,7 @@ const GOOGLE = {
   'Noto Serif SC': 'notoserifsc', 'Noto Serif TC': 'notoseriftc', 'Noto Serif HK': 'notoserifhk', 'Baloo 2': 'baloo2',
   'Long Cang': 'longcang', 'Liu Jian Mao Cao': 'liujianmaocao', 'Inter': 'inter', 'Ma Shan Zheng': 'mashanzheng',
   'Cormorant Garamond': 'cormorantgaramond',
+  'Noto Sans SC': 'notosanssc', 'Noto Sans TC': 'notosanstc', 'Noto Sans HK': 'notosanshk',   // 3.45.285: the Chinese characters (OFL 1.1)
 };
 /* Fontshare families we use: the official download, and the files in it (unchanged) */
 const FONTSHARE = {
@@ -122,12 +123,13 @@ export class Fonts {
     return html.replace(/[ \t]*<link rel="preconnect" href="https:\/\/(?:fonts\.googleapis\.com|fonts\.gstatic\.com|api\.fontshare\.com|cdn\.fontshare\.com)"[^>]*>\r?\n?/g, '');
   }
 
-  /* index.html loads the traditional-character serif only when you switch to Taiwan or Hong Kong characters */
+  /* index.html loads the traditional-character font (3.45.285: Noto Sans TC/HK, was Noto Serif) only when you switch to
+     Taiwan or Hong Kong characters */
   async lazyNoto(html, prefix = '') {
-    const from = '`https://fonts.googleapis.com/css2?family=Noto+Serif+${fam}:wght@400;600;900&display=swap`';
-    if (html.split(from).length !== 2) throw new Error('index.html no longer loads Noto Serif TC/HK the way tools/fonts.mjs expects');
+    const from = '`https://fonts.googleapis.com/css2?family=Noto+Sans+${fam}:wght@100..900&display=swap`';
+    if (html.split(from).length !== 2) throw new Error('index.html no longer loads Noto Sans TC/HK the way tools/fonts.mjs expects');
     const names = {};
-    for (const fam of ['TC', 'HK']) names[fam] = await this.google(`https://fonts.googleapis.com/css2?family=Noto+Serif+${fam}:wght@400;600;900&display=swap`);
+    for (const fam of ['TC', 'HK']) names[fam] = await this.google(`https://fonts.googleapis.com/css2?family=Noto+Sans+${fam}:wght@100..900&display=swap`);
     return html.replace(from, () => `({ TC: '${prefix}fonts/${names.TC}', HK: '${prefix}fonts/${names.HK}' })[fam]`);
   }
 
