@@ -780,16 +780,21 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tqs-stage{margin:26px 0 22px;width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
 .tqs-shi{flex:none;width:min(176px,44vw);animation:tqsIn .45s cubic-bezier(.3,1.4,.5,1) both}
 .tqs-shi svg{display:block;width:100%;height:auto;max-height:30dvh}
-.tqs-say{position:relative;flex:0 1 auto;min-width:0;padding:12px 20px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 #E8DFD0;animation:tqsUp .35s ease-out .15s both}
-.tqs-say::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--card);transform:rotate(45deg);box-shadow:-1.5px 1.5px 0 0 var(--line);border-radius:0 0 0 3px}
+/* 3.45.283 (ilkem: "the tip of the speech bubble looks cut off"): one 2px outline round the bubble and its tip. The tip is a
+   square turned 45 degrees with the outline on its two outer sides, laid over the bubble's own outline, so its paper fill
+   covers that outline where the tip opens and the lines meet without a gap */
+.tqs-say{position:relative;flex:0 1 auto;min-width:0;padding:14px 20px;border-radius:18px;background:var(--card);border:2px solid var(--line-2);animation:tqsUp .35s ease-out .15s both}
+.tqs-say::before{content:"";position:absolute;box-sizing:border-box;left:-9px;top:50%;width:14px;height:14px;margin-top:-7px;background:var(--card);
+  border:solid var(--line-2);border-width:0 0 2px 2px;border-radius:0 0 0 3px;transform:rotate(45deg)}
 .tqs-say b{position:relative;display:block;font:600 22px/1.2 var(--ui);letter-spacing:-.01em;overflow-wrap:anywhere}
-.tqs-say b.zh{font:400 46px/1.1 var(--hanzi);letter-spacing:0}
+.tqs-say b.zh{font:400 46px/1 var(--hanzi);letter-spacing:0}
 .tqs-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:auto}
-.tqs-opt{min-height:min(84px,11dvh);padding:10px 16px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink);
+.tqs-opt{min-height:min(84px,11dvh);padding:10px 16px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink);
   box-shadow:var(--ring),0 4px 0 #E8DFD0;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}
+.tqs-opt:has(.py){padding-top:6px;padding-bottom:10px}   /* Chinese fonts set the character a little low in its box: 2px up, measured */
 .tqs-opt b{font:600 21px/1.2 var(--ui);letter-spacing:-.01em}
-.tqs-opt b[lang]{font:400 30px/1.1 var(--hanzi);letter-spacing:.04em}
-.tqs-opt .py{font:500 15px/1 var(--ui);color:var(--muted)}
+.tqs-opt b[lang]{font:400 30px/1 var(--hanzi);letter-spacing:0}   /* 3.45.283 (ilkem: centre the hanzi and pinyin in the box): no trailing letter space */
+.tqs-opt .py{margin:0;font:500 15px/1 var(--ui);color:var(--muted)}   /* margin 0: a general .py rule gave it 14px on top, which pushed the pair down */
 .tqs-opt:not(:disabled):active{transform:translateY(3px);box-shadow:var(--ring),0 1px 0 #E8DFD0}
 .tqs-opt:disabled{opacity:1}
 .tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade),0 4px 0 color-mix(in srgb,var(--jade) 45%,transparent)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
@@ -16984,9 +16989,9 @@ function testPick(t) {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick != null) return;
   const c = cardById(d, T.order[T.i]), k = +t.dataset.k, ok = T.opts[k].h === c.hanzi;
   T.pick = k; T.ok = ok; freeUse('cards');
-  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([12, 50, 24]); }
+  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([22, 45, 34]); }   // 3.45.283 (ilkem): a buzz you feel on every answer
   else {
-    T.missed.push(c.id); buzz(); haptic(55); if (c.srs) srsGrade(c, 0);
+    T.missed.push(c.id); buzz(); haptic([45, 40, 45]); if (c.srs) srsGrade(c, 0);
   }
   noteDeck(d, c.id); sbHit(T, ok); save();
   LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
@@ -17304,7 +17309,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.283';
+const APP_VERSION = '3.45.284';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19563,7 +19568,7 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => testNext(), 'test-again': () => route(),   // 3.45.251
+  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => { haptic(18); testNext(); }, 'test-again': () => route(),   // 3.45.251
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
   'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; S.study = null;
