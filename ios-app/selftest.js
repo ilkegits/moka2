@@ -45,11 +45,17 @@
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
-  // 3.45.249: the iPhone app sells ShiHanzi Plus, so its page comes before the sign-in (Android has no store and skips it)
-  await shot('2-plus', async () => { obGo('pay'); await wait(600); await check('plusPage', () => AND
-    ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.ob2-plans'), 'the Plus page shows on Android')
-    : must(OB_STEPS[S.ob.i] === 'pay' && document.querySelectorAll('.ob2-plans [data-plan]').length === 2 && document.querySelector('#ob [data-ob="restore"]') && document.querySelector('#ob [data-pw="terms"]') && document.querySelector('#ob [data-pw="privacy"]') && document.querySelector('#ob .ob-link[data-ob="done"]'), 'plans, Restore, Terms, Privacy or Continue with Free missing')); });
-  if (!AND) await shot('2b-save-progress', async () => { document.querySelector('#ob .ob-link[data-ob="done"]').click(); await wait(800); await check('freeGoesOn', () => must(OB_STEPS[S.ob.i] === 'save', 'Continue with Free did not lead to the sign-in')); });
+  // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
+  await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => AND
+    ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.pf-tiles,.pf-chip'), 'the Plus page shows on Android')
+    : must(OB_STEPS[S.ob.i] === 'pay' && document.querySelector('#ob [data-ob="restore"]') && (document.querySelectorAll('.pf-chip').length === 3 && document.querySelector('#ob [data-ob="pf-next"]') && document.querySelector('#ob .ob-link[data-ob="done"]') || document.querySelectorAll('.pf-tiles [data-plan]').length === 2), 'the offer (word cards, Try, Restore, Continue with Free) or the plans are missing')); });
+  if (!AND && document.querySelector('.pf-chip')) {
+    await shot('2a-plus-reminder', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); await check('plusReminder', () => { const im = document.querySelector('.pf-note img'); return must(im && im.complete && im.naturalWidth > 0 && /2 days/.test(document.querySelector('.pf-note').textContent), 'the notification or its app icon is missing'); }); });
+    await shot('2a-plus-plans', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); });
+  }
+  if (!AND) await check('plusPlans', () => must(document.querySelectorAll('.pf-tiles [data-plan]').length === 2 && document.querySelector('#ob .pf-cta[data-ob="buy"]') && document.querySelector('#ob [data-ob="restore"]') && document.querySelector('#ob .pf-fine .on [data-pw="terms"]') && document.querySelector('#ob .pf-fine .on [data-pw="privacy"]'), 'plans, the buy button, Restore, Terms or Privacy missing'));
+  if (!AND) await shot('2b-save-progress', async () => { if (!document.querySelector('#ob .ob-link[data-ob="done"]')) { S.ob.pp = 0; obShow(); await wait(600); }
+    document.querySelector('#ob .ob-link[data-ob="done"]').click(); await wait(800); await check('freeGoesOn', () => must(OB_STEPS[S.ob.i] === 'save', 'Continue with Free did not lead to the sign-in')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
   // the app needs an account (3.45.152): look as if signed in, without making one
