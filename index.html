@@ -154,8 +154,9 @@ html{overscroll-behavior-y:none}
 .pg-head + .hd-stack{margin-top:0}
 /* 3.45.126: on a phone the Decks page shows the app's mark where its headline was (the bar at the bottom already says Decks).
    3.45.265: the mark is the ShiHanzi wordmark, "Shi" in seal red (was the small red seal; ilkem's pick E of HANZI/decks-corner-options).
+   3.45.269: 22px, a little smaller (ilkem's pick S2 of the sizes in decks-corner-options/round3).
    The desktop layout keeps the word, because its left menu already carries the seal */
-.pg-logo .pg-mark{display:block;font:700 25px/1 var(--ui);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
+.pg-logo .pg-mark{display:block;font:700 22px/1 var(--ui);letter-spacing:-.02em;color:var(--ink);white-space:nowrap}
 .pg-logo .pg-mark b{color:var(--seal);font-weight:700}
 .pg-logo .pg-word{display:none}
 @media (min-width:900px){.pg-logo .pg-mark{display:none}.pg-logo .pg-word{display:contents}}
@@ -17093,7 +17094,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.268';
+const APP_VERSION = '3.45.269';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
