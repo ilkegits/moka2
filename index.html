@@ -9647,7 +9647,7 @@ function ProfileView() {
   const { lv, left } = goalLevel(), total = S.H?.levels[lv]?.length || HSK_COUNT[lv], known = Math.max(0, total - left), f = total ? known / total : 0;
   const since = pfSince();   // 3.45.59: no big red button on Profile (ilkem)
   return `<div class="screen fade-in pf-pg">   <!-- not "pf": that class is the Add card typing line (40px lines, no wrapping, scrolls sideways) -->
-    <div class="section-head cal-head pg-head"><h2>Profile <span class="cal-zh">我的</span></h2>
+    <div class="section-head cal-head pg-head"><h2>Profile</h2>
       <span class="pg-tr"><button class="icon-btn" data-act="settings" aria-label="App settings">${I.menu}</button></span></div>
     <div class="pf-tl">
       <section class="pf-card pf-hero">
@@ -9658,9 +9658,9 @@ function ProfileView() {
       ${pfLevelTile(lv, left, known, f)}${pfStreakTile()}
     </div>
     ${WrBanner(1)}
-    <div class="section-head"><h2>Study days <span class="cal-zh">打卡</span></h2></div>
+    <div class="section-head"><h2>Study days</h2></div>
     ${pfStudyDays()}
-    <div class="section-head"><h2>XP this week <span class="cal-zh">本周</span></h2></div>
+    <div class="section-head"><h2>XP this week</h2></div>
     ${pfXpWeek()}
   </div>`;
 }
@@ -10079,7 +10079,7 @@ function rcOpen(then) {
 /* every story you finished, newest first, once each; tap one to read it again (or to pick which time, when you read it more often) */
 function storiesSheet() {
   const by = new Map(); for (const s of db.readDone) { const e = by.get(s.zh); if (e) e.n++; else by.set(s.zh, { s, n: 1 }); }
-  openSheet(`<h3>All your stories <span class="cal-zh">书架</span></h3>
+  openSheet(`<h3>All your stories</h3>
     <p class="muted" style="margin:-8px 0 16px;text-align:center">${plural(by.size, 'story').replace('storys', 'stories')} read. Tap one to read it again.</p>
     <div class="group">${[...by.values()].map(({ s, n }) => { const i = Math.max(0, RL.T.findIndex(t => t[0] === s.zh));
       return `<button class="row" data-act="shelf-open" data-zh="${esc(s.zh)}"><span class="rc-bk">${bookArt(s.zh, i, true, n > 1)}</span>
@@ -10113,7 +10113,7 @@ function ReadView() {
     <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
   </div>`;
   return `<div class="screen fade-in">
-    <div class="rd-head pg-head"><h2>Stories <span class="cal-zh">故事</span></h2><span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
+    <div class="rd-head pg-head"><h2>Stories</h2><span class="pg-tr">${SysBtn()}${XpBtn()}${StreakBtn()}</span></div>
     ${!s ? '' : StoryCover(s, st, readToday) + (db.bank.length ? '' : empty)}
     ${ReadCard()}
   </div>`;
@@ -16892,7 +16892,7 @@ function LibView() {
   const head = `<header class="bar"><button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title"></div><div style="width:42px"></div></header>`;
   const t = S.topic && topicByKey(S.topic);
   if (!t) return `<div class="screen fade-in lib">${head}
-    <section class="deck-hero"><h1 class="deck-title">Topic decks <span class="c1-zh">主题卡片</span></h1>
+    <section class="deck-hero"><h1 class="deck-title">Topic decks</h1>
       <div class="muted">Pick a topic. The ring shows how much of it you have added.</div></section>
     <div class="lib-lv" role="group" aria-label="Level">${[[0, 'All'], ...LIB_BANDS.map(b => [b, LIB_BAND(b)])].map(([b, l]) => `<button class="${(db.prefs.libLv || 0) === b ? 'on' : ''}" aria-pressed="${(db.prefs.libLv || 0) === b}" data-act="lib-lv" data-b="${b}">${l}</button>`).join('')}</div>
     <div id="libTopics">${LibTopics()}</div>
@@ -17094,7 +17094,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.269';
+const APP_VERSION = '3.45.270';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
