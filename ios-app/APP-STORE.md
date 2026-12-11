@@ -72,6 +72,6 @@ The Android app is `ios-app/android/` (see `README.md`). For Google Play:
 - The Android app has no native (C or C++) code, so there are no debug symbols to upload. Code shrinking is on: the
   deobfuscation file (`app/build/outputs/mapping/release/mapping.txt`) is inside the `.aab`, and Google Play reads it
   from there.
-- Permissions the app asks for: internet, notifications (the daily nudge and the other notes in Menu › Notifications; asked once, after the first finished round, or when you switch them on), vibration,
+- Permissions the app asks for: internet, notifications (the daily nudge and the other notes; asked in the welcome pages, or once after the first finished round; turned off in the phone's settings), vibration,
   and starting again after the phone restarts (so the reminder survives a restart). No to-the-minute alarms
   (`SCHEDULE_EXACT_ALARM` is taken out in `AndroidManifest.xml`): Google Play asks for a reason for that one.
