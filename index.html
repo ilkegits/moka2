@@ -793,15 +793,15 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tqs-say b.zh{font:400 46px/1 var(--hanzi);letter-spacing:0}
 .tqs-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:auto}
 .tqs-opt{min-height:min(84px,11dvh);padding:10px 16px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;color:var(--ink);
-  box-shadow:var(--ring),0 4px 0 #E8DFD0;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}
+  box-shadow:0 0 0 2px #E8DFD0,0 3px 0 2px #E8DFD0;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}   /* 3.45.286 (ilkem: "this part of the box slightly thicker"): a 2px edge all round in the lip's tan, the lip below it; shadows, so the row keeps its size */
 .tqs-opt:has(.py){padding-top:6px;padding-bottom:10px}   /* Chinese fonts set the character a little low in its box: 2px up, measured */
 .tqs-opt b{font:600 21px/1.2 var(--ui);letter-spacing:-.01em}
 .tqs-opt b[lang]{font:400 30px/1 var(--hanzi);letter-spacing:0}   /* 3.45.283 (ilkem: centre the hanzi and pinyin in the box): no trailing letter space */
 .tqs-opt .py{margin:0;font:500 15px/1 var(--ui);color:var(--muted)}   /* margin 0: a general .py rule gave it 14px on top, which pushed the pair down */
-.tqs-opt:not(:disabled):active{transform:translateY(3px);box-shadow:var(--ring),0 1px 0 #E8DFD0}
+.tqs-opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 2px #E8DFD0,0 0 0 2px #E8DFD0}
 .tqs-opt:disabled{opacity:1}
-.tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade),0 4px 0 color-mix(in srgb,var(--jade) 45%,transparent)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
-.tqs-opt.bad{box-shadow:0 0 0 2.5px var(--seal),0 4px 0 #E8DFD0}.tqs-opt.bad b{color:var(--seal)}
+.tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade),0 3px 0 2.5px color-mix(in srgb,var(--jade) 55%,#E8DFD0)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
+.tqs-opt.bad{box-shadow:0 0 0 2.5px var(--seal),0 3px 0 2.5px color-mix(in srgb,var(--seal) 55%,#E8DFD0)}.tqs-opt.bad b{color:var(--seal)}
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
@@ -17311,7 +17311,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.285';
+const APP_VERSION = '3.45.286';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
