@@ -3505,8 +3505,8 @@ button.st-d:active{transform:scale(.9);transition:none}
 .lxo-pill .coin{width:22px;height:22px;flex:none}
 .lxo-pill b{font:900 16px/1 var(--ui);color:#A86A0C;font-variant-numeric:tabular-nums}
 .lxo-pill.xp b{color:#9A6412}   /* moka2: the XP count */
-.lxo-h{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--W)*5/7 + 22px);display:flex;align-items:baseline;justify-content:center;gap:8px;opacity:0;transform:translateY(8px)}
-.lxo-h i{font:normal 700 15px/1 var(--hanzi);color:#F6C445;letter-spacing:.25em;padding-left:.25em}
+.lxo-h{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--W)*5/7 + 10px);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;opacity:0;transform:translateY(8px)}
+.lxo-h i{font:normal 800 12.5px/1 var(--ui);color:#F6C445;letter-spacing:.08em;text-transform:uppercase}   /* 3.45.266: was 利是 */
 .lxo-h b{font:800 20px/1.1 var(--ui);color:#FFF4E2}
 .lxo.lit .lxo-h{opacity:1;transform:none;transition:opacity .5s,transform .5s ease-out}
 .lxo-sum{position:absolute;left:0;right:0;top:calc(var(--cy) + var(--W)*5/7 + 58px);margin:0;display:flex;justify-content:center;align-items:baseline;gap:6px;opacity:0}
@@ -5359,10 +5359,15 @@ function shiFace(mood, fill = 1) {
 }
 /* Shi Shi peeking over an open thread-bound book; the story's first two characters are printed on its pages.
    from: the characters that were on the pages before. Then the book riffles from them to the new ones (.pg-* in the CSS) */
+/* 3.45.266 (ilkem: the characters on the book's pages and on the word tiles were not centred): a character drawn in a picture
+   stands on its alphabetic baseline .38em below the middle it should sit on, the middle of a Chinese character's box in Noto
+   Serif SC and the fallback fonts. dominant-baseline="central" took the font's own middle, which is .05em lower. The book's
+   characters also stood 10 units low on their pages; they now sit in the middle of the part the paws leave free */
+const hzY = (cy, px) => +(cy + px * .38).toFixed(1);
 function shiReads([a = '读', b = '书'] = [], from) {
-  const pg = (x, r, c, cls) => `<text${cls ? ` class="${cls}"` : ''} x="${x}" y="152" font-size="31" fill="#2A0E0C" transform="rotate(${r} ${x} 152)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(c)}</text>`;
+  const pg = (x, r, c, cls) => `<text${cls ? ` class="${cls}"` : ''} x="${x}" y="${hzY(142, 31)}" font-size="31" fill="#2A0E0C" transform="rotate(${r} ${x} 142)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle">${esc(c)}</text>`;
   // a loose page: the right-hand page drawn from the spine (100,150), so it can turn about it. The first one carries the old right-hand character away
-  const ride = from ? `<text class="pg-ride" x="38" y="2" font-size="31" fill="#2A0E0C" transform="rotate(5 38 2)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(from[1] || '')}</text>` : '';
+  const ride = from ? `<text class="pg-ride" x="35" y="${hzY(-8, 31)}" font-size="31" fill="#2A0E0C" transform="rotate(5 35 -8)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle">${esc(from[1] || '')}</text>` : '';
   const fly = i => `<g transform="translate(100 150)"><g class="pg-fly" style="--i:${i}"><path d="M74 -36Q36 -48 0 -32L0 38Q36 24 72 32Z" fill="#FFF8EE" stroke="#7E1D19" stroke-width="3.5" stroke-linejoin="round"/><path d="M12 22Q36 14 60 20" fill="none" stroke="#E8D9C4" stroke-width="3" stroke-linecap="round"/>${i ? '' : ride}</g></g>`;
   return '<svg class="shi-read" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'
     + shiFace('read').replace('<svg class="shi-face"', '<svg x="22" y="2" width="156" height="156"')
@@ -5370,7 +5375,7 @@ function shiReads([a = '读', b = '书'] = [], from) {
     + '<path d="M26 114Q64 102 100 118L100 188Q64 174 28 182Z" fill="#FFF8EE" stroke="#7E1D19" stroke-width="3.5" stroke-linejoin="round"/>'
     + '<path d="M174 114Q136 102 100 118L100 188Q136 174 172 182Z" fill="#FFF8EE" stroke="#7E1D19" stroke-width="3.5" stroke-linejoin="round"/>'
     + '<path d="M100 120V186" stroke="#E8D9C4" stroke-width="5"/><path d="M40 170Q64 164 88 172M112 172Q136 164 160 170" fill="none" stroke="#E8D9C4" stroke-width="3" stroke-linecap="round"/>'
-    + (from ? pg(62, -5, from[0] || '', 'pg-old') + pg(62, -5, a, 'pg-new pg-l') + pg(138, 5, b, 'pg-new') + [0, 1, 2, 3, 4].map(fly).join('') : pg(62, -5, a) + pg(138, 5, b))
+    + (from ? pg(65, -5, from[0] || '', 'pg-old') + pg(65, -5, a, 'pg-new pg-l') + pg(135, 5, b, 'pg-new') + [0, 1, 2, 3, 4].map(fly).join('') : pg(65, -5, a) + pg(135, 5, b))
     + [26, 174].map(x => `<ellipse cx="${x}" cy="142" rx="11" ry="14" fill="#E5483F" stroke="#7E1D19" stroke-width="4"/><path d="M${x - 4} 134v6M${x + 4} 134v6" stroke="#7E1D19" stroke-width="2.5" stroke-linecap="round"/>`).join('')
     + '</svg>';
 }
@@ -5380,7 +5385,7 @@ function shiReads([a = '读', b = '书'] = [], from) {
 function shiClap(zh, i, gold) {
   const [a = '读', b = '书'] = hanChars(zh.replace(/^狮狮的?/, '')).slice(0, 2);
   const cv = gold ? '#F4C14E' : BK_INK[i % BK_INK.length], cvS = gold ? '#7A4A08' : '#1B2A4A';
-  const pg = (x, r, c) => `<text x="${x}" y="152" font-size="31" fill="#2A0E0C" transform="rotate(${r} ${x} 152)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(c)}</text>`;
+  const pg = (x, r, c) => `<text x="${x}" y="${hzY(142, 31)}" font-size="31" fill="#2A0E0C" transform="rotate(${r} ${x} 142)" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle">${esc(c)}</text>`;
   const paw = x => `<ellipse cx="${x}" cy="142" rx="11" ry="14" fill="#E5483F" stroke="#7E1D19" stroke-width="4"/><path d="M${x - 4} 134v6M${x + 4} 134v6" stroke="#7E1D19" stroke-width="2.5" stroke-linecap="round"/>`;
   const face = m => shiFace(m).replace('<svg class="shi-face"', '<svg x="22" y="2" width="156" height="156"');
   return `<svg class="sc" viewBox="0 0 200 222" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><g class="sc-all">`
@@ -5389,7 +5394,7 @@ function shiClap(zh, i, gold) {
     + '<path d="M26 114Q64 102 100 118L100 188Q64 174 28 182Z" fill="#FFF8EE" stroke="#7E1D19" stroke-width="3.5" stroke-linejoin="round"/>'
     + '<path d="M174 114Q136 102 100 118L100 188Q136 174 172 182Z" fill="#FFF8EE" stroke="#7E1D19" stroke-width="3.5" stroke-linejoin="round"/>'
     + '<path d="M100 120V186" stroke="#E8D9C4" stroke-width="5"/><path d="M40 170Q64 164 88 172M112 172Q136 164 160 170" fill="none" stroke="#E8D9C4" stroke-width="3" stroke-linecap="round"/>'
-    + pg(62, -5, a) + pg(138, 5, b) + '</g>'
+    + pg(65, -5, a) + pg(135, 5, b) + '</g>'
     + `<g class="sc-shut">${bookArt(zh, i, true, gold).replace('<svg ', '<svg x="65" y="128" width="70" height="91" ')}</g>`
     + '<g class="sc-puff" fill="none" stroke="#A86A0C" stroke-width="3.5" stroke-linecap="round"><path d="M80 128L72 120M76 148H65M80 168L72 176M120 128L128 120M124 148H135M120 168L128 176"/></g>'
     + `<g class="sc-pl">${paw(26)}</g><g class="sc-pr">${paw(174)}</g></g></svg>`;
@@ -10043,21 +10048,21 @@ const RC_ROT = [-8, 6, -3, 9, -6, 4, -10, 7, -4], RC_OP = [.95, .9, .97, .92, .9
 function ReadCard() {
   const { no, n, ready, gold } = rcState(), cur = db.readCur, stamps = ready ? RC_N : 1 + n, left = RC_N - stamps;
   const seal = k => { const c = k && gold[k - 1] ? '#C98A1E' : '#B5281E';   // the first, free stamp is never gold
-    return `<svg viewBox="0 0 40 40" style="transform:rotate(${RC_ROT[k]}deg);opacity:${RC_OP[k]}"><circle cx="20" cy="20" r="19.2" fill="${c}"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.3"/><text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif SC',serif" font-weight="900" font-size="18" fill="#fff">读</text></svg>`; };
-  const ch = coverChars(cur)[0] || '';   // the next spot shows, faintly, the stamp today's story will give
-  const next = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.4" fill="rgba(178,58,44,.07)" stroke="#B23A2C" stroke-width="1.8" stroke-dasharray="3.2 3"/>${ch ? `<text x="20" y="21" text-anchor="middle" dominant-baseline="central" font-family="'Noto Serif SC',serif" font-weight="900" font-size="17" fill="#B23A2C" fill-opacity=".32">${esc(ch)}</text>` : ''}</svg>`;
+    return `<svg viewBox="0 0 40 40" style="transform:rotate(${RC_ROT[k]}deg);opacity:${RC_OP[k]}"><circle cx="20" cy="20" r="19.2" fill="${c}"/><circle cx="20" cy="20" r="15.6" fill="none" stroke="#fff" stroke-opacity=".9" stroke-width="1.3"/><text x="20" y="27" text-anchor="middle" font-family="Satoshi,system-ui,sans-serif" font-weight="800" font-size="19" fill="#fff">${k + 1}</text></svg>`; };
+  // 3.45.266 (ilkem: "i want the numbers to replace du stamps"): each stamp carries its number, 1 to 9, and the next spot shows its number faintly
+  const next = `<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.4" fill="rgba(178,58,44,.07)" stroke="#B23A2C" stroke-width="1.8" stroke-dasharray="3.2 3"/><text x="20" y="27" text-anchor="middle" font-family="Satoshi,system-ui,sans-serif" font-weight="800" font-size="19" fill="#B23A2C" fill-opacity=".38">${stamps + 1}</text></svg>`;
   const empty = '<svg viewBox="0 0 40 40"><circle cx="20" cy="20" r="18.4" fill="none" stroke="#D9CDB9" stroke-width="1.6" stroke-dasharray="3.2 3"/></svg>';
   const spots = Array.from({ length: RC_N - 1 }, (_, k) => `<span class="rc-s">${k < stamps ? seal(k) : k === stamps ? next : empty}${!k && !n && !ready ? '<span class="rc-free">FREE</span>' : ''}</span>`).join('');
-  const lsh = '<span class="hz" lang="zh">利是</span>', hot = ready || left === 1;
-  const say = ready ? `Your ${lsh} is ready. Tap it to open it` : !n ? 'Your first stamp is free'
-    : left === 1 ? `The next story opens your ${lsh}` : cur ? `Finish <b class="hz" lang="zh">${esc(cur.zh)}</b> for stamp ${stamps + 1}` : `Finish a story for stamp ${stamps + 1}`;
+  const hot = ready || left === 1;   // 3.45.266 (ilkem: "the lishi is in chinese, make it in english"): the red envelope, said in English
+  const say = ready ? 'Your red envelope is ready. Tap it to open it' : !n ? 'Your first stamp is free'
+    : left === 1 ? 'The next story opens your red envelope' : cur ? `Finish <b class="hz" lang="zh">${esc(cur.zh)}</b> for stamp ${stamps + 1}` : `Finish a story for stamp ${stamps + 1}`;
   const all = new Set(db.readDone.map(s => s.zh)).size;
   return `<section class="rc" aria-label="Reading card number ${no}: ${stamps} of ${RC_N} stamps${ready ? ', the red envelope is ready to open' : `, ${plural(left, 'story').replace('storys', 'stories')} to the red envelope`}">
-      <div class="rc-head"><h2>Reading card <span lang="zh">读书卡</span></h2><span class="rc-no">No. ${no}</span></div>
+      <div class="rc-head"><h2>Reading card</h2><span class="rc-no">No. ${no}</span></div>
       <div class="rc-tear"></div>
       <div class="rc-body">
         <div class="rc-row">${spots}<button class="rc-prize${hot ? ' hot' : ''}" data-act="rc-open" aria-label="${ready ? 'Open your red envelope' : `Red envelope, ${RC_XP} XP. ${plural(left, 'more story').replace('storys', 'stories')} to open it`}">${lxFlat('fu')}${hot ? `<span class="rc-bub">${ready ? 'Open!' : '1 more!'}</span>` : ''}</button></div>
-        <div class="rc-foot"><span>${say}</span><span class="rc-left">${ready ? '' : left === 1 ? '1 to go' : `${left} to ${lsh}`}</span></div>
+        <div class="rc-foot"><span>${say}</span><span class="rc-left">${ready ? '' : `${left} to go`}</span></div>
       </div>
     </section>
     ${all ? `<button class="rc-all" data-act="rc-all">All your stories<span>${all} read${I.chev}</span></button>` : ''}`;
@@ -10123,7 +10128,7 @@ function readScene(s, mine, from) {
   const at = [[84, 96, -10], [280, 92, 9], [58, 144, 7], [304, 140, -8]];
   const star = (x, y, r) => `<path d="M${x} ${y - r}Q${x + r * .18} ${y - r * .18} ${x + r} ${y}Q${x + r * .18} ${y + r * .18} ${x} ${y + r}Q${x - r * .18} ${y + r * .18} ${x - r} ${y}Q${x - r * .18} ${y - r * .18} ${x} ${y - r}Z" fill="#F4C14E"/>`;
   const tile = (h, [x, y, r], i) => { const w = 30 + ([...h].length - 1) * 20;
-    return `<g${from ? ` class="rd-pop" style="--i:${i}"` : ''}><g transform="rotate(${r} ${x} ${y})"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="6" fill="#FFF8EE" stroke="#141D36" stroke-width="3"/><text x="${x}" y="${y + 1}" font-size="19" fill="#2A0E0C" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle" dominant-baseline="central">${esc(h)}</text></g></g>`; };
+    return `<g${from ? ` class="rd-pop" style="--i:${i}"` : ''}><g transform="rotate(${r} ${x} ${y})"><rect x="${x - w / 2}" y="${y - 15}" width="${w}" height="30" rx="6" fill="#FFF8EE" stroke="#141D36" stroke-width="3"/><text x="${x}" y="${hzY(y, 19)}" font-size="19" fill="#2A0E0C" font-family="'Noto Serif SC',serif" font-weight="600" text-anchor="middle">${esc(h)}</text></g></g>`; };
   const N = Temple.night(), on = N && !S.lampLit; if (N) S.lampLit = true;   // the lantern flickers on once a visit
   const cloud = (x, y, k) => `<g fill="#FFFFFF" opacity=".92" transform="translate(${x} ${y}) scale(${k})"><circle cx="-11" cy="0" r="8"/><circle cx="2" cy="-5" r="11"/><circle cx="15" cy="0" r="8"/><rect x="-19" y="0" width="42" height="8" rx="4"/></g>`;
   const sky = N ? `<rect width="360" height="176" fill="#27385F"/><circle cx="180" cy="126" r="116" fill="#30457A"/><circle cx="180" cy="126" r="80" fill="#FFD98A" opacity=".2"/>
@@ -13540,7 +13545,7 @@ function lxShow(look, n, from, done, xp) {   // moka2: xp = the envelope gives X
   o.style.cssText = `--W:${W}px;--cy:${cy}px;--top:${top}px;--cz:${cz}px`;
   o.innerHTML = `<div class="lxo-bg"></div><div class="lxo-fly">${lx3(look)}</div><div class="lxo-flash"></div>
     <p class="lxo-tap" aria-live="polite"></p>
-    <div class="lxo-h"><i lang="zh">利是</i><b>${xp ? 'Reading bonus' : 'Lucky money'}</b></div>
+    <div class="lxo-h"><i>Red envelope</i><b>${xp ? 'Reading bonus' : 'Lucky money'}</b></div>
     <p class="lxo-sum" role="status"><b>+0</b><small>${xp ? 'XP' : 'coins'}</small></p>
     <div class="lxo-pill${xp ? ' xp' : ''}" aria-hidden="true">${xp ? xpSvg() : coinSvg()}<b>${coinFmt(bal0)}${xp ? ' XP' : ''}</b></div>
     <div class="lxo-dock"><button class="btn btn-seal" data-lxo="go">Collect</button></div>`;
@@ -17088,7 +17093,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.267';
+const APP_VERSION = '3.45.268';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17172,7 +17177,7 @@ function devSheet() {
       ${p('devLimit', 'Show: daily limit page', `The Plus page as a free limit opens it, with the limit as the red line on top. Next: ${esc(PW_WHY[DEV_LIMITS[devLimitN % DEV_LIMITS.length]][0])}`)}
       ${p('devPay', 'Show: Plus page from Settings', 'The ShiHanzi Plus page with no limit reached')}
       ${p('devFree', db.prefs.payTest ? 'Test: free version · on' : 'Test: free version · off', db.prefs.payTest ? `Free limits on, with a pretend App Store (nothing is charged). ${isPlus() ? 'Pretend Plus is bought.' : 'Plus not bought.'} Tap to switch off` : 'Turns on the free limits and the paywall, with a pretend App Store, as on the iPhone')}
-      ${p('devLixi', 'Play: open the red envelope', 'The reading card’s 利是 opening. Preview only: no XP is added')}
+      ${p('devLixi', 'Play: open the red envelope', 'The reading card’s red envelope opening. Preview only: no XP is added')}
       ${p('devWr', 'Play: ShiHanzi Wrapped', 'Your own year so far, as the story and the card')}
       ${p('devWrDemo', 'Play: ShiHanzi Wrapped, sample year', 'Every page with made-up numbers. Nothing is saved')}
     </div>
@@ -19328,7 +19333,7 @@ const A = {
   'shelf-open': t => shelfOpen(t.dataset.zh),
   'shelf-now': () => { $('#app').scrollTo({ top: 0, behavior: 'smooth' }); window.scrollTo({ top: 0, behavior: 'smooth' }); },
   'read-done-ok': () => closeLayer(() => { riffleBook(S.readFrom); S.readFrom = null; if (rcState().ready) setTimeout(() => rcOpen(moments), stillMotion() ? 0 : 700); else moments(); }),
-  'rc-open': () => { const st = rcState(); if (st.ready) rcOpen(moments); else { const left = RC_N - 1 - st.n; toast(`${plural(left, 'more story').replace('storys', 'stories')} to open your 利是`); } },
+  'rc-open': () => { const st = rcState(); if (st.ready) rcOpen(moments); else { const left = RC_N - 1 - st.n; toast(`${plural(left, 'more story').replace('storys', 'stories')} to open your red envelope`); } },
   'rc-all': () => storiesSheet(),
   'pf-xp': () => toXpChart(),   // 3.45.224 (ilkem: "when clicked lightning, go to xp chart profile"): both XP bolts open the chart
   'hm-xp': () => toXpChart(),
