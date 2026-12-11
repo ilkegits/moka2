@@ -22,7 +22,7 @@
     return must(Array.isArray(list) && Array.isArray(ids), 'not lists') && { products: list.map(p => `${p.id} ${p.price} trial ${p.trial}`), owned: ids };
   });
   await check('safeContext', () => must(isSecureContext && crypto.subtle, 'no crypto: Google sign-in would be weaker'));
-  await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '600 20px "Noto Serif SC"', '600 20px "Noto Serif TC"'])
+  await check('fonts', async () => { for (const f of ['500 20px Satoshi', '600 20px Chillax', '800 20px "Baloo 2"', '600 20px "Noto Serif SC"'])   // no Noto Serif TC since 3.45.263: Chinese text uses the phone's own font
     { if (f.includes('TC')) { sysFont('tw'); await wait(1500); for (let i = 0; i < 10 && !(await document.fonts.load(f, '你')).length; i++) await wait(1000); }   // its style sheet is fetched when asked for: a slow emulator needs a moment
       must((await document.fonts.load(f, f.includes('Noto') ? '你' : 'a')).length, f + ' missing'); } return true; });
   await check('strokes', async () => { const n = (await HanziWriter.loadCharacterData('好')).strokes.length; return must(n === 6, 'got ' + n); });
