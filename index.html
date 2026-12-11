@@ -4286,6 +4286,14 @@ button.scene-tile:active svg{opacity:.92}
 .tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
 .tl-wbox{display:grid;place-items:center}
+.tl-tools{display:flex;justify-content:center;gap:10px;margin-top:12px;transition:opacity .3s}   /* 3.45.258: Undo and Clear under the free pad */
+.tl-tools.gone{visibility:hidden}
+.tl-slot{display:grid}
+.tl-slot>*{grid-area:1/1}
+.tl-tools .qa-tool:disabled{opacity:.4}
+#tlBox canvas{transition:opacity .45s ease-out}
+#tlBox canvas.gone{opacity:0;pointer-events:none}
+#tlBox .tl-guide{color:#D9D0C0}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
@@ -17030,7 +17038,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.257';
+const APP_VERSION = '3.45.258';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18274,11 +18282,20 @@ function tryPage(el) {
     dock.innerHTML = i === 2 ? `<div class="grades tl-grades" id="tlGrades" hidden>${[['Forgot', 'g-no', 'again soon'], ['Almost', 'g-mid', 'tomorrow'], ['Knew it', 'g-yes', 'in 3 days']].map(([t, c, s], g) =>
       `<button class="gbtn ${c}" data-tl="grade" data-g="${g}"><b>${t}</b><small>${s}</small></button>`).join('')}</div>` : next('Next'); };
   const box = (i, memory) => { const w = W[i], hz = tryHz(w.h), s = Math.min(270, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 80));
+    if (memory) {   // 3.45.258 (ilkem: "a freehand version by default, where they can draw"): you draw it yourself, then Check, as in Write
+      body.innerHTML = say('focus', `Now write <b>${esc(w.en)}</b> from memory.`)
+        + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
+        <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
+        <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+        <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
+      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div><button class="ob-link" data-tl="show">Show me</button>`;   // Check and Continue share one place
+      tryFree(el, hz, s); return;
+    }
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
       <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
       <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the grey strokes with your finger.'}</p>`;
-    dock.innerHTML = next() + (memory ? '<button class="ob-link" data-tl="show">Show me</button>' : '');
+    dock.innerHTML = next();
     tryWrite(el, hz, s, memory); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
@@ -18308,6 +18325,57 @@ function tryWrite(el, hz, s, memory) {
     onComplete: () => { LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
   });
 }
+function tryFree(el, hz, s) {   // a free pad, the same pen as Write (penW, inkPaint): your strokes as you draw them
+  const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
+  cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
+  box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
+  const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
+  F.tools = () => { const has = box._strokes.length > 0, c = el.querySelector('[data-tl="check"]');
+    el.querySelectorAll('[data-tl="undo"],[data-tl="clear"]').forEach(b => { b.disabled = !has || F.busy; });
+    if (c) c.disabled = !has || F.busy; };
+  let cur = null, pid = null;
+  const pt = e => { const r = cv.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top, t: e.timeStamp }; };
+  cv.addEventListener('pointerdown', e => { e.preventDefault(); if (cur || T.ready || F.busy) return;
+    pid = e.pointerId; try { cv.setPointerCapture(pid); } catch (_) {}
+    box.classList.remove('judged-no'); cur = [pt(e)]; box._strokes.push(cur); redraw(box); });
+  cv.addEventListener('pointermove', e => { if (!cur || e.pointerId !== pid) return;
+    const evs = e.getCoalescedEvents ? e.getCoalescedEvents() : [e]; for (const ev of (evs.length ? evs : [e])) cur.push(pt(ev)); redraw(box); });
+  const up = e => { if (!cur || e.pointerId !== pid) return; pid = null; cur.done = true; cur = null; redraw(box); haptic(8); F.tools(); };
+  cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
+}
+const tryWhy = sh => !sh ? 'it doesn’t read clearly yet' : sh.badPart || sh.leftOut || sh.thin || sh.missing || sh.misplaced ? 'a stroke is missing or in the wrong place'
+  : sh.tooMany || sh.unneeded || sh.stray || sh.extra ? 'there’s one stroke too many' : 'it doesn’t read clearly yet';
+async function tryCheck(el) {   // Write's own judge (strokes and Google's reader), at most READ.wait
+  const T = S.ob.les, F = T.free; if (!F || F.busy || T.ready || !F.box._strokes.length) return;
+  const btn = el.querySelector('[data-tl="check"]'); F.busy = true; F.tools(); if (btn) btn.textContent = 'Checking…';
+  let j = null; try { j = await judgeChar(F.hz, F.box._strokes, F.s, null, Date.now() + READ.wait); } catch (_) {}
+  if (!el.isConnected || S.ob?.les !== T) return;
+  F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
+  LOG.add('onboarding-try-free', { hz: F.hz, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
+  if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
+    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools();
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${F.tries >= 2 && !F.shown ? 'Tap “Show me” to see it.' : 'Fix it, or clear and try again.'}`;
+    return;
+  }
+  // right (or nothing could check it, offline): your ink gives way to the real character in jade
+  btn?.remove(); el.querySelector('.tl-tools')?.classList.add('gone');
+  F.host.innerHTML = '';
+  if (window.HanziWriter) HanziWriter.create(F.host, F.hz, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'), charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
+    onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.hz)}</span>`; } }));
+  else F.host.innerHTML = `<span class="ans-fallback">${esc(F.hz)}</span>`;
+  F.cv.classList.add('gone'); F.box.classList.add('judged-ok'); T.ready = true;
+  tryRight(el, F.shown ? 'Nice strokes.' : 'Correct! From memory, too.');
+}
+function tryShow(el) {   // Show me on the free pad: the character writes itself in grey, then stays as a guide to draw over
+  const T = S.ob.les, F = T.free; if (!F || T.ready) return;
+  F.shown = true; F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); F.tools();
+  const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Draw over the grey strokes, then tap Check.';
+  F.host.innerHTML = '';
+  if (!window.HanziWriter) { F.host.innerHTML = `<span class="ans-fallback tl-guide">${esc(F.hz)}</span>`; return; }
+  const w = HanziWriter.create(F.host, F.hz, writerOpts(F.s, { showCharacter: false, showOutline: true, outlineColor: '#EDE6D9', strokeColor: '#CDC2AF',
+    strokeAnimationSpeed: 1.6, delayBetweenStrokes: 90, charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
+  if (stillMotion()) w.showCharacter(); else w.animateCharacter();
+}
 function tryRight(el, line) {   // a right answer: the bar fills, the run grows, +3 XP, the button wakes
   const O = S.ob, T = O.les;
   sbHit(T, true); T.xp += 3; T.xpUp = true; T.k++;
@@ -18315,7 +18383,7 @@ function tryRight(el, line) {   // a right answer: the bar fills, the run grows,
   chime(); haptic([12, 50, 24]);
   const h = el.querySelector('#tlHint'); if (h) { h.innerHTML = `<span class="tl-ok">${I.check}${esc(line)}</span>`; }
   const n = el.querySelector('[data-tl="next"]'); if (n) n.hidden = false;
-  el.querySelector('[data-tl="show"]')?.remove();
+  const sm = el.querySelector('[data-tl="show"]'); if (sm) sm.style.visibility = 'hidden';   // 3.45.258: it keeps its room, so Continue doesn't move
 }
 function tryBar(el) {
   const T = S.ob.les, a = el.querySelector('#sbar'), x = el.querySelector('#sxp'); if (!a || !x) return;
@@ -18342,6 +18410,10 @@ function tryClick(e, el) {
     return;
   }
   if (a === 'next') { haptic(24); tryGo(el); return; }
+  if (a === 'check') { haptic(24); tryCheck(el); return; }
+  if (a === 'undo' || a === 'clear') { const F = T.free; if (!F || F.busy || T.ready) return; haptic(10);
+    if (a === 'undo') F.box._strokes.pop(); else F.box._strokes = []; redraw(F.box); F.box.classList.remove('judged-no'); F.tools(); return; }
+  if (a === 'show' && T.free) { haptic(14); b.style.visibility = 'hidden'; tryShow(el); LOG.add('onboarding-try-show', { free: true }); return; }
   if (a === 'show') {   // the trace appears for this word, and the next stroke is shown
     haptic(14); T.writer?.showOutline(); b.remove(); const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Follow the grey strokes.';
     LOG.add('onboarding-try-show', {}); return; }
