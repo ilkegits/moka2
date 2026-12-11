@@ -2629,16 +2629,6 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .st-wkday b{display:block;font-family:var(--hanzi);font-size:26px;font-weight:600;letter-spacing:.08em;color:var(--ink);line-height:1.15}
 .st-wkday span{display:block;margin-top:2px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
 .st-wkday small{display:block;margin-top:4px;font-family:var(--hanzi);font-size:13px;color:var(--muted)}
-.st-yj{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.st-yj button{display:flex;align-items:center;gap:9px;padding:8px 10px 8px 8px;border-radius:12px;background:var(--card-2);box-shadow:inset 0 0 0 1px var(--line);text-align:left;min-width:0;transition:transform .2s}
-.st-yj button:active{transform:scale(.96);transition:none}
-.st-yj i{flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-family:var(--hanzi);font-style:normal;font-size:19px;font-weight:600;background:var(--seal);color:var(--seal-ink)}
-.st-yj .ji i{background:none;color:var(--ink-2);box-shadow:inset 0 0 0 1.5px var(--ink-2)}
-.st-yj span{min-width:0;display:flex;flex-direction:column;line-height:1.2}
-.st-yj b{font-family:var(--hanzi);font-size:16px;font-weight:600;color:var(--ink)}
-.st-yj em{font-style:normal;font-size:11.5px;color:var(--seal)}
-.st-yj .ji em{color:var(--ink-2)}
-.st-yj small{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 /* the month */
 .st-wk,.st-grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .st-grid{row-gap:6px}
@@ -8988,26 +8978,11 @@ function lunar(date) {
     return n ? { m, d: day, first: n === 1 } : null;
   } catch (_) { return null; }
 }
-/* 宜 (good to do today) and 忌 (best avoided today), as on an almanac page: a new pair of easy words every day */
-const ST_YI = [['喝茶', 'hē chá', 'drink tea'], ['读书', 'dú shū', 'read'], ['写字', 'xiě zì', 'write characters'], ['散步', 'sàn bù', 'take a walk'],
-  ['做饭', 'zuò fàn', 'cook'], ['唱歌', 'chàng gē', 'sing'], ['早睡', 'zǎo shuì', 'sleep early'], ['见朋友', 'jiàn péng you', 'see friends'],
-  ['听音乐', 'tīng yīn yuè', 'listen to music'], ['吃水果', 'chī shuǐ guǒ', 'eat fruit'], ['运动', 'yùn dòng', 'exercise'], ['休息', 'xiū xi', 'rest'],
-  ['微笑', 'wēi xiào', 'smile'], ['复习', 'fù xí', 'review'], ['打扫', 'dǎ sǎo', 'tidy up'], ['写信', 'xiě xìn', 'write a letter'],
-  ['看电影', 'kàn diàn yǐng', 'watch a film'], ['爬山', 'pá shān', 'climb a hill'], ['喝水', 'hē shuǐ', 'drink water'], ['帮忙', 'bāng máng', 'help out'],
-  ['打电话', 'dǎ diàn huà', 'call someone'], ['学习', 'xué xí', 'study'], ['画画', 'huà huà', 'draw'], ['晒太阳', 'shài tài yáng', 'sit in the sun']];
-const ST_JI = [['熬夜', 'áo yè', 'staying up late'], ['生气', 'shēng qì', 'getting angry'], ['迟到', 'chí dào', 'being late'], ['偷懒', 'tōu lǎn', 'slacking off'],
-  ['着急', 'zháo jí', 'rushing'], ['放弃', 'fàng qì', 'giving up'], ['抱怨', 'bào yuàn', 'complaining'], ['说谎', 'shuō huǎng', 'telling lies'],
-  ['浪费', 'làng fèi', 'wasting things'], ['吃太多', 'chī tài duō', 'eating too much'], ['玩手机', 'wán shǒu jī', 'endless scrolling'], ['忘记', 'wàng jì', 'forgetting'],
-  ['吵架', 'chǎo jià', 'quarrelling'], ['担心', 'dān xīn', 'worrying']];
 function StreakToday(now) {
-  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), day = Math.floor(Date.UTC(y, m, d) / DAY), L = lunar(now);
-  const yi = ST_YI[day % ST_YI.length], ji = ST_JI[(day * 5 + 3) % ST_JI.length];
-  const w = (k, [hz, py, en]) => `<button class="${k}" data-act="st-say" data-zh="${hz}" aria-label="${k === 'yi' ? 'Good to do today' : 'Best avoided today'}: ${hz}, ${py}, ${en}. Tap to hear it">
-    <i>${k === 'yi' ? '宜' : '忌'}</i><span><b>${hz}</b><em>${py}</em><small>${en}</small></span></button>`;
+  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), L = lunar(now);   // 3.45.267 (ilkem): no 宜/忌 words under the date
   return `<div class="st-page-t">
       <button class="st-date" data-act="cal-day" data-d="${d}" data-y="${y}" data-m="${m}" aria-label="Today, ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}"><b>${d}</b><small>TODAY</small></button>
       <div class="st-wkday"><b>星期${'日一二三四五六'[now.getDay()]}</b><span>${now.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase()}</span>${L ? `<small>农历${L.m}${L.d}</small>` : ''}</div>
-      <div class="st-yj">${w('yi', yi)}${w('ji', ji)}</div>
     </div>`;
 }
 function StreakCal() {
@@ -17113,7 +17088,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.266';
+const APP_VERSION = '3.45.267';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19329,7 +19304,6 @@ const A = {
   'st-close': () => goBack('#/'),
   'st-month': t => { S.smo += +t.dataset.step; const c = $('#stCal'); if (c) c.outerHTML = StreakCal(); },
   'st-share': () => shareStreak(),
-  'st-say': t => sayZh(t.dataset.zh),
   'rw': t => readPop(t),
   'remind': () => remindSheet(),
   'pf-go': () => { LOG.add('profile-go', { to: 'decks' }); nav('#/'); },
