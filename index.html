@@ -776,25 +776,25 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
-.tqs-hint{margin:14px 0 0;height:auto;font:700 21px/1.2 var(--ui);color:var(--ink);letter-spacing:-.01em}
-.tqs-stage{margin:auto 0;width:100%;display:flex;align-items:center;gap:10px;padding:0 4px}
-.tqs-shi{flex:none;width:min(190px,46vw);animation:tqsIn .45s cubic-bezier(.3,1.4,.5,1) both}
-.tqs-shi svg{display:block;width:100%;height:auto;max-height:34dvh}
-.tqs-say{position:relative;flex:0 1 auto;min-width:0;padding:12px 18px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 #E8DFD0;animation:tqsUp .35s ease-out .15s both}
+.tqs-hint{align-self:stretch;justify-content:flex-start;text-align:left;margin:10px 2px 0;height:auto;font:700 24px/1.2 var(--ui);color:var(--ink);letter-spacing:-.015em}
+.tqs-stage{margin:26px 0 22px;width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
+.tqs-shi{flex:none;width:min(176px,44vw);animation:tqsIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.tqs-shi svg{display:block;width:100%;height:auto;max-height:30dvh}
+.tqs-say{position:relative;flex:0 1 auto;min-width:0;padding:12px 20px;border-radius:18px;background:var(--card);box-shadow:var(--ring),0 3px 0 #E8DFD0;animation:tqsUp .35s ease-out .15s both}
 .tqs-say::before{content:"";position:absolute;left:-9px;top:50%;width:16px;height:16px;margin-top:-8px;background:var(--card);transform:rotate(45deg);box-shadow:-1.5px 1.5px 0 0 var(--line);border-radius:0 0 0 3px}
-.tqs-say b{position:relative;display:block;font:700 22px/1.2 var(--ui);letter-spacing:-.01em;overflow-wrap:anywhere}
+.tqs-say b{position:relative;display:block;font:600 22px/1.2 var(--ui);letter-spacing:-.01em;overflow-wrap:anywhere}
 .tqs-say b.zh{font:400 46px/1.1 var(--hanzi);letter-spacing:0}
-.tqs-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-bottom:auto}
-.tqs-opt{min-height:58px;padding:10px 16px;border-radius:16px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
-  box-shadow:var(--ring),0 4px 0 #E8DFD0;transition:transform .15s,opacity .25s;-webkit-tap-highlight-color:transparent}
-.tqs-opt b{font:600 18px/1.25 var(--ui)}
-.tqs-opt b[lang]{font:400 30px/1.15 var(--hanzi)}
-.tqs-opt .py{margin-top:2px;font:600 14px/1 var(--ui);color:var(--jade)}
+.tqs-opts{width:100%;display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.tqs-opt{min-height:min(84px,11dvh);padding:10px 16px;border-radius:18px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;color:var(--ink);
+  box-shadow:var(--ring),0 4px 0 #E8DFD0;transition:transform .15s,background .2s;-webkit-tap-highlight-color:transparent}
+.tqs-opt b{font:600 21px/1.2 var(--ui);letter-spacing:-.01em}
+.tqs-opt b[lang]{font:400 30px/1.1 var(--hanzi);letter-spacing:.04em}
+.tqs-opt .py{font:500 15px/1 var(--ui);color:var(--muted)}
 .tqs-opt:not(:disabled):active{transform:translateY(3px);box-shadow:var(--ring),0 1px 0 #E8DFD0}
-.tqs-opt.yes,.tqs-opt.bad{opacity:1}
-.tqs-opt.yes{box-shadow:0 0 0 3px var(--jade),0 4px 0 #E8DFD0}.tqs-opt.yes b{color:var(--jade)}
-.tqs-opt.bad{box-shadow:0 0 0 3px var(--seal),0 4px 0 #E8DFD0}
-.tqs-opt.off,.tqs-opt:disabled:not(.yes):not(.bad){opacity:.4}
+.tqs-opt:disabled{opacity:1}
+.tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade),0 4px 0 color-mix(in srgb,var(--jade) 45%,transparent)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
+.tqs-opt.bad{box-shadow:0 0 0 2.5px var(--seal),0 4px 0 #E8DFD0}.tqs-opt.bad b{color:var(--seal)}
+.tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tqs-shi,.tqs-say{animation:none}}
@@ -16948,24 +16948,29 @@ function testCard(o, k, c) {
    bubble; the answers are three wide rows under him. He looks focused while you think, happy once you have it */
 function testSay(d, c) {
   const T = S.test, done = T.pick != null;
-  const row = (o, k) => { const right = o.h === c.hanzi, cls = !done ? '' : right ? ' yes' : k === T.pick ? ' bad' : ' off';
-    return `<button class="tqs-opt${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${T.en ? `<b lang="zh">${esc(o.h)}</b>` : `<b>${esc(o.en)}</b>`}${done && right ? `<span class="py">${esc(PY(o.h, o.p))}</span>` : ''}</button>`; };
+  // 3.45.282 (ilkem, after Duolingo's "Select the correct translation"): big rows, the pinyin small and grey over the characters
+  // from the start; the right row turns green, pinyin and all; the others stay as they were
+  const row = (o, k) => { const right = o.h === c.hanzi, cls = !done ? '' : right ? ' yes' : k === T.pick ? ' bad' : '';
+    return `<button class="tqs-opt${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${T.en ? `<span class="py">${esc(PY(o.h, o.p))}</span><b lang="zh">${esc(o.h)}</b>` : `<b>${esc(o.en)}</b>`}</button>`; };
   return `<div class="tqs-stage"><span class="tqs-shi">${shiBody(done && T.ok ? 'happy' : 'focus')}</span>
       <div class="tqs-say">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div></div>
     <div class="tqs-opts">${T.opts.map(row).join('')}</div>`;
 }
 /* 3.45.281 (ilkem: "keep the 2x2 grid even after a wrong answer, don't put the right and wrong next to each other"): a wrong
    pick is as it was before 3.45.277: the answers stay where they are, yours in red, the right one in green, and Continue.
-   A right answer no longer moves on by itself: it shows Right and waits for Continue too */
+   A right answer no longer moves on by itself: it waits for Continue too. 3.45.282 (ilkem): no "Right" or "The green card is
+   the right one" line after an answer; the question stays as it was, the red and green cards say it */
 function testBody(d) {
   const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null;
-  const dock = `<div class="tq-dock"><button class="btn btn-primary wide" data-act="tnext"${done ? '' : ' hidden'}>Continue</button></div>`;   // ilkem: like Duolingo, Continue after every answer, right or wrong
+  // ilkem: like Duolingo, Continue after every answer, right or wrong. 3.45.282: it is there from the start, grey until you answer,
+  // then green for a right answer and red for a wrong one
+  const dock = `<div class="tq-dock"><button class="btn wide tq-go ${!done ? 'off' : T.ok ? 'btn-jade' : 'btn-seal'}" data-act="tnext"${done ? '' : ' disabled'}>Continue</button></div>`;
   if (T.say) return `<p class="tq-count">${T.i + 1} / ${n}</p>
-    <p class="tq-hint tqs-hint">${!done ? (T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green one is the right one.'}</p>
+    <p class="tq-hint tqs-hint">${T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?'}</p>
     ${testSay(d, c)}${dock}`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
-    <p class="tq-hint">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green card is the right one.'}</p>
+    <p class="tq-hint">${T.en ? 'Which card means this?' : 'What does this mean?'}</p>
     <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
 }
 function TestView(d) {
@@ -17299,7 +17304,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.281';
+const APP_VERSION = '3.45.282';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

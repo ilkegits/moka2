@@ -1,1 +1,1 @@
-{"version": "3.45.281", "notes": "Test: after a wrong answer the cards stay where they are, yours in red and the right one in green. After every answer, right or wrong, you press Continue to go on."}
+{"version": "3.45.282", "notes": "Test: Shi Shi's questions have big answer rows with the pinyin over the characters, and the right one turns green. Continue is there from the start: grey until you answer, then green when you're right and red when you're not. No more Right line."}
