@@ -2493,7 +2493,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
    the text) and fades in. One box (.rd-hl) moved by rdMark, so it can travel instead of blinking word to word */
 .story-line{position:relative;z-index:1}
 .rd-hl{position:absolute;left:0;top:0;z-index:0;border-radius:7px;background:#E9DFCC;opacity:0;pointer-events:none;
-  transition:transform .16s cubic-bezier(.3,.7,.4,1),width .16s cubic-bezier(.3,.7,.4,1),height .16s,opacity .14s}
+  transition:transform .09s cubic-bezier(.2,.8,.3,1),width .09s cubic-bezier(.2,.8,.3,1),height .09s,opacity .1s}
 .rd-hl.on{opacity:1}
 .rd-hl.hop{transition:opacity .14s}
 @media (prefers-reduced-motion:reduce){.rd-hl{transition:opacity .1s}}
@@ -10446,7 +10446,17 @@ function sayZh(text, p) {
    these that works: the phone's Chinese voice (its word events mark the words; a voice that sends none is timed by its own
    speed, learned from each sentence it says), else Google Translate's voice over the internet (marked by how far the sound
    is), else, for Mandarin, the recorded words one after another. */
-const RD = { par: -1, at: '', cps: 3.7, skip: {}, evs: {}, met: false, u: null, tl: [] };
+const RD = { par: -1, at: '', cps: 4.4, skip: {}, evs: {}, met: false, u: null, tl: [] };
+/* 3.45.275 (ilkem: "the showing isn't as fast as the audio"): on a voice that sends no word events the box runs on a clock.
+   Its speed came from how long each sentence took, started at 3.7 syllables a second and moved only halfway to each new
+   measure, so it fell behind. Now it starts at 4.4, each clause's measure (less .2 s of the voice's own quiet) counts 70%,
+   and the speed is kept per voice between visits, so the next Listen starts at the right speed */
+const rdCpsKey = u => 'moka2.cps.' + (u?.voice?.name || 'x');
+const rdCpsLoad = u => { const v = +localStorage.getItem(rdCpsKey(u)); if (v >= 2.5 && v <= 9) RD.cps = v; };
+function rdCpsAdd(u, U, d) {
+  RD.cps = Math.min(9, Math.max(2.5, RD.cps * .3 + U / Math.max(.3, d - .2) * .7));
+  try { localStorage.setItem(rdCpsKey(u), RD.cps.toFixed(2)); } catch (_) {}
+}
 /* 3.45.272: how long a word takes to say, in syllables, a toneless one (子, 的, 了) counted as .6 (the voice slurs it). Falls
    back to its characters when the pinyin does not match them one to one */
 function sylLen(t) {
@@ -10486,18 +10496,27 @@ function rdPlay(pi) {
   const s = readStory(), was = RD.par; sayStop();
   const lines = s && rdPars(s)[pi]; if (!lines || was === pi) return;   // a tap on the paragraph that is reading stops it
   const n = sayN, k = ZH.t ? ZH.k : 'cn', toks = storyTokens(s), auds = new Map();
-  const textOf = i => toks[lines[i]].map(t => t.h).join(''), aud = t => auds.get(t) || auds.set(t, webVoice(t, k)).get(t);
+  /* 3.45.275 (ilkem: "the showing isn't as fast as the audio ... i need the accuracy"): the voice is given one clause at a
+     time (up to each ，、：；！？…), not a whole sentence. Each clause's start is a fresh fix on where the voice is, so a box
+     on a clock can drift by a few words at most, never a whole sentence; the voice rests at those marks anyway */
+  const units = [];
+  for (const li of lines) {
+    let cur = [];
+    toks[li].forEach((t, wi) => { cur.push([t, wi]); if (/[，、：；…！？]/.test(t.h) && toks[li].slice(wi + 1).some(x => !READ_PUNCT.test(x.h))) { units.push({ li, T: cur }); cur = []; } });
+    if (cur.length) units.push({ li, T: cur });
+  }
+  const textOf = i => units[i].T.map(([t]) => t.h).join(''), aud = t => auds.get(t) || auds.set(t, webVoice(t, k)).get(t);
   let eng = RD.skip[k] ? 1 : 0, by = '';
   const said = b => { if (!by) LOG.add('read-listen', { par: pi, by: by = b }); };
   const fail = () => { if (n !== sayN) return; toast(navigator.onLine ? 'The voice didn’t answer. Try again' : 'Reading aloud needs the internet'); sayStop(); };
   RD.par = pi; RD.tl = []; rdBtns();
   const line = i => {
     if (n !== sayN) return;
-    if (i >= lines.length) return sayStop();
+    if (i >= units.length) return sayStop();
     // the words of this sentence: where each sits in the text (for the voice's word events) and in time (a character
     // is 1, a comma's breath 1.6: the internet voice rests .45 s there)
-    const li = lines[i], L = toks[li], text = textOf(i), W = []; let c = 0, u = 0;
-    L.forEach((t, wi) => {
+    const li = units[i].li, L = toks[li], text = textOf(i), W = []; let c = 0, u = 0;
+    units[i].T.forEach(([t, wi]) => {
       if (READ_PUNCT.test(t.h)) u += /[，、：…]/.test(t.h) ? 1.6 : 0; else W.push({ wi, c0: c, c1: c + t.h.length, u0: u, u1: u += sylLen(t) });
       c += t.h.length;
     });
@@ -10512,12 +10531,12 @@ function rdPlay(pi) {
         const d = (performance.now() - t0) / 1000;
         RD.tl.push(`${RD.evs[k] ? 'events' : 'clock'} ${text.length}ch ${U.toFixed(1)}syl ${((performance.now() - tS) / 1000).toFixed(2)}s cps${RD.cps.toFixed(2)}${evl.length ? ' ' + evl.slice(0, 14).join(',') : ''}`);
         if (t0 && !ev && d < .15 + U * .09) { RD.skip[k] = eng = 1; by = ''; return web(); }   // "said" in no time: a voice without a sound (a phone with no Chinese voice installed)
-        if (t0 && (!ev || sync) && d > .5) RD.cps = Math.min(7, Math.max(2, (RD.cps + U / d) / 2));
-        setTimeout(() => line(i + 1), 120);
+        if (t0 && (!ev || sync) && d > .5) rdCpsAdd(RD.u, U, d);
+        setTimeout(() => line(i + 1), units[i + 1]?.li === li ? 20 : 120);   // the next clause of the same sentence follows at once
       };
       RD.u = ttsSay(text, k, n, () => { RD.skip[k] = eng = 1; if (n === sayN) web(); }, {   // RD.u keeps the utterance alive: Chrome drops the events of one nobody holds
         start() {
-          if (n !== sayN || t0) return; t0 = tS = performance.now(); said('voice'); mark(0);
+          if (n !== sayN || t0) return; t0 = tS = performance.now(); if (!i) rdCpsLoad(RD.u); said('voice'); mark(0);
           // the first sentence from an internet voice: its sound starts late, so the clock waits 2 s for the first event
           const late = !RD.met && RD.u?.voice?.localService === false; RD.met = true;
           tick = setInterval(() => { if (n !== sayN || fin || RD.evs[k]) return clearInterval(tick); if (late && !sync && performance.now() - t0 < 2000) return; mark((performance.now() - t0) / 1000 * RD.cps / U); }, 50);
@@ -10540,7 +10559,7 @@ function rdPlay(pi) {
     const web = () => {
       const a = aud(text); let tick = 0, fin = false;
       const bad = () => { if (fin || n !== sayN) return; fin = true; clearInterval(tick); if (k === 'hk') return fail(); eng = 2; words(); };
-      yueEl = a; if (i + 1 < lines.length) aud(textOf(i + 1));   // the next sentence loads while this one plays
+      yueEl = a; if (i + 1 < units.length) aud(textOf(i + 1));   // the next clause loads while this one plays
       a.onplaying = () => {
         if (n !== sayN || tick) return; said('web'); mark(0);
         tick = setInterval(() => { if (n !== sayN || fin) return clearInterval(tick); if (a.duration > 0) mark((a.currentTime - WEB_LEAD) / Math.max(.2, a.duration - WEB_LEAD - WEB_TAIL)); }, 50);
@@ -17111,7 +17130,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.274';
+const APP_VERSION = '3.45.275';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
