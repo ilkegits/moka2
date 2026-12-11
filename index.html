@@ -25,9 +25,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js"></script>
-<script>/* 3.45.168 Font: Standard (the phone's plain fonts) is set before the first paint, so the page doesn't flash ShiHanzi's own */
-try { if (localStorage.getItem('moka2.font') === 'std') document.documentElement.classList.add('font-std'); } catch (_) {}
-/* v4.68 Traditional (Taiwan) or Cantonese (Hong Kong): the character converter (and Jyutping) load before the app starts */
+<script>/* v4.68 Traditional (Taiwan) or Cantonese (Hong Kong): the character converter (and Jyutping) load before the app starts */
 (() => { let k = null; try { k = localStorage.getItem('moka2.sys'); } catch (_) {}
   if (k !== 'tw' && k !== 'hk') return;
   document.write('<script src="lib/opencc-1.4.2.js"><\/script>' + (k === 'hk' ? '<script src="lib/to-jyutping-3.1.1.js"><\/script>' : ''));
@@ -47,7 +45,7 @@ try { if (localStorage.getItem('moka2.font') === 'std') document.documentElement
   --shadow-sm:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 16px -10px rgba(70,45,20,.35);
   --hz-serif:"Noto Serif SC","Songti SC","STSong",serif;
   --hz-sans:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
-  --hanzi:var(--hz-serif);
+  --hanzi:var(--hz-sans);   /* 3.45.263 (ilkem: "get rid of the Hanzi font for the Chinese, I want the phone's own, and Satoshi"): characters, and the punctuation among them, in the phone's own Chinese font; all other text stays Satoshi. Was Noto Serif */
   --display:"Chillax",var(--ui);
   --ui:"PyMarks","Satoshi",system-ui,-apple-system,sans-serif;   /* PyMarks: only ǖ ǘ ǚ ǜ, which Satoshi lacks */
   --r:16px;
@@ -168,7 +166,7 @@ html{overscroll-behavior-y:none}
    Chillax and Noto Serif for the phone's own plain fonts (San Francisco and PingFang on iPhone, Roboto and Noto Sans on
    Android, Segoe UI and Microsoft YaHei on Windows). Nothing to download. The ShiHanzi name, the streak and XP numbers and
    the drawn pictures keep their own letters */
-:root.font-std{--ui:"PyMarks",system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--display:var(--ui);--hanzi:var(--hz-sans)}
+/* 3.45.263: the Font choice is gone. There is one look: ShiHanzi's letters (Satoshi, Chillax for big numbers) and the phone's own Chinese characters */
 .font-pv{display:flex;align-items:baseline;justify-content:center;gap:6px;white-space:nowrap;height:44px;font-size:27px;line-height:1;color:var(--ink)}
 .font-pv .l{font-family:"Chillax","Satoshi",sans-serif;font-weight:600}
 .font-pv .h{font-family:var(--hz-serif);font-weight:600}
@@ -2154,12 +2152,9 @@ div#sAcct{cursor:default}div#sAcct:active{background:none}   /* 3.45.248: signed
 @media (prefers-reduced-motion:reduce){.tab-pill,.tab svg.i{transition:none}.tab-pill.go::before{animation:none}}
 
 /* ---------- Dictionary tab (3.45.65): a writing pad under a search box and a flag ---------- */
-.dc-cn{--hanzi:"Noto Serif SC","Songti SC","STSong",serif}
-.dc-tw{--hanzi:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif}
-.dc-hk{--hanzi:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif}
-.font-std .dc-cn{--hanzi:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}   /* 3.45.168 Standard font */
-.font-std .dc-tw{--hanzi:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
-.font-std .dc-hk{--hanzi:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
+.dc-cn{--hanzi:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}   /* 3.45.263: the phone's own Chinese fonts */
+.dc-tw{--hanzi:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
+.dc-hk{--hanzi:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
 .screen.dc{position:relative;height:100dvh;min-height:0;overflow:hidden;margin:0 -20px;padding-left:20px;padding-right:20px}   /* full width, so the pad reaches both edges */
 /* 3.45.70 (ilkem: "the writing field shouldnt be shrinking"): this app lets the keyboard shrink the page; while you type here
    the page keeps its full height, so the pad stays the same size under the keyboard, and the tab bar steps out of the way */
@@ -4341,7 +4336,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-bk-pile .e:nth-child(3){background:#E8DECC;box-shadow:0 0 0 1px rgba(120,95,60,.14),0 4px 6px -4px rgba(70,45,20,.35)}
 .tl-bk-pile .e.off{opacity:0}
 .tl-bk-pile .f{z-index:3;display:grid;place-items:center;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.13),0 1px 0 rgba(255,255,255,.9) inset;
-  font:400 19px/1 var(--hanzi);color:var(--ink)}
+  font:400 19px/1 var(--hanzi);color:var(--ink);text-box:trim-both ideographic}   /* 3.45.263 (ilkem: "the character isn't centred on the block"): trimmed to the character's own square, so it sits in the middle in any phone's font */
 .tl-bk-pile .f.l2{font-size:14px;letter-spacing:-.02em}
 .tl-bk-pile .f.l3{font-size:10.5px;letter-spacing:-.04em}
 .tl-bk-pile .f.none{background:none;box-shadow:inset 0 0 0 1.2px var(--line-2)}
@@ -4692,6 +4687,7 @@ const libLoad = (src, g) => window[g] ? Promise.resolve() : new Promise((ok, no)
   const s = document.createElement('script'); s.src = src; s.onload = () => window[g] ? ok() : no(new Error(g)); s.onerror = no; document.head.append(s); });
 const sysLibs = k => k === 'cn' ? Promise.resolve() : Promise.all([libLoad('lib/opencc-1.4.2.js', 'OpenCC'), k === 'hk' && libLoad('lib/to-jyutping-3.1.1.js', 'ToJyutping')]);
 function sysFont(k) {   // Noto Serif TC (Taiwan) or HK, so the characters have their own shapes there
+  return;   // 3.45.263: characters use the phone's own Chinese fonts, which have Traditional shapes already
   const fam = k === 'hk' ? 'HK' : 'TC', id = 'font-zh-' + fam; if (k === 'cn' || document.getElementById(id)) return;
   const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=Noto+Serif+${fam}:wght@400;600;900&display=swap`; document.head.append(l);
 }
@@ -4776,12 +4772,11 @@ const FONTS = {
   shi: { name: 'ShiHanzi', sub: 'Rounded letters, classic characters' },
   std: { name: 'Standard', sub: 'Your phone’s own plain fonts' },
 };
-const fontK = () => db.prefs.font === 'std' ? 'std' : 'shi';
+const fontK = () => 'shi';   // 3.45.263: one look for everyone (an old 'std' choice is ignored)
 function fontApply() {
-  const std = fontK() === 'std', h = document.documentElement;
-  if (h.classList.contains('font-std') === std) return;
-  h.classList.toggle('font-std', std);
-  try { localStorage.setItem('moka2.font', std ? 'std' : 'shi'); } catch (_) {}
+  const h = document.documentElement;
+  h.classList.remove('font-std');
+  try { localStorage.removeItem('moka2.font'); } catch (_) {}
 }
 function fontPick() {
   $('#sysPop')?.remove();
@@ -17052,7 +17047,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.262';
+const APP_VERSION = '3.45.263';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17655,7 +17650,6 @@ function settingsRows(dr) {
   return [
     // 3.45.248 (ilkem): signed in, Your account is a plain line (who you are, when it last saved) and Sign out has its own row
     row('sAcct', I.profile, `<span class="acct-t">${CLOUD.user ? 'Your account' : 'Sign in'}</span>`, `<small id="acctSub"${CLOUD.user ? '' : ' class="opt"'}>${esc(CLOUD.line())}</small>`, CLOUD.user ? '' : undefined, CLOUD.user ? 'div' : 'button'),   // v4.47
-    row('sFont', I.font, 'Font', `<small id="fontSub">${FONTS[fontK()].name}</small>`),   // 3.45.168
     isInstalled() ? '' : row('sInst', I.install, 'Install app', '<small class="opt">Put ShiHanzi on your home screen</small>'),
     NAT || !own ? '' : row('sUpd', I.refresh, 'Check for updates', `<small id="sUpdSub">You have version ${APP_VERSION}</small>`, `<span class="side" id="sUpdR">${chev}</span>`),
     own ? row('sExp', I.download, 'Export backup', '<small class="opt">Saves all decks and your word bank as a .json file</small>') : '',
@@ -17703,7 +17697,6 @@ function bindSettings(sh, dr) {
     } catch (_) { sub.textContent = 'Couldn’t check. Are you online?'; side.innerHTML = chev; }
   };
   if (sh.querySelector('#sLog')) { sh.querySelector('#sLog').onclick = leave(logSheet); sh.querySelector('#sDev').onclick = leave(devSheet); }   // developer tools stay out of the iPhone app
-  sh.querySelector('#sFont').onclick = leave(() => fontPick());
   if (!CLOUD.user) sh.querySelector('#sAcct').onclick = leave(() => acctSheet());
   const out = sh.querySelector('#sOut');
   if (out) out.onclick = async () => { done(); await CLOUD.signOut(); paintAcct(); toast('Signed out. Your progress stays on this device'); };
