@@ -19,6 +19,7 @@
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@800&family=Noto+Serif+SC:wght@400;600;900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@100..900&display=swap" rel="stylesheet"><!-- 3.45.285: the Chinese font everywhere (Duolingo's look); the browser fetches only the pieces holding characters on screen -->
 <link href="https://fonts.googleapis.com/css2?family=Long+Cang&text=%E6%96%B0%E5%AE%8C%E5%A5%BD%E8%A1%8C%E5%8A%A0%E6%97%B6%E9%A3%9E%E5%BF%AB%E7%A8%B3%E6%99%82%E9%A3%9B%E7%A9%A9&display=swap" rel="stylesheet">   <!-- 3.45.47: the brush hand carved into the round-end tiles -->
 <link href="https://fonts.googleapis.com/css2?family=Liu+Jian+Mao+Cao&text=%E5%8C%97%E4%B8%9C%E5%8D%97%E8%A5%BF&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
@@ -44,8 +45,10 @@
   --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 36px -18px rgba(70,45,20,.35), 0 3px 8px -4px rgba(70,45,20,.18);
   --shadow-sm:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 16px -10px rgba(70,45,20,.35);
   --hz-serif:"Noto Serif SC","Songti SC","STSong",serif;
-  --hz-sans:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
-  --hanzi:var(--hz-sans);   /* 3.45.263 (ilkem: "get rid of the Hanzi font for the Chinese, I want the phone's own, and Satoshi"): characters, and the punctuation among them, in the phone's own Chinese font; all other text stays Satoshi. Was Noto Serif */
+  --hz-sans:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  --hanzi:var(--hz-sans);   /* 3.45.285 (ilkem, showing Duolingo's tiles: "I want this font"): Noto Sans SC first on every phone, loaded from
+     Google Fonts, so an iPhone or a computer shows the same characters as Android; the phone's own font only stands in until it loads.
+     3.45.263 (ilkem: "get rid of the Hanzi font for the Chinese, I want the phone's own, and Satoshi"): characters, and the punctuation among them, in the phone's own Chinese font; all other text stays Satoshi. Was Noto Serif */
   --display:"Chillax",var(--ui);
   --ui:"PyMarks","Satoshi",system-ui,-apple-system,sans-serif;   /* PyMarks: only ǖ ǘ ǚ ǜ, which Satoshi lacks */
   --r:16px;
@@ -162,8 +165,8 @@ html{overscroll-behavior-y:none}
 .bar-head{flex:1;margin:0;padding-left:10px;font-weight:700;font-size:32px;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .bar-zh{font-family:var(--hanzi);font-weight:600;font-size:27px;color:var(--seal);letter-spacing:.04em;margin-left:4px}
 /* v4.68 which Chinese: Traditional and Cantonese draw characters in their own fonts; the flag beside the streak flame opens the picker */
-:root.zh-tw{--hz-serif:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif;--hz-sans:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
-:root.zh-hk{--hz-serif:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif;--hz-sans:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
+:root.zh-tw{--hz-serif:"Noto Serif TC","Noto Serif SC","Songti TC","PMingLiU",serif;--hz-sans:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
+:root.zh-hk{--hz-serif:"Noto Serif HK","Noto Serif TC","Noto Serif SC","Songti TC",serif;--hz-sans:"Noto Sans HK","Noto Sans CJK HK","PingFang HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
 /* 3.45.168 Font (ilkem: "another font to choose from in the settings ... a more standard font"): Standard swaps Satoshi,
    Chillax and Noto Serif for the phone's own plain fonts (San Francisco and PingFang on iPhone, Roboto and Noto Sans on
    Android, Segoe UI and Microsoft YaHei on Windows). Nothing to download. The ShiHanzi name, the streak and XP numbers and
@@ -1319,7 +1322,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.108 (ilkem: "normal font chinese characters that appear above the english. Small. Not in tianzige"): each character
    appears here once you have written it; tap one to go back to its box */
 .w-chars{display:flex;justify-content:center;flex-wrap:wrap;margin:6px 0 0;min-height:34px}
-.w-ch{position:relative;height:34px;padding:0;display:grid;place-items:center;font:400 22px/1 system-ui,"PingFang SC","PingFang TC","Noto Sans SC","Noto Sans CJK SC","Microsoft YaHei",sans-serif;color:var(--ink)}   /* the phone's plain Chinese font */
+.w-ch{position:relative;height:34px;padding:0;display:grid;place-items:center;font:400 22px/1 var(--hz-sans);color:var(--ink)}   /* the app's plain Chinese font (3.45.285: Noto Sans) */
 .w-ch:not(.fill){display:none}   /* 3.45.109 (ilkem: "It shouldnt show ＿ ＿＿＿. The hanzi should just appear, more next to eachother") */
 /* 3.45.117 had a dot here for each character not yet shown (grey, dark once written, red for the box on screen). 3.45.125 (ilkem:
    "get rid of the red dots over the english word"): no dots; the line stays empty until the characters appear */
@@ -2213,9 +2216,9 @@ div#sAcct{cursor:default}div#sAcct:active{background:none}   /* 3.45.248: signed
 @media (prefers-reduced-motion:reduce){.tab-pill,.tab svg.i{transition:none}.tab-pill.go::before{animation:none}}
 
 /* ---------- Dictionary tab (3.45.65): a writing pad under a search box and a flag ---------- */
-.dc-cn{--hanzi:"PingFang SC","Noto Sans SC","Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}   /* 3.45.263: the phone's own Chinese fonts */
-.dc-tw{--hanzi:"PingFang TC","Noto Sans TC","Noto Sans CJK TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
-.dc-hk{--hanzi:"PingFang HK","Noto Sans HK","Noto Sans CJK HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
+.dc-cn{--hanzi:"Noto Sans SC","Noto Sans CJK SC","PingFang SC","Source Han Sans SC","Microsoft YaHei","Hiragino Sans GB",sans-serif}   /* 3.45.263: the phone's own Chinese fonts */
+.dc-tw{--hanzi:"Noto Sans TC","Noto Sans CJK TC","PingFang TC","Source Han Sans TC","Microsoft JhengHei",sans-serif}
+.dc-hk{--hanzi:"Noto Sans HK","Noto Sans CJK HK","PingFang HK","Source Han Sans HK","PingFang TC","Microsoft JhengHei",sans-serif}
 .screen.dc{position:relative;height:100dvh;min-height:0;overflow:hidden;margin:0 -20px;padding-left:20px;padding-right:20px}   /* full width, so the pad reaches both edges */
 /* 3.45.70 (ilkem: "the writing field shouldnt be shrinking"): this app lets the keyboard shrink the page; while you type here
    the page keeps its full height, so the pad stays the same size under the keyboard, and the tab bar steps out of the way */
@@ -4774,10 +4777,9 @@ const SysBtn = tip => { const k = sysK(), b = `<button class="sys-btn" data-act=
 const libLoad = (src, g) => window[g] ? Promise.resolve() : new Promise((ok, no) => {
   const s = document.createElement('script'); s.src = src; s.onload = () => window[g] ? ok() : no(new Error(g)); s.onerror = no; document.head.append(s); });
 const sysLibs = k => k === 'cn' ? Promise.resolve() : Promise.all([libLoad('lib/opencc-1.4.2.js', 'OpenCC'), k === 'hk' && libLoad('lib/to-jyutping-3.1.1.js', 'ToJyutping')]);
-function sysFont(k) {   // Noto Serif TC (Taiwan) or HK, so the characters have their own shapes there
-  return;   // 3.45.263: characters use the phone's own Chinese fonts, which have Traditional shapes already
+function sysFont(k) {   // 3.45.285: Noto Sans TC (Taiwan) or HK, loaded only when picked, so the characters have their own shapes there
   const fam = k === 'hk' ? 'HK' : 'TC', id = 'font-zh-' + fam; if (k === 'cn' || document.getElementById(id)) return;
-  const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=Noto+Serif+${fam}:wght@400;600;900&display=swap`; document.head.append(l);
+  const l = document.createElement('link'); l.id = id; l.rel = 'stylesheet'; l.href = `https://fonts.googleapis.com/css2?family=Noto+Sans+${fam}:wght@100..900&display=swap`; document.head.append(l);
 }
 function sysApply() {
   const k = sysK(); ZH.k = k; ZH.t = ZH.s = ZH.jp = null; jpCache.clear();
@@ -17309,7 +17311,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.284';
+const APP_VERSION = '3.45.285';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
