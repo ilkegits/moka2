@@ -798,26 +798,6 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
 @media (prefers-reduced-motion:reduce){.tqs-shi,.tqs-say{animation:none}}
-/* 3.45.276 a wrong pick: your card and the right one side by side (testMiss) */
-.tq-hint.no{color:var(--seal);font-weight:700;font-size:15.5px}
-.tqm{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
-.tqm-card{position:relative;min-height:min(236px,28dvh);padding:14px 10px 16px;border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;color:var(--ink);text-align:center;
-  box-shadow:0 0 0 3px var(--seal),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);-webkit-tap-highlight-color:transparent}
-.tqm-card small{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--seal)}
-.tqm-card b{margin:6px 0 4px;font-family:var(--hanzi);font-weight:400;line-height:1.05;color:var(--seal)}
-.tqm-card .py{display:inline-flex;align-items:center;gap:6px;font:600 16px/1.2 var(--ui);color:var(--ink-2)}
-.tqm-card .py svg.i{width:17px;height:17px}
-.tqm-card .en{margin-top:4px;font-size:14px;line-height:1.3;color:var(--muted);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.tqm-card.bad{animation:tlNo .4s}
-.tqm-card.bad b{opacity:.85;text-decoration:line-through;text-decoration-thickness:3px;text-decoration-color:rgba(178,58,44,.45)}
-.tqm-card.yes{box-shadow:0 0 0 3px var(--jade),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF,0 18px 24px -18px rgba(70,45,20,.4);animation:tqmIn .45s cubic-bezier(.3,1.5,.5,1) .12s both}
-.tqm-card.yes small,.tqm-card.yes b,.tqm-card.yes .py{color:var(--jade)}
-.tqm-card.yes:active{transform:translateY(3px)}
-@keyframes tqmIn{from{transform:scale(.86);opacity:0}}
-.tqm-note{display:flex;align-items:center;gap:10px;margin:20px 4px auto;font-size:14.5px;line-height:1.35;color:var(--ink-2);animation:tqmUp .35s ease-out .3s both}
-.tqm-shi{flex:none;width:44px;height:44px}.tqm-shi svg{width:100%;height:100%;display:block}
-@keyframes tqmUp{from{transform:translateY(8px);opacity:0}}
-@media (prefers-reduced-motion:reduce){.tqm-card.bad,.tqm-card.yes,.tqm-note{animation:none}}
 .tq-sum{flex:1;display:flex;flex-direction:column;align-items:center;padding-top:10px;text-align:center}
 .tq-sum .ob-shi{width:112px;height:112px}
 .tq-sum h2{margin:14px 0 4px;font:600 28px/1.15 var(--display);letter-spacing:-.01em}
@@ -16964,18 +16944,6 @@ function testCard(o, k, c) {
   const face = T.en ? `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>` : `<b class="en">${esc(o.en)}</b>`;
   return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${face}${done && right ? `<span class="py">${esc(PY(o.h, o.p))}</span>${T.en ? `<span class="en">${esc(o.en)}</span>` : `<span class="en" lang="zh">${esc(o.h)}</span>`}` : ''}</button>`;
 }
-/* 3.45.276 (ilkem: a wrong pick needs more than Continue and the right card in green): the four cards give way to two, side
-   by side: the one you picked, in red, and the right one, in green, each with its pinyin and meaning, so you see what you
-   mixed up. The right word is said out loud (tap it to hear it again). The button says Got it.
-   3.45.279 (ilkem: "keep it as it was before"): a missed card no longer comes back at the end of the round */
-function testMiss(c) {
-  const T = S.test, o = T.opts[T.pick];
-  const card = (x, right) => `<${right ? `button class="tqm-card yes" data-act="say" data-h="${esc(x.h)}" data-p="${esc(x.p || '')}" aria-label="Hear ${esc(x.h)}"` : 'div class="tqm-card bad"'}>
-      <small>${right ? 'Right answer' : 'You picked'}</small><b lang="zh" style="font-size:${[60, 60, 46, 34, 27][Math.min(4, [...x.h].length)]}px">${esc(x.h)}</b>
-      <span class="py">${esc(PY(x.h, x.p || ''))}${right ? I.sound : ''}</span><span class="en">${esc(x.en)}</span></${right ? 'button' : 'div'}>`;
-  return `<div class="tqm">${card(o, false)}${card({ h: c.hanzi, p: c.pinyin, en: c.en }, true)}</div>
-    <p class="tqm-note"><span class="tqm-shi" aria-hidden="true">${shiFace('oops')}</span><span>Have a good look at the right one, then go on.</span></p>`;
-}
 /* 3.45.280 the other kind of question: Shi Shi (head to feet, ilkem's pick: the path's shiBody) says the word in a speech
    bubble; the answers are three wide rows under him. He looks focused while you think, happy once you have it */
 function testSay(d, c) {
@@ -16986,17 +16954,19 @@ function testSay(d, c) {
       <div class="tqs-say">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div></div>
     <div class="tqs-opts">${T.opts.map(row).join('')}</div>`;
 }
+/* 3.45.281 (ilkem: "keep the 2x2 grid even after a wrong answer, don't put the right and wrong next to each other"): a wrong
+   pick is as it was before 3.45.277: the answers stay where they are, yours in red, the right one in green, and Continue.
+   A right answer no longer moves on by itself: it shows Right and waits for Continue too */
 function testBody(d) {
-  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null, miss = done && !T.ok;
-  if (T.say && !miss) return `<p class="tq-count">${T.i + 1} / ${n}</p>
-    <p class="tq-hint tqs-hint">${!done ? (T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?') : `<span class="tl-ok">${I.check}Right</span>`}</p>
-    ${testSay(d, c)}
-    <div class="tq-dock"><button class="btn btn-seal wide" data-act="tnext" hidden>Got it</button></div>`;
+  const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null;
+  const dock = `<div class="tq-dock"><button class="btn btn-primary wide" data-act="tnext"${done ? '' : ' hidden'}>Continue</button></div>`;   // ilkem: like Duolingo, Continue after every answer, right or wrong
+  if (T.say) return `<p class="tq-count">${T.i + 1} / ${n}</p>
+    <p class="tq-hint tqs-hint">${!done ? (T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green one is the right one.'}</p>
+    ${testSay(d, c)}${dock}`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
-    <p class="tq-hint${miss ? ' no' : ''}">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'Not quite'}</p>
-    ${miss ? testMiss(c) : `<div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>`}
-    <div class="tq-dock"><button class="btn btn-seal wide" data-act="tnext"${miss ? '' : ' hidden'}>Got it</button></div>`;
+    <p class="tq-hint">${!done ? (T.en ? 'Which card means this?' : 'What does this mean?') : T.ok ? `<span class="tl-ok">${I.check}Right</span>` : 'The green card is the right one.'}</p>
+    <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
 }
 function TestView(d) {
   const T = S.test;
@@ -17012,13 +16982,11 @@ function testPick(t) {
   if (ok) { T.right++; xpAdd(2, T); chime(); haptic([12, 50, 24]); }
   else {
     T.missed.push(c.id); buzz(); haptic(55); if (c.srs) srsGrade(c, 0);
-    setTimeout(() => { if (S.test === T && T.pick === k && S.view === 'test') sayZh(c.hanzi, c.pinyin); }, 600);   // the right word, out loud
   }
   noteDeck(d, c.id); sbHit(T, ok); save();
   LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
   const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
   sbPaint(T, (T.i + 1) / T.order.length);
-  if (ok) setTimeout(() => { if (S.test === T && S.view === 'test' && T.pick === k && !T.done) testNext(); }, stillMotion() ? 500 : 950);
 }
 function testNext() {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick == null) return;
@@ -17331,7 +17299,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.280';
+const APP_VERSION = '3.45.281';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
