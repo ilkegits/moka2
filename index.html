@@ -17038,7 +17038,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.258';
+const APP_VERSION = '3.45.259';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19596,6 +19596,17 @@ ownerHash();
 addEventListener('hashchange', () => { if (ownerHash()) route(); });
 history.replaceState({ d: 0 }, '', location.hash || '#/');
 LOG.add('open', deviceInfo()); paintRec();
+/* 3.45.259: ilkem's phone (the installed website, Android 10, Chrome) drew the app in Roboto, not Satoshi, while the same site loads
+   Satoshi everywhere we tested. Once per opening, 6 s in, the log says whether the app's fonts are in use and, if not, why the font
+   file didn't load, so the next log shows the cause */
+setTimeout(async () => { try {
+  const sat = [...document.fonts].filter(f => f.family.replace(/["']/g, '') === 'Satoshi' && f.style === 'normal'), ok = sat.some(f => f.status === 'loaded');   // fonts.check() says yes when no Satoshi face exists at all (style sheet never arrived)
+  if (ok) return;
+  let why = ''; try { await document.fonts.load('700 16px Satoshi'); why = !sat.length ? 'no Satoshi face (style sheet missing)' : sat.some(f => f.status === 'loaded') ? 'loaded late' : 'load gave nothing'; } catch (e) { why = String(e?.message || e).slice(0, 80); }
+  const css = [...document.styleSheets].some(x => /fontshare/.test(x.href || ''));
+  let get = ''; try { const res = await fetch('fonts/Satoshi-Variable.woff2', { cache: 'no-store' }); get = res.status + ' ' + (res.headers.get('content-type') || '') + ' ' + (await res.arrayBuffer()).byteLength; } catch (e) { get = 'fetch failed ' + String(e?.message || e).slice(0, 40); }
+  LOG.add('fonts', { satoshi: 'missing', faces: sat.map(f => f.status).join(','), why, css, get, ui: getComputedStyle(document.body).fontFamily.slice(0, 60) });
+} catch (_) {} }, 6000);
 takePairLink();
 route();
 natPlan();
