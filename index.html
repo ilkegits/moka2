@@ -9137,7 +9137,8 @@ async function shareStreak() {
    card at the top of Decks until you have watched it, and on Profile for the whole two months. Every number comes from
    what is saved on this phone; nothing is compared with other learners. Pages without anything to show are left out.
    Tap right for the next page, left for the one before, hold to pause; with reduced motion the pages wait for your tap. */
-const wrSeason = (now = new Date()) => now.getMonth() === 11 ? now.getFullYear() : now.getMonth() === 0 ? now.getFullYear() - 1 : null;
+// 3.45.264 (ilkem: "Wrapped should not exist unless it's New Year"): only from 26 December to 10 January, was all of December and January
+const wrSeason = (now = new Date()) => now.getMonth() === 11 && now.getDate() >= 26 ? now.getFullYear() : now.getMonth() === 0 && now.getDate() <= 10 ? now.getFullYear() - 1 : null;
 const WR_TYPES = {   // learner types: [the seal, pinyin, name, what it says about your year]
   marathon: ['马拉松', 'mǎ lā sōng', 'Marathon Runner', st => `${st.streak.n} days in a row. You don’t stop.`],
   owl: ['夜猫子', 'yè māo zi', 'Night Owl', () => 'Most of your Chinese happened after dark.'],
@@ -10579,7 +10580,7 @@ function BankPile() {
       <span class="wbp-w"><b>${esc(PY(w.hanzi, w.pinyin || ''))}</b><small>${[w.en ? esc(w.en) : '', when].filter(Boolean).join(' · ')}</small></span>`
     : `<span class="wbp-hz none">字</span><span class="wbp-w"><b>Your words land here</b><small>Add a word or tick ones you know</small></span>`;
   return `<button class="wbp" style="--e:${e}" data-act="open-bank" aria-label="Word bank: ${plural(n, 'word')}${w ? `, newest ${esc(w.hanzi)}` : ''}">
-    <span class="wbp-face"><span class="wbp-top"><span>Word bank<span class="wbp-zh">词库</span></span><span class="chev">${I.chev}</span></span>${face}
+    <span class="wbp-face"><span class="wbp-top"><span>Word bank</span><span class="chev">${I.chev}</span></span>${face}
       <span class="wbp-foot"><span class="wbp-n">${n.toLocaleString('en')}</span><span class="wbp-l">${n === 1 ? 'word' : 'words'}</span>${today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : ''}</span></span>
     ${Array.from({ length: e }, (_, i) => `<span class="wbp-edge" style="bottom:${(e - 1 - i) * 4}px;z-index:${4 - i}"></span>`).join('')}</button>`;
 }
@@ -10707,7 +10708,7 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
   const txt = !H ? '<div class="tk-mean">Getting today’s word ready…</div>'
     : rev ? `<div class="tk-mean">${esc(hotdMean(H).split(/\s*;\s*/)[0])}</div>${meta}` : `<div class="tk-mean">A new word is waiting</div>${meta}`;
   return `<section class="hd-card hd-tk${rev ? ' rev' : ''}${just ? ' just' : ''}${back ? ' back' : ' front'}" id="hotd" aria-label="Word of the day"${H ? '' : ' data-wait="1"'}${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div>${txt}<div class="tk-gap"></div>
+    <div class="tk-in">${stub}<div class="tk-main"><div class="hd-lbl">Word of the day</div>${txt}<div class="tk-gap"></div>
       ${H ? `<button class="tk-go" data-act="hotd-open">Learn now${I.chev}</button>` : ''}</div></div>
     <span class="tk-tear" aria-hidden="true"></span></section>`;   // no Shi Shi on the ticket (ilkem: "get rid of shishi on the daily hanzi ticket")
 }
@@ -10756,7 +10757,7 @@ function ReviewCard() {
     : R.total <= 5 ? `Light ${R.n} lantern${R.n === 1 ? '' : 's'}` : `${plural(R.n, 'word')} to review`;
   const tmr = R.n ? 0 : [...R.M.values()].filter(c => c.srs.due < dayStart(Date.now()) + 2 * DAY).length;
   return `<section class="hd-card rev hd-story hd-review${R.n ? '' : ' done'}${back ? ' back' : ' front'}" id="hdReview" aria-label="Review: ${esc(big)}"${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="hd-lbl">Review <span class="hd-zh">复习</span></div>
+    <div class="hd-lbl">Review</div>
     <div class="hd-row"><div class="hd-txt"><div class="hd-rv-n">${big}</div></div></div>
     ${R.n ? '<div class="rv-why">Words you missed more than once</div>' : ''}
     ${R.n ? `<button class="btn hd-go" data-act="review-start">${I.refresh}${R.lit ? 'Keep going' : 'Review now'}</button>`
@@ -10785,7 +10786,7 @@ function HotdStoryCard() {
     if (L?.length) line = `<div class="sc-line" aria-hidden="true">${L.map(t => READ_PUNCT.test(t.h) ? `<span class="sc-p">${esc(t.h)}</span>`
       : `<span class="sc-w${t.h !== '狮狮' && bankHas(t.h) ? ' sc-me' : ''}"><small>${esc(PY(t.h, t.p))}</small>${esc(t.h)}</span>`).join('')}</div>`; }
   return `<section class="hd-card rev hd-cover${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
-    <span class="cv-slip${[...zh].length > 5 ? ' long' : ''}" aria-hidden="true"><b>${esc(zh)}</b></span><div class="hd-lbl">Story time <span class="hd-zh">读故事</span>${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
+    <span class="cv-slip${[...zh].length > 5 ? ' long' : ''}" aria-hidden="true"><b>${esc(zh)}</b></span><div class="hd-lbl">Story time${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
     ${line}
     <div class="sc-foot"><span class="sc-t"><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></span><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
@@ -10928,7 +10929,7 @@ function HdxHTML(H, S2, S3) {
     : [...S.H.byHz.values()].filter(r => r.h !== H.h && r.h.includes(H.h) && [...r.h].length <= 3).sort((a, b) => a.lv - b.lv || a.h.length - b.h.length).slice(0, 3);
   return `<div class="hdx-scrim"></div>
   <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Word of the day" tabindex="-1">
-    <header class="hdx-bar"><div class="hd-lbl">Word of the day <span class="hd-zh">今日词</span></div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
+    <header class="hdx-bar"><div class="hd-lbl">Word of the day</div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
     <nav class="hdx-steps" aria-label="Pages">${HDX_STEPS.map((t, i) => `<button data-pg="${i}" aria-label="${HDX_PAGES[i]}"${i ? '' : ' class="on" aria-current="true"'}>${t}</button>`).join('')}</nav>
     <div class="hdx-pager${rev ? ' free' : ''}">
       <section class="hdx-pg hdx-p1" aria-label="${HDX_PAGES[0]}">
@@ -12955,7 +12956,7 @@ function DeckView(d) {
   const n = d.cards.length, g = groupById(d.group), had = n ? deckToday(d) : 0, left = n - had;
   const { n: streak, today } = practiceStreak(), mins = Math.max(1, Math.round(n * 7 / 60));
   const sub = !today ? (streak ? `Keeps your ${streak}-day streak` : 'Starts your streak') : !left ? 'Done today' : `About ${plural(mins, 'minute')}`;
-  const state = !n ? '' : !had ? '' : left ? ` · <b class="dk-left">${left} to go today</b>` : '';   // 3.45.64: nothing when the deck is done for today
+  const state = '';   // 3.45.264 (ilkem: "I don't want to see X to go today anymore"): the card count only
   return `<div class="screen fade-in dk-page" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title"></div>
       <button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button></header>
@@ -17047,7 +17048,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.263';
+const APP_VERSION = '3.45.264';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
