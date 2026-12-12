@@ -9,6 +9,7 @@ OUT="$(mktemp -d)"
 cp -r "$ROOT/site/." "$OUT/"
 mkdir -p "$OUT/waitlist"
 cp "$ROOT/waitlist/index.html" "$ROOT/waitlist/strokes.js" "$ROOT/waitlist/seal.svg" "$ROOT/waitlist/favicon-64.png" "$ROOT/waitlist/og.png" "$OUT/waitlist/"
+node "$ROOT/tools/selfhost-fonts.mjs" "$OUT"                # fonts from the site itself, not Google/Fontshare (privacy, German courts)
 git -C "$ROOT" rev-parse HEAD > "$OUT/commit.txt"          # which commit is live: https://shihanzi.vercel.app/commit.txt
 cd "$OUT"
 npx --yes vercel link --yes --scope shi-hanzi --project shihanzi >/dev/null
