@@ -17474,7 +17474,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.306';
+const APP_VERSION = '3.45.307';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17625,11 +17625,17 @@ const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publisha
 /* Continue with Google without Supabase's address. Google's page names the place its answer goes back to, and with Supabase's
    own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google itself (Google Cloud project shicards,
    web client), Google's answer comes back to this page, and Supabase is handed Google's signed token (signInWithIdToken).
-   Google now names this site. The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it */
+   Google now names this site. The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it.
+   3.45.307 (ilkem: Google should show shihanzi.vercel.app, never the GitHub address, "and when I buy the domain, shihanzi.app"):
+   every Google sign-in, web and phone apps, comes back to the website's hand-over page (site/auth/), which passes Google's
+   answer on to the app that asked. The state's first letter says which: w the web app, a the phone apps */
 const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shicards2.google';
+const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.vercel.app/auth/';   // (the phone apps' own pages are on localhost too)
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const googleAsk = async (nonce, state) => 'https://accounts.google.com/o/oauth2/v2/auth?' + new URLSearchParams({ client_id: G_WEB, redirect_uri: G_BACK,
+  response_type: 'id_token', scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
 const CLOUD = (() => {
   const KEYC = 'shicards2.cloud';   // moka2: its own sync state
@@ -17834,11 +17840,9 @@ const CLOUD = (() => {
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
     async google() {
-      const nonce = rndHex(), state = rndHex();
+      const nonce = rndHex(), state = 'w-' + rndHex();
       sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
-      const q = new URLSearchParams({ client_id: G_WEB, redirect_uri: location.origin + location.pathname, response_type: 'id_token',
-        scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
-      location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
+      location.assign(await googleAsk(nonce, state));
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
     async native(how) {
@@ -17847,15 +17851,13 @@ const CLOUD = (() => {
       if (how === 'apple') {
         const a = await NAT.apple(); if (!a) return false;
         name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
-      } else if (NAT.google) {   // iPhone (3.45.305): Google's own page in Apple's sign-in pop-up, asked by the app itself, so it names ShiHanzi and not Supabase
-        const g = await NAT.google(); if (!g) return false;
-        r = await sb.auth.signInWithIdToken({ provider: 'google', token: g.token, nonce: g.nonce });
-      } else {   // Android: Supabase's Google page for now (the native one needs the app's final signing key)
-        const o = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: NAT.back, skipBrowserRedirect: true } });
-        if (o.error) throw o.error;
-        const url = await NAT.web(o.data.url); if (!url) return false;
-        const code = new URL(url).searchParams.get('code'); if (!code) throw new Error('no code came back');
-        r = await sb.auth.exchangeCodeForSession(code);
+      } else {   // Google's page over the app; its answer comes back through the website's hand-over page to com.shihanzi.app://auth
+        const nonce = rndHex(), state = 'a-' + rndHex();
+        const url = await NAT.web(await googleAsk(nonce, state)); if (!url) return false;
+        const h = new URLSearchParams(url.split('#')[1] || '');
+        if (h.get('error') === 'access_denied') return false;
+        if (h.get('state') !== state || !h.get('id_token')) throw new Error('no token came back');
+        r = await sb.auth.signInWithIdToken({ provider: 'google', token: h.get('id_token'), nonce });
       }
       if (r.error) throw r.error;
       let user = r.data.user;
