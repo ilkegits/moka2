@@ -2699,8 +2699,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .st-mon .icon-btn:disabled{opacity:.25}
 /* today's page */
 .st-page-t{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;align-items:center;padding:14px 6px 16px;border-bottom:1.5px dashed var(--line-2);margin-bottom:8px}
-.st-date{width:72px;height:76px;border-radius:14px;border:2px solid var(--seal);color:var(--seal);display:grid;place-items:center;align-content:center;transition:transform .2s}
-.st-date:active{transform:scale(.94);transition:none}
+.st-date{width:72px;height:76px;border-radius:14px;border:2px solid var(--seal);color:var(--seal);display:grid;place-items:center;align-content:center}
 .st-date b{font-family:var(--display);font-size:44px;font-weight:600;line-height:.9;font-variant-numeric:lining-nums tabular-nums}
 .st-date small{margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.14em}
 .st-wkday{min-width:0}
@@ -2730,8 +2729,6 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .st-d.jl::before,.st-d.jr::before{content:"";position:absolute;top:4px;bottom:4px;left:50%;right:50%;background:rgba(232,116,44,.28)}
 .st-d.jl::before{left:0}
 .st-d.jr::before{right:0}
-button.st-d{transition:transform .2s}
-button.st-d:active{transform:scale(.9);transition:none}
 
 /* day sheet (tap a day in the calendar) */
 .cal-d.busy{background:var(--seal-soft);color:var(--seal);font-weight:600}
@@ -9184,7 +9181,7 @@ function lunar(date) {
 function StreakToday(now) {
   const y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), L = lunar(now);   // 3.45.267 (ilkem): no 宜/忌 words under the date
   return `<div class="st-page-t">
-      <button class="st-date" data-act="cal-day" data-d="${d}" data-y="${y}" data-m="${m}" aria-label="Today, ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}"><b>${d}</b><small>TODAY</small></button>
+      <div class="st-date" role="img" aria-label="Today, ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}"><b>${d}</b><small>TODAY</small></div>
       <div class="st-wkday"><b>星期${'日一二三四五六'[now.getDay()]}</b><span>${now.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase()}</span>${L ? `<small>农历${L.m}${L.d}</small>` : ''}</div>
     </div>`;
 }
@@ -9202,7 +9199,7 @@ function StreakCal() {
     const cls = `st-d${on ? ' fire' : fr ? ' frz' : ''}${jl ? ' jl' : ''}${jr ? ' jr' : ''}${d === td ? ' today' : ''}${future || d > td && isNow ? ' later' : ''}${col > 4 ? ' we' : ''}${L?.first ? ' l1' : ''}`;
     const lbl = `${d} ${monthEn}${on ? ': practised' : fr ? ': saved by a streak freeze' : ''}`;
     const inner = `<i><b>${d}</b>${L ? `<small>${L.first ? L.m : L.d}</small>` : ''}</i>`;
-    cells.push(on || fr || d === td ? `<button class="${cls}" data-act="cal-day" data-d="${d}" data-y="${y}" data-m="${m}" aria-label="${lbl}">${inner}</button>` : `<span class="${cls}" aria-label="${lbl}">${inner}</span>`);
+    cells.push(`<span class="${cls}" role="img" aria-label="${lbl}">${inner}</span>`);   // 3.45.296 (ilkem): days only show fire or frozen; tapping one opens nothing
   }
   const days = [...act].filter(k => k.startsWith(`${y}-${m}-`)).length;
   return `<div class="st-cal" id="stCal">
@@ -17424,7 +17421,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.295';
+const APP_VERSION = '3.45.296';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
