@@ -17474,7 +17474,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.304';
+const APP_VERSION = '3.45.305';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -17622,6 +17622,14 @@ function devSheet() {
      Now st.owner always names the account this device's save belongs to, and swap() changes the whole save when another
      account signs in, before anything syncs. A save that never belonged to an account joins the first one that signs in. */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
+/* Continue with Google without Supabase's address. Google's page names the place its answer goes back to, and with Supabase's
+   own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google itself (Google Cloud project shicards,
+   web client), Google's answer comes back to this page, and Supabase is handed Google's signed token (signInWithIdToken).
+   Google now names this site. The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it */
+const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shicards2.google';
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
 const CLOUD = (() => {
   const KEYC = 'shicards2.cloud';   // moka2: its own sync state
@@ -17640,7 +17648,16 @@ const CLOUD = (() => {
   };
   addEventListener('storage', e => { if (e.key === KEYC && st.owner) moved(); });
   addEventListener('pageshow', e => { if (e.persisted) moved(); });
-  const back = /[?&](code|error)=/.test(location.search);   // just came back from Google's sign-in page
+  // just came back from Google's sign-in page: its answer is after the # (id_token, or error when it was closed). Read and
+  // taken off the address at once, before the app reads the # as a page to open
+  const gBack = (() => {
+    const h = new URLSearchParams(location.hash.slice(1));
+    if (!h.has('state') || !h.has('id_token') && !h.has('error')) return null;
+    let want = null; try { want = JSON.parse(sessionStorage.getItem(G_KEY)); sessionStorage.removeItem(G_KEY); } catch (_) {}
+    history.replaceState(history.state, '', location.pathname + location.search + '#/');
+    return { token: h.get('id_token'), error: h.get('error'), nonce: want?.nonce, ok: !!want && want.state === h.get('state') };
+  })();
+  const back = !!gBack || /[?&](code|error)=/.test(location.search);   // (?code: Supabase's own Google sign-in, before 3.45.305)
   let sb = null, busy = null, timer = 0, sent = null;
   if (!st.dirty) sent = JSON.stringify(db);   // what start-up made of the last synced save (filled-in defaults) is not a change of yours
   const paint = () => { const e = $('#acctSub'), f = $('#acctSync'); if (e) e.textContent = line(); if (f) f.textContent = status(); if (typeof paintSide === 'function') paintSide(); };
@@ -17799,6 +17816,12 @@ const CLOUD = (() => {
       if (!st.user && !back) return;
       try {
         await lib();
+        let gErr = '';
+        if (gBack) {
+          if (!gBack.ok || !gBack.token) gErr = gBack.error || 'not this sign-in';
+          else { const r = await sb.auth.signInWithIdToken({ provider: 'google', token: gBack.token, nonce: gBack.nonce }); if (r.error) gErr = r.error.message; }
+          if (gErr) LOG.add('cloud-error', { what: 'google', msg: String(gErr).slice(0, 120) });
+        }
         const { data: { session }, error } = await sb.auth.getSession();
         // 3.45.152: the sign-in is still stored, it just couldn't be renewed (no internet): you are still signed in. Being
         // signed out now means being locked out, so opening the app offline must not do it
@@ -17807,13 +17830,15 @@ const CLOUD = (() => {
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
         await signedIn(session.user, first);
-        if (back && !cloudLock) toast('Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
+        if (back && !cloudLock) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
     async google() {
-      await lib();
-      const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-      if (error) throw error;
+      const nonce = rndHex(), state = rndHex();
+      sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
+      const q = new URLSearchParams({ client_id: G_WEB, redirect_uri: location.origin + location.pathname, response_type: 'id_token',
+        scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
+      location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
     async native(how) {
@@ -17822,7 +17847,10 @@ const CLOUD = (() => {
       if (how === 'apple') {
         const a = await NAT.apple(); if (!a) return false;
         name = a.name; r = await sb.auth.signInWithIdToken({ provider: 'apple', token: a.token, nonce: a.nonce });
-      } else {
+      } else if (NAT.google) {   // iPhone (3.45.305): Google's own page in Apple's sign-in pop-up, asked by the app itself, so it names ShiHanzi and not Supabase
+        const g = await NAT.google(); if (!g) return false;
+        r = await sb.auth.signInWithIdToken({ provider: 'google', token: g.token, nonce: g.nonce });
+      } else {   // Android: Supabase's Google page for now (the native one needs the app's final signing key)
         const o = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: NAT.back, skipBrowserRedirect: true } });
         if (o.error) throw o.error;
         const url = await NAT.web(o.data.url); if (!url) return false;

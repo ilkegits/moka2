@@ -187,10 +187,26 @@ $('form').onsubmit = async e => {
   } catch (x) { say(msg, why(x)); }
   finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
 };
+/* Continue with Google without Supabase's address: the page asks Google itself (the app's web client), Google's answer comes back
+   here after the #, and Supabase is handed Google's signed token. Google's page then names this site, not grzuyqtbfmaonzzmopny.supabase.co */
+const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shihanzi-site.google';
+const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
+const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
+const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
+const gBack = (() => {   // read and taken off the address at once
+  const h = new URLSearchParams(location.hash.slice(1));
+  if (!h.has('state') || !h.has('id_token') && !h.has('error')) return null;
+  let want = null; try { want = JSON.parse(sessionStorage.getItem(G_KEY)); sessionStorage.removeItem(G_KEY); } catch (_) {}
+  history.replaceState(null, '', location.pathname);
+  return { token: h.get('id_token'), nonce: want?.nonce, ok: !!want && want.state === h.get('state') };
+})();
 $('google').onclick = async () => {
   say($('msg'), '');
-  const { error } = await sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: location.origin + location.pathname } });
-  if (error) say($('msg'), why(error));
+  const nonce = rndHex(), state = rndHex();
+  sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
+  const q = new URLSearchParams({ client_id: G_WEB, redirect_uri: location.origin + location.pathname, response_type: 'id_token',
+    scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
+  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
 };
 $('forgot').onclick = async () => {
   const email = $('email').value.trim(), msg = $('msg');
@@ -253,8 +269,13 @@ try {
   const { createClient } = await import(SB_LIB);
   sb = createClient(SB_URL, SB_KEY, { auth: { flowType: 'pkce', detectSessionInUrl: true, persistSession: true, autoRefreshToken: true, storageKey: 'shihanzi-site-auth' } });
   window.__sb = sb;   // for checks
-  const back = new URLSearchParams(location.search), failed = back.get('error_description');
-  const { data: { session } } = await sb.auth.getSession();   // also finishes the return from Google
+  const back = new URLSearchParams(location.search);
+  let failed = back.get('error_description');
+  if (gBack) {
+    if (!gBack.ok || !gBack.token) failed = 'google';
+    else { const r = await sb.auth.signInWithIdToken({ provider: 'google', token: gBack.token, nonce: gBack.nonce }); if (r.error) failed = r.error.message; }
+  }
+  const { data: { session } } = await sb.auth.getSession();   // (?code: the return from Supabase's own Google sign-in, before)
   if (back.has('code') || failed) history.replaceState(null, '', location.pathname);
   if (session) await signedIn(session.user);
   else { show('vForm'); if (failed) say($('msg'), 'Google sign-in did not finish. Try again'); }

@@ -225,7 +225,10 @@ window.SHI_NATIVE = {
   owned: ANDROID ? null : () => System.owned().then(r => r.ids),
   set onOwned(f) { if (!ANDROID) System.addListener('owned', r => f(r.ids)); },
   apple: ANDROID ? null : () => SignIn.apple().catch(cancelled),
-  // Google's sign-in page over the app; null when the person closes it
+  // iPhone only: Google's own sign-in page in Apple's pop-up, asked for by the app (Google Cloud project shicards, iOS client
+  // "ShiHanzi iPhone"), so it never shows Supabase's address. { token, nonce } for Supabase; null when closed
+  google: ANDROID ? null : () => SignIn.google({ clientId: '447481743306-l724icukejq9fg5vq227cunlh8tr4h9j.apps.googleusercontent.com' }).catch(cancelled),
+  // Android: Supabase's Google sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,
   web: url => SignIn.web({ url, scheme: SCHEME }).then(r => r.url, cancelled),
   // Android only (null on iPhone): the home-screen widget. onWidget: what to do when it is tapped, also for the tap that
