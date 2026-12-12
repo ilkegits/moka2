@@ -427,38 +427,68 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .hd-story .hd-go svg.i{width:16px;height:16px;flex:none}
 .hd-card.rev.hd-story .hd-shi{right:-2px;bottom:-4px;width:100px;height:100px;pointer-events:auto;padding:0;background:none;border:0;cursor:pointer}
 .hd-story .shi-read{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(40,6,4,.45))}
-/* the Review card (3.45.46, design D of six): a night card with a lantern for each word due, hung on a wire beside the button.
-   Each word you review lights one; back on Decks the newly lit ones glow on one after another */
-.hd-review{--hd:#1D2742;background:radial-gradient(120% 100% at 85% 0%,#2C3A63,#1D2742 62%);color:#F3EDE2}
-.hd-review .hd-lbl{color:#FFD9A0}
-.hd-card.rev.hd-review .hd-txt{padding-right:0}
-.hd-review{padding:16px 14px 16px 16px}   /* 3.45.58: a bit bigger than the thin story card, about the ticket's height */
-.hd-review .hd-lbl{font-size:15px}
-.hd-rv-n{flex:none;font:800 25px/1.15 var(--display);letter-spacing:-.01em}
-.rv-why{position:relative;margin-top:3px;font-size:14px;font-weight:600;color:rgba(243,237,226,.72)}
-.hd-review .hd-go{margin-top:11px}
-/* 3.45.173 (ilkem: the swipe cards were not all the Word of the day's size): the Review card is the deck's height too, its button
-   (or the See you tomorrow line) at the foot like the ticket's Learn now */
-.hd-stack>.hd-review{display:flex;flex-direction:column;min-height:var(--hd-h);padding-top:13px;padding-bottom:13px}   /* a little less padding so it is no taller than the ticket */
-.hd-stack>.hd-review .hd-go{margin-top:auto;align-self:flex-start}
-.hd-stack>.hd-review .rv-why{margin-bottom:11px}
-.hd-stack>.hd-review .rv-sub{margin-top:auto;padding-top:12px}
-.hd-review .hd-go{background:linear-gradient(#FFE79A,#F6C445 55%,#E9AE2C);color:#6A3A00;--edge:rgba(140,80,0,.4);--drop:rgba(0,0,0,.8);text-shadow:none}
-.rv-sub{position:relative;margin-top:12px;font-size:14px;font-weight:600;opacity:.8}
-.rv-lns{position:absolute;right:12px;bottom:12px;width:170px;height:60px;overflow:visible;pointer-events:none}
-.rv-wire{fill:none;stroke:rgba(255,230,190,.35);stroke-width:1.4}
-.rv-str{stroke:rgba(255,230,190,.45);stroke-width:1.3}
-.rv-ln .off rect,.rv-ln .off ellipse,.rv-ln .off .tas{fill:none;stroke:rgba(255,230,190,.45);stroke-width:1.3}
-.rv-ln .off .rib{fill:none;stroke:rgba(255,230,190,.22);stroke-width:1}
-.rv-ln .on{opacity:0}
-.rv-ln.lit .on{opacity:1}.rv-ln.lit .off{opacity:0}
-.rv-ln.new .on{transform-box:fill-box;transform-origin:50% 0;animation:rvLight .75s cubic-bezier(.3,1.4,.5,1) var(--d) both}
-.rv-ln.new .off{animation:rvOff .25s ease var(--d) both}
-@keyframes rvLight{0%{opacity:0;transform:scale(.6)}35%{opacity:1}100%{opacity:1;transform:none}}
-@keyframes rvOff{from{opacity:1}to{opacity:0}}
-.hd-review.done .rv-lns{bottom:auto;top:4px}   /* no button: the lanterns hang beside the title, clear of the line under it */
-@media (max-width:389px){.hd-review .hd-go{padding:0 12px 3px}.rv-lns{right:6px;width:150px}}
-@media (max-width:359px){.rv-lns{right:4px;width:136px}}
+/* Building blocks (3.45.310, look A of six in HANZI/lesson-card-options): the daily card that took the lantern Review card's place.
+   Cream paper like the Word of the day ticket; today's part or character in red, and the characters or words it makes written
+   in 田字格 boxes on the right, the part in red inside each one, its HSK level under it */
+.hd-blk{--hd:#FCF8EF;display:flex;gap:12px;min-height:var(--hd-h,154px);border-radius:18px;padding:14px 14px 14px 16px;color:var(--ink);background:#FCF8EF;
+  box-shadow:0 0 0 1px rgba(120,95,60,.1)}
+.hd-stack>.hd-blk.front{box-shadow:0 14px 28px rgba(110,45,20,.24),0 1px 2px rgba(70,45,20,.18)}
+.hd-blk .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
+.bk-l{position:relative;flex:1;min-width:0;display:flex;flex-direction:column}
+.bk-t{margin-top:7px;display:flex;align-items:center;gap:8px;font:600 18px/1.15 var(--display);letter-spacing:-.01em}
+.bk-rad{flex:none;font:600 28px/1 var(--hanzi);color:var(--seal)}
+.bk-t .bk-rad.bk-side{margin-right:-.4em}   /* 亻 氵 讠 ... stand on the left of their own box: no gap after them */
+.bk-prog{margin-top:9px;width:min(150px,100%);display:flex;flex-direction:column;gap:5px;font:700 12px/1 var(--ui);color:var(--muted)}
+.bk-bar{height:5px;border-radius:5px;background:rgba(120,95,60,.16);overflow:hidden}
+.bk-bar i{display:block;height:100%;border-radius:5px;background:var(--seal)}
+.hd-blk .tk-go{margin-top:auto}
+.bk-grid{flex:none;display:grid;grid-template-columns:repeat(2,48px);gap:3px 6px;align-content:center}
+.bk-cell{display:flex;flex-direction:column;align-items:center;gap:2px}
+.bk-box{width:48px;height:48px;display:grid;place-items:center;background:#fff var(--tzg) center/100% 100% no-repeat}
+.bk-c{font:500 31px/1 var(--hanzi)}
+.bk-w{font:500 19px/1 var(--hanzi);letter-spacing:-.02em;white-space:nowrap}
+.bk-w i,.hdx-word b.bk-wd i{font-style:normal;color:var(--seal)}
+.bk-hsk{font:700 10px/1 var(--ui);color:var(--muted)}
+/* a character with the lesson's part in red: the character drawn again on top in red, cut to the part's side (where the part
+   ends is measured from the stroke data by tools/blocks/build_blocks.py) */
+.bk-pc{position:relative;display:inline-block;line-height:1}
+.bk-pc::after{content:attr(data-c);position:absolute;left:0;top:0;color:var(--seal);clip-path:var(--cut)}
+@media (max-width:359px){.bk-grid{grid-template-columns:repeat(2,42px)}.bk-box{width:42px;height:42px}.bk-c{font-size:27px}.bk-w{font-size:16px}.bk-t{font-size:16.5px}}
+/* the lesson: the Word of the day pop-up (.hdx), four steps */
+.bkx .hdx-ch.bk-big{color:var(--seal);font-weight:500}
+.bkx .hdx-ch.bk-big.bk-side{transform:translateX(calc(var(--t) * .15))}
+.bkx .hdx-word b{display:flex;align-items:center}
+.bk-lv{flex:none;font:700 11px/1 var(--ui);font-style:normal;color:var(--seal);background:var(--seal-soft);padding:4px 6px;border-radius:6px}
+.hdx-word small.bk-sum{color:var(--ink-2);font-weight:600}
+.bk-check{justify-content:center}
+.bk-q{align-self:stretch;display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:24px}
+.bk-q.new{animation:hdRise .4s cubic-bezier(.2,.8,.3,1) both}
+.bk-qn{font:700 13px/1 var(--ui);color:var(--muted)}
+.bk-qt{margin:10px 0 22px;font:600 24px/1.2 var(--display);letter-spacing:-.01em;text-wrap:balance}
+.bk-opts{align-self:stretch;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bk-opt{min-height:64px;padding:10px;border-radius:16px;background:var(--card);color:var(--ink);font:600 16px/1.25 var(--ui);
+  box-shadow:0 0 0 1.5px var(--line),0 3px 0 var(--line);transition:transform .08s,box-shadow .2s,background .2s}
+.bk-opts.big .bk-opt{min-height:92px;font:500 44px/1 var(--hanzi)}
+.bk-opt:active{transform:translateY(2px)}
+.bk-opt.right{background:color-mix(in srgb,var(--jade) 10%,#fff);color:var(--jade);box-shadow:0 0 0 4px var(--jade)}   /* right = jade with a 4px jade ring */
+.bk-opt.wrong{color:var(--seal);box-shadow:0 0 0 2px var(--seal);animation:bkShake .35s}
+.bk-opts.over .bk-opt:not(.right):not(.wrong){opacity:.45}
+@keyframes bkShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
+.bk-fb{min-height:24px;margin-top:16px;font:700 16px/1.2 var(--ui)}
+.bk-fb.ok{color:var(--jade)}.bk-fb.no{color:var(--seal)}
+.bk-done[hidden]{display:none}
+.bk-sd{margin-right:-.42em}
+.bk-seal{margin:18px 0 16px;width:104px;height:104px;border-radius:14px;display:grid;place-items:center;background:#C4432E;color:#FFF3E8;font:600 60px/1 var(--hanzi);
+  box-shadow:inset 0 0 0 3px #C4432E,inset 0 0 0 6px rgba(255,243,232,.85),0 14px 24px -14px rgba(110,25,15,.8);transform:rotate(-4deg);animation:bkStamp .5s cubic-bezier(.3,1.6,.5,1) both}
+.bk-seal.bk-side span{transform:translateX(.22em)}
+@keyframes bkStamp{0%{transform:scale(1.6) rotate(-4deg);opacity:0}60%{transform:scale(.94) rotate(-4deg);opacity:1}100%{transform:rotate(-4deg)}}
+.bk-dt{font:700 26px/1.15 var(--display);letter-spacing:-.01em}
+.bk-ds{margin-top:6px;font-size:15px;color:var(--ink-2)}
+.bk-xp{margin-top:14px;display:inline-flex;align-items:center;gap:6px;padding:7px 12px 7px 9px;border-radius:12px;background:var(--fill);font:700 17px/1 var(--display)}
+.bk-xp .coin{width:20px;height:20px}
+.bk-next{margin-top:18px;font-size:14px;line-height:1.35;color:var(--muted)}
+.bk-next b{color:var(--ink-2);font-weight:700}
+.bkx .bk-home{width:100%;margin-top:6px;height:46px;color:var(--ink-2);font-size:16px;font-weight:700}
 /* Story time (3.45.164, ilkem picked E of eight in HANZI/story-card-redesigns): the same rounded card as the Word of the day
    ticket, as a lacquer-red book cover. A paper title slip (题签) down the left holds the story's Chinese title, written top to
    bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
@@ -498,7 +528,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .sc-t b,.sc-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hd-cover .tk-go{flex:none;align-self:auto}
 @media (max-width:359px){.hd-card.rev.hd-story .hd-shi{width:88px;height:88px}.hd-card.rev.hd-story .hd-txt{padding-right:76px}.hd-story .hd-go{padding:0 14px;font-size:15px}}   /* small phones: the button keeps one line and stays clear of the book */
-@media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *,.rv-ln.new *{animation:none!important;transition:none!important}}
+@media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *,.bk-seal,.bk-opt.wrong,.bk-q.new{animation:none!important;transition:none!important}}
 /* the Hanzi of the day pop-up: meaning, stroke order step by step, write it yourself, add to the word bank */
 .hs-top{display:flex;align-items:center;gap:16px;margin:-4px 2px 14px}
 .hs-hz{font-family:var(--hanzi);font-weight:600;font-size:74px;line-height:1;color:var(--ink)}
@@ -5419,7 +5449,7 @@ function render() {
   if (ZH.k !== sysK()) sysBoot();   // v4.68: a backup or your account brought another system
   fontApply();   // 3.45.168: and another font
   const app = $('#app'); const d = curDeck();
-  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd(); hdSinkReview();
+  if (S.view === 'home') { app.innerHTML = Home(); inkFit(app); mountHotd();
     if (!S.H) loadHsk().then(() => { const sh = $('#hskShelf'); if (sh) sh.outerHTML = HskShelf();
       const hd = $('#hotd[data-wait]'); if (hd) { hd.outerHTML = HotdCard(); mountHotd(); }
       const tm = $('#hotd.rev .tk-mean'); if (tm && db.hotd?.h) { tm.textContent = hotdMean(db.hotd).split(/\s*;\s*/)[0]; widgetSync(db.hotd); } }, () => {}); }
@@ -11064,10 +11094,11 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
    Swipe the top card away to either side: it flies off and slides in at the bottom, the card under it comes up.
    Once today's character is in your word bank the deck turns over by itself, so the story card is on top. */
 function HotdStack() {   // only the top two cards are drawn; the third sheet under them stands for the rest
-  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : ReviewCard();
+  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : BlocksCard();
   return `<div class="hd-stack" id="hdStack">${card(o[1])}${card(o[0])}</div>`;
 }
-/* 3.45.44: the deck can hold a third card, Review, while words are due for review or once they are all done today.
+/* 3.45.310: the third card is Building blocks (BlocksCard), in place of Review (3.45.44-309, missed words and lanterns).
+   3.45.44: the deck can hold a third card, Review, while words are due for review or once they are all done today.
    db.hotd.deck: the order, top first (db.hotd.top, the older way, still read). A new Review card goes in under the top card,
    so the day runs: uncover today's word, review, read; each card goes to the bottom once it is done */
 /* 3.45.58 (ilkem: "it should be for the ones smn got wrong multiple times"): the Review card only holds words you missed
@@ -11089,43 +11120,10 @@ function hdReview() {   // missed words due now, and how many lanterns are lit: 
   return { n, due: D, total, lit: done.size, done: !n && done.size > 0, show: n > 0 || done.size > 0, M };
 }
 function hdOrder() {
-  const H = db.hotd, have = ['hotd', 'story']; if (hdReview().show) have.push('review');
+  const H = db.hotd, have = ['hotd', 'story']; if (!ZH.t) have.push('blocks');   // the lessons are in simplified characters
   const o = (H?.deck || (H?.top === 'story' ? ['story', 'hotd'] : ['hotd', 'story'])).filter(k => have.includes(k));
-  for (const k of have) if (!o.includes(k)) o.splice(k === 'review' ? Math.min(1, o.length) : o.length, 0, k);
+  for (const k of have) if (!o.includes(k)) o.splice(k === 'blocks' ? Math.min(1, o.length) : o.length, 0, k);
   return o;
-}
-function ReviewCard() {
-  const R = hdReview(), H = db.hotd, back = hdOrder()[0] !== 'review';
-  const k = Math.min(R.total, 5), lit = R.total ? Math.round(R.lit / R.total * k) : 0;   // up to 5 lanterns; past 5 words each stands for a share
-  const from = back || !H ? lit : Math.min(H.rvLit ?? 0, lit);   // lanterns lit since you last saw the card light up now
-  if (!back && H && H.rvLit !== lit) { H.rvLit = lit; save(); }
-  hdRvNew = lit - from;
-  const big = R.done ? (R.total <= 5 ? `All ${R.total} lit ✓` : 'All lit ✓')
-    : R.lit ? (R.total <= 5 ? `${R.n} more to light` : `${plural(R.n, 'word')} left`)
-    : R.total <= 5 ? `Light ${R.n} lantern${R.n === 1 ? '' : 's'}` : `${plural(R.n, 'word')} to review`;
-  const tmr = R.n ? 0 : [...R.M.values()].filter(c => c.srs.due < dayStart(Date.now()) + 2 * DAY).length;
-  return `<section class="hd-card rev hd-story hd-review${R.n ? '' : ' done'}${back ? ' back' : ' front'}" id="hdReview" aria-label="Review: ${esc(big)}"${back ? ' inert aria-hidden="true"' : ''}>
-    <div class="hd-lbl">Review</div>
-    <div class="hd-row"><div class="hd-txt"><div class="hd-rv-n">${big}</div></div></div>
-    ${R.n ? '<div class="rv-why">Words you missed more than once</div>' : ''}
-    ${R.n ? `<button class="btn hd-go" data-act="review-start">${I.refresh}${R.lit ? 'Keep going' : 'Review now'}</button>`
-      : `<div class="rv-sub">${tmr ? `${plural(tmr, 'word')} come${tmr === 1 ? 's' : ''} back tomorrow` : 'See you tomorrow'}</div>`}
-    ${rvLanterns(k, lit, from)}</section>`;
-}
-let hdRvNew = 0;   // how many lanterns the last drawn card is lighting up
-function rvLanterns(k, lit, from) {   // k lanterns hung on a sagging wire; the first `lit` glow, and those from `from` light up one after another
-  const W = 170, x = i => k === 1 ? W / 2 : 17 + i * (W - 34) / (k - 1), y = X => 6 + 32 * (X / W) * (1 - X / W);
-  return `<svg class="rv-lns" viewBox="0 0 ${W} 60" aria-hidden="true"><defs><radialGradient id="rvGlow"><stop offset="0" stop-color="#FF8A3C" stop-opacity=".75"/><stop offset="1" stop-color="#FF8A3C" stop-opacity="0"/></radialGradient></defs>
-    <path class="rv-wire" d="M0 6Q${W / 2} 22 ${W} 6"/>${Array.from({ length: k }, (_, i) => { const X = x(i);
-    return `<g class="rv-ln${i < lit ? ' lit' : ''}${i < lit && i >= from ? ' new' : ''}" style="--d:${Math.max(0, i - from) * 220 + 250}ms" transform="translate(${X.toFixed(1)} ${y(X).toFixed(1)}) scale(1.15)">
-      <path class="rv-str" d="M0 0v3"/>
-      <g class="off"><rect x="-5" y="3" width="10" height="3.5" rx="1.4"/><ellipse cx="0" cy="18" rx="11" ry="11.5"/><path class="rib" d="M0 7v22M-6 9c-3 6-3 12 0 18M6 9c3 6 3 12 0 18"/><rect x="-5" y="29.5" width="10" height="3" rx="1.4"/><path class="tas" d="M0 33v5"/></g>
-      <g class="on"><circle cx="0" cy="18" r="19" fill="url(#rvGlow)"/><rect x="-5" y="3" width="10" height="3.5" rx="1.4" fill="#F2B33D"/><ellipse cx="0" cy="18" rx="11" ry="11.5" fill="#E8452F" stroke="#FF8A5C" stroke-width="1.2"/><ellipse cx="0" cy="18" rx="4.5" ry="9" fill="#FF9A55" opacity=".6"/><rect x="-5" y="29.5" width="10" height="3" rx="1.4" fill="#F2B33D"/><path d="M0 33v5" stroke="#F2B33D" stroke-width="1.4"/></g></g>`; }).join('')}</svg>`;
-}
-function hdSinkReview() {   // back from a review round with nothing left: the done card shows for a moment, then goes to the bottom
-  const H = db.hotd; if (!H || H.revSunk || !hdReview().done) return;
-  H.revSunk = true; save();
-  if (hdOrder()[0] === 'review') setTimeout(() => { if ($('#hdStack .front.hd-review')) hdRotate(1); }, 1400 + hdRvNew * 220);
 }
 function HotdStoryCard() {
   const s = db.readCur, H = db.hotd, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now', zh = s ? s.zh : '狮狮的故事';
@@ -11137,6 +11135,160 @@ function HotdStoryCard() {
     <span class="cv-slip${[...zh].length > 5 ? ' long' : ''}" aria-hidden="true"><b>${esc(zh)}</b></span><div class="hd-lbl">Story time${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
     ${line}
     <div class="sc-foot"><span class="sc-t"><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></span><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
+}
+/* ---------- Building blocks (3.45.310) ----------
+   ilkem: the lantern Review card was "not too intuitive", so it went; in its place in the daily deck a short course of 30
+   lessons that take turns: a radical (氵 means water, and the characters it is in) and a word family (学 makes 学生 学校 大学
+   同学), every word with its HSK level. Look A of six (HANZI/lesson-card-options): cream paper, the characters in 田字格 boxes,
+   the part being taught in red. Start lesson opens the Word of the day pop-up's frame with four steps: Meet the part,
+   Find it in characters (or the words it makes), a two-question Check, Done (XP, add the words to the word bank).
+   BLOCKS is printed by tools/blocks/build_blocks.py. A radical lesson: g the part, say what is said for it, p, en, why one line,
+   ch [character, side the part is on (L R T B), where the part ends (0-1), pinyin, meaning, HSK level], no: characters without
+   the part for the check. A word family: h, p, en, lv, w [word, the other character's meaning, HSK level].
+   db.blocks = { at: the lesson on the card (BLOCKS.length = all done), done: { lesson number: the day it was done } } */
+const BLOCKS = [{"k":"r","g":"亻","say":"人","p":"rén","en":"person","why":"Characters with it are often about people.","ch":[["你","L",0.375,"nǐ","you",1],["他","L",0.344,"tā","he",1],["住","L",0.368,"zhù","to live (somewhere)",1],["做","L",0.317,"zuò","to do",1]],"no":"几喂新课姓楼"},{"k":"w","h":"学","p":"xué","en":"study","lv":1,"w":[["学生","life",1],["学校","school",1],["大学","big",1],["同学","same",1]]},{"k":"r","g":"口","say":"口","p":"kǒu","en":"mouth","why":"Things you do with your mouth: eat, drink, call, sing.","ch":[["吃","L",0.373,"chī","to eat",1],["喝","L",0.363,"hē","to drink",1],["叫","L",0.461,"jiào","to call",1],["唱","L",0.377,"chàng","to sing",1]],"no":"他块找谁坏教"},{"k":"w","h":"好","p":"hǎo","en":"good","lv":1,"w":[["好吃","eat",1],["好看","look",1],["好听","listen",1],["好玩","play",1]]},{"k":"r","g":"氵","say":"水","p":"shuǐ","en":"water","why":"Characters with it often have to do with water.","ch":[["洗","L",0.298,"xǐ","to wash",2],["游","L",0.257,"yóu","to swim",2],["河","L",0.331,"hé","river",3],["海","L",0.315,"hǎi","sea",3]],"no":"他听忙说动时"},{"k":"w","h":"天","p":"tiān","en":"day","lv":1,"w":[["今天","now",1],["明天","next",1],["昨天","yester-",1],["天气","air",1]]},{"k":"r","g":"女","say":"女","p":"nǚ","en":"woman","why":"It sits on the left of words for women and family.","ch":[["她","L",0.402,"tā","she",1],["好","L",0.441,"hǎo","good",1],["妈","L",0.417,"mā","mum",1],["姐","L",0.423,"jiě","older sister",1]],"no":"他听找读地次"},{"k":"w","h":"人","p":"rén","en":"person","lv":1,"w":[["家人","home",1],["男人","man",3],["女人","woman",3],["病人","ill",3]]},{"k":"r","g":"讠","say":"言","p":"yán","en":"speech","why":"Characters with it are about speaking and words.","ch":[["说","L",0.364,"shuō","to say",1],["请","L",0.383,"qǐng","please",1],["读","L",0.377,"dú","to read",1],["词","L",0.44,"cí","word",2]],"no":"他吧对睡啊时"},{"k":"w","h":"上","p":"shàng","en":"up","lv":1,"w":[["上午","noon",1],["上班","shift",1],["上课","class",1],["晚上","evening",1]]},{"k":"r","g":"扌","say":"手","p":"shǒu","en":"hand","why":"Things you do with your hands.","ch":[["打","L",0.457,"dǎ","to hit",2],["找","L",0.418,"zhǎo","to look for",1],["换","L",0.37,"huàn","to change",3],["接","L",0.377,"jiē","to pick up (someone)",3]],"no":"他听忙读地次"},{"k":"w","h":"下","p":"xià","en":"down","lv":1,"w":[["下午","noon",1],["下班","shift",1],["下课","class",1],["下雨","rain",1]]},{"k":"r","g":"艹","say":"草","p":"cǎo","en":"grass","why":"On top of plants and things that grow.","ch":[["茶","T",0.296,"chá","tea",1],["菜","T",0.26,"cài","dish; vegetable",1],["花","T",0.364,"huā","flower",2],["草","T",0.295,"cǎo","grass",3]],"no":"三元号想第拿"},{"k":"w","h":"饭","p":"fàn","en":"meal","lv":1,"w":[["早饭","morning",1],["午饭","noon",1],["晚饭","evening",1],["饭店","shop",1]]},{"k":"r","g":"宀","say":"宀","p":"mián","en":"roof","why":"A roof on top: homes, rooms, things under cover.","ch":[["家","T",0.335,"jiā","home",1],["字","T",0.365,"zì","character",1],["室","T",0.386,"shì","room",3],["完","T",0.377,"wán","to finish",2]],"no":"三元号点贵正"},{"k":"w","h":"店","p":"diàn","en":"shop","lv":1,"w":[["书店","book",1],["商店","trade",1],["饭店","meal",1],["药店","medicine",2]]},{"k":"r","g":"忄","say":"心","p":"xīn","en":"heart","why":"The heart on the side: feelings and how things feel.","ch":[["忙","L",0.392,"máng","busy",1],["快","L",0.364,"kuài","fast",2],["慢","L",0.372,"màn","slow",2],["懂","L",0.364,"dǒng","to understand",2]],"no":"他听我请啊比"},{"k":"w","h":"车","p":"chē","en":"vehicle","lv":1,"w":[["开车","drive",1],["火车","fire",1],["打车","hail",2],["车站","stop",2]]},{"k":"r","g":"足","say":"足","p":"zú","en":"foot","why":"Things you do with your feet.","ch":[["跑","L",0.429,"pǎo","to run",2],["跳","L",0.376,"tiào","to jump",3],["路","L",0.391,"lù","road",2],["踢","L",0.396,"tī","to kick",2]],"no":"他听忙说动时"},{"k":"w","h":"边","p":"biān","en":"side","lv":1,"w":[["左边","left",2],["右边","right",2],["外边","out",1],["旁边","beside",2]]},{"k":"r","g":"日","say":"日","p":"rì","en":"sun","why":"The sun: day, time and light.","ch":[["早","T",0.395,"zǎo","morning",1],["晚","L",0.308,"wǎn","evening",1],["晴","L",0.348,"qíng","sunny (clear sky)",2],["时","L",0.389,"shí","time",2]],"no":"三元号想要条"},{"k":"w","h":"年","p":"nián","en":"year","lv":1,"w":[["今年","now",1],["去年","gone",1],["明年","next",1],["过年","pass",2]]},{"k":"r","g":"心","say":"心","p":"xīn","en":"heart","why":"The heart at the bottom: thinking and feeling.","ch":[["想","B",0.618,"xiǎng","to think",1],["您","B",0.6,"nín","you (polite)",1],["忘","B",0.541,"wàng","to forget",2],["急","B",0.622,"jí","in a hurry",3]],"no":"三元号是菜最"},{"k":"w","h":"电","p":"diàn","en":"electric","lv":3,"w":[["电话","talk",1],["电脑","brain",1],["电视","see",1],["电影","shadow",1]]},{"k":"r","g":"木","say":"木","p":"mù","en":"tree","why":"Trees and things made of wood.","ch":[["树","L",0.351,"shù","tree",3],["楼","L",0.385,"lóu","building",2],["查","T",0.523,"chá","to check",3]],"no":"他听我请地次"},{"k":"w","h":"中","p":"zhōng","en":"middle","lv":3,"w":[["中国","country",1],["中学","study",1],["中午","noon",1],["中文","writing",1]]},{"k":"r","g":"饣","say":"食","p":"shí","en":"food","why":"Food and eating.","ch":[["饭","L",0.402,"fàn","meal; rice",1],["饱","L",0.477,"bǎo","full (after eating)",3],["饿","L",0.426,"è","hungry",3]],"no":"他听忙说啊晴"},{"k":"w","h":"出","p":"chū","en":"out","lv":2,"w":[["出去","gone",2],["出来","come",2],["出门","door",2],["出国","country",2]]},{"k":"r","g":"土","say":"土","p":"tǔ","en":"earth","why":"Earth, ground and land.","ch":[["地","L",0.353,"dì","ground",2],["块","L",0.352,"kuài","piece",1],["坏","L",0.334,"huài","bad",2]],"no":"他听忙说别晴"},{"k":"w","h":"看","p":"kàn","en":"look","lv":1,"w":[["看见","see",1],["看病","ill",1],["好看","good",1],["难看","hard",3]]}];
+const BK_SIDE = '亻氵讠扌忄饣';   // parts drawn on the left of their own box: moved to the middle when shown alone
+const bkAt = () => Math.min(db.blocks?.at || 0, BLOCKS.length);
+const bkCut = (pos, f) => { const p = (f * 100).toFixed(1) + '%', q = (100 - f * 100).toFixed(1) + '%';
+  return pos === 'L' ? `inset(-15% ${q} -15% -15%)` : pos === 'R' ? `inset(-15% -15% -15% ${p})` : pos === 'T' ? `inset(-15% -15% ${q} -15%)` : `inset(${p} -15% -15% -15%)`; };
+const bkChar = (c, pos, f) => `<span class="bk-pc" data-c="${c}" style="--cut:${bkCut(pos, f)}">${c}</span>`;
+const bkWord = (w, h) => [...w].map(c => c === h ? `<i>${c}</i>` : c).join('');
+const bkTitle = L => L.k === 'r' ? `<b class="bk-rad${BK_SIDE.includes(L.g) ? ' bk-side' : ''}">${L.g}</b>means ${esc(L.en)}` : `<b class="bk-rad">${L.h}</b>makes words`;
+const bkG = g => BK_SIDE.includes(g) ? `<span class="bk-sd">${g}</span>` : g;   // a part inside a line of text: 亻 氵 ... with no gap after them
+const bkName = L => L.k === 'r' ? `${bkG(L.g)} means ${esc(L.en)}` : `${L.h} makes words`;
+function bkWords(L) {   // the lesson's characters or words: reading, meaning, HSK level
+  if (L.k === 'r') return L.ch.map(([h, pos, f, p, s, lv]) => ({ h, p, s, lv, pos, f }));
+  return L.w.map(([h, part, lv]) => { const r = S.H?.byHz.get(h); return { h, p: r?.p || '', s: r ? meanOf(r).split(/\s*;\s*/)[0] : '', lv, part }; });
+}
+const bkSum = (L, w) => [...w.h].map(c => `${c} ${c === L.h ? L.en : w.part}`).join(' + ');   // 大 big + 学 study
+function BlocksCard() {
+  const at = bkAt(), L = BLOCKS[at], n = BLOCKS.length, back = hdOrder()[0] !== 'blocks';
+  const cls = `hd-card hd-blk${back ? ' back' : ' front'}`, hide = back ? ' inert aria-hidden="true"' : '';
+  if (!L) return `<section class="${cls}" id="hdBlocks" aria-label="Building blocks: all ${n} lessons done"${hide}><div class="bk-l"><div class="hd-lbl">Building blocks</div>
+    <div class="bk-t">All ${n} lessons done ✓</div><div class="bk-prog">Every block in place<div class="bk-bar"><i style="width:100%"></i></div></div>
+    <button class="tk-go" data-act="blocks-again">Start again${I.chev}</button></div></section>`;
+  const cells = L.k === 'r' ? L.ch.map(([c, pos, f, , , lv]) => [`<span class="bk-c">${bkChar(c, pos, f)}</span>`, lv])
+    : L.w.map(([w, , lv]) => [`<span class="bk-w">${bkWord(w, L.h)}</span>`, lv]);
+  const today = Object.values(db.blocks?.done || {}).includes(dayKey(Date.now()));
+  return `<section class="${cls}" id="hdBlocks" aria-label="Building blocks, lesson ${at + 1} of ${n}"${hide}>
+    <div class="bk-l"><div class="hd-lbl">Building blocks</div><div class="bk-t">${bkTitle(L)}</div>
+      <div class="bk-prog">Lesson ${at + 1} of ${n}<div class="bk-bar"><i style="width:${Math.max(4, at / n * 100).toFixed(1)}%"></i></div></div>
+      <button class="tk-go" data-act="blocks-open">${today ? 'Next lesson' : 'Start lesson'}${I.chev}</button></div>
+    <div class="bk-grid" aria-hidden="true">${cells.map(([h, lv]) => `<div class="bk-cell"><span class="bk-box">${h}</span><span class="bk-hsk">HSK ${lv}</span></div>`).join('')}</div></section>`;
+}
+const BK_STEPS = { r: ['Meet', 'Find', 'Check', 'Done'], w: ['Meet', 'Words', 'Check', 'Done'] };
+function BkxHTML(L, at) {
+  const W = bkWords(L), st = BK_STEPS[L.k], r = L.k === 'r', side = r && BK_SIDE.includes(L.g);
+  const rows = W.map(w => `<button class="hdx-word" data-act="say" data-h="${esc(w.h)}" data-p="${esc(w.p)}"><b${r ? '' : ' class="bk-wd"'}>${r ? bkChar(w.h, w.pos, w.f) : bkWord(w.h, L.h)}</b>
+    <span><span class="hdx-wpy">${esc(PY(w.h, w.p))}</span><small>${esc(w.s)}</small>${r ? '' : `<small class="bk-sum">${esc(bkSum(L, w))}</small>`}</span><em class="bk-lv">HSK ${w.lv}</em>${I.sound}</button>`).join('');
+  return `<div class="hdx-scrim"></div>
+  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Building blocks, lesson ${at + 1}" tabindex="-1">
+    <header class="hdx-bar"><div class="hd-lbl">Building blocks · Lesson ${at + 1} of ${BLOCKS.length}</div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
+    <nav class="hdx-steps" aria-label="Pages">${st.map((t, i) => `<button data-pg="${i}"${i ? '' : ' class="on" aria-current="true"'}${i === 3 ? ' disabled' : ''}>${t}</button>`).join('')}</nav>
+    <div class="hdx-pager free">
+      <section class="hdx-pg" aria-label="${st[0]}">
+        <div class="hdx-head"><div class="hdx-py">${esc(r ? L.p : PY(L.h, L.p))}<button class="hs-say" data-act="say" data-h="${esc(r ? L.say : L.h)}" data-p="${esc(L.p)}" aria-label="Say it">${I.sound}</button></div>
+          <div class="hdx-en">${esc(L.en)}</div></div>
+        <div class="hdx-tile shown">${TZG}<span class="hdx-ch bk-big${side ? ' bk-side' : ''}">${r ? L.g : L.h}</span></div>
+        <div class="hdx-after"><div class="hd-meta"><span>${r ? 'A building block' : HSK_NAME(L.lv)}</span><span>${r ? `In the ${W.length} characters next` : `${W.length} words next`}</span></div></div>
+        <div class="hs-say-row"><div class="hs-shi">${shiFace('happy')}</div><div class="hs-bub">${esc(r ? L.why : `${L.h} is in lots of words. Here are ${W.length} you will see a lot.`)}</div></div>
+        ${HdxNext(1, r ? 'See it in characters' : 'See the words')}
+      </section>
+      <section class="hdx-pg" aria-label="${st[1]}">
+        <div class="hdx-lbl">${r ? `Characters with ${bkG(L.g)}` : `Words with ${L.h}`}</div>
+        <div class="hdx-words">${rows}</div>
+        <div class="hs-say-row"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">${r ? `The red part is ${bkG(L.g)}. Tap a character to hear it.` : 'Each word adds up its two parts. Tap one to hear it.'}</div></div>
+        ${HdxNext(2, 'Quick check')}
+      </section>
+      <section class="hdx-pg bk-check" aria-label="${st[2]}"><div class="bk-q" id="bkQ"></div></section>
+      <section class="hdx-pg bk-done" aria-label="${st[3]}" hidden></section>
+    </div>
+  </div>`;
+}
+async function blocksOpen() {
+  if ($('.hdx')) return;
+  const at = bkAt(), L = BLOCKS[at]; if (!L) return;
+  if (L.k === 'w' && !S.H) { try { await loadHsk(); } catch (_) {} }   // the words' readings and meanings come from the HSK lists
+  if ($('.hdx')) return;
+  LOG.add('blocks-open', { lesson: at + 1, kind: L.k });
+  const card = $('#hdBlocks'), el = document.createElement('div');
+  el.className = 'hdx bkx'; el._at = at; el._L = L; el._page = 0;
+  el.innerHTML = BkxHTML(L, at);
+  document.body.append(el); document.documentElement.classList.add('hdx-on');
+  hdxPager(el, 4, i => LOG.add('blocks-page', { lesson: at + 1, page: i + 1 }));
+  bkQuiz(el, L);
+  const box = el.querySelector('.hdx-box');
+  if (!stillMotion()) {
+    el.querySelector('.hdx-scrim').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
+    box.animate(card ? [{ transform: hdxFrom(card, box), borderRadius: '18px' }, { transform: 'none', borderRadius: '28px' }]
+      : [{ transform: 'translateY(40px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.85,.25,1)' });
+    box.querySelectorAll(':scope>*').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 170, easing: 'ease-out', fill: 'backwards' }));
+  }
+  box.focus({ preventScroll: true });
+}
+function bkQuiz(el, L) {   // two questions, one after the other; a wrong pick shows the right one
+  const W = bkWords(L), r = L.k === 'r', box = el.querySelector('#bkQ');
+  const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
+  const [t1, t2] = shuf(W);
+  const Q = r ? [{ q: `Which one means “${esc(t1.s)}”?`, opts: shuf(W).map(w => [w.h, w === t1]), big: true },
+      { q: `Which one has ${bkG(L.g)} in it?`, opts: shuf([[t2.h, true], ...shuf([...L.no]).slice(0, 3).map(c => [c, false])]), big: true }]
+    : [{ q: `${[...t1.h].join(' + ')} = ?`, opts: shuf(W).map(w => [w.s, w === t1]), big: false },
+      { q: `Which word means “${esc(t2.s)}”?`, opts: shuf(W).map(w => [w.h, w === t2]), big: true }];
+  el._right = 0;
+  const show = i => {
+    const q = Q[i]; let over = false;
+    box.innerHTML = `<div class="bk-qn">Question ${i + 1} of ${Q.length}</div><div class="bk-qt">${q.q}</div>
+      <div class="bk-opts${q.big ? ' big' : ''}">${q.opts.map(([t, ok]) => `<button class="bk-opt" data-ok="${ok ? 1 : 0}">${esc(t)}</button>`).join('')}</div><div class="bk-fb" aria-live="polite"></div>`;
+    box.classList.remove('new'); void box.offsetWidth; if (i) box.classList.add('new');
+    box.querySelectorAll('.bk-opt').forEach(b => b.onclick = () => {
+      if (over) return; over = true;
+      const ok = b.dataset.ok === '1', fb = box.querySelector('.bk-fb'), right = box.querySelector('[data-ok="1"]');
+      b.classList.add(ok ? 'right' : 'wrong'); right.classList.add('right'); box.querySelector('.bk-opts').classList.add('over');
+      if (ok) { el._right++; chime(); haptic(14); fb.textContent = ['Right!', '对!', 'Yes!'][Math.random() * 3 | 0]; fb.className = 'bk-fb ok'; }
+      else { buzz(); fb.textContent = `It’s ${right.textContent}`; fb.className = 'bk-fb no'; }
+      LOG.add('blocks-answer', { lesson: el._at + 1, q: i + 1, ok });
+      setTimeout(() => { if (el.isConnected) i + 1 < Q.length ? show(i + 1) : bkFinish(el, L, Q.length); }, ok ? 950 : 1700);
+    });
+  };
+  show(0);
+}
+function bkFinish(el, L, nq) {
+  const B = db.blocks ||= { at: 0, done: {} }, at = el._at, first = (B.at || 0) === at, xp = 10 + el._right * 10;
+  if (first) { B.at = at + 1; (B.done ||= {})[at + 1] = dayKey(Date.now()); xpAdd(xp); el._fin = true; }   // a lesson done again earns nothing more
+  save(); LOG.add('blocks-done', { lesson: at + 1, right: el._right, of: nq });
+  const W = bkWords(L), next = BLOCKS[at + 1], r = L.k === 'r', g = r ? L.g : L.h, todo = W.filter(w => !bankHas(w.h));
+  const pg = el.querySelector('.bk-done');
+  pg.innerHTML = `<div class="bk-seal${r && BK_SIDE.includes(g) ? ' bk-side' : ''}"><span>${g}</span></div>
+    <div class="bk-dt">Lesson ${at + 1} done</div>
+    <div class="bk-ds">${el._right} of ${nq} right · ${bkName(L)}</div>
+    ${first ? `<div class="bk-xp">${xpSvg()}+${xp} XP</div>` : ''}
+    <div class="bk-next">${next ? `Next on your card: <b>${bkName(next)}</b>` : `That was the last lesson. All ${BLOCKS.length} blocks are yours.`}</div>
+    <div class="hdx-dock">${todo.length ? `<button class="btn wide hdx-btn hs-add" id="bkAdd">${I.plus}Add ${todo.length === 1 ? 'it' : `the ${todo.length}`} to word bank</button>`
+      : `<button class="btn wide hdx-btn hs-add added" disabled>${I.check}All in your word bank</button>`}
+      <button class="bk-home" id="bkHome">Back to Decks</button></div>`;
+  pg.hidden = false; el.querySelector('.hdx-steps [data-pg="3"]').disabled = false;
+  pg.querySelector('#bkHome').onclick = () => hdxClose();
+  const add = pg.querySelector('#bkAdd');
+  if (add) add.onclick = () => {
+    const now = Date.now(), L2 = W.filter(w => !bankHas(w.h));
+    L2.forEach((w, k) => db.bank.unshift({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.s, added: now - k, hsk: w.lv }));
+    save(); bankBuzz(); LOG.add('blocks-add', { lesson: at + 1, n: L2.length });
+    add.outerHTML = `<button class="btn wide hdx-btn hs-add added new" disabled>${I.check}Added to word bank</button>`;
+  };
+  requestAnimationFrame(() => el._go(3));
+}
+function bkxClose(instant) {   // the lesson shrinks back into the card, which now shows the next lesson; a finished one goes to the bottom of the deck
+  const el = $('.bkx'); if (!el || el._closing) return; el._closing = true;
+  document.documentElement.classList.remove('hdx-on');
+  LOG.add('blocks-shut', { lesson: el._at + 1, page: el._page + 1 });
+  let card = $('#hdBlocks'); if (card) { card.outerHTML = BlocksCard(); card = $('#hdBlocks'); }
+  const end = () => { el.remove(); if (el._fin && hdOrder()[0] === 'blocks') hdRotate(1); };
+  if (instant || stillMotion()) return end();
+  const box = el.querySelector('.hdx-box');
+  box.querySelectorAll(':scope>*').forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }));
+  el.querySelector('.hdx-scrim').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, fill: 'forwards' });
+  box.animate(card ? [{ transform: 'none', borderRadius: '28px' }, { transform: hdxFrom(card, box), borderRadius: '18px' }]
+    : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(40px) scale(.94)', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = end;
 }
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
@@ -11334,7 +11486,9 @@ function hotdOpen() {   // the card grows into a pop-up over the page
   box.focus({ preventScroll: true });   // 3.45.244: the pop-up takes the focus, not the X, so no ring shows round the X on open
 }
 function hdxClose(instant) {   // and shrinks back into the card
-  const el = $('.hdx'); if (!el || el._closing) return; el._closing = true;
+  const el = $('.hdx'); if (!el || el._closing) return;
+  if (el.classList.contains('bkx')) return bkxClose(instant);   // the Building blocks lesson
+  el._closing = true;
   const H = el._H; document.documentElement.classList.remove('hdx-on');
   LOG.add('hotd-shut', { hz: H.h, page: el._page + 1, revealed: !!H.rev });
   const done = db.hotd === H && H.day === dayKey(Date.now()) && !hdDone(H) && bankHas(H.h);   // closed after midnight: the card under it is a new word, which stays on top
@@ -11354,16 +11508,22 @@ addEventListener('keydown', e => {
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !e.target.closest?.('input,textarea')) el._go?.(el._page + (e.key === 'ArrowRight' ? 1 : -1));
 });
 function mountHdx(el, H) {
+  hdxPager(el, HDX_PAGES.length, i => {
+    if (i !== 1) el._film?.stop();   // 3.45.291 (ilkem): off the Strokes page, the film and its brush sounds stop
+    LOG.add('hotd-page', { hz: H.h, page: i + 1 });
+  });
+  if (H.rev) hdxPages(el, H); else hdxScratch(el, H);
+}
+function hdxPager(el, N, onPage) {   // the pages side by side (also the Building blocks lesson, 3.45.310); N pages; onPage(i) when one comes into view
   const pager = el.querySelector('.hdx-pager'), dots = [...el.querySelectorAll('.hdx-steps button')];
-  el._go = i => { if (!pager.classList.contains('free') || i < 0 || i >= HDX_PAGES.length) return; pager.scrollTo({ left: i * pager.clientWidth, behavior: stillMotion() ? 'auto' : 'smooth' }); };
+  el._go = i => { if (!pager.classList.contains('free') || i < 0 || i >= N) return; pager.scrollTo({ left: i * pager.clientWidth, behavior: stillMotion() ? 'auto' : 'smooth' }); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) el._go(+b.dataset.pg); });
   el.querySelector('.hdx-close').onclick = () => hdxClose();
   el.querySelector('.hdx-scrim').onclick = () => hdxClose();
   pager.addEventListener('scroll', () => {
     const i = Math.round(pager.scrollLeft / pager.clientWidth); if (i === el._page) return;
     el._page = i; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('was', j < i); d.toggleAttribute('aria-current', j === i); });
-    if (i !== 1) el._film?.stop();   // 3.45.291 (ilkem): off the Strokes page, the film and its brush sounds stop
-    LOG.add('hotd-page', { hz: H.h, page: i + 1 });
+    onPage(i);
   }, { passive: true });
   // a finger swipes the pages anywhere on its own (scroll snapping); a mouse drags them the same way
   let d = null, noClickUntil = 0;
@@ -11381,13 +11541,12 @@ function mountHdx(el, H) {
     noClickUntil = performance.now() + 300;
     const w = pager.clientWidth, dx = e.clientX - D.x, fast = Math.abs(dx) / Math.max(1, e.timeStamp - D.t) > .4;
     let i = Math.round(D.l / w); if (Math.abs(dx) > w * .2 || fast) i += dx < 0 ? 1 : -1;
-    i = Math.max(0, Math.min(HDX_PAGES.length - 1, i));
+    i = Math.max(0, Math.min(N - 1, i));
     pager.scrollTo({ left: i * w, behavior: stillMotion() ? 'auto' : 'smooth' });
     setTimeout(() => pager.classList.remove('drag'), stillMotion() ? 0 : 450);
   };
   pager.addEventListener('pointerup', up); pager.addEventListener('pointercancel', up);
   pager.addEventListener('click', e => { if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
-  if (H.rev) hdxPages(el, H); else hdxScratch(el, H);
 }
 function hdxRuby(zh, h) {   // a sentence with its pinyin over each character, read in context (so 一, 不 and 了 come out right)
   if (ZH.jp) { let l = null; try { l = ToJyutping.getJyutpingList(zh); } catch (_) {}   // v4.68 Cantonese: Jyutping over each character
@@ -17474,7 +17633,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.309';
+const APP_VERSION = '3.45.310';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19882,6 +20041,8 @@ const A = {
     S.study = null; S.write = null; S.today = null; toast(`${plural(n, 'word')} in ${T.name}`); nav('#/deck/' + T.id);
   },
   'tricky-no': () => { db.trickyNo = roundsDone(); save(); LOG.add('tricky-not-now', {}); $('.tk-card')?.remove(); },
+  'blocks-open': () => blocksOpen(),
+  'blocks-again': () => { db.blocks = { at: 0, done: {} }; save(); LOG.add('blocks-again'); const c = $('#hdBlocks'); if (c) c.outerHTML = BlocksCard(); },
   'review-start': () => { const R = hdReview(); if (!R.n) return render(); S.today = { id: 'today', name: 'Review', accent: ACCENTS[0], cards: R.due, review: true }; S.study = null;
     LOG.add('review-start', { n: R.n, missed: true }); nav('#/deck/today/study'); },
   'study-done': () => { const today = S.deckId === 'today'; S.study = null; S.today = null; goBack(today ? '#/' : '#/deck/' + S.deckId); },
@@ -19995,7 +20156,7 @@ const PLUS_GATE = {
   'read-len': t => +t.dataset.n <= READ_MINS[0] || plusNeed('storyLen'),
 };
 /* 3.45.98: the flashcard buttons buzz (ms). In a flip round every button does; these also do outside one. */
-const TAP_BUZZ = { sgrade: 24, 'open-deck': 14, home: 14, study: 18, write: 18, 'learn-study': 18, 'learn-write': 18, 'today-start': 18, 'review-start': 18,
+const TAP_BUZZ = { sgrade: 24, 'open-deck': 14, home: 14, study: 18, write: 18, 'learn-study': 18, 'learn-write': 18, 'today-start': 18, 'review-start': 18, 'blocks-open': 18,
   'flip-front': 16, 'back-deck': 14, 'study-done': 18, 'study-again': 18, check: 18, grade: 24, undo: 14, clear: 14, skip: 14, giveup: 14,
   whint: 14, 'py-hint': 14, outline: 14, wmode: 14, wlay: 14, wpg: 12, 'retry-missed': 18, 'write-again': 18, 'write-next': 18 };
 document.addEventListener('click', e => {
