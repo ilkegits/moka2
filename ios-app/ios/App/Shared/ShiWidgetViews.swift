@@ -53,10 +53,12 @@ struct RevealWord: AppIntent {
 
 /// a picture filling the widget, in full colour also on a tinted or clear home screen (iOS 18 and later): the pictures
 /// are the app's own colours
-private func fill(_ image: Image) -> some View {
-    var pic = image
-    if #available(iOS 18.0, *) { pic = image.widgetAccentedRenderingMode(.fullColor) }
-    return pic.resizable().scaledToFill().frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+@ViewBuilder private func fill(_ image: Image) -> some View {
+    if #available(iOS 18.0, *) {
+        image.resizable().widgetAccentedRenderingMode(.fullColor).scaledToFill().frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+    } else {
+        image.resizable().scaledToFill().frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
+    }
 }
 
 @available(iOS 17.0, *)
