@@ -26,10 +26,12 @@ create policy "read own save"   on public.saves2 for select to authenticated usi
 create policy "add own save"    on public.saves2 for insert to authenticated with check ((select auth.uid()) = user_id);
 create policy "change own save" on public.saves2 for update to authenticated using ((select auth.uid()) = user_id) with check ((select auth.uid()) = user_id);
 revoke all on public.saves2 from anon;
+revoke all on public.saves2 from authenticated;   -- Supabase's default also gives truncate, which row rules don't cover
 grant select, insert, update on public.saves2 to authenticated;
 
 -- "Delete account" uses the real app's delete_me() (already there); deleting the account removes this row too (on delete cascade)
 
--- a save may be at most 5 MB, so one account can't fill the free plan's 500 MB
+-- a save may be at most 1 MB stored (was 5 MB until 2026-12-12), so a few fake accounts can't fill the free plan's 500 MB.
+-- The biggest real save then was 68 KB stored (210 KB as text). Raise it here and in the live database if a real save nears it.
 alter table public.saves2 drop constraint if exists saves2_size;
-alter table public.saves2 add constraint saves2_size check (pg_column_size(data) < 5000000);
+alter table public.saves2 add constraint saves2_size check (pg_column_size(data) < 1000000);
