@@ -807,8 +807,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body{--jade-hi:#12A672}
 .tq-go.btn-jade{background:linear-gradient(#38C48E,var(--jade-hi) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .tq-body .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
-.tqs-say.hear{display:flex;align-items:center;gap:6px;padding:12px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.tqs-say.hear::after{content:"";flex:none;width:var(--spk,22px)}   /* 3.45.289: the speaker's width again on the right, so the characters sit in the middle */
+.tqs-say.hear{display:flex;align-items:center;gap:6px;padding:12px 15px 12px 14px;   /* 3.45.292 (ilkem: too much space after the last character): as much room before the speaker as after the characters, measured on the ink */
+  color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .tqs-say.hear b.zh{white-space:nowrap}
 .tqs-stage.long .tqs-shi{width:min(133px,34vw)} .tqs-stage.longer .tqs-shi{width:min(112px,28.5vw)}   /* 3.45.291 (ilkem): Shi Shi 5% smaller */
 .tqs-say.hear:active{transform:scale(.96)}
@@ -17402,7 +17402,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.291';
+const APP_VERSION = '3.45.292';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
