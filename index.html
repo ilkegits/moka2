@@ -2735,10 +2735,9 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .st-date{width:72px;height:76px;border-radius:14px;border:2px solid var(--seal);color:var(--seal);display:grid;place-items:center;align-content:center}
 .st-date b{font-family:var(--display);font-size:44px;font-weight:600;line-height:.9;font-variant-numeric:lining-nums tabular-nums}
 .st-date small{margin-top:3px;font-size:10px;font-weight:700;letter-spacing:.14em}
-.st-wkday{min-width:0}
+.st-wkday{min-width:0;text-align:center;padding-right:14px}   /* 3.45.298 (ilkem): no lunar date under the weekday; 星期六 and SATURDAY centred beside the date */
 .st-wkday b{display:block;font-family:var(--hanzi);font-size:26px;font-weight:600;letter-spacing:.08em;color:var(--ink);line-height:1.15}
 .st-wkday span{display:block;margin-top:2px;font-size:12px;font-weight:700;letter-spacing:.16em;color:var(--ink-2)}
-.st-wkday small{display:block;margin-top:4px;font-family:var(--hanzi);font-size:13px;color:var(--muted)}
 /* the month */
 .st-wk,.st-grid{display:grid;grid-template-columns:repeat(7,1fr)}
 .st-grid{row-gap:6px}
@@ -9212,10 +9211,10 @@ function lunar(date) {
   } catch (_) { return null; }
 }
 function StreakToday(now) {
-  const y = now.getFullYear(), m = now.getMonth(), d = now.getDate(), L = lunar(now);   // 3.45.267 (ilkem): no 宜/忌 words under the date
+  const d = now.getDate();   // 3.45.267 (ilkem): no 宜/忌 words under the date; 3.45.298: no lunar date either
   return `<div class="st-page-t">
       <div class="st-date" role="img" aria-label="Today, ${now.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' })}"><b>${d}</b><small>TODAY</small></div>
-      <div class="st-wkday"><b>星期${'日一二三四五六'[now.getDay()]}</b><span>${now.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase()}</span>${L ? `<small>农历${L.m}${L.d}</small>` : ''}</div>
+      <div class="st-wkday"><b>星期${'日一二三四五六'[now.getDay()]}</b><span>${now.toLocaleDateString('en-GB', { weekday: 'long' }).toUpperCase()}</span></div>
     </div>`;
 }
 function StreakCal() {
@@ -17469,7 +17468,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.297';
+const APP_VERSION = '3.45.298';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
