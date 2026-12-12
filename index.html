@@ -454,10 +454,39 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .bk-pc{position:relative;display:inline-block;line-height:1}
 .bk-pc::after{content:attr(data-c);position:absolute;left:0;top:0;color:var(--seal);clip-path:var(--cut)}
 @media (max-width:359px){.bk-grid{grid-template-columns:repeat(2,42px)}.bk-box{width:42px;height:42px}.bk-c{font-size:27px}.bk-w{font-size:16px}.bk-t{font-size:16.5px}}
-/* the lesson: the Word of the day pop-up (.hdx), four steps */
-.bkx .hdx-ch.bk-big{color:var(--seal);font-weight:500}
-.bkx .hdx-ch.bk-big.bk-side{transform:translateX(calc(var(--t) * .15))}
-.bkx .hdx-word b{display:flex;align-items:center}
+/* 3.45.311 (ilkem: no pop-up, "a separate page", room for every radical and later grammar): the Building blocks page (#/blocks),
+   the lessons in sections, and each lesson a page of its own (#/blocks/N) with four steps, one at a time */
+.bkl .bk-top{margin:4px 0 22px;padding:16px;border-radius:var(--r);background:var(--card);box-shadow:var(--ring)}
+.bkl .bk-prog{width:100%;margin:0 0 14px;font-size:13px}
+.bkl .bk-prog b{color:var(--ink);font-weight:700}
+.bk-row .bk-tile{flex:none;width:44px;height:44px}
+.bk-tile .bk-rad{font-size:26px;font-weight:500}
+.bk-tile .bk-rad.bk-side{transform:translateX(.22em)}
+.bk-row .row-s span[lang]{font-family:var(--hanzi);letter-spacing:.04em;color:var(--ink-2)}
+.bk-tag{margin-left:8px;padding:3px 7px;border-radius:7px;background:var(--seal-soft);color:var(--seal);font:700 11.5px/1 var(--ui);font-style:normal;vertical-align:2px}
+.bk-tick{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:#fff}
+.bk-tick svg.i{width:15px;height:15px;stroke-width:3}
+.bkp{--hd:var(--paper)}
+.bkp .hdx-steps{padding:4px 20px 2px}
+.bkp .hdx-steps button:disabled{opacity:.55}
+.bk-body{display:flex;flex-direction:column;align-items:center;min-height:calc(100dvh - 150px - env(safe-area-inset-top) - env(safe-area-inset-bottom));padding:10px 20px 12px}
+.bk-body>*{flex-shrink:0}
+.bk-body.new>*{animation:hdRise .4s cubic-bezier(.2,.8,.3,1) both}
+.bkp .hdx-tile{--t:min(calc(100vw - 72px),260px,34vh)}
+.bkp .hdx-ch.bk-big{color:var(--seal);font-weight:500}
+.bkp .hdx-ch.bk-big.bk-side{transform:translateX(calc(var(--t) * .15))}
+.bkp .hs-say{width:38px;height:38px;background:var(--seal-soft);color:var(--seal)}
+.bkp .hs-say-row{align-self:center;display:flex;align-items:center;gap:8px;margin:16px 0 0;max-width:100%}
+.bkp .hs-shi{flex:none;width:42px;height:42px}
+.bkp .hs-bub{font-size:14.5px;color:var(--ink-2)}
+.bkp .hd-meta span{background:var(--fill);color:var(--ink-2)}
+.bkp .hdx-word b{display:flex;align-items:center}
+.bkp .hdx-dock{margin-top:auto;padding-top:22px}
+.bkp .hdx-dock .btn{height:56px;font-size:17px;font-weight:800}
+.bkp .hdx-dock .btn svg.i{width:21px;height:21px;stroke-width:2.8;flex:none}
+.bk-addw{margin-top:18px;align-self:stretch}
+.bk-addw.added{background:#fff;color:var(--seal-btn);box-shadow:inset 0 0 0 2px var(--seal-btn);cursor:default}
+.bk-check .bk-q{margin:auto 0}
 .bk-lv{flex:none;font:700 11px/1 var(--ui);font-style:normal;color:var(--seal);background:var(--seal-soft);padding:4px 6px;border-radius:6px}
 .hdx-word small.bk-sum{color:var(--ink-2);font-weight:600}
 .bk-check{justify-content:center}
@@ -476,7 +505,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 @keyframes bkShake{20%,60%{transform:translateX(-5px)}40%,80%{transform:translateX(5px)}}
 .bk-fb{min-height:24px;margin-top:16px;font:700 16px/1.2 var(--ui)}
 .bk-fb.ok{color:var(--jade)}.bk-fb.no{color:var(--seal)}
-.bk-done[hidden]{display:none}
+.bk-zh{font-family:var(--hanzi);font-weight:500}
 .bk-sd{margin-right:-.42em}
 .bk-seal{margin:18px 0 16px;width:104px;height:104px;border-radius:14px;display:grid;place-items:center;background:#C4432E;color:#FFF3E8;font:600 60px/1 var(--hanzi);
   box-shadow:inset 0 0 0 3px #C4432E,inset 0 0 0 6px rgba(255,243,232,.85),0 14px 24px -14px rgba(110,25,15,.8);transform:rotate(-4deg);animation:bkStamp .5s cubic-bezier(.3,1.6,.5,1) both}
@@ -488,7 +517,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .bk-xp .coin{width:20px;height:20px}
 .bk-next{margin-top:18px;font-size:14px;line-height:1.35;color:var(--muted)}
 .bk-next b{color:var(--ink-2);font-weight:700}
-.bkx .bk-home{width:100%;margin-top:6px;height:46px;color:var(--ink-2);font-size:16px;font-weight:700}
+.bkp .bk-home{width:100%;margin-top:6px;height:46px;color:var(--ink-2);font-size:16px;font-weight:700}
 /* Story time (3.45.164, ilkem picked E of eight in HANZI/story-card-redesigns): the same rounded card as the Word of the day
    ticket, as a lacquer-red book cover. A paper title slip (题签) down the left holds the story's Chinese title, written top to
    bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
@@ -5084,6 +5113,7 @@ function parse() {
   if (p[0] === 'deck' && p[1] === 'today') return p[2] === 'study' ? { view: 'study', deckId: 'today' } : { view: 'learn', deckId: null };
   if (p[0] === 'deck' && deckById(p[1])) return { view: p[2] || 'deck', deckId: p[1] };
   if (p[0] === 'lib') return { view: 'lib', deckId: null, topic: topicByKey(p[1]) ? p[1] : null };   // v3.45.130 ready-made decks
+  if (p[0] === 'blocks') { const n = +p[1]; return n >= 1 && n <= BLOCKS.length ? { view: 'block', deckId: null, bk: n - 1 } : { view: 'blocks', deckId: null }; }   // 3.45.311 Building blocks
   if (p[0] === 'hsk') return { view: 'hsk', deckId: null, lv: Math.min(7, Math.max(0, +p[1] || 0)) || null };
   if (p[0] === 'basics') return { view: 'course', deckId: null, basics: true, part: p[1] || null };
   if (p[0] === 'course' && lvHas(+p[1])) { const lv = +p[1];   // v3.31: every level with lessons has a course: #/course/<level>, /unit/<unit>, /lesson/<lesson>, /test/<unit>
@@ -5123,6 +5153,7 @@ function route() {
   if (S.view === 'study') startStudy();
   if (S.view === 'write') startWrite();
   if (S.view === 'test') startTest();
+  if (S.view === 'block') bkStart(r.bk);
   if (S.view === 'lesson') r.test ? utRoute(r.test) : lesRoute(r.les);
   if (S.view === 'build') { if (!S.fb || S.fb.lv !== r.city || S.fb.done) fbStart(r.city); }   // Fast build: a round of known words to prove
   else if (S.fb) { clearTimeout(S.fb.timer); S.fb = null; }
@@ -5468,6 +5499,8 @@ function render() {
   else if (S.view === 'bank') { app.innerHTML = BankView(); mountBank(); }
   else if (S.view === 'hsk') { app.innerHTML = HskView(); mountHsk(); }
   else if (S.view === 'lib') { app.innerHTML = LibView(); mountLib(); }
+  else if (S.view === 'blocks') { app.innerHTML = BlocksView(); }
+  else if (S.view === 'block') { app.innerHTML = BlockView(); bkMount(); }
   else if (S.view === 'course') { app.innerHTML = CourseView(); mountCourse(); }
   else if (S.view === 'lesson') { app.innerHTML = LessonView(); mountLesson(); }
   if (S.instant) { app.firstElementChild?.classList.remove('fade-in'); S.instant = false; }  // tab switches are instant, like Uber
@@ -5481,7 +5514,7 @@ function render() {
 const TABS = [['decks', 'Decks', '#/'], ['read', 'Read', '#/read'], ['dict', 'Dictionary', '#/dict'], ['profile', 'Profile', '#/profile']];   // moka2: Map and Lessons are gone
 function renderTabs() {
   // picking words on an HSK level: its own bottom bar (Select all / Add) takes the tab bar's place, as in a select mode
-  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view;   // a unit's campaign is its own full page, without the tab bar
+  const cur = S.view === 'hsk' && S.hskLevel ? null : S.view === 'home' || S.view === 'deck' || S.view === 'group' || S.view === 'bank' || S.view === 'hsk' || S.view === 'lib' || S.view === 'blocks' ? 'decks' : S.view === 'course' ? S.cUnit ? null : 'learn' : S.view;   // a unit's campaign is its own full page, without the tab bar
   const i = TABS.findIndex(t => t[0] === cur), bar = $('#tabbar'), frame = $('#frame');
   paintSide(i);
   const wasShown = frame.classList.contains('tabs');
@@ -11140,22 +11173,23 @@ function HotdStoryCard() {
    ilkem: the lantern Review card was "not too intuitive", so it went; in its place in the daily deck a short course of 30
    lessons that take turns: a radical (氵 means water, and the characters it is in) and a word family (学 makes 学生 学校 大学
    同学), every word with its HSK level. Look A of six (HANZI/lesson-card-options): cream paper, the characters in 田字格 boxes,
-   the part being taught in red. Start lesson opens the Word of the day pop-up's frame with four steps: Meet the part,
-   Find it in characters (or the words it makes), a two-question Check, Done (XP, add the words to the word bank).
+   the part being taught in red. 3.45.311: its button opens the Building blocks page (#/blocks): Continue, then every lesson
+   in sections (Radicals, Word families; Grammar later), any of them open. A lesson is a page (#/blocks/N) with four steps:
+   Meet the part, Find it in characters (or the words it makes), a two-question Check, Done (XP, the word bank, the next one).
    BLOCKS is printed by tools/blocks/build_blocks.py. A radical lesson: g the part, say what is said for it, p, en, why one line,
    ch [character, side the part is on (L R T B), where the part ends (0-1), pinyin, meaning, HSK level], no: characters without
    the part for the check. A word family: h, p, en, lv, w [word, the other character's meaning, HSK level].
-   db.blocks = { at: the lesson on the card (BLOCKS.length = all done), done: { lesson number: the day it was done } } */
+   db.blocks = { done: { lesson number: the day it was done } }; the card and Continue show the first lesson not done yet */
 const BLOCKS = [{"k":"r","g":"亻","say":"人","p":"rén","en":"person","why":"Characters with it are often about people.","ch":[["你","L",0.375,"nǐ","you",1],["他","L",0.344,"tā","he",1],["住","L",0.368,"zhù","to live (somewhere)",1],["做","L",0.317,"zuò","to do",1]],"no":"几喂新课姓楼"},{"k":"w","h":"学","p":"xué","en":"study","lv":1,"w":[["学生","life",1],["学校","school",1],["大学","big",1],["同学","same",1]]},{"k":"r","g":"口","say":"口","p":"kǒu","en":"mouth","why":"Things you do with your mouth: eat, drink, call, sing.","ch":[["吃","L",0.373,"chī","to eat",1],["喝","L",0.363,"hē","to drink",1],["叫","L",0.461,"jiào","to call",1],["唱","L",0.377,"chàng","to sing",1]],"no":"他块找谁坏教"},{"k":"w","h":"好","p":"hǎo","en":"good","lv":1,"w":[["好吃","eat",1],["好看","look",1],["好听","listen",1],["好玩","play",1]]},{"k":"r","g":"氵","say":"水","p":"shuǐ","en":"water","why":"Characters with it often have to do with water.","ch":[["洗","L",0.298,"xǐ","to wash",2],["游","L",0.257,"yóu","to swim",2],["河","L",0.331,"hé","river",3],["海","L",0.315,"hǎi","sea",3]],"no":"他听忙说动时"},{"k":"w","h":"天","p":"tiān","en":"day","lv":1,"w":[["今天","now",1],["明天","next",1],["昨天","yester-",1],["天气","air",1]]},{"k":"r","g":"女","say":"女","p":"nǚ","en":"woman","why":"It sits on the left of words for women and family.","ch":[["她","L",0.402,"tā","she",1],["好","L",0.441,"hǎo","good",1],["妈","L",0.417,"mā","mum",1],["姐","L",0.423,"jiě","older sister",1]],"no":"他听找读地次"},{"k":"w","h":"人","p":"rén","en":"person","lv":1,"w":[["家人","home",1],["男人","man",3],["女人","woman",3],["病人","ill",3]]},{"k":"r","g":"讠","say":"言","p":"yán","en":"speech","why":"Characters with it are about speaking and words.","ch":[["说","L",0.364,"shuō","to say",1],["请","L",0.383,"qǐng","please",1],["读","L",0.377,"dú","to read",1],["词","L",0.44,"cí","word",2]],"no":"他吧对睡啊时"},{"k":"w","h":"上","p":"shàng","en":"up","lv":1,"w":[["上午","noon",1],["上班","shift",1],["上课","class",1],["晚上","evening",1]]},{"k":"r","g":"扌","say":"手","p":"shǒu","en":"hand","why":"Things you do with your hands.","ch":[["打","L",0.457,"dǎ","to hit",2],["找","L",0.418,"zhǎo","to look for",1],["换","L",0.37,"huàn","to change",3],["接","L",0.377,"jiē","to pick up (someone)",3]],"no":"他听忙读地次"},{"k":"w","h":"下","p":"xià","en":"down","lv":1,"w":[["下午","noon",1],["下班","shift",1],["下课","class",1],["下雨","rain",1]]},{"k":"r","g":"艹","say":"草","p":"cǎo","en":"grass","why":"On top of plants and things that grow.","ch":[["茶","T",0.296,"chá","tea",1],["菜","T",0.26,"cài","dish; vegetable",1],["花","T",0.364,"huā","flower",2],["草","T",0.295,"cǎo","grass",3]],"no":"三元号想第拿"},{"k":"w","h":"饭","p":"fàn","en":"meal","lv":1,"w":[["早饭","morning",1],["午饭","noon",1],["晚饭","evening",1],["饭店","shop",1]]},{"k":"r","g":"宀","say":"宀","p":"mián","en":"roof","why":"A roof on top: homes, rooms, things under cover.","ch":[["家","T",0.335,"jiā","home",1],["字","T",0.365,"zì","character",1],["室","T",0.386,"shì","room",3],["完","T",0.377,"wán","to finish",2]],"no":"三元号点贵正"},{"k":"w","h":"店","p":"diàn","en":"shop","lv":1,"w":[["书店","book",1],["商店","trade",1],["饭店","meal",1],["药店","medicine",2]]},{"k":"r","g":"忄","say":"心","p":"xīn","en":"heart","why":"The heart on the side: feelings and how things feel.","ch":[["忙","L",0.392,"máng","busy",1],["快","L",0.364,"kuài","fast",2],["慢","L",0.372,"màn","slow",2],["懂","L",0.364,"dǒng","to understand",2]],"no":"他听我请啊比"},{"k":"w","h":"车","p":"chē","en":"vehicle","lv":1,"w":[["开车","drive",1],["火车","fire",1],["打车","hail",2],["车站","stop",2]]},{"k":"r","g":"足","say":"足","p":"zú","en":"foot","why":"Things you do with your feet.","ch":[["跑","L",0.429,"pǎo","to run",2],["跳","L",0.376,"tiào","to jump",3],["路","L",0.391,"lù","road",2],["踢","L",0.396,"tī","to kick",2]],"no":"他听忙说动时"},{"k":"w","h":"边","p":"biān","en":"side","lv":1,"w":[["左边","left",2],["右边","right",2],["外边","out",1],["旁边","beside",2]]},{"k":"r","g":"日","say":"日","p":"rì","en":"sun","why":"The sun: day, time and light.","ch":[["早","T",0.395,"zǎo","morning",1],["晚","L",0.308,"wǎn","evening",1],["晴","L",0.348,"qíng","sunny (clear sky)",2],["时","L",0.389,"shí","time",2]],"no":"三元号想要条"},{"k":"w","h":"年","p":"nián","en":"year","lv":1,"w":[["今年","now",1],["去年","gone",1],["明年","next",1],["过年","pass",2]]},{"k":"r","g":"心","say":"心","p":"xīn","en":"heart","why":"The heart at the bottom: thinking and feeling.","ch":[["想","B",0.618,"xiǎng","to think",1],["您","B",0.6,"nín","you (polite)",1],["忘","B",0.541,"wàng","to forget",2],["急","B",0.622,"jí","in a hurry",3]],"no":"三元号是菜最"},{"k":"w","h":"电","p":"diàn","en":"electric","lv":3,"w":[["电话","talk",1],["电脑","brain",1],["电视","see",1],["电影","shadow",1]]},{"k":"r","g":"木","say":"木","p":"mù","en":"tree","why":"Trees and things made of wood.","ch":[["树","L",0.351,"shù","tree",3],["楼","L",0.385,"lóu","building",2],["查","T",0.523,"chá","to check",3]],"no":"他听我请地次"},{"k":"w","h":"中","p":"zhōng","en":"middle","lv":3,"w":[["中国","country",1],["中学","study",1],["中午","noon",1],["中文","writing",1]]},{"k":"r","g":"饣","say":"食","p":"shí","en":"food","why":"Food and eating.","ch":[["饭","L",0.402,"fàn","meal; rice",1],["饱","L",0.477,"bǎo","full (after eating)",3],["饿","L",0.426,"è","hungry",3]],"no":"他听忙说啊晴"},{"k":"w","h":"出","p":"chū","en":"out","lv":2,"w":[["出去","gone",2],["出来","come",2],["出门","door",2],["出国","country",2]]},{"k":"r","g":"土","say":"土","p":"tǔ","en":"earth","why":"Earth, ground and land.","ch":[["地","L",0.353,"dì","ground",2],["块","L",0.352,"kuài","piece",1],["坏","L",0.334,"huài","bad",2]],"no":"他听忙说别晴"},{"k":"w","h":"看","p":"kàn","en":"look","lv":1,"w":[["看见","see",1],["看病","ill",1],["好看","good",1],["难看","hard",3]]}];
 const BK_SIDE = '亻氵讠扌忄饣';   // parts drawn on the left of their own box: moved to the middle when shown alone
-const bkAt = () => Math.min(db.blocks?.at || 0, BLOCKS.length);
+const bkAt = () => { const D = db.blocks?.done || {}, i = BLOCKS.findIndex((_, j) => !D[j + 1]); return i < 0 ? BLOCKS.length : i; };   // the first lesson not done
 const bkCut = (pos, f) => { const p = (f * 100).toFixed(1) + '%', q = (100 - f * 100).toFixed(1) + '%';
   return pos === 'L' ? `inset(-15% ${q} -15% -15%)` : pos === 'R' ? `inset(-15% -15% -15% ${p})` : pos === 'T' ? `inset(-15% -15% ${q} -15%)` : `inset(${p} -15% -15% -15%)`; };
 const bkChar = (c, pos, f) => `<span class="bk-pc" data-c="${c}" style="--cut:${bkCut(pos, f)}">${c}</span>`;
 const bkWord = (w, h) => [...w].map(c => c === h ? `<i>${c}</i>` : c).join('');
 const bkTitle = L => L.k === 'r' ? `<b class="bk-rad${BK_SIDE.includes(L.g) ? ' bk-side' : ''}">${L.g}</b>means ${esc(L.en)}` : `<b class="bk-rad">${L.h}</b>makes words`;
-const bkG = g => BK_SIDE.includes(g) ? `<span class="bk-sd">${g}</span>` : g;   // a part inside a line of text: 亻 氵 ... with no gap after them
-const bkName = L => L.k === 'r' ? `${bkG(L.g)} means ${esc(L.en)}` : `${L.h} makes words`;
+const bkG = g => `<span class="bk-zh${BK_SIDE.includes(g) ? ' bk-sd' : ''}" lang="zh">${g}</span>`;   // a part inside a line of text, in the Chinese font (口 in the letters' font is an empty box); 亻 氵 ... with no gap after them
+const bkName = L => L.k === 'r' ? `${bkG(L.g)} means ${esc(L.en)}` : `${bkG(L.h)} makes words`;
 function bkWords(L) {   // the lesson's characters or words: reading, meaning, HSK level
   if (L.k === 'r') return L.ch.map(([h, pos, f, p, s, lv]) => ({ h, p, s, lv, pos, f }));
   return L.w.map(([h, part, lv]) => { const r = S.H?.byHz.get(h); return { h, p: r?.p || '', s: r ? meanOf(r).split(/\s*;\s*/)[0] : '', lv, part }; });
@@ -11166,129 +11200,111 @@ function BlocksCard() {
   const cls = `hd-card hd-blk${back ? ' back' : ' front'}`, hide = back ? ' inert aria-hidden="true"' : '';
   if (!L) return `<section class="${cls}" id="hdBlocks" aria-label="Building blocks: all ${n} lessons done"${hide}><div class="bk-l"><div class="hd-lbl">Building blocks</div>
     <div class="bk-t">All ${n} lessons done ✓</div><div class="bk-prog">Every block in place<div class="bk-bar"><i style="width:100%"></i></div></div>
-    <button class="tk-go" data-act="blocks-again">Start again${I.chev}</button></div></section>`;
+    <button class="tk-go" data-act="blocks-open">See them all${I.chev}</button></div></section>`;
   const cells = L.k === 'r' ? L.ch.map(([c, pos, f, , , lv]) => [`<span class="bk-c">${bkChar(c, pos, f)}</span>`, lv])
     : L.w.map(([w, , lv]) => [`<span class="bk-w">${bkWord(w, L.h)}</span>`, lv]);
-  const today = Object.values(db.blocks?.done || {}).includes(dayKey(Date.now()));
   return `<section class="${cls}" id="hdBlocks" aria-label="Building blocks, lesson ${at + 1} of ${n}"${hide}>
     <div class="bk-l"><div class="hd-lbl">Building blocks</div><div class="bk-t">${bkTitle(L)}</div>
       <div class="bk-prog">Lesson ${at + 1} of ${n}<div class="bk-bar"><i style="width:${Math.max(4, at / n * 100).toFixed(1)}%"></i></div></div>
-      <button class="tk-go" data-act="blocks-open">${today ? 'Next lesson' : 'Start lesson'}${I.chev}</button></div>
+      <button class="tk-go" data-act="blocks-open">Open lessons${I.chev}</button></div>
     <div class="bk-grid" aria-hidden="true">${cells.map(([h, lv]) => `<div class="bk-cell"><span class="bk-box">${h}</span><span class="bk-hsk">HSK ${lv}</span></div>`).join('')}</div></section>`;
 }
 const BK_STEPS = { r: ['Meet', 'Find', 'Check', 'Done'], w: ['Meet', 'Words', 'Check', 'Done'] };
-function BkxHTML(L, at) {
-  const W = bkWords(L), st = BK_STEPS[L.k], r = L.k === 'r', side = r && BK_SIDE.includes(L.g);
-  const rows = W.map(w => `<button class="hdx-word" data-act="say" data-h="${esc(w.h)}" data-p="${esc(w.p)}"><b${r ? '' : ' class="bk-wd"'}>${r ? bkChar(w.h, w.pos, w.f) : bkWord(w.h, L.h)}</b>
-    <span><span class="hdx-wpy">${esc(PY(w.h, w.p))}</span><small>${esc(w.s)}</small>${r ? '' : `<small class="bk-sum">${esc(bkSum(L, w))}</small>`}</span><em class="bk-lv">HSK ${w.lv}</em>${I.sound}</button>`).join('');
-  return `<div class="hdx-scrim"></div>
-  <div class="hdx-box" role="dialog" aria-modal="true" aria-label="Building blocks, lesson ${at + 1}" tabindex="-1">
-    <header class="hdx-bar"><div class="hd-lbl">Building blocks · Lesson ${at + 1} of ${BLOCKS.length}</div><button class="hd-x hdx-close" aria-label="Close">${I.close}</button></header>
-    <nav class="hdx-steps" aria-label="Pages">${st.map((t, i) => `<button data-pg="${i}"${i ? '' : ' class="on" aria-current="true"'}${i === 3 ? ' disabled' : ''}>${t}</button>`).join('')}</nav>
-    <div class="hdx-pager free">
-      <section class="hdx-pg" aria-label="${st[0]}">
-        <div class="hdx-head"><div class="hdx-py">${esc(r ? L.p : PY(L.h, L.p))}<button class="hs-say" data-act="say" data-h="${esc(r ? L.say : L.h)}" data-p="${esc(L.p)}" aria-label="Say it">${I.sound}</button></div>
-          <div class="hdx-en">${esc(L.en)}</div></div>
-        <div class="hdx-tile shown">${TZG}<span class="hdx-ch bk-big${side ? ' bk-side' : ''}">${r ? L.g : L.h}</span></div>
-        <div class="hdx-after"><div class="hd-meta"><span>${r ? 'A building block' : HSK_NAME(L.lv)}</span><span>${r ? `In the ${W.length} characters next` : `${W.length} words next`}</span></div></div>
-        <div class="hs-say-row"><div class="hs-shi">${shiFace('happy')}</div><div class="hs-bub">${esc(r ? L.why : `${L.h} is in lots of words. Here are ${W.length} you will see a lot.`)}</div></div>
-        ${HdxNext(1, r ? 'See it in characters' : 'See the words')}
-      </section>
-      <section class="hdx-pg" aria-label="${st[1]}">
-        <div class="hdx-lbl">${r ? `Characters with ${bkG(L.g)}` : `Words with ${L.h}`}</div>
-        <div class="hdx-words">${rows}</div>
-        <div class="hs-say-row"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">${r ? `The red part is ${bkG(L.g)}. Tap a character to hear it.` : 'Each word adds up its two parts. Tap one to hear it.'}</div></div>
-        ${HdxNext(2, 'Quick check')}
-      </section>
-      <section class="hdx-pg bk-check" aria-label="${st[2]}"><div class="bk-q" id="bkQ"></div></section>
-      <section class="hdx-pg bk-done" aria-label="${st[3]}" hidden></section>
-    </div>
+const bkLv = L => { const v = L.k === 'r' ? L.ch.map(x => x[5]) : L.w.map(x => x[2]), lo = Math.min(...v), hi = Math.max(...v); return lo === hi ? `HSK ${lo}` : `HSK ${lo}–${hi}`; };
+function BlocksView() {   // the Building blocks page: how far you are, Continue, then every lesson by section
+  const n = BLOCKS.length, D = db.blocks?.done || {}, k = BLOCKS.filter((_, i) => D[i + 1]).length, at = bkAt(), N = BLOCKS[at];
+  const row = i => { const L = BLOCKS[i], r = L.k === 'r', done = !!D[i + 1], ex = (r ? L.ch.map(x => x[0]) : L.w.map(x => x[0])).join(' ');
+    return `<button class="row bk-row" data-act="bk-lesson" data-n="${i + 1}" style="--sep:72px" aria-label="${esc(L.en)}${done ? ', done' : ''}">
+      <span class="bk-box bk-tile"><b class="bk-rad${r && BK_SIDE.includes(L.g) ? ' bk-side' : ''}">${r ? L.g : L.h}</b></span>
+      <span class="row-main"><span class="row-t">${esc(L.en[0].toUpperCase() + L.en.slice(1))}${i === at ? '<em class="bk-tag">Next</em>' : ''}</span>
+        <span class="row-s"><span lang="zh">${ex}</span> · ${bkLv(L)}</span></span>
+      ${done ? `<span class="bk-tick" aria-hidden="true">${I.check}</span>` : `<span class="chev">${I.chev}</span>`}</button>`; };
+  const sec = (kind, title) => `<div class="lib-sec">${title}</div><div class="group">${BLOCKS.map((L, i) => L.k === kind ? row(i) : '').join('')}</div>`;
+  return `<div class="screen fade-in bkl">
+    <header class="bar"><button class="icon-btn" data-act="bk-back" aria-label="Back">${I.back}</button><div class="bar-title"></div><div style="width:42px"></div></header>
+    <section class="deck-hero"><h1 class="deck-title">Building blocks</h1><div class="muted">The parts characters are made of, and the words one character makes.</div></section>
+    <div class="bk-top"><div class="bk-prog"><span><b>${k} of ${n}</b> lessons done</span><div class="bk-bar"><i style="width:${Math.max(3, k / n * 100).toFixed(1)}%"></i></div></div>
+      ${N ? `<button class="btn btn-seal wide" data-act="bk-lesson" data-n="${at + 1}">${k ? 'Continue' : 'Start'}: ${bkName(N)}${I.chev}</button>`
+        : `<button class="btn wide" data-act="blocks-again">${I.refresh}Start again from lesson 1</button>`}</div>
+    ${sec('r', 'Radicals')}${sec('w', 'Word families')}
   </div>`;
 }
-async function blocksOpen() {
-  if ($('.hdx')) return;
-  const at = bkAt(), L = BLOCKS[at]; if (!L) return;
-  if (L.k === 'w' && !S.H) { try { await loadHsk(); } catch (_) {} }   // the words' readings and meanings come from the HSK lists
-  if ($('.hdx')) return;
-  LOG.add('blocks-open', { lesson: at + 1, kind: L.k });
-  const card = $('#hdBlocks'), el = document.createElement('div');
-  el.className = 'hdx bkx'; el._at = at; el._L = L; el._page = 0;
-  el.innerHTML = BkxHTML(L, at);
-  document.body.append(el); document.documentElement.classList.add('hdx-on');
-  hdxPager(el, 4, i => LOG.add('blocks-page', { lesson: at + 1, page: i + 1 }));
-  bkQuiz(el, L);
-  const box = el.querySelector('.hdx-box');
-  if (!stillMotion()) {
-    el.querySelector('.hdx-scrim').animate([{ opacity: 0 }, { opacity: 1 }], { duration: 320 });
-    box.animate(card ? [{ transform: hdxFrom(card, box), borderRadius: '18px' }, { transform: 'none', borderRadius: '28px' }]
-      : [{ transform: 'translateY(40px) scale(.94)', opacity: 0 }, { transform: 'none', opacity: 1 }], { duration: 460, easing: 'cubic-bezier(.2,.85,.25,1)' });
-    box.querySelectorAll(':scope>*').forEach(x => x.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260, delay: 170, easing: 'ease-out', fill: 'backwards' }));
-  }
-  box.focus({ preventScroll: true });
-}
-function bkQuiz(el, L) {   // two questions, one after the other; a wrong pick shows the right one
-  const W = bkWords(L), r = L.k === 'r', box = el.querySelector('#bkQ');
+function bkStart(n) {   // a lesson's page: a new visit starts at Meet with new questions
+  if (S.bk?.n === n) return;
+  const L = BLOCKS[n], W = bkWords(L), r = L.k === 'r';
   const shuf = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => x[1]);
   const [t1, t2] = shuf(W);
   const Q = r ? [{ q: `Which one means “${esc(t1.s)}”?`, opts: shuf(W).map(w => [w.h, w === t1]), big: true },
       { q: `Which one has ${bkG(L.g)} in it?`, opts: shuf([[t2.h, true], ...shuf([...L.no]).slice(0, 3).map(c => [c, false])]), big: true }]
     : [{ q: `${[...t1.h].join(' + ')} = ?`, opts: shuf(W).map(w => [w.s, w === t1]), big: false },
       { q: `Which word means “${esc(t2.s)}”?`, opts: shuf(W).map(w => [w.h, w === t2]), big: true }];
-  el._right = 0;
-  const show = i => {
-    const q = Q[i]; let over = false;
-    box.innerHTML = `<div class="bk-qn">Question ${i + 1} of ${Q.length}</div><div class="bk-qt">${q.q}</div>
-      <div class="bk-opts${q.big ? ' big' : ''}">${q.opts.map(([t, ok]) => `<button class="bk-opt" data-ok="${ok ? 1 : 0}">${esc(t)}</button>`).join('')}</div><div class="bk-fb" aria-live="polite"></div>`;
-    box.classList.remove('new'); void box.offsetWidth; if (i) box.classList.add('new');
-    box.querySelectorAll('.bk-opt').forEach(b => b.onclick = () => {
-      if (over) return; over = true;
-      const ok = b.dataset.ok === '1', fb = box.querySelector('.bk-fb'), right = box.querySelector('[data-ok="1"]');
-      b.classList.add(ok ? 'right' : 'wrong'); right.classList.add('right'); box.querySelector('.bk-opts').classList.add('over');
-      if (ok) { el._right++; chime(); haptic(14); fb.textContent = ['Right!', '对!', 'Yes!'][Math.random() * 3 | 0]; fb.className = 'bk-fb ok'; }
-      else { buzz(); fb.textContent = `It’s ${right.textContent}`; fb.className = 'bk-fb no'; }
-      LOG.add('blocks-answer', { lesson: el._at + 1, q: i + 1, ok });
-      setTimeout(() => { if (el.isConnected) i + 1 < Q.length ? show(i + 1) : bkFinish(el, L, Q.length); }, ok ? 950 : 1700);
-    });
-  };
-  show(0);
+  S.bk = { n, step: 0, qi: 0, right: 0, fin: false, Q };
+  LOG.add('blocks-open', { lesson: n + 1, kind: L.k });
+  if (L.k === 'w' && !S.H) loadHsk().then(() => { if (S.view === 'block' && S.bk?.n === n) { S.bk = null; bkStart(n); render(); } }, () => {});   // the words' readings come from the HSK lists
 }
-function bkFinish(el, L, nq) {
-  const B = db.blocks ||= { at: 0, done: {} }, at = el._at, first = (B.at || 0) === at, xp = 10 + el._right * 10;
-  if (first) { B.at = at + 1; (B.done ||= {})[at + 1] = dayKey(Date.now()); xpAdd(xp); el._fin = true; }   // a lesson done again earns nothing more
-  save(); LOG.add('blocks-done', { lesson: at + 1, right: el._right, of: nq });
-  const W = bkWords(L), next = BLOCKS[at + 1], r = L.k === 'r', g = r ? L.g : L.h, todo = W.filter(w => !bankHas(w.h));
-  const pg = el.querySelector('.bk-done');
-  pg.innerHTML = `<div class="bk-seal${r && BK_SIDE.includes(g) ? ' bk-side' : ''}"><span>${g}</span></div>
-    <div class="bk-dt">Lesson ${at + 1} done</div>
-    <div class="bk-ds">${el._right} of ${nq} right · ${bkName(L)}</div>
-    ${first ? `<div class="bk-xp">${xpSvg()}+${xp} XP</div>` : ''}
-    <div class="bk-next">${next ? `Next on your card: <b>${bkName(next)}</b>` : `That was the last lesson. All ${BLOCKS.length} blocks are yours.`}</div>
-    <div class="hdx-dock">${todo.length ? `<button class="btn wide hdx-btn hs-add" id="bkAdd">${I.plus}Add ${todo.length === 1 ? 'it' : `the ${todo.length}`} to word bank</button>`
-      : `<button class="btn wide hdx-btn hs-add added" disabled>${I.check}All in your word bank</button>`}
-      <button class="bk-home" id="bkHome">Back to Decks</button></div>`;
-  pg.hidden = false; el.querySelector('.hdx-steps [data-pg="3"]').disabled = false;
-  pg.querySelector('#bkHome').onclick = () => hdxClose();
-  const add = pg.querySelector('#bkAdd');
-  if (add) add.onclick = () => {
-    const now = Date.now(), L2 = W.filter(w => !bankHas(w.h));
-    L2.forEach((w, k) => db.bank.unshift({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.s, added: now - k, hsk: w.lv }));
-    save(); bankBuzz(); LOG.add('blocks-add', { lesson: at + 1, n: L2.length });
-    add.outerHTML = `<button class="btn wide hdx-btn hs-add added new" disabled>${I.check}Added to word bank</button>`;
-  };
-  requestAnimationFrame(() => el._go(3));
+function BlockView() {
+  const B = S.bk, L = BLOCKS[B.n], st = BK_STEPS[L.k];
+  return `<div class="screen${B.fresh === false ? '' : ' fade-in'} bkp">
+    <header class="bar"><button class="icon-btn" data-act="bk-back" aria-label="Back">${I.back}</button><div class="bar-title">Lesson ${B.n + 1} of ${BLOCKS.length}</div><div style="width:42px"></div></header>
+    <nav class="hdx-steps" aria-label="Steps">${st.map((t, i) => `<button data-act="bk-step" data-s="${i}" class="${i === B.step ? 'on' : i < B.step ? 'was' : ''}"${i === B.step ? ' aria-current="step"' : ''}${(i === 3 && !B.fin) || (i === 2 && B.fin) ? ' disabled' : ''}>${t}</button>`).join('')}</nav>
+    <div class="bk-body${B.step === 2 ? ' bk-check' : ''}${B.fresh === false ? ' new' : ''}" id="bkBody">${bkStep(L, B)}</div>
+  </div>`;
 }
-function bkxClose(instant) {   // the lesson shrinks back into the card, which now shows the next lesson; a finished one goes to the bottom of the deck
-  const el = $('.bkx'); if (!el || el._closing) return; el._closing = true;
-  document.documentElement.classList.remove('hdx-on');
-  LOG.add('blocks-shut', { lesson: el._at + 1, page: el._page + 1 });
-  let card = $('#hdBlocks'); if (card) { card.outerHTML = BlocksCard(); card = $('#hdBlocks'); }
-  const end = () => { el.remove(); if (el._fin && hdOrder()[0] === 'blocks') hdRotate(1); };
-  if (instant || stillMotion()) return end();
-  const box = el.querySelector('.hdx-box');
-  box.querySelectorAll(':scope>*').forEach(x => x.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 140, fill: 'forwards' }));
-  el.querySelector('.hdx-scrim').animate([{ opacity: 1 }, { opacity: 0 }], { duration: 360, fill: 'forwards' });
-  box.animate(card ? [{ transform: 'none', borderRadius: '28px' }, { transform: hdxFrom(card, box), borderRadius: '18px' }]
-    : [{ transform: 'none', opacity: 1 }, { transform: 'translateY(40px) scale(.94)', opacity: 0 }], { duration: 380, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' }).onfinish = end;
+function bkStep(L, B) {
+  const r = L.k === 'r', W = bkWords(L), side = r && BK_SIDE.includes(L.g);
+  if (B.step === 0) return `<div class="hdx-head"><div class="hdx-py">${esc(r ? L.p : PY(L.h, L.p))}<button class="hs-say" data-act="say" data-h="${esc(r ? L.say : L.h)}" data-p="${esc(L.p)}" aria-label="Say it">${I.sound}</button></div>
+      <div class="hdx-en">${esc(L.en)}</div></div>
+    <div class="hdx-tile shown">${TZG}<span class="hdx-ch bk-big${side ? ' bk-side' : ''}">${r ? L.g : L.h}</span></div>
+    <div class="hdx-after"><div class="hd-meta"><span>${r ? 'A building block' : HSK_NAME(L.lv)}</span><span>${r ? `In the ${W.length} characters next` : `${W.length} words next`}</span></div></div>
+    <div class="hs-say-row"><div class="hs-shi">${shiFace('happy')}</div><div class="hs-bub">${esc(r ? L.why : `${L.h} is in lots of words. Here are ${W.length} you will see a lot.`)}</div></div>
+    <div class="hdx-dock"><button class="btn btn-seal wide" data-act="bk-step" data-s="1">${r ? 'See it in characters' : 'See the words'}${I.chev}</button></div>`;
+  if (B.step === 1) return `<div class="hdx-lbl">${r ? `Characters with ${bkG(L.g)}` : `Words with ${L.h}`}</div>
+    <div class="hdx-words">${W.map(w => `<button class="hdx-word" data-act="say" data-h="${esc(w.h)}" data-p="${esc(w.p)}"><b${r ? '' : ' class="bk-wd"'}>${r ? bkChar(w.h, w.pos, w.f) : bkWord(w.h, L.h)}</b>
+      <span><span class="hdx-wpy">${esc(PY(w.h, w.p))}</span><small>${esc(w.s)}</small>${r ? '' : `<small class="bk-sum">${esc(bkSum(L, w))}</small>`}</span><em class="bk-lv">HSK ${w.lv}</em>${I.sound}</button>`).join('')}</div>
+    <div class="hs-say-row"><div class="hs-shi">${shiFace('peek')}</div><div class="hs-bub">${r ? `The red part is ${bkG(L.g)}. Tap a character to hear it.` : 'Each word adds up its two parts. Tap one to hear it.'}</div></div>
+    <div class="hdx-dock"><button class="btn btn-seal wide" data-act="bk-step" data-s="2">Quick check${I.chev}</button></div>`;
+  if (B.step === 2) return '<div class="bk-q" id="bkQ"></div>';
+  const next = BLOCKS[B.n + 1] && !db.blocks?.done?.[B.n + 2] ? B.n + 1 : bkAt() < BLOCKS.length ? bkAt() : -1, g = r ? L.g : L.h, todo = W.filter(w => !bankHas(w.h));
+  return `<div class="bk-seal${side ? ' bk-side' : ''}"><span>${g}</span></div>
+    <div class="bk-dt">Lesson ${B.n + 1} done</div>
+    <div class="bk-ds">${B.right} of ${B.Q.length} right · ${bkName(L)}</div>
+    ${B.xp ? `<div class="bk-xp">${xpSvg()}+${B.xp} XP</div>` : ''}
+    ${todo.length ? `<button class="btn wide hdx-btn bk-addw" id="bkAdd" data-act="bk-add">${I.plus}Add ${todo.length === 1 ? 'it' : `the ${todo.length}`} to word bank</button>`
+      : `<button class="btn wide hdx-btn bk-addw added" disabled>${I.check}All in your word bank</button>`}
+    <div class="hdx-dock">${next >= 0 ? `<button class="btn btn-seal wide" data-act="bk-lesson" data-n="${next + 1}" data-swap="1">Next: ${bkName(BLOCKS[next])}${I.chev}</button>`
+      : `<div class="bk-next">That was the last lesson. All ${BLOCKS.length} blocks are yours.</div>`}
+      <button class="bk-home" data-act="bk-back">All lessons</button></div>`;
+}
+function bkGo(step) {   // the next step, drawn in place (no new page in the history)
+  const B = S.bk; if (!B || S.view !== 'block') return;
+  B.step = step; B.fresh = false; if (step === 2) { B.qi = 0; B.right = 0; }
+  $('#app').innerHTML = BlockView(); bkMount(); window.scrollTo(0, 0); $('#app').scrollTop = 0;
+  LOG.add('blocks-page', { lesson: B.n + 1, page: step + 1 });
+}
+function bkMount() {   // the Check step: one question at a time; a wrong pick shows the right one
+  const B = S.bk, box = $('#bkQ'); if (!box || !B) return;
+  const q = B.Q[B.qi]; let over = false;
+  box.innerHTML = `<div class="bk-qn">Question ${B.qi + 1} of ${B.Q.length}</div><div class="bk-qt">${q.q}</div>
+    <div class="bk-opts${q.big ? ' big' : ''}">${q.opts.map(([t, ok]) => `<button class="bk-opt" data-ok="${ok ? 1 : 0}">${esc(t)}</button>`).join('')}</div><div class="bk-fb" aria-live="polite"></div>`;
+  if (B.qi) { box.classList.remove('new'); void box.offsetWidth; box.classList.add('new'); }
+  box.querySelectorAll('.bk-opt').forEach(b => b.onclick = () => {
+    if (over) return; over = true;
+    const ok = b.dataset.ok === '1', fb = box.querySelector('.bk-fb'), right = box.querySelector('[data-ok="1"]');
+    b.classList.add(ok ? 'right' : 'wrong'); right.classList.add('right'); box.querySelector('.bk-opts').classList.add('over');
+    if (ok) { B.right++; chime(); haptic(14); fb.textContent = ['Right!', '对!', 'Yes!'][Math.random() * 3 | 0]; fb.className = 'bk-fb ok'; }
+    else { buzz(); fb.textContent = `It’s ${right.textContent}`; fb.className = 'bk-fb no'; }
+    LOG.add('blocks-answer', { lesson: B.n + 1, q: B.qi + 1, ok });
+    setTimeout(() => { if (S.bk !== B || S.view !== 'block' || !box.isConnected) return;
+      if (B.qi + 1 < B.Q.length) { B.qi++; bkMount(); } else bkFinish(); }, ok ? 950 : 1700);
+  });
+}
+function bkFinish() {
+  const B = S.bk, D = (db.blocks ||= {}).done ||= {}, first = !D[B.n + 1];
+  B.xp = first ? 10 + B.right * 10 : 0; B.fin = true;
+  if (first) { D[B.n + 1] = dayKey(Date.now()); xpAdd(B.xp); }   // a lesson done again earns nothing more
+  const H = db.hotd; if (H && first) { const o = hdOrder(); if (o[0] === 'blocks') { H.deck = [...o.slice(1), o[0]]; H.top = H.deck[0]; } }   // done for now: the card goes under the others
+  save(); LOG.add('blocks-done', { lesson: B.n + 1, right: B.right, of: B.Q.length });
+  bkGo(3);
 }
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
@@ -11487,7 +11503,6 @@ function hotdOpen() {   // the card grows into a pop-up over the page
 }
 function hdxClose(instant) {   // and shrinks back into the card
   const el = $('.hdx'); if (!el || el._closing) return;
-  if (el.classList.contains('bkx')) return bkxClose(instant);   // the Building blocks lesson
   el._closing = true;
   const H = el._H; document.documentElement.classList.remove('hdx-on');
   LOG.add('hotd-shut', { hz: H.h, page: el._page + 1, revealed: !!H.rev });
@@ -11514,7 +11529,7 @@ function mountHdx(el, H) {
   });
   if (H.rev) hdxPages(el, H); else hdxScratch(el, H);
 }
-function hdxPager(el, N, onPage) {   // the pages side by side (also the Building blocks lesson, 3.45.310); N pages; onPage(i) when one comes into view
+function hdxPager(el, N, onPage) {   // the pages side by side; N pages; onPage(i) when one comes into view
   const pager = el.querySelector('.hdx-pager'), dots = [...el.querySelectorAll('.hdx-steps button')];
   el._go = i => { if (!pager.classList.contains('free') || i < 0 || i >= N) return; pager.scrollTo({ left: i * pager.clientWidth, behavior: stillMotion() ? 'auto' : 'smooth' }); };
   el.addEventListener('click', e => { const b = e.target.closest('[data-pg]'); if (b) el._go(+b.dataset.pg); });
@@ -17633,7 +17648,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.310';
+const APP_VERSION = '3.45.311';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -20041,8 +20056,16 @@ const A = {
     S.study = null; S.write = null; S.today = null; toast(`${plural(n, 'word')} in ${T.name}`); nav('#/deck/' + T.id);
   },
   'tricky-no': () => { db.trickyNo = roundsDone(); save(); LOG.add('tricky-not-now', {}); $('.tk-card')?.remove(); },
-  'blocks-open': () => blocksOpen(),
-  'blocks-again': () => { db.blocks = { at: 0, done: {} }; save(); LOG.add('blocks-again'); const c = $('#hdBlocks'); if (c) c.outerHTML = BlocksCard(); },
+  'blocks-open': () => nav('#/blocks'),
+  'blocks-again': () => { db.blocks = { done: {} }; save(); LOG.add('blocks-again'); render(); },
+  'bk-lesson': t => { S.bk = null; const h = '#/blocks/' + t.dataset.n;
+    if (t.dataset.swap) { history.replaceState(history.state, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; } else nav(h); },   // Next from a lesson's end: in its place, so Back still goes to the list
+  'bk-step': t => bkGo(+t.dataset.s),
+  'bk-back': () => goBack(S.view === 'block' ? '#/blocks' : '#/'),
+  'bk-add': t => { const B = S.bk; if (!B) return; const now = Date.now(), L2 = bkWords(BLOCKS[B.n]).filter(w => !bankHas(w.h));
+    L2.forEach((w, k) => db.bank.unshift({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.s, added: now - k, hsk: w.lv }));
+    save(); bankBuzz(); LOG.add('blocks-add', { lesson: B.n + 1, n: L2.length });
+    t.outerHTML = `<button class="btn wide hdx-btn bk-addw added" disabled>${I.check}Added to word bank</button>`; },
   'review-start': () => { const R = hdReview(); if (!R.n) return render(); S.today = { id: 'today', name: 'Review', accent: ACCENTS[0], cards: R.due, review: true }; S.study = null;
     LOG.add('review-start', { n: R.n, missed: true }); nav('#/deck/today/study'); },
   'study-done': () => { const today = S.deckId === 'today'; S.study = null; S.today = null; goBack(today ? '#/' : '#/deck/' + S.deckId); },
