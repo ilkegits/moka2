@@ -1,1 +1,1 @@
-{"version": "3.45.290", "notes": "Test: the found card's English (or pinyin and character) sits plain under the word, without a grey tag behind it."}
+{"version": "3.45.291", "notes": "Show first has Mix (and starts on it). Flip cards say the word when they turn to the Chinese. The progress bar glides. The bright jade green is used everywhere. A small sound when a word goes into your word bank, and the stroke sounds stop when you swipe on. A round black + on the deck page. In Test, Shi Shi stays put on a wrong guess, and every wrong guess is remembered for your reviews."}

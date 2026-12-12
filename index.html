@@ -40,7 +40,7 @@
   --paper:#FAF7F1; --paper-deep:#EAE1D0; --card:#FEFCF9; --card-2:#F7F1E6;
   --ink:#1E1A15; --ink-2:#4A433A; --muted:#978C7C; --line:#E3D8C6; --line-2:#D2C4AD;
   --seal:#B23A2C; --seal-btn:#FF3040; --seal-btn-top:#FF5C69; --seal-ink:#FFF8F2; --seal-soft:rgba(178,58,44,.09);
-  --jade:#3F7A5F; --jade-soft:rgba(63,122,95,.12);
+  --jade:#12A672; --jade-soft:rgba(18,166,114,.12);   /* 3.45.291 (ilkem): the bright jade of Test everywhere; was #3F7A5F */
   --grid:rgba(178,58,44,.55);
   --shadow:0 1px 0 rgba(255,255,255,.7) inset, 0 18px 36px -18px rgba(70,45,20,.35), 0 3px 8px -4px rgba(70,45,20,.18);
   --shadow-sm:0 1px 0 rgba(255,255,255,.7) inset, 0 6px 16px -10px rgba(70,45,20,.35);
@@ -244,7 +244,7 @@ html{overscroll-behavior-y:none}
 .btn-primary{background:var(--ink);color:var(--paper);--edge:rgba(0,0,0,.4);--drop:rgba(30,20,10,.6)}
 .btn-seal{background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);color:var(--seal-ink)}   /* the red buttons: v3.05 the bright pinkish red of the map's Play (#FF3040), brighter than the seal red of stamps and badges */
 .btn-seal{text-shadow:0 1.5px 0 rgba(90,10,5,.45)}   /* their white words sit on a small dark shadow of their own (not the map's Play: ilkem wants its words plain) */
-.btn-jade{background:var(--jade);color:#fff;--edge:rgba(0,40,30,.3);--drop:rgba(20,90,70,.6)}
+.btn-jade{background:linear-gradient(#38C48E,var(--jade) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .btn-ghost{background:color-mix(in srgb,var(--paper) 88%,#785F3C);color:var(--ink);--edge:rgba(90,60,25,.2);--drop:rgba(60,35,10,.35)}   /* solid, so nothing shows through in the bottom bar */
 .btn-ink{background:linear-gradient(#3A302B,#1E1916 60%);color:#FBF6EE;--edge:rgba(0,0,0,.5);--drop:rgba(30,20,10,.6)}   /* 3.45.103 (ilkem): the Write buttons are black */
 .btn-quiet{color:var(--ink-2)}
@@ -736,11 +736,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 #fab-root.open .fab svg.i{transform:rotate(135deg);filter:none}
 .fab.fab-add{display:flex;gap:7px;width:auto;height:58px;border-radius:20px;padding:0 26px 3px 19px;font:600 18px/1 var(--display);text-shadow:0 1.5px 0 rgba(90,10,5,.45)}
 .fab.fab-add svg.i{width:24px;height:24px}
-.dk-add{position:absolute;right:0;bottom:calc(100% - 6px);display:flex;align-items:center;gap:6px;height:46px;padding:0 18px 3px 13px;border-radius:15px;
-  font:600 16px/1 var(--display);background:linear-gradient(#3a302b,var(--ink) 60%);color:var(--paper);
+.dk-add{position:absolute;right:0;bottom:calc(100% + 4px);display:grid;place-items:center;width:60px;height:60px;padding:0 0 3px;border-radius:50%;   /* 3.45.291 (ilkem): just the +, round like the home one, still black */
+  background:linear-gradient(#3a302b,var(--ink) 60%);color:var(--paper);
   box-shadow:inset 0 -4px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 14px 24px -10px rgba(30,20,10,.6),0 3px 8px -3px rgba(30,20,10,.3);transition:transform .08s,box-shadow .08s}
 .dk-add:active{transform:translateY(3px);box-shadow:inset 0 -2px 0 rgba(0,0,0,.45),inset 0 2px 0 rgba(255,255,255,.12),0 6px 12px -8px rgba(30,20,10,.6)}
-.dk-add svg.i{width:20px;height:20px;stroke-width:2.4}
+.dk-add svg.i{width:28px;height:28px;stroke-width:2.4}
 /* 3.45.96: which side of the cards you see first, at the far right of the Cards line (it sat in the bottom bar); the picked one is black */
 /* 3.45.121 (ilkem, from the Quiet page mockup): one plain line under the deck name, the card count on the left and Show first
    on the right as words; the side in use is dark, bold and underlined. No "Cards" heading, no dark switch */
@@ -781,7 +781,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
 .tqs-hint{align-self:stretch;justify-content:flex-start;text-align:left;margin:10px 2px 0;height:auto;font:700 24px/1.2 var(--ui);color:var(--ink);letter-spacing:-.015em}
 .tqs-stage{margin:26px 0 22px;width:100%;display:flex;align-items:center;gap:12px;padding:0 4px}
-.tqs-shi{flex:none;width:min(176px,44vw);animation:tqsIn .45s cubic-bezier(.3,1.4,.5,1) both}
+.tqs-shi{flex:none;width:min(167px,42vw);animation:tqsIn .45s cubic-bezier(.3,1.4,.5,1) both}
 .tqs-shi svg{display:block;width:100%;height:auto;max-height:30dvh}
 /* 3.45.283 (ilkem: "the tip of the speech bubble looks cut off"): one 2px outline round the bubble and its tip. The tip is a
    square turned 45 degrees with the outline on its two outer sides, laid over the bubble's own outline, so its paper fill
@@ -808,13 +808,13 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-go.btn-jade{background:linear-gradient(#38C48E,var(--jade-hi) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .tq-body .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
 .tqs-say.hear{display:flex;align-items:center;gap:6px;padding:12px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
-.tqs-say.hear::after{content:"";flex:none;width:22px}   /* 3.45.289: the speaker's width again on the right, so the characters sit in the middle */
+.tqs-say.hear::after{content:"";flex:none;width:var(--spk,22px)}   /* 3.45.289: the speaker's width again on the right, so the characters sit in the middle */
 .tqs-say.hear b.zh{white-space:nowrap}
-.tqs-stage.long .tqs-shi{width:min(140px,36vw)} .tqs-stage.longer .tqs-shi{width:min(118px,30vw)}
+.tqs-stage.long .tqs-shi{width:min(133px,34vw)} .tqs-stage.longer .tqs-shi{width:min(112px,28.5vw)}   /* 3.45.291 (ilkem): Shi Shi 5% smaller */
 .tqs-say.hear:active{transform:scale(.96)}
 /* 3.45.288 the speaker: a round soft-red chip with the app's sound mark; its waves pulse while the word is said */
-.tq-spk{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--muted)}   /* 3.45.289 (ilkem): no circle, grey */
-.tq-spk svg{width:22px;height:22px;stroke-width:2.1}
+.tq-spk{flex:none;width:var(--spk,22px);height:var(--spk,22px);display:grid;place-items:center;color:var(--muted)}   /* 3.45.289 (ilkem): no circle, grey; 3.45.291 half the characters' size */
+.tq-spk svg{width:100%;height:100%;stroke-width:2.1}
 .on .tq-spk svg path+path{animation:spkWave .5s ease-in-out 3 alternate}
 @keyframes spkWave{to{opacity:.2}}
 .tq-hear{position:relative;display:inline-block;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
@@ -835,6 +835,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body .gone b,.tq-body .gone b.en,.tq-body .gone .py{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
 .tq-body .gone.no{animation:tqNo .4s}
 @keyframes tqNo{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
+.tq-body.calm .tqs-shi,.tq-body.calm .tqs-say{animation:none}   /* 3.45.291: a guess redraws the answers only, not Shi Shi coming in */
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
@@ -3326,7 +3327,7 @@ button.st-d:active{transform:scale(.9);transition:none}
 /* 3.45.27: ShiHanzi2's bar (its v3.74-v3.77 CSS), used on deck and writing rounds */
 .bar:has(.les-bar.sb){height:80px;padding-top:20px}   /* room above the bar for "3 in a row" */
 .les-bar{position:relative;flex:1;height:18px;border-radius:10px;background:var(--fill);--c1:var(--seal)}
-.les-bar i{position:relative;display:block;height:100%;border-radius:10px;background:var(--c1);transition:width .35s}
+.les-bar i{position:relative;display:block;height:100%;border-radius:10px;background:var(--c1);transition:width .6s cubic-bezier(.3,.85,.3,1)}
 .les-bar i::after{content:"";position:absolute;left:9px;right:9px;top:4px;height:4px;border-radius:4px;background:rgba(255,255,255,.32)}
 .les-bar.lb-t1 i{background:linear-gradient(90deg,#FFC23A,#FF9F1C)}
 .les-bar.lb-t2{background:color-mix(in srgb,#FF7A1A 12%,var(--fill))}
@@ -3510,7 +3511,6 @@ button.st-d:active{transform:scale(.9);transition:none}
 .les-tally small{font-size:12.5px;color:var(--muted)}
 .les-wrote{width:100%;margin-top:14px;display:flex;align-items:center;flex-wrap:wrap;gap:8px}
 .les-wrote > small{margin-right:4px;font-size:13.5px;font-weight:700;color:var(--muted)}
-.btn-jade{background:var(--jade);color:#fff}
 .les-end{display:flex;flex-direction:column;align-items:center;text-align:center;padding-bottom:20px}
 .les-end-shi{width:150px;height:150px;margin:44px auto 6px;animation:donePop .7s cubic-bezier(.2,.9,.3,1.3) both}
 .les-end-shi .shi-face{width:100%;height:100%;display:block}
@@ -4137,7 +4137,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob2-mj-tile{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(16deg) rotateY(180deg)}
 .ob2-mj-tile>i,.ob2-mj-face,.ob2-mj-back{position:absolute;inset:0;border-radius:24px}
 .ob2-mj-face{background:#FFFDF8;box-shadow:inset 0 0 0 1px rgba(120,95,60,.2),inset 0 -6px 10px -6px rgba(120,95,60,.16)}
-.ob2-mj-back{background:#3F7A5F;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.ob2-mj-back{background:#12A672;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
 .ob2-mj-in{position:absolute;inset:8%}
 .ob2-mj-in svg.g{position:absolute;inset:0;width:100%;height:100%}
 .ob2-mj-in .ob2-hw{position:absolute;inset:0}
@@ -4706,6 +4706,13 @@ db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true 
 if (!db.prefs.outlineDefault) { db.prefs.outline = true; db.prefs.outlineDefault = 1; }   // 3.45.202 (ilkem: "when im on guided ... the hanzi should appear very lightly opaque alr so i trace em"): Guided starts with the faint character on, once for everyone; the Outline button still turns it off
 db.prefs.writeN ??= 10;   // word bank writing: how many at a time (0 = all)
 if (!db.prefs.enDefault) { db.prefs.englishFirst = true; db.prefs.enDefault = 1; }   // v1.86: Flip cards start on English for everyone, once; the switch still works after that
+/* 3.45.291 (ilkem: "for Show first we have Chinese, English, but I want you to also have Mix ... it should automatically be on
+   Mix the first time"): db.prefs.showFirst is 'zh', 'en' or 'mix'; under Mix each card of a round shows Chinese or English
+   first, tossed once per round (MIX). Everyone starts on Mix */
+if (!['zh', 'en', 'mix'].includes(db.prefs.showFirst)) db.prefs.showFirst = 'mix';
+const showFirst = () => ['zh', 'en', 'mix'].includes(db.prefs.showFirst) ? db.prefs.showFirst : 'mix';
+let MIX = new Map();
+const enFirstFor = c => { const m = showFirst(); if (m !== 'mix' || !c) return m === 'en'; if (!MIX.has(c.id)) MIX.set(c.id, Math.random() < .5); return MIX.get(c.id); };
 if (db.prefs.goal && !db.prefs.goalMin) { db.prefs.goalMin = { 5: 5, 10: 10, 20: 15, 30: 20 }[db.prefs.goal] || 10; delete db.prefs.goal; }   // v1.82 goals were words a day
 db.bank = Array.isArray(db.bank) ? db.bank : [];   // word bank: [{ id, hanzi, pinyin, en, added }], newest first
 db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {};   // HSK 1 lessons you finished: { n: { done, last, best } }
@@ -5344,7 +5351,7 @@ addEventListener('keydown', e => {
   if ((e.key === ' ' || e.key === 'Enter') && !e.target.closest?.('button,a')) {
     e.preventDefault(); stepLand(); const base = Math.round(st.angle / 180) * 180; st.angle = base + 180;
     noteDeck(curDeck(), st.order[st.i]); LOG.add('card-flip', { shows: Math.abs(Math.round(st.angle / 180)) % 2 ? 'English' : 'Chinese', key: true });
-    setAngle(true); dismissHint(); if (!st.flipped) showGrades(true);
+    setAngle(true); dismissHint(); flipSay(st, base); if (!st.flipped) showGrades(true);
   } else if (/^[123]$/.test(e.key) && g && !g.hidden && !stepFly) { e.preventDefault(); gradeFlip(+e.key - 1); }
   else if ((e.key === 'ArrowRight' || e.key === 'ArrowLeft') && !st.flipped) { e.preventDefault(); stepCard(e.key === 'ArrowRight' ? 1 : -1); }
 });
@@ -6042,11 +6049,23 @@ function brushSfx(ms) {
     f.frequency.setValueAtTime(1500, t); f.frequency.exponentialRampToValueAtTime(800, t + len);
     v.gain.setValueAtTime(0, t); v.gain.linearRampToValueAtTime(.2, t + .04); v.gain.setValueAtTime(.2, t + len * .55); v.gain.exponentialRampToValueAtTime(.0001, t + len);
     s.connect(f).connect(v).connect(c.destination); s.start(t); s.stop(t + len + .02);
+    BRUSH.add(v); s.onended = () => BRUSH.delete(v);
   } catch (_) {}
 }
+/* 3.45.291 (ilkem: "as soon as you swipe from strokes ... the stroke sounds should stop"): the brush being heard goes quiet at once */
+const BRUSH = new Set();
+function brushHush() { try { const c = acx(), t = c.currentTime; BRUSH.forEach(v => { v.gain.cancelScheduledValues(t); v.gain.setValueAtTime(v.gain.value, t); v.gain.linearRampToValueAtTime(0, t + .04); }); BRUSH.clear(); } catch (_) {} }
 /* a word going into the word bank: a firm double tap you feel (iPhone: two of its ticks) */
 function bankBuzz() {
+  bankSfx();   // 3.45.291 (ilkem): "when you add something to the word bank, just a small sound effect too"
   try { if (navigator.vibrate) { navigator.vibrate([18, 60, 30]); return; } haptic(); setTimeout(() => haptic(), 90); } catch (_) {}
+}
+/* a soft wooden tap as the card drops in, then two small rising bells, quieter than the right-answer chime */
+function bankSfx() {
+  try { const c = acx(), t = c.currentTime + .01;
+    noiseHit(c, t, .045, 1500, 700, .14, 1.6);
+    bell(c, t + .03, 1046.5, .32, .05); bell(c, t + .11, 1568, .42, .045);
+  } catch (_) {}
 }
 
 /* radicals: the building blocks inside characters, by stroke count, each with characters that contain it */
@@ -11277,6 +11296,7 @@ function mountHdx(el, H) {
   pager.addEventListener('scroll', () => {
     const i = Math.round(pager.scrollLeft / pager.clientWidth); if (i === el._page) return;
     el._page = i; dots.forEach((d, j) => { d.classList.toggle('on', j === i); d.classList.toggle('was', j < i); d.toggleAttribute('aria-current', j === i); });
+    if (i !== 1) el._film?.stop();   // 3.45.291 (ilkem): off the Strokes page, the film and its brush sounds stop
     LOG.add('hotd-page', { hz: H.h, page: i + 1 });
   }, { passive: true });
   // a finger swipes the pages anywhere on its own (scroll snapping); a mouse drags them the same way
@@ -11474,7 +11494,7 @@ function strokeFilm(sh, H, o = {}) {
       badge(all ? -1 : k - 1); fr(all ? 0 : k);
       cap.textContent = pre() + (k === 0 ? `${plural(N, 'stroke')} · press play` : all ? (N > 1 ? `All ${N} strokes ✓` : '1 stroke ✓') : `Stroke ${k} of ${N}`);
     };
-    const stop = () => { run++; anim?.cancel(); anim = null; ink?.removeAttribute('d'); };
+    const stop = () => { run++; anim?.cancel(); anim = null; ink?.removeAttribute('d'); if (o.sound) brushHush(); };
     const draw = i => new Promise(res => {   // stroke i draws itself in red with the brush, the way it is written
       P.forEach((p, j) => p.setAttribute('class', j < i ? 's-done' : 's-todo')); badge(i); fr(i + 1);
       cap.textContent = pre() + `Stroke ${i + 1} of ${N}`;
@@ -13230,14 +13250,14 @@ function DeckView(d) {
   return `<div class="screen fade-in dk-page" style="--accent:${d.accent}">
     <header class="bar"><button class="icon-btn" data-act="home" aria-label="Back">${I.back}</button><div class="bar-title"></div>
       ${ed ? `<button class="dk-done" data-act="deck-edit-done">Done</button>` : `<button class="icon-btn" data-act="deck-menu" aria-label="Deck options">${I.more}</button>`}</header>
-    <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="dkh-row"><span class="muted">${plural(n, 'card')}${state}</span>${n ? `<div class="dk-side" role="group" aria-label="Show first"><span>Show first</span>${[[0, '<b lang="zh">中文</b>', 'Chinese'], [1, 'English', 'English']].map(([v, t, a]) =>
-          `<button data-act="flip-front" data-v="${v}" class="${!!db.prefs.englishFirst === !!v ? 'on' : ''}" aria-label="${a} first" aria-pressed="${!!db.prefs.englishFirst === !!v}">${t}</button>`).join('<i aria-hidden="true">·</i>')}</div>` : ''}</div></section>
+    <section class="deck-hero">${g ? `<div class="eyebrow">${esc(g.name)}</div>` : ''}<h1 class="deck-title"><span class="dn">${esc(d.name)}</span></h1><div class="dkh-row"><span class="muted">${plural(n, 'card')}${state}</span>${n ? `<div class="dk-side" role="group" aria-label="Show first"><span>Show first</span>${[['zh', '<b lang="zh">中文</b>', 'Chinese first'], ['en', 'English', 'English first'], ['mix', 'Mix', 'Mix Chinese and English']].map(([v, t, a]) =>
+          `<button data-act="flip-front" data-v="${v}" class="${showFirst() === v ? 'on' : ''}" aria-label="${a}" aria-pressed="${showFirst() === v}">${t}</button>`).join('<i aria-hidden="true">·</i>')}</div>` : ''}</div></section>
     ${n ? `<ul class="cards${ed ? ' editing' : ''}${edIn ? ' in' : ''}">${d.cards.map(c => `<li>${ed ? `<div class="crow">` : `<button class="crow" data-act="edit-card" data-id="${c.id}">`}
         ${ed ? `<button class="crow-del" data-act="deck-card-del" data-id="${c.id}" aria-label="Delete ${esc(c.hanzi)}"></button>` : ''}<span class="crow-hz">${esc(c.hanzi)}</span>
         <span class="crow-txt"><span class="crow-py">${esc(PY(c.hanzi, c.pinyin))}</span><span class="crow-en">${esc(c.en)}</span></span>${ed ? '</div>' : '</button>'}</li>`).join('')}</ul><div class="bk-fabgap"></div>`
       : `<div class="empty"><div class="big">卡</div><p>This deck is empty.<br>Put in your first word to start.</p></div>`}
     <div class="dock dk-dock">${ed ? '' : n
-      ? `<button class="dk-add" data-act="add-card">${I.plus}Add</button>
+      ? `<button class="dk-add" data-act="add-card" aria-label="Add a card">${I.plus}</button>
         <button class="btn btn-seal dk-flip" data-act="practise"><span class="dk-ft">Practise ${plural(n, 'card')}</span><small>Flip, write or test · ${sub[0].toLowerCase() + sub.slice(1)}</small></button>`   // 3.45.251 (ilkem picked C): one red button; Flip, Write and the new Test are in its sheet
       : `<button class="btn btn-seal wide" data-act="add-card">${I.plus}Add your first card</button>`}</div>
   </div>`;
@@ -13466,8 +13486,12 @@ function sbHtml(R, f) {   // R: S.study or S.write (combo, barT, flash, xp); f: 
 }
 function sbPaint(R, f) {   // after an answer: the bar and the XP count drawn again (so their flare plays)
   const a = $('#sbar'), x = $('#sxp'); if (!a || !x) return;
+  const was = a.querySelector('i')?.style.width;
   const tmp = document.createElement('div'); tmp.innerHTML = sbHtml(R, f);
-  a.replaceWith(tmp.children[0]); x.replaceWith(tmp.children[0]);
+  const nb = tmp.children[0]; a.replaceWith(nb); x.replaceWith(tmp.children[0]);
+  // 3.45.291 (ilkem: the bar "spawns onto the next step when you click Continue"): the new bar starts where the old one was and
+  // grows to its place
+  const i = nb.querySelector('i'); if (i && was && was !== i.style.width) { const to = i.style.width; i.style.width = was; i.getBoundingClientRect(); i.style.width = to; }
 }
 function sbHit(R, ok) { R.combo = ok ? (R.combo || 0) + 1 : 0; R.flash = ok; }
 function srsGrade(c, g) {
@@ -13519,9 +13543,10 @@ function startStudy() {
   const d = curDeck();
   const ids = d.cards.map(c => c.id), base = ids.join(), left = freeLeft('cards');   // 3.45.249: Free flips FREE.cards a day
   // v4.10: opening the cards always starts from the first one, never where you left off
+  MIX = new Map();   // 3.45.291: a new round, new tosses
   S.study = { deckId: d.id, base, order: left < ids.length ? ids.slice(0, Math.max(1, left)) : ids, cap: isFinite(left) && left <= ids.length, i: 0, shuffled: false, angle: 0, hinted: false, flipped: false, graded: {}, fresh: [], done: false, t0: Date.now() };
 }
-const startAngle = () => db.prefs.englishFirst ? 180 : 0;
+const startAngle = () => { const st = S.study, c = st && cardById(curDeck(), st.order[st.i]); return enFirstFor(c) ? 180 : 0; };   // 3.45.291: this card's side (Mix tosses per card)
 /* 3.45.55: Aa, how big the words on the cards are; kept in db.prefs.cardScale, the same for every deck. Small is the
    default (ilkem). An old choice that is no longer offered falls back to it */
 const FS_STEPS = [[.7, 'Smallest'], [.85, 'Small'], [1, 'Medium'], [1.2, 'Large']], FS_DEF = .85;
@@ -13533,7 +13558,7 @@ function fsBtn() {
 function hzSize(n) { return [0, 96, 92, 84, 68][n] || Math.max(34, Math.min(60, Math.floor(280 / n))); }   // close to one size; shrinks only where a long word wouldn't fit
 function enSize(s) { const l = s.length; return l < 9 ? 46 : l < 16 ? 38 : l < 28 ? 30 : l < 50 ? 24 : 20; }
 function Faces(c, d) {   // English on one side; the character and its pinyin (tap to hear) on the other
-  const ch = [...c.hanzi], n = ch.length, enF = db.prefs.englishFirst;
+  const ch = [...c.hanzi], n = ch.length, enF = enFirstFor(c);
   if (d.id === 'today') d = db.decks.find(x => x.cards.includes(c)) || { name: 'Word bank' };   // today's cards: the deck each one is from
   const fs = (px, cap) => `font-size:${cap ? `min(calc(${px}px * var(--fcs,1)),${cap}px)` : `calc(${px}px * var(--fcs,1))`}`;   // 3.45.54: grows with the Aa size; a long word still fits the card
   const hz = `<div class="fc-ch" style="${fs(hzSize(n), Math.floor(290 / n))}">${esc(c.hanzi)}</div>`;   // the plain character, no writing grid
@@ -13965,6 +13990,13 @@ function cardShownAngle() {
   const m = new DOMMatrix(getComputedStyle(el).transform), a = Math.atan2(-m.m13, m.m11) * 180 / Math.PI;
   return a + Math.round((st.angle - a) / 360) * 360;
 }
+/* 3.45.291 (ilkem: "when you flip cards, it should pronounce the Hanzi when it's from English to Chinese ... the other way
+   around, please not"): an odd half-turn shows the English, an even one the Chinese */
+function flipSay(st, base) {
+  const zh = a => Math.abs(Math.round(a / 180)) % 2 === 0;
+  if (st.angle === base || !zh(st.angle) || zh(base)) return;
+  const c = cardById(curDeck(), st.order[st.i]); if (c) sayZh(c.hanzi, c.pinyin);
+}
 function setAngle(anim, tilt = 0) {
   const st = S.study, el = $('#card3d'); if (!el) return;
   el.style.transition = anim ? 'transform .7s cubic-bezier(.18,.89,.26,1.05)' : 'none';
@@ -14003,7 +14035,7 @@ function mountStudy() {
     noteDeck(curDeck(), st.order[st.i]);
     LOG.add(down.moved ? 'card-turn' : 'card-flip', { shows: Math.abs(Math.round(st.angle / 180)) % 2 ? 'English' : 'Chinese', bounced: down.moved && st.angle === base ? true : undefined });
     // 3.45.103 (ilkem): no buzz when a card turns over
-    down = null; setAngle(true); dismissHint();
+    down = null; setAngle(true); dismissHint(); flipSay(st, base);
     if (!st.flipped && st.angle !== base) showGrades(true);
   };
   stage.addEventListener('pointerup', end);
@@ -16924,7 +16956,7 @@ function bankDeck() {
 /* 3.45.253: the Practise rows' pictures are mahjong tiles (ilkem's pick from HANZI/practise-icon-options/mahjong.html: the first set's Flip, drawn
    without the square behind it like C1, and C1's Write and Test). Ivory face, a beige layer and a jade back under it for the tile's thickness */
 const PS_IC = (() => {
-  const S = '#B23A2C', J = '#3F7A5F', JD = '#2F5E48', IV = '#FFFDF8', MID = '#EADFC8', INK = '#2B2420', CR = '#FFF8F2';
+  const S = '#B23A2C', J = '#12A672', JD = '#0C7D55', IV = '#FFFDF8', MID = '#EADFC8', INK = '#2B2420', CR = '#FFF8F2';
   const edge = 'stroke="rgba(120,95,60,.22)" stroke-width=".8"';
   const T = (x, y, w, h, back, face, r) => `<rect x="${x}" y="${y + 3}" width="${w}" height="${h}" rx="${r}" fill="${back}"/><rect x="${x}" y="${y + 1.5}" width="${w}" height="${h}" rx="${r}" fill="${MID}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${face}"${face === IV ? ' ' + edge : ''}/>`;
   const tz = (x, y, w, h) => `<path d="M${x + w / 2} ${y + 2}V${y + h - 2}M${x + 2} ${y + h / 2}H${x + w - 2}" stroke="${S}" stroke-opacity=".3" stroke-width="1.1" stroke-dasharray="2 2" fill="none"/>`;
@@ -16968,13 +17000,15 @@ function startTest() {
   const d = curDeck(), left = freeLeft('cards');
   let order = writePick(d).filter(id => { const c = cardById(d, id); return c.hanzi && c.en; });   // a deck: every card, shuffled; the word bank: N words, missed and new ones first
   const cap = isFinite(left) && left <= order.length; if (left < order.length) order = order.slice(0, Math.max(1, left));
-  S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: !!db.prefs.englishFirst };
+  MIX = new Map();
+  S.test = { deckId: d.id, order, cap, i: 0, pick: null, ok: false, opts: [], right: 0, missed: [], done: !order.length, xp: 0, combo: 0, en: showFirst() === 'en' };
   if (order.length) testOpts(d);
 }
 function testOpts(d) {   // the four cards of this question: same deck first, then the same number of characters, so the answer doesn't stand out
   const T = S.test, c = cardById(d, T.order[T.i]), own = new Set(d.cards.map(x => x.hanzi)), n = [...c.hanzi].length;
   const rank = x => (own.has(x.hanzi) ? 0 : 2) + ([...x.hanzi].length === n ? 0 : 1);
   const others = shuffle(testPool(d).filter(x => x.hanzi !== c.hanzi && x.en !== c.en)).sort((a, b) => rank(a) - rank(b));
+  T.en = enFirstFor(c);   // 3.45.291: Show first per question (Mix: either)
   T.say = T.i % 2 === 1;   // 3.45.280 (ilkem: "it doesn't always have to be the 2x2 grid"): every other question Shi Shi asks it, three answers in a column
   T.opts = shuffle([c, ...others.slice(0, T.say ? 2 : 3)].map(x => ({ h: x.hanzi, p: x.pinyin, en: x.en }))); T.pick = null; T.ok = false;
   T.wrong = new Set(); T.lastWrong = -1;   // 3.45.288: the wrong guesses of this question, greyed out; you guess on until you find it
@@ -17006,9 +17040,9 @@ function testSay(d, c) {
   // 3.45.289 (ilkem: centre the characters in the bubble, try 2 and 3 characters, don't clutter it): the characters get smaller
   // as the word gets longer, and Shi Shi too, so the bubble always has room; a blank the speaker's width on the right keeps
   // the characters in the bubble's middle
-  const n = [...c.hanzi].length, fs = [44, 44, 40, 34, 28, 24][Math.min(5, n)], wide = T.en ? '' : n >= 4 ? ' longer' : n === 3 ? ' long' : '';
+  const n = [...c.hanzi].length, fs = [40, 40, 36, 31, 26, 22][Math.min(5, n)], spk = Math.max(18, Math.round(fs * .5)), wide = T.en ? '' : n >= 4 ? ' longer' : n === 3 ? ' long' : '';
   return `<div class="tqs-stage${wide}"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span>
-      ${T.en ? `<div class="tqs-say"><b>${esc(c.en)}</b></div>` : `<button class="tqs-say hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it"><span class="tq-spk">${I.sound}</span><b class="zh" lang="zh" style="font-size:${fs}px">${esc(c.hanzi)}</b></button>`}</div>
+      ${T.en ? `<div class="tqs-say"><b>${esc(c.en)}</b></div>` : `<button class="tqs-say hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it" style="--spk:${spk}px"><span class="tq-spk">${I.sound}</span><b class="zh" lang="zh" style="font-size:${fs}px">${esc(c.hanzi)}</b></button>`}</div>
     <div class="tqs-opts">${T.opts.map(row).join('')}</div>`;
 }
 /* 3.45.281 (ilkem: "keep the 2x2 grid even after a wrong answer, don't put the right and wrong next to each other"): a wrong
@@ -17050,18 +17084,18 @@ function testPick(t) {
     if (first) { T.right++; xpAdd(2, T); sbHit(T, true); }
   } else {
     T.wrong.add(k); T.lastWrong = k; buzz(); haptic([45, 40, 45]);
-    if (first) { T.missed.push(c.id); if (c.srs) srsGrade(c, 0); sbHit(T, false); }
+    if (first) { T.missed.push(c.id); srsGrade(c, 0); sbHit(T, false); }   // 3.45.291 (ilkem: a wrong guess must still be flagged): always counted as missed (srs.miss, Tricky words) and due again soon, even for a word never studied before
   }
   save();
   LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: o.h, guess: T.wrong.size + (ok ? 1 : 0) });
-  const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
+  const body = $('#tqBody'); if (body) { body.classList.add('calm'); body.innerHTML = testBody(d); }   // 3.45.291 (ilkem): Shi Shi and the bubble must not come in again on a guess
   sbPaint(T, (T.i + 1) / T.order.length);
 }
 function testNext() {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick == null) return;
   if (T.i + 1 >= T.order.length) { testEnd(); return; }
   T.i++; testOpts(d); T.flash = false;
-  const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
+  const body = $('#tqBody'); if (body) { body.classList.remove('calm'); body.innerHTML = testBody(d); }
   sbPaint(T, (T.i + 1) / T.order.length);
 }
 function testEnd() {
@@ -17368,7 +17402,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.290';
+const APP_VERSION = '3.45.291';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18820,7 +18854,7 @@ const OB_THUD = [22, 45, 38];   // the big landing: a knock, then a firmer one
 const OB_TILE_T = 14;
 function obTile() {
   let sl = '';
-  for (let i = 0; i < OB_TILE_T; i++) sl += `<i style="transform:translateZ(${OB_TILE_T / 2 - .5 - i}px);background:${i < 5 ? '#EFE5D1' : i < 8 ? '#E0D2B6' : i < 10 ? '#3F7A5F' : '#2F5E48'}"></i>`;
+  for (let i = 0; i < OB_TILE_T; i++) sl += `<i style="transform:translateZ(${OB_TILE_T / 2 - .5 - i}px);background:${i < 5 ? '#EFE5D1' : i < 8 ? '#E0D2B6' : i < 10 ? '#12A672' : '#0C7D55'}"></i>`;
   return `<div class="ob2-hero ob2-mj"><div class="ob2-mj-sh"></div><div class="ob2-shi"><div class="ob2-mj-wg">${shiFace('cheer')}</div></div>
     <div class="ob2-mj-tilt"><div class="ob2-mj-drop"><div class="ob2-mj-tile">${sl}<b class="ob2-mj-back" style="transform:translateZ(${-OB_TILE_T / 2}px) rotateY(180deg)"></b>
     <b class="ob2-mj-face" style="transform:translateZ(${OB_TILE_T / 2}px)"><span class="ob2-mj-in"><svg class="g" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M50 0V100M0 50H100" stroke="rgba(178,58,44,.3)" stroke-width="1" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" fill="none"/></svg><span class="ob2-hw"></span></span></b></div></div></div></div>`;
@@ -19668,14 +19702,14 @@ const A = {
     $('#wrap').animate([{ transform: 'scale(.92) rotate(-3deg)', opacity: .4 }, { transform: 'none', opacity: 1 }], { duration: 350, easing: 'cubic-bezier(.2,.85,.25,1)' });
     toast(st.shuffled ? 'Shuffled' : 'Original order');
   },
-  'flip-front': t => {   // 3.45.59: the deck page's Show first: 中文 / English
-    const en = t.dataset.v === '1'; if (!!db.prefs.englishFirst === en) return;
-    db.prefs.englishFirst = en; save();
+  'flip-front': t => {   // 3.45.59: the deck page's Show first: 中文 / English; 3.45.291: and Mix
+    const v = t.dataset.v; if (showFirst() === v) return;
+    db.prefs.showFirst = v; db.prefs.englishFirst = v === 'en'; save(); haptic(8);
     t.parentNode.querySelectorAll('button').forEach(b => { const on = b === t; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-    LOG.add('flip-front', en ? 'english' : 'chinese');
+    LOG.add('flip-front', { zh: 'chinese', en: 'english', mix: 'mix' }[v]);
   },
   'side': t => {
-    db.prefs.englishFirst = !db.prefs.englishFirst; save();
+    db.prefs.showFirst = showFirst() === 'en' ? 'zh' : 'en'; db.prefs.englishFirst = db.prefs.showFirst === 'en'; save();
     t.innerHTML = `${I.swap}${db.prefs.englishFirst ? 'EN first' : '中 first'}`;
     const st = S.study, d = curDeck();   // the card's sides depend on the mode, so draw it again, question side up
     $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d); st.angle = startAngle(); setAngle(false); showGrades(false);
