@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-app="hanzi">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="only light">
 <title>ShiHanzi · Learn Chinese characters by writing them</title>
-<meta name="description" content="ShiHanzi is a flashcard app for Chinese. You write each word by hand, from memory, and the app checks what you wrote. Coming to iPhone and Android.">
+<meta name="description" content="ShiHanzi is a flashcard app for Chinese. You write each word by hand, from memory, and the app checks what you wrote. Coming to iPhone and Android. Its sister apps: ShiKanji for Japanese and ShiHangul for Korean.">
 <meta property="og:title" content="ShiHanzi · Learn Chinese characters by writing them">
 <meta property="og:description" content="A flashcard app for Chinese where you write each word by hand. Coming to iPhone and Android.">
 <meta property="og:image" content="https://shihanzi.vercel.app/og.png">
@@ -17,6 +17,9 @@
 <script>
   // This site lives at shihanzi.vercel.app. A copy opened on the app's GitHub address forwards there (keeping ?ref=).
   if (location.hostname.endsWith('github.io')) location.replace('https://shihanzi.vercel.app/' + location.search);
+  // One page for three apps: ?app=kanji (ShiKanji, Japanese) or ?app=hangul (ShiHangul, Korean); ShiHanzi (Chinese) without.
+  // Set before the page is drawn, so it never shows the wrong app's colour first.
+  (function () { var a = new URLSearchParams(location.search).get('app'); if (a === 'kanji' || a === 'hangul') document.documentElement.dataset.app = a; })();
 </script>
 <link rel="preconnect" href="https://api.fontshare.com">
 <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
@@ -25,48 +28,85 @@
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E7%8B%AE%E6%B1%89%E5%AD%97%E5%86%99%E5%8D%A1%E8%AF%BB%E6%9F%A5%E8%AF%8D%E7%BA%A7%E6%97%A5%E7%B9%81%E5%A4%A9%E4%BA%91%E4%BA%BA%E5%A4%A7%E5%A5%BD%E8%8C%B6&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text=%E6%BC%A2%E7%8D%85%E5%AD%97%E6%9B%B8%E6%9C%AD%E8%AA%AD%E8%AA%BF%E8%AA%9E%E7%B4%9A%E6%97%A5%E4%BB%AE%E6%AF%8E%E9%9B%B2%E4%BA%BA%E5%B1%B1%E6%B0%B4&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=%ED%95%9C%EC%93%B0%EC%B9%B4%EC%9D%BD%EC%B0%BE%EB%82%98%EC%82%B0%EB%AC%BC%EA%B8%B8&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js" defer></script>
 <style>
+  /* Three apps, one page. Each app has its own accent (--acc), and the faint lines and washes lean the same way:
+     ShiHanzi seal red, ShiKanji indigo, ShiHangul the plum of a hanbok ribbon. Green (--jade) always means correct. */
   :root {
-    --ink:#1C1A19; --mute:#6E6A66; --soft:#9A948F; --line:#ECE8E4; --wash:#FAF7F4;
-    --grid:#E3B9B1; --red:#B23A2C; --red-d:#9A3024; --jade:#2B7752;
+    --ink:#1C1A19; --mute:#6E6A66; --soft:#9A948F; --jade:#2B7752;
+    --c-hanzi:#B23A2C; --c-kanji:#27408B; --c-hangul:#7F3378;
+    --acc:var(--c-hanzi); --acc-d:#9A3024; --grid:#E3B9B1; --line:#ECE8E4; --wash:#FAF7F4; --field:#E0D6D1;
     --display:Chillax, system-ui, -apple-system, 'Segoe UI', sans-serif;
     --ui:Satoshi, system-ui, -apple-system, 'Segoe UI', sans-serif;
-    --hz:'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    --hz-zh:'Noto Serif SC', 'Songti SC', 'STSong', serif;
+    --hz-ja:'Noto Serif JP', 'Hiragino Mincho ProN', 'Yu Mincho', serif;
+    --hz-ko:'Noto Serif KR', 'AppleMyungjo', 'Batang', serif;
+    --hz:var(--hz-zh);
   }
+  [data-app="kanji"] { --acc:var(--c-kanji); --acc-d:#1D3170; --grid:#B8C3E6; --line:#E6E9F0; --wash:#F4F6FA; --field:#D3D9E8; --hz:var(--hz-ja); }
+  [data-app="hangul"] { --acc:var(--c-hangul); --acc-d:#682862; --grid:#DDBBD8; --line:#EDE7EC; --wash:#FAF6F9; --field:#E2D5E0; --hz:var(--hz-ko); }
+  /* what belongs to one app only shows for that app */
+  [data-app="hanzi"] [data-for]:not([data-for~="hanzi"]),
+  [data-app="kanji"] [data-for]:not([data-for~="kanji"]),
+  [data-app="hangul"] [data-for]:not([data-for~="hangul"]) { display:none !important; }
   * { box-sizing:border-box; }
   html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
   body { margin:0; background:#fff; color:var(--ink); font:400 17px/1.6 var(--ui); -webkit-font-smoothing:antialiased; }
   img { max-width:100%; }
   a { color:inherit; }
-  :focus-visible { outline:2px solid var(--red); outline-offset:3px; border-radius:4px; }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; border-radius:4px; }
   .wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
   .hz { font-family:var(--hz); font-weight:600; }
+  /* the moment you switch app: colours glide instead of jumping */
+  .swap, .swap * { transition:background-color .35s, color .35s, box-shadow .35s, border-color .35s !important; }
 
   /* top bar */
   .top { display:flex; align-items:center; gap:28px; padding:22px 0; }
   .brand { display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:600 21px var(--display); letter-spacing:-.01em; }
-  .brand img { width:38px; height:38px; display:block; }
+  .brand img { width:38px; height:38px; display:block; border-radius:10px; }
+  .brand .mark { width:38px; height:38px; border-radius:10px; background:var(--acc); color:#fff; display:grid; place-items:center; font:600 22px/1 var(--hz); }
   .top nav { display:flex; gap:26px; }
   .top nav a { text-decoration:none; font-size:15.5px; font-weight:500; color:var(--mute); }
   .top nav a:hover { color:var(--ink); }
-  .btn { display:inline-flex; align-items:center; justify-content:center; height:50px; padding:0 20px; border:0; border-radius:10px; background:var(--red); color:#fff;
+  .btn { display:inline-flex; align-items:center; justify-content:center; height:50px; padding:0 20px; border:0; border-radius:10px; background:var(--acc); color:#fff;
     font:700 15.5px var(--ui); text-decoration:none; cursor:pointer; white-space:nowrap; transition:background .15s, transform .1s; }
-  .btn:hover { background:var(--red-d); }
+  .btn:hover { background:var(--acc-d); }
   .btn:active { transform:translateY(1px); }
   .btn[disabled] { opacity:.6; cursor:default; }
   .btn-sm { height:40px; padding:0 16px; font-size:14.5px; }
 
+  /* which language: three squares, each stamped in its app's colour once picked */
+  .pick { margin:0 0 34px; }
+  .pick-q { margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--mute); }
+  .pick-row { display:flex; flex-wrap:wrap; gap:10px; }
+  .pick-b { display:flex; align-items:center; gap:11px; padding:7px 16px 7px 7px; border:0; border-radius:12px; background:#fff; box-shadow:0 0 0 1px var(--line);
+    font:inherit; color:inherit; text-align:left; text-decoration:none; cursor:pointer; transition:box-shadow .2s, background-color .2s; }
+  .pick-b:hover { box-shadow:0 0 0 1px var(--c); }
+  .pick-b .cell { flex:none; width:44px; height:44px; display:grid; place-items:center; box-shadow:0 0 0 1px color-mix(in srgb, var(--c) 34%, #fff); transition:background-color .2s; }
+  .pick-b .cell::before { border-left-color:color-mix(in srgb, var(--c) 34%, #fff); }
+  .pick-b .cell::after { border-top-color:color-mix(in srgb, var(--c) 34%, #fff); }
+  .pick-b .cell b { position:relative; z-index:1; font-weight:600; font-size:25px; line-height:1; color:var(--c); }
+  .pick-b strong { display:block; font:600 16px/1.2 var(--display); letter-spacing:-.005em; }
+  .pick-b small { display:block; margin-top:1px; font-size:12.5px; line-height:1.2; color:var(--soft); }
+  .pick-b[aria-pressed="true"] { box-shadow:0 0 0 2px var(--c); background:color-mix(in srgb, var(--c) 5%, #fff); cursor:default; }
+  .pick-b[aria-pressed="true"] .cell { background:var(--c); box-shadow:none; }
+  .pick-b[aria-pressed="true"] .cell::before, .pick-b[aria-pressed="true"] .cell::after { opacity:0; }
+  .pick-b[aria-pressed="true"] .cell b { color:#fff; }
+  .pick-b[aria-pressed="true"] small { color:var(--c); font-weight:500; }
+  .pick-b:focus-visible { outline-color:var(--c); border-radius:12px; }
+
   /* hero */
-  .hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:72px; align-items:center; padding:48px 0 96px; }
+  .hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:72px; align-items:start; padding:32px 0 96px; }
   h1 { margin:0; font:600 clamp(40px, 5.3vw, 66px)/1.03 var(--display); letter-spacing:-.025em; text-wrap:balance; }
   .lede { margin:22px 0 0; max-width:30em; font-size:19px; line-height:1.55; color:var(--mute); }
   .join { margin:30px 0 0; display:flex; gap:10px; max-width:470px; }
-  .field { flex:1; min-width:0; height:50px; padding:0 16px; border:1.5px solid #E0D6D1; border-radius:10px; font:400 16px var(--ui); color:var(--ink); background:#fff; outline:none; transition:border-color .15s; }
+  .field { flex:1; min-width:0; height:50px; padding:0 16px; border:1.5px solid var(--field); border-radius:10px; font:400 16px var(--ui); color:var(--ink); background:#fff; outline:none; transition:border-color .15s; }
   .field::placeholder { color:#B3ADA8; }
-  .field:focus, .field[aria-invalid="true"] { border-color:var(--red); }
+  .field:focus, .field[aria-invalid="true"] { border-color:var(--acc); }
   .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .msg { margin:10px 2px 0; font-size:14px; color:var(--red); }
+  .msg { margin:10px 2px 0; font-size:14px; color:var(--acc); }
   .msg:empty { display:none; }
   .note { margin:10px 2px 0; font-size:13.5px; color:var(--soft); }
   .done { display:none; margin:30px 0 0; padding:16px 18px; border-radius:10px; background:var(--wash); max-width:470px; }
@@ -78,7 +118,7 @@
   .cta { margin:30px 0 0; }
   .cta .btn { height:54px; padding:0 26px; font-size:16.5px; }
   .cta .note { margin-top:12px; font-size:14.5px; color:var(--mute); }
-  .cta .note a { color:var(--red); white-space:nowrap; }
+  .cta .note a { color:var(--acc); white-space:nowrap; }
   .stores { margin:34px 0 0; }
   .stores p { margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--mute); }
   .badges { display:flex; flex-wrap:wrap; gap:12px; }
@@ -90,9 +130,9 @@
   .p-en { display:block; font:600 34px/1.1 var(--display); letter-spacing:-.01em; }
   .p-zh { display:flex; justify-content:center; align-items:baseline; gap:10px; margin:6px 0 16px; }
   .p-zh .hz { font-size:24px; }
-  .p-zh .py { font-size:18px; color:var(--red); }
-  .tzg { position:relative; width:100%; aspect-ratio:1; border-radius:14px; background:#fff; box-shadow:0 0 0 1.5px var(--grid), 0 18px 40px -18px rgba(120,60,40,.28); touch-action:none; cursor:crosshair; transition:box-shadow .25s; }
-  .tzg > svg.lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; }
+  .p-zh .py { font-size:18px; color:var(--acc); }
+  .tzg { position:relative; width:100%; aspect-ratio:1; border-radius:14px; background:#fff; box-shadow:0 0 0 1.5px var(--grid), 0 18px 40px -18px color-mix(in srgb, var(--acc) 34%, transparent); touch-action:none; cursor:crosshair; transition:box-shadow .25s; }
+  .tzg > svg.lines { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; color:var(--grid); }
   .tzg > .hw { position:absolute; inset:0; }
   .tzg > .hw svg { display:block; }
   .tzg.ok { box-shadow:0 0 0 1.5px var(--jade), 0 0 0 5px var(--jade), 0 18px 40px -18px rgba(43,119,82,.35); }
@@ -103,12 +143,12 @@
   .cell::before, .cell::after { content:''; position:absolute; pointer-events:none; }
   .cell::before { left:50%; top:4px; bottom:4px; border-left:1px dashed var(--grid); }
   .cell::after { top:50%; left:4px; right:4px; border-top:1px dashed var(--grid); }
-  .cell.now { box-shadow:0 0 0 2px var(--red); }
+  .cell.now { box-shadow:0 0 0 2px var(--acc); }
   .cell.got { box-shadow:0 0 0 1.5px var(--jade); }
   .cell svg { position:relative; z-index:1; display:block; }
   .try-acts { margin:12px 0 0; min-height:24px; }
-  .link { padding:0; border:0; background:none; font:500 15px var(--ui); color:var(--red); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
-  .link:hover { color:var(--red-d); }
+  .link { padding:0; border:0; background:none; font:500 15px var(--ui); color:var(--acc); text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .link:hover { color:var(--acc-d); }
 
   /* what you do in the app */
   .sec-head { max-width:640px; }
@@ -120,12 +160,12 @@
   .feat:nth-of-type(even) .shot { order:2; }
   .shot { display:flex; justify-content:center; }
   .phone { width:min(100%, 292px); padding:9px; border-radius:44px; background:var(--ink); box-shadow:0 30px 60px -30px rgba(40,25,15,.45); }
-  .phone img { display:block; width:100%; height:auto; aspect-ratio:390/844; border-radius:35px; background:#F4EEE3; }
+  .phone img { display:block; width:100%; height:auto; aspect-ratio:390/844; border-radius:35px; background:var(--wash); }
   .word { display:flex; align-items:center; gap:12px; margin:0 0 18px; }
   .word .cell { flex:none; display:grid; place-items:center; }
-  .word .cell b { position:relative; z-index:1; font:600 30px/1 var(--hz); color:var(--red); }
+  .word .cell b { position:relative; z-index:1; font:600 30px/1 var(--hz); color:var(--acc); }
   .word span { font-size:15px; color:var(--mute); }
-  .word span i { font-style:normal; color:var(--red); font-weight:500; }
+  .word span i { font-style:normal; color:var(--acc); font-weight:500; }
   h3 { margin:0; font:600 28px/1.15 var(--display); letter-spacing:-.015em; }
   .feat p { margin:14px 0 0; max-width:27em; color:var(--mute); }
   .feat ul { margin:18px 0 0; padding:0; list-style:none; max-width:27em; }
@@ -135,9 +175,11 @@
   /* also in the app */
   .more { background:var(--wash); padding:88px 0; }
   .more-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:40px 48px; margin-top:48px; }
+  .more-grid.two { grid-template-columns:repeat(2, minmax(0,1fr)); max-width:820px; }
   .more-grid .word { margin-bottom:12px; }
   .more-grid h3 { font-size:20px; }
   .more-grid p { margin:6px 0 0; font-size:16px; color:var(--mute); }
+  .inside .more-grid { padding-bottom:48px; }
 
   /* questions */
   .faq { padding:88px 0; display:grid; grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr); gap:72px; }
@@ -148,41 +190,45 @@
   .faq summary::after { content:'+'; flex:none; font:400 22px/1.1 var(--ui); color:var(--soft); }
   .faq details[open] summary::after { content:'–'; }
   .faq details p { margin:-4px 0 20px; max-width:34em; color:var(--mute); }
-  .faq a { color:var(--red); }
+  .faq a { color:var(--acc); }
 
   /* last call */
-  .last { background:var(--red); color:#fff; padding:88px 0; }
+  .last { background:var(--acc); color:#fff; padding:88px 0; --tint:color-mix(in srgb, var(--acc) 18%, #fff); }
   .last .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
-  .last p.sub { margin:14px 0 0; font-size:18px; color:#F6DAD3; max-width:26em; }
+  .last p.sub { margin:14px 0 0; font-size:18px; color:var(--tint); max-width:26em; }
   .last .join { margin-top:0; }
   .last .field { border-color:transparent; }
   .last .field:focus, .last .field[aria-invalid="true"] { border-color:var(--ink); }
   .last .btn { background:var(--ink); }
   .last .btn:hover { background:#000; }
   .last .msg { color:#fff; font-weight:500; }
-  .last .note { color:#F0C6BD; }
+  .last .note { color:var(--tint); }
   .last .done { margin-top:0; background:rgba(255,255,255,.14); }
-  .last .done span { color:#F6DAD3; }
-  .last .stores p { color:#F6DAD3; }
+  .last .done span { color:var(--tint); }
+  .last .stores p { color:var(--tint); }
+  .last .stores a { color:#fff; }
   .last :focus-visible { outline-color:#fff; }
 
   footer { padding:44px 0 56px; }
   .foot { display:flex; flex-wrap:wrap; align-items:center; gap:18px 32px; }
   .foot .brand { font-size:18px; }
-  .foot .brand img { width:30px; height:30px; }
+  .foot .brand img, .foot .brand .mark { width:30px; height:30px; border-radius:8px; font-size:17px; }
   .foot .brand .hz { font-size:16px; color:var(--mute); margin-left:2px; }
   .foot nav { display:flex; flex-wrap:wrap; gap:8px 26px; }
   .foot nav a { font-size:15px; color:var(--mute); text-decoration:none; }
   .foot nav a:hover { color:var(--ink); text-decoration:underline; }
   .social { display:flex; gap:20px; }
   .social a { display:inline-flex; align-items:center; gap:8px; font-size:15px; font-weight:500; text-decoration:none; }
-  .social a:hover { color:var(--red); }
+  .social a:hover { color:var(--acc); }
   .ico { width:18px; height:18px; background:currentColor; -webkit-mask:var(--i) center/contain no-repeat; mask:var(--i) center/contain no-repeat; }
-  .small { margin:26px 0 0; font-size:13px; color:var(--soft); }
+  .family { margin:26px 0 0; padding-top:22px; border-top:1px solid var(--line); display:flex; flex-wrap:wrap; gap:6px 22px; font-size:14.5px; color:var(--mute); }
+  .family a { text-decoration:none; font-weight:500; color:var(--c); }
+  .family a:hover { text-decoration:underline; }
+  .small { margin:18px 0 0; font-size:13px; color:var(--soft); }
 
   @media (max-width:900px) {
     .top nav { display:none; }
-    .hero { grid-template-columns:1fr; gap:56px; padding:20px 0 72px; }
+    .hero { grid-template-columns:1fr; gap:56px; padding:16px 0 72px; }
     .feat { grid-template-columns:1fr; gap:36px; padding:52px 0; }
     .feat:nth-of-type(even) .shot { order:0; }
     .feat .shot { order:2 !important; }
@@ -199,38 +245,75 @@
     .join { flex-direction:column; }
     .field { flex:none; width:100%; }
     .join .btn, .cta .btn { width:100%; }
-    .more-grid { grid-template-columns:1fr; gap:32px; }
+    .more-grid, .more-grid.two { grid-template-columns:1fr; gap:32px; }
     .badges img { height:42px; }
+    /* the three squares share one row: square on top, name under it */
+    .pick-row { flex-wrap:nowrap; gap:8px; }
+    .pick-b { flex:1 1 0; min-width:0; flex-direction:column; align-items:flex-start; gap:8px; padding:8px 8px 9px; }
+    .pick-b strong { font-size:15px; }
+    .pick-b small { font-size:12px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } * { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, .swap, .swap * { transition:none !important; } }
 </style>
 </head>
 <body>
 
 <div class="wrap">
   <header class="top">
-    <a class="brand" href="./"><img src="seal.svg" alt="">ShiHanzi</a>
+    <a class="brand" href="./" data-home>
+      <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><span class="mark" lang="ko" aria-hidden="true" data-for="hangul">한</span>
+      <span data-name>ShiHanzi</span>
+    </a>
     <nav aria-label="On this page">
       <a href="#inside">What’s inside</a>
       <a href="#questions">Questions</a>
-      <a href="privacy.html">Privacy</a>
+      <a href="privacy.html" data-keep>Privacy</a>
     </nav>
-    <a class="btn btn-sm" href="account.html">Create account</a>
+    <a class="btn btn-sm" href="account.html" data-for="hanzi">Create account</a>
+    <a class="btn btn-sm" href="https://ilkegits.github.io/shikanji/" data-for="kanji">Open ShiKanji</a>
+    <a class="btn btn-sm" href="#join" data-for="hangul">Join the waiting list</a>
   </header>
 
   <main>
   <section class="hero">
     <div>
-      <h1>Learn Chinese characters by writing them.</h1>
-      <p class="lede">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
+      <div class="pick" role="group" aria-label="Which language are you learning?">
+        <p class="pick-q">Which one are you learning?</p>
+        <div class="pick-row">
+          <a class="pick-b" role="button" href="./" data-pick="hanzi" aria-pressed="true" style="--c:var(--c-hanzi)"><span class="cell"><b lang="zh" style="font-family:var(--hz-zh)">汉</b></span><span><strong>Chinese</strong><small>ShiHanzi</small></span></a>
+          <a class="pick-b" role="button" href="./?app=kanji" data-pick="kanji" aria-pressed="false" style="--c:var(--c-kanji)"><span class="cell"><b lang="ja" style="font-family:var(--hz-ja)">漢</b></span><span><strong>Japanese</strong><small>ShiKanji</small></span></a>
+          <a class="pick-b" role="button" href="./?app=hangul" data-pick="hangul" aria-pressed="false" style="--c:var(--c-hangul)"><span class="cell"><b lang="ko" style="font-family:var(--hz-ko)">한</b></span><span><strong>Korean</strong><small>ShiHangul</small></span></a>
+        </div>
+      </div>
 
-      <div class="cta">
+      <h1 data-for="hanzi">Learn Chinese characters by writing them.</h1>
+      <h1 data-for="kanji">Learn Japanese kanji by writing them.</h1>
+      <h1 data-for="hangul">Learn Korean by writing it.</h1>
+      <p class="lede" data-for="hanzi">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
+      <p class="lede" data-for="kanji">ShiKanji is a flashcard app for Japanese. You see a word, you write its kanji by hand from memory, and the app checks what you wrote.</p>
+      <p class="lede" data-for="hangul">ShiHangul is being built now. It is ShiHanzi for Korean: you see a word, you write it by hand from memory, and the app checks what you wrote.</p>
+
+      <div class="cta" data-for="hanzi">
         <a class="btn" href="account.html">Create your free account</a>
         <p class="note">The same account signs you in on your phone. <a href="account.html?have">Already have one? Sign in</a></p>
       </div>
+      <div class="cta" data-for="kanji">
+        <a class="btn" href="https://ilkegits.github.io/shikanji/">Open ShiKanji</a>
+        <p class="note">It runs in your browser, on phone and computer. Your ShiHanzi account signs you in here too.</p>
+      </div>
+      <div class="signup" data-for="hangul">
+        <form class="join" novalidate>
+          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
+          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
+          <button class="btn" type="submit">Join the waiting list</button>
+        </form>
+        <p class="msg" role="alert"></p>
+        <p class="note">One email, on the day ShiHangul opens. Nothing else.</p>
+        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHangul opens.</span></div>
+      </div>
 
       <!-- When the app is in the stores: wrap each badge in <a href="store link"> and change "Coming soon to" to "Get it on". -->
-      <div class="stores">
+      <div class="stores" data-for="hanzi">
         <p>Coming soon to iPhone and Android</p>
         <div class="badges">
           <img src="img/app-store-badge.svg" width="138" height="46" alt="Download on the App Store (coming soon)">
@@ -245,7 +328,7 @@
       <span class="p-zh"><span class="hz" id="pHz" lang="zh">人</span><span class="py" id="pPy">rén</span></span>
       <div class="tzg" id="box" role="img" aria-label="Writing box. Draw the character stroke by stroke.">
         <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 3V97M3 50H97" fill="none" stroke="#E3B9B1" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+          <path d="M50 3V97M3 50H97" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
         </svg>
         <div class="hw" id="hw"></div>
       </div>
@@ -259,72 +342,153 @@
 
 <div class="wrap">
   <section class="inside" id="inside">
-    <div class="sec-head">
-      <h2>Four things you do in ShiHanzi</h2>
-      <p>Each one has its own Chinese word. You’ll know all four by the end of this page.</p>
+
+    <!-- ShiHanzi (Chinese) -->
+    <div data-for="hanzi">
+      <div class="sec-head">
+        <h2>Four things you do in ShiHanzi</h2>
+        <p>Each one has its own Chinese word. You’ll know all four by the end of this page.</p>
+      </div>
+
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/app-write.webp" width="390" height="844" loading="lazy" alt="The writing screen: the word tea, with the character 茶 written in the box and marked Correct."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="zh">写</b></span><span><i>xiě</i> · to write</span></p>
+          <h3>Write each word from memory</h3>
+          <p>You get the meaning, and an empty box. Writing a character yourself is what makes it stay, far more than looking at it.</p>
+          <ul>
+            <li>The app reads your handwriting and tells you if it’s right</li>
+            <li>Guided mode shows the strokes while a character is new</li>
+            <li>A word you miss comes back before the round ends</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/app-card.webp" width="390" height="844" loading="lazy" alt="A flashcard showing 你好, nǐ hǎo, with the answers Forgot, Almost and Knew it."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="zh">卡</b></span><span><i>kǎ</i> · card</span></p>
+          <h3>Flashcards that return at the right time</h3>
+          <p>Flip the card and say how it went. A word you forgot comes back soon. A word you knew waits a few days.</p>
+          <ul>
+            <li>Every word can be played aloud</li>
+            <li>Make your own decks, or start from a ready-made one</li>
+            <li>Words you keep missing get their own deck</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/app-story.webp" width="390" height="844" loading="lazy" alt="A short story in Chinese. One word is tapped open: 上班, shàng bān, to go to work."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="zh">读</b></span><span><i>dú</i> · to read</span></p>
+          <h3>Read a short story every day</h3>
+          <p>Stories are put together from the words you already know, so you can read real sentences early on.</p>
+          <ul>
+            <li>Tap any word to see what it means</li>
+            <li>Listen to each paragraph read aloud</li>
+            <li>Pick 2, 5 or 10 minutes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/app-dictionary.webp" width="390" height="844" loading="lazy" alt="The dictionary: the character 茶 drawn by hand, and found."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="zh">查</b></span><span><i>chá</i> · to look up</span></p>
+          <h3>A dictionary you can draw in</h3>
+          <p>You saw a character on a sign and can’t type it. Draw it and the dictionary finds it. Pinyin and English work too.</p>
+          <ul>
+            <li>Add any word you find to your word bank</li>
+            <li>Longer phrases are split into their words</li>
+          </ul>
+        </div>
+      </article>
     </div>
 
-    <article class="feat">
-      <div class="shot"><div class="phone"><img src="img/app-write.webp" width="390" height="844" loading="lazy" alt="The writing screen: the word tea, with the character 茶 written in the box and marked Correct."></div></div>
-      <div>
-        <p class="word"><span class="cell"><b lang="zh">写</b></span><span><i>xiě</i> · to write</span></p>
-        <h3>Write each word from memory</h3>
-        <p>You get the meaning, and an empty box. Writing a character yourself is what makes it stay, far more than looking at it.</p>
-        <ul>
-          <li>The app reads your handwriting and tells you if it’s right</li>
-          <li>Guided mode shows the strokes while a character is new</li>
-          <li>A word you miss comes back before the round ends</li>
-        </ul>
+    <!-- ShiKanji (Japanese) -->
+    <div data-for="kanji">
+      <div class="sec-head">
+        <h2>Four things you do in ShiKanji</h2>
+        <p>Each one has its own kanji. You’ll know all four by the end of this page.</p>
       </div>
-    </article>
 
-    <article class="feat">
-      <div class="shot"><div class="phone"><img src="img/app-card.webp" width="390" height="844" loading="lazy" alt="A flashcard showing 你好, nǐ hǎo, with the answers Forgot, Almost and Knew it."></div></div>
-      <div>
-        <p class="word"><span class="cell"><b lang="zh">卡</b></span><span><i>kǎ</i> · card</span></p>
-        <h3>Flashcards that return at the right time</h3>
-        <p>Flip the card and say how it went. A word you forgot comes back soon. A word you knew waits a few days.</p>
-        <ul>
-          <li>Every word can be played aloud</li>
-          <li>Make your own decks, or start from a ready-made one</li>
-          <li>Words you keep missing get their own deck</li>
-        </ul>
-      </div>
-    </article>
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/kanji-write.webp" width="390" height="844" loading="lazy" alt="The writing screen: the word お茶, tea, with the kanji 茶 written in the box and marked Correct."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="ja">書</b></span><span><i lang="ja">かく</i> <i>kaku</i> · to write</span></p>
+          <h3>Write each kanji from memory</h3>
+          <p>You get the meaning, and an empty box. Writing a kanji yourself is what makes it stay, far more than looking at it.</p>
+          <ul>
+            <li>The app reads your handwriting and tells you if it’s right</li>
+            <li>Guided mode shows the strokes while a kanji is new</li>
+            <li>The kana of a word are printed for you. You write only the kanji</li>
+          </ul>
+        </div>
+      </article>
 
-    <article class="feat">
-      <div class="shot"><div class="phone"><img src="img/app-story.webp" width="390" height="844" loading="lazy" alt="A short story in Chinese. One word is tapped open: 上班, shàng bān, to go to work."></div></div>
-      <div>
-        <p class="word"><span class="cell"><b lang="zh">读</b></span><span><i>dú</i> · to read</span></p>
-        <h3>Read a short story every day</h3>
-        <p>Stories are put together from the words you already know, so you can read real sentences early on.</p>
-        <ul>
-          <li>Tap any word to see what it means</li>
-          <li>Listen to each paragraph read aloud</li>
-          <li>Pick 2, 5 or 10 minutes</li>
-        </ul>
-      </div>
-    </article>
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/kanji-card.webp" width="390" height="844" loading="lazy" alt="A flashcard showing 食べる, たべる, to eat, with the answers Forgot, Almost and Knew it."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="ja">札</b></span><span><i lang="ja">ふだ</i> <i>fuda</i> · card</span></p>
+          <h3>Flashcards that return at the right time</h3>
+          <p>Flip the card and say how it went. A word you forgot comes back soon. A word you knew waits a few days.</p>
+          <ul>
+            <li>Furigana, the small kana over a kanji, can be on or off</li>
+            <li>Every word can be played aloud</li>
+            <li>Make your own decks, or start from a ready-made one</li>
+          </ul>
+        </div>
+      </article>
 
-    <article class="feat">
-      <div class="shot"><div class="phone"><img src="img/app-dictionary.webp" width="390" height="844" loading="lazy" alt="The dictionary: the character 茶 drawn by hand, and found."></div></div>
-      <div>
-        <p class="word"><span class="cell"><b lang="zh">查</b></span><span><i>chá</i> · to look up</span></p>
-        <h3>A dictionary you can draw in</h3>
-        <p>You saw a character on a sign and can’t type it. Draw it and the dictionary finds it. Pinyin and English work too.</p>
-        <ul>
-          <li>Add any word you find to your word bank</li>
-          <li>Longer phrases are split into their words</li>
-        </ul>
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/kanji-story.webp" width="390" height="844" loading="lazy" alt="A short story in Japanese. One word is tapped open: 手紙, てがみ, letter."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="ja">読</b></span><span><i lang="ja">よむ</i> <i>yomu</i> · to read</span></p>
+          <h3>Read a short story every day</h3>
+          <p>Stories are put together from the words you already know, so you can read real sentences early on.</p>
+          <ul>
+            <li>Tap any word to see its reading and what it means</li>
+            <li>Listen to each paragraph read aloud</li>
+            <li>Pick 2, 5 or 10 minutes</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="feat">
+        <div class="shot"><div class="phone"><img src="img/kanji-dictionary.webp" width="390" height="844" loading="lazy" alt="The dictionary: the kanji 茶 drawn by hand, and found."></div></div>
+        <div>
+          <p class="word"><span class="cell"><b lang="ja">調</b></span><span><i lang="ja">しらべる</i> <i>shiraberu</i> · to look up</span></p>
+          <h3>A dictionary you can draw in</h3>
+          <p>You saw a kanji on a sign and can’t type it. Draw it and the dictionary finds it. Kana, romaji and English work too.</p>
+          <ul>
+            <li>Every kanji comes with its readings and example words</li>
+            <li>Add any word you find to your word bank</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <!-- ShiHangul (Korean): being built, so no pictures of it yet -->
+    <div data-for="hangul">
+      <div class="sec-head">
+        <h2>Four things you’ll do in ShiHangul</h2>
+        <p>The same four as in ShiHanzi and ShiKanji, made for Korean. Each one has its own Korean word.</p>
       </div>
-    </article>
+      <div class="more-grid two">
+        <div><p class="word"><span class="cell"><b lang="ko">쓰</b></span><span><i lang="ko">쓰다</i> <i>sseuda</i> · to write</span></p><h3>Write each word from memory</h3><p>You get the meaning, and an empty box. Writing a word yourself is what makes it stay, far more than looking at it.</p></div>
+        <div><p class="word"><span class="cell"><b lang="ko">카</b></span><span><i lang="ko">카드</i> <i>kadeu</i> · card</span></p><h3>Flashcards that return at the right time</h3><p>A word you forgot comes back soon. A word you knew waits a few days.</p></div>
+        <div><p class="word"><span class="cell"><b lang="ko">읽</b></span><span><i lang="ko">읽다</i> <i>ikda</i> · to read</span></p><h3>Read a short story every day</h3><p>Stories put together from the words you already know.</p></div>
+        <div><p class="word"><span class="cell"><b lang="ko">찾</b></span><span><i lang="ko">찾다</i> <i>chatda</i> · to look up</span></p><h3>A dictionary for every word you meet</h3><p>Look a word up and add it to your word bank.</p></div>
+      </div>
+    </div>
   </section>
 </div>
 
-<section class="more">
+<section class="more" data-for="hanzi kanji">
   <div class="wrap">
     <div class="sec-head"><h2>Also in the app</h2></div>
-    <div class="more-grid">
+    <div class="more-grid" data-for="hanzi">
       <div><p class="word"><span class="cell"><b lang="zh">词</b></span><span><i>cí</i> · word</span></p><h3>77 topic decks</h3><p>Animals, jobs, verbs and 74 more, sorted by HSK level.</p></div>
       <div><p class="word"><span class="cell"><b lang="zh">级</b></span><span><i>jí</i> · level</span></p><h3>Starts where you are</h3><p>From your first words up to HSK 7–9. One question sets your level.</p></div>
       <div><p class="word"><span class="cell"><b lang="zh">日</b></span><span><i>rì</i> · day</span></p><h3>A new word every day</h3><p>It arrives on a ticket you scratch open.</p></div>
@@ -332,28 +496,52 @@
       <div><p class="word"><span class="cell"><b lang="zh">天</b></span><span><i>tiān</i> · day, sky</span></p><h3>Study days</h3><p>One box fills for each day you study. A whole year fits on one page.</p></div>
       <div><p class="word"><span class="cell"><b lang="zh">云</b></span><span><i>yún</i> · cloud</span></p><h3>On all your devices</h3><p>Your decks and progress follow your account to phone, tablet and computer.</p></div>
     </div>
+    <div class="more-grid" data-for="kanji">
+      <div><p class="word"><span class="cell"><b lang="ja">語</b></span><span><i lang="ja">ご</i> <i>go</i> · word</span></p><h3>62 topic decks</h3><p>Colours, weather, family and 59 more, sorted by JLPT level.</p></div>
+      <div><p class="word"><span class="cell"><b lang="ja">級</b></span><span><i lang="ja">きゅう</i> <i>kyū</i> · level</span></p><h3>Starts where you are</h3><p>From your first words at N5 up to N1. One question sets your level.</p></div>
+      <div><p class="word"><span class="cell"><b lang="ja">日</b></span><span><i lang="ja">ひ</i> <i>hi</i> · day</span></p><h3>A new kanji every day</h3><p>It arrives on a ticket you scratch open.</p></div>
+      <div><p class="word"><span class="cell"><b lang="ja">仮</b></span><span><i lang="ja">か</i> <i>ka</i> · the first half of kana, 仮名</span></p><h3>Kana first, romaji if you need it</h3><p>Readings are always shown in kana. Romaji can sit beside them while you are still learning the kana.</p></div>
+      <div><p class="word"><span class="cell"><b lang="ja">毎</b></span><span><i lang="ja">まい</i> <i>mai</i> · every</span></p><h3>Study days</h3><p>One box fills for each day you study. A whole year fits on one page.</p></div>
+      <div><p class="word"><span class="cell"><b lang="ja">雲</b></span><span><i lang="ja">くも</i> <i>kumo</i> · cloud</span></p><h3>On all your devices</h3><p>Your decks and progress follow your account to phone, tablet and computer.</p></div>
+    </div>
   </div>
 </section>
 
 <div class="wrap">
   <section class="faq" id="questions">
     <div class="sec-head"><h2>Questions</h2></div>
-    <div>
+    <div data-for="hanzi">
       <details open><summary>When can I get ShiHanzi?</summary><p>The iPhone and Android apps are being finished now. You can <a href="account.html">create your account</a> today and sign in with it the day they open. Or leave your email at the bottom of this page and you get one email that day.</p></details>
       <details><summary>Do I need to know any Chinese?</summary><p>No. The first deck starts with 你好 (hello) and 谢谢 (thank you). If you already know some Chinese, you tell the app your level and it starts there.</p></details>
       <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
       <details><summary>Simplified or Traditional?</summary><p>Either, and Cantonese too. You pick one when you start and can switch later.</p></details>
+      <details><summary>Japanese or Korean instead?</summary><p>ShiHanzi has two sister apps: <a href="./?app=kanji" data-pick="kanji">ShiKanji for Japanese</a>, which is open today, and <a href="./?app=hangul" data-pick="hangul">ShiHangul for Korean</a>, which is being built.</p></details>
       <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone. You can <a href="account.html">create it here</a> or in the app.</p></details>
       <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html">privacy page</a> lists exactly what is stored and where.</p></details>
+    </div>
+    <div data-for="kanji">
+      <details open><summary>Where can I use ShiKanji?</summary><p>In your browser, today, on phone, tablet and computer: <a href="https://ilkegits.github.io/shikanji/">open ShiKanji</a>. Add it to your home screen and it opens like an app.</p></details>
+      <details><summary>Do I need to know any Japanese?</summary><p>It helps to know hiragana and katakana first, because readings are shown in kana. If you are still learning them, romaji can sit beside the kana. The words start at JLPT N5, the beginner level.</p></details>
+      <details><summary>Do I write the kana too?</summary><p>No. The kana of a word are printed, and you write only its kanji. Words with no kanji are practised as flashcards.</p></details>
+      <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
+      <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone. ShiKanji and ShiHanzi share accounts, so one sign-in works in both, and each app keeps its own progress.</p></details>
+      <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html?app=kanji">privacy page</a> lists exactly what is stored and where.</p></details>
+    </div>
+    <div data-for="hangul">
+      <details open><summary>When can I get ShiHangul?</summary><p>It is being built now. Leave your email on this page and you get one email the day it opens.</p></details>
+      <details><summary>Can I start with something today?</summary><p>If you also learn Chinese or Japanese, yes: <a href="./" data-pick="hanzi">ShiHanzi</a> and <a href="./?app=kanji" data-pick="kanji">ShiKanji</a> are the same idea and further along.</p></details>
+      <details><summary>What happens with my data?</summary><p>The waiting list keeps your email address for one email, and nothing else. The <a href="privacy.html?app=hangul">privacy page</a> lists exactly what is stored and where.</p></details>
     </div>
   </section>
 </div>
 
-<section class="last">
+<section class="last" id="join">
   <div class="wrap">
     <div>
       <h2>Good things are written slowly.</h2>
-      <p class="sub">Leave your email and we’ll tell you the day ShiHanzi opens.</p>
+      <p class="sub" data-for="hanzi">Leave your email and we’ll tell you the day ShiHanzi opens.</p>
+      <p class="sub" data-for="kanji">ShiKanji is open in your browser today. Leave your email and we’ll tell you the day it comes to iPhone and Android.</p>
+      <p class="sub" data-for="hangul">Leave your email and we’ll tell you the day ShiHangul opens.</p>
     </div>
     <div>
       <div class="signup">
@@ -363,15 +551,18 @@
           <button class="btn" type="submit">Join the waiting list</button>
         </form>
         <p class="msg" role="alert"></p>
-        <p class="note">One email, on the day ShiHanzi opens. Nothing else.</p>
-        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHanzi opens.</span></div>
+        <p class="note">One email, on that day. Nothing else.</p>
+        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, on that day.</span></div>
       </div>
-      <div class="stores">
+      <div class="stores" data-for="hanzi">
         <p>Coming soon to iPhone and Android</p>
         <div class="badges">
           <img src="img/app-store-badge.svg" width="138" height="46" loading="lazy" alt="Download on the App Store (coming soon)">
           <img src="img/google-play-badge.png" width="154" height="46" loading="lazy" alt="Get it on Google Play (coming soon)">
         </div>
+      </div>
+      <div class="stores" data-for="kanji">
+        <p>Don’t want to wait? <a href="https://ilkegits.github.io/shikanji/">Open ShiKanji in your browser</a></p>
       </div>
     </div>
   </div>
@@ -380,10 +571,13 @@
 <footer>
   <div class="wrap">
     <div class="foot">
-      <a class="brand" href="./"><img src="seal.svg" alt="">ShiHanzi <span class="hz" lang="zh">狮汉字</span></a>
+      <a class="brand" href="./" data-home>
+        <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><span class="mark" lang="ko" aria-hidden="true" data-for="hangul">한</span>
+        <span data-name>ShiHanzi</span> <span class="hz" lang="zh" data-for="hanzi">狮汉字</span><span class="hz" lang="ja" data-for="kanji">獅漢字</span>
+      </a>
       <nav aria-label="More">
-        <a href="privacy.html">Privacy</a>
-        <a href="support.html">Support</a>
+        <a href="privacy.html" data-keep>Privacy</a>
+        <a href="support.html" data-keep>Support</a>
         <a href="mailto:shihanzi.app@gmail.com">shihanzi.app@gmail.com</a>
       </nav>
       <div class="social">
@@ -391,31 +585,75 @@
         <a href="https://www.tiktok.com/@shihanzi.app" rel="noopener" aria-label="ShiHanzi on TikTok, @shihanzi.app"><span class="ico" style="--i:url(img/tt.svg)" aria-hidden="true"></span>TikTok</a>
       </div>
     </div>
+    <p class="family">One maker, three apps:
+      <a href="./" data-pick="hanzi" style="--c:var(--c-hanzi)">ShiHanzi · Chinese</a>
+      <a href="./?app=kanji" data-pick="kanji" style="--c:var(--c-kanji)">ShiKanji · Japanese</a>
+      <a href="./?app=hangul" data-pick="hangul" style="--c:var(--c-hangul)">ShiHangul · Korean</a>
+    </p>
     <p class="small">@shihanzi.app on Instagram and TikTok · © 2026 ShiHanzi. Apple and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
   </div>
 </footer>
 
 <script>
-/* ---------- the writing box ---------- */
-const WORDS = [['人', 'rén', 'person'], ['大', 'dà', 'big'], ['好', 'hǎo', 'good'], ['茶', 'chá', 'tea']];
-const INK = '#1C1A19', RED = '#B23A2C';
+/* ---------- three apps on one page ----------
+   Each app: its name, the four words of the writing box ([what you write, how it is read, meaning]) and where the
+   strokes come from. Chinese strokes load from Hanzi Writer's own data (jsDelivr). Japanese ones are four of ShiKanji's
+   own stroke files (strokes/ja-*.json: Japanese stroke order, from animCJK). Korean ones are drawn here from a few
+   lines each (HANGUL below), because no stroke data for hangul exists in that form. */
+const APPS = {
+  hanzi: { name: 'ShiHanzi', lang: 'zh', what: 'character', title: 'ShiHanzi · Learn Chinese characters by writing them',
+    words: [['人', 'rén', 'person'], ['大', 'dà', 'big'], ['好', 'hǎo', 'good'], ['茶', 'chá', 'tea']], end: 'Four characters, written by you. That is ShiHanzi.' },
+  kanji: { name: 'ShiKanji', lang: 'ja', what: 'kanji', title: 'ShiKanji · Learn Japanese kanji by writing them',
+    words: [['人', 'ひと · hito', 'person'], ['山', 'やま · yama', 'mountain'], ['水', 'みず · mizu', 'water'], ['日', 'ひ · hi', 'day, sun']], end: 'Four kanji, written by you. That is ShiKanji.',
+    load: (c, ok, bad) => fetch(`strokes/ja-${c.codePointAt(0).toString(16)}.json`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(ok, bad) },
+  hangul: { name: 'ShiHangul', lang: 'ko', what: 'word', title: 'ShiHangul · Learn Korean by writing it',
+    words: [['나', 'na', 'I, me'], ['산', 'san', 'mountain'], ['물', 'mul', 'water'], ['길', 'gil', 'road']], end: 'Four words, written by you. That is ShiHangul.',
+    load: (c, ok, bad) => HANGUL[c] ? ok(hangulData(HANGUL[c])) : bad() }
+};
+/* Hangul, stroke by stroke, in the usual order: each stroke is the line the pen follows, on a 100 by 100 square
+   (0,0 top left). hangulData() turns them into what Hanzi Writer wants: the same lines in its own 1024 square with y
+   pointing up, and for each stroke an outline (the line made 7 units thick with round ends and corners). */
+const HANGUL = {
+  '나': [[[24,24],[24,68],[54,68]], [[70,12],[70,90]], [[70,49],[88,49]]],
+  '산': [[[36,10],[31,28],[15,46]], [[33,24],[53,46]], [[71,8],[71,56]], [[71,31],[88,31]], [[27,64],[27,88],[82,88]]],
+  '물': [[[31,9],[31,35]], [[31,9],[69,9],[69,35]], [[31,35],[69,35]], [[14,48],[86,48]], [[50,48],[50,59]], [[29,66],[71,66],[71,77]], [[29,77],[71,77]], [[29,77],[29,89],[73,89]]],
+  '길': [[[18,15],[53,15],[47,34],[30,49]], [[73,7],[73,55]], [[29,63],[75,63],[75,75]], [[29,75],[75,75]], [[29,75],[29,89],[77,89]]]
+};
+function hangulData(lines) {
+  const R = 36, P = ([x, y]) => [Math.round(x * 10.24), Math.round(900 - y * 10.24)];
+  const poly = pts => { let a = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }); if (a < 0) pts.reverse();   // every piece turns the same way, so overlapping pieces add up
+    return 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z'; };
+  const dot = ([x, y]) => poly([...Array(20)].map((_, i) => [x + R * Math.cos(i * Math.PI / 10), y + R * Math.sin(i * Math.PI / 10)]));
+  const bar = ([x1, y1], [x2, y2]) => { const d = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / d * R, ny = (x2 - x1) / d * R;
+    return poly([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]]); };
+  const medians = lines.map(l => l.map(P));
+  return { strokes: medians.map(m => m.map(dot).join('') + m.slice(1).map((p, i) => bar(m[i], p)).join('')), medians };
+}
+
+const root = document.documentElement, INK = '#1C1A19';
 const $ = id => document.getElementById(id);
 const box = $('box'), hw = $('hw'), statusEl = $('status'), sheet = $('sheet'), showBtn = $('show');
-let at = 0, writer = null, size = 0, busy = false;
+let app = APPS[root.dataset.app] ? root.dataset.app : 'hanzi', A = APPS[app];
+let at = 0, writer = null, size = 0, busy = false, run = 0;
 
+/* ---------- the writing box ---------- */
 const say = (t, ok) => { statusEl.textContent = t; statusEl.classList.toggle('ok', !!ok); };
-WORDS.forEach(() => { const c = document.createElement('span'); c.className = 'cell'; sheet.appendChild(c); });
+const accent = () => getComputedStyle(root).getPropertyValue('--acc').trim() || '#B23A2C';
+const opts = o => A.load ? { ...o, charDataLoader: A.load } : o;
+A.words.forEach(() => { const c = document.createElement('span'); c.className = 'cell'; sheet.appendChild(c); });
 
 function setWord() {
-  const [hz, py, en] = WORDS[at];
-  $('pEn').textContent = en; $('pHz').textContent = hz; $('pPy').textContent = py;
+  const [hz, py, en] = A.words[at];
+  $('pEn').textContent = en; $('pHz').textContent = hz; $('pHz').lang = A.lang; $('pPy').textContent = py;
   [...sheet.children].forEach((c, n) => c.classList.toggle('now', n === at));
   box.classList.remove('ok');
+  box.setAttribute('aria-label', `Writing box. Draw the ${A.what} stroke by stroke.`);
   hw.textContent = '';
   size = box.clientWidth;
-  writer = HanziWriter.create(hw, hz, { width: size, height: size, padding: Math.round(size * .12), showOutline: true, showCharacter: false,
-    strokeColor: INK, outlineColor: '#E6E0DB', drawingColor: INK, drawingWidth: 9, highlightColor: RED, highlightOnComplete: false,
-    showHintAfterMisses: 1, strokeAnimationSpeed: 1.25, delayBetweenStrokes: 110, leniency: 1.25 });
+  writer = HanziWriter.create(hw, hz, opts({ width: size, height: size, padding: Math.round(size * .12), showOutline: true, showCharacter: false,
+    strokeColor: INK, outlineColor: '#E6E0DB', drawingColor: INK, drawingWidth: 9, highlightColor: accent(), highlightOnComplete: false,
+    showHintAfterMisses: 1, strokeAnimationSpeed: 1.25, delayBetweenStrokes: 110, leniency: 1.25,
+    onLoadCharDataError: () => { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; } }));
   quiz('Draw over the grey strokes');
 }
 function quiz(first) {
@@ -423,31 +661,62 @@ function quiz(first) {
   say(first);
   writer.quiz({
     onCorrectStroke: d => { const all = d.strokeNum + 1 + d.strokesRemaining; if (d.strokesRemaining) say(`${d.strokeNum + 1} of ${all} strokes`); },
-    onMistake: () => say('Not that one. The red line shows the way.'),
+    onMistake: () => say('Not that one. The coloured line shows the way.'),
     onComplete: wrote
   });
 }
 function wrote() {
-  const hz = WORDS[at][0], cell = sheet.children[at];
+  const hz = A.words[at][0], cell = sheet.children[at], mine = run;
   box.classList.add('ok'); say('Correct ✓', true); showBtn.hidden = true; busy = true;
   cell.classList.remove('now'); cell.classList.add('got'); cell.textContent = '';
-  HanziWriter.create(cell, hz, { width: 52, height: 52, padding: 6, showOutline: false, showCharacter: true, strokeColor: INK });
+  HanziWriter.create(cell, hz, opts({ width: 52, height: 52, padding: 6, showOutline: false, showCharacter: true, strokeColor: INK }));
   setTimeout(() => {
-    if (at < WORDS.length - 1) { at++; setWord(); return; }
-    say('Four characters, written by you. That is ShiHanzi.', true);
+    if (mine !== run) return;   // the app was switched meanwhile
+    if (at < A.words.length - 1) { at++; setWord(); return; }
+    say(A.end, true);
     showBtn.hidden = false; showBtn.textContent = 'Write them again'; busy = 'end';
   }, 1300);
 }
+function restart() { run++; at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); if (window.HanziWriter) setWord(); }
 showBtn.addEventListener('click', () => {
-  if (busy === 'end') { at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); setWord(); return; }
+  if (busy === 'end') { restart(); return; }
   if (busy) return;
+  const mine = run;
   busy = true; writer.cancelQuiz(); say('Watch the order of the strokes'); showBtn.hidden = true;
-  writer.animateCharacter({ onComplete: () => setTimeout(() => { writer.hideCharacter({ duration: 250 }); quiz('Now you'); }, 700) });
+  writer.animateCharacter({ onComplete: () => setTimeout(() => { if (mine !== run) return; writer.hideCharacter({ duration: 250 }); quiz('Now you'); }, 700) });
 });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (writer && box.clientWidth !== size && busy !== 'end') setWord(); }, 200); });
 addEventListener('DOMContentLoaded', () => { if (window.HanziWriter) setWord(); else { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; } });
 
-/* ---------- the waiting list (same list as the first waiting-list page) ---------- */
+/* ---------- switching app ---------- */
+function paintApp() {
+  document.title = A.title;
+  document.querySelectorAll('[data-pick][aria-pressed]').forEach(b => b.setAttribute('aria-pressed', b.dataset.pick === app));
+  document.querySelectorAll('[data-name]').forEach(e => { e.textContent = A.name; });
+  const q = app === 'hanzi' ? '' : '?app=' + app;
+  document.querySelectorAll('[data-keep]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + q; });   // Privacy and Support keep the app you picked
+  document.querySelectorAll('[data-home]').forEach(a => { a.href = './' + q; });
+}
+function setApp(next) {
+  if (!APPS[next] || next === app) return;
+  app = next; A = APPS[app];
+  root.classList.add('swap'); setTimeout(() => root.classList.remove('swap'), 450);
+  root.dataset.app = app;
+  const u = new URL(location.href); if (app === 'hanzi') u.searchParams.delete('app'); else u.searchParams.set('app', app);
+  history.replaceState(null, '', u);
+  paintApp(); restart();
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-pick]'); if (!b || e.metaKey || e.ctrlKey || e.shiftKey) return;
+  e.preventDefault();
+  const inHero = b.closest('.pick');
+  setApp(b.dataset.pick);
+  if (!inHero) scrollTo({ top: 0 });   // a link further down the page: show the app from its top
+});
+document.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('.pick-b')) { e.preventDefault(); e.target.click(); } });   // they are links that act as buttons
+paintApp();
+
+/* ---------- the waiting list (same list as the first waiting-list page; the source says which app) ---------- */
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
 const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 const joined = () => document.querySelectorAll('.signup').forEach(s => s.classList.add('joined'));
@@ -462,7 +731,7 @@ document.querySelectorAll('.signup').forEach(s => {
     go.disabled = true; go.textContent = 'Joining…'; msg.textContent = '';
     try {
       const r = await fetch(SB_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_email: v, p_source: new URLSearchParams(location.search).get('ref') || 'site' }) });
+        body: JSON.stringify({ p_email: v, p_source: new URLSearchParams(location.search).get('ref') || (app === 'hanzi' ? 'site' : 'site-' + app) }) });
       if (!r.ok) throw new Error(r.status);
       joined();
     } catch (err) {
