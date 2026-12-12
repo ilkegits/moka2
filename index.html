@@ -2394,8 +2394,13 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .story-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:23px;letter-spacing:.02em;color:var(--seal)}   /* the story title is red (ilkem) */
 .story-en{font-size:14.5px;color:var(--muted)}
 .story>.read-note,.story>.story-meta{margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line-2);font-size:13.5px}
-.story>.rd-other{display:inline-block;margin:2px 0 0;padding-left:0}
-.story>.rd-other+.rd-other{margin-left:16px}
+/* 3.45.293 (ilkem: no Different story while reading, you can go back for a new one; Report a problem "should be just a flag"):
+   the end line and a small grey flag share the hairline row; the flag is 18px to see, 44px to tap */
+.story>.rd-foot{display:flex;align-items:flex-start;gap:8px;margin:28px 0 0;padding-top:14px;border-top:1px solid var(--line-2)}
+.rd-foot>.read-note,.rd-foot>.story-meta{flex:1;min-width:0;margin:0;font-size:13.5px}
+.rd-flag{flex:none;width:44px;height:44px;margin:-12px -12px -12px 0;display:grid;place-items:center;color:var(--muted);opacity:.7;border-radius:12px}
+.rd-flag svg{width:18px;height:18px}
+.rd-flag:active{opacity:1;background:var(--card-2)}
 .story .story-stamp{top:0;right:0}
 .story-cover{padding:24px 18px 18px;text-align:center}
 .cover-zh{margin:0;font-family:var(--hanzi);font-weight:600;font-size:34px;line-height:1.2;letter-spacing:.04em;color:var(--ink)}
@@ -10282,7 +10287,7 @@ function ReadView() {
   if (S.readId) return `<div class="screen fade-in">
     ${s ? StoryBar('read-back') : `<header class="bar"><button class="icon-btn" data-act="read-back" aria-label="Back">${I.back}</button><div class="bar-title">Finished story</div><div style="width:42px"></div></header>`}
     ${s ? `${StoryCard(s, `<div class="story-stamp" aria-label="Finished, ${s.hsk ? HSK_NAME(s.hsk) : 'not on the HSK lists'}"><b>读完</b><span>${s.hsk ? HSK_NAME(s.hsk) : 'HSK —'}</span></div>
-        <p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p><button class="link-btn rd-other" data-act="report-story">Report a problem</button>`)}`
+        <div class="rd-foot"><p class="story-meta">Finished ${shortDate(s.done)}${s.learned?.length ? ` · added ${s.learned.map(esc).join('、')} to your word bank` : ''}</p><button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}`
       : '<div class="empty"><p>This story is no longer saved.</p></div>'}
   </div>`;
   const st = practiceStreak(), tk = dayKey(Date.now()), readToday = db.readDone.some(x => dayKey(x.done) === tk);
@@ -10290,7 +10295,7 @@ function ReadView() {
   // 3.45.121: an open story is a quiet page of its own: no Stories heading, no reading card; the back arrow closes the book again
   if (s?.opened) return `<div class="screen fade-in">
     ${StoryBar('read-shut')}
-    ${StoryCard(s, `${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="link-btn rd-other" data-act="read-new">Different story</button><button class="link-btn rd-other" data-act="report-story">Report a problem</button>`)}
+    ${StoryCard(s, `<div class="rd-foot">${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}
     <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
   </div>`;
   return `<div class="screen fade-in">
@@ -17402,7 +17407,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.292';
+const APP_VERSION = '3.45.293';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
