@@ -2,7 +2,7 @@
 # shows up in TestFlight after Apple has processed it (usually 5 to 30 minutes). Run by hand only:
 #   gh workflow run testflight.yml -R ilkegits/moka2
 # Needs the secrets ASC_KEY_P8, ASC_KEY_ID, ASC_ISSUER_ID and APPLE_TEAM_ID (made by ~/.shicards/apple-setup.sh).
-# Signing: every run makes its own Apple Distribution certificate and App Store profile through the App Store Connect
+# Signing: every run makes its own Apple Distribution certificate and App Store profiles (the app, its widgets) through the App Store Connect
 # API (ios-app/asc.mjs) and removes both at the end, so no signing key is stored anywhere. The built app is never kept
 # as a download: Fontshare's licence allows its fonts inside the app, not handed out as files.
 name: TestFlight
@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - name: Apple account ready (app ID, Sign in with Apple, app in App Store Connect)
+      - name: Apple account ready (app ID, Sign in with Apple, app in App Store Connect; registers the widgets' ID once)
         run: node asc.mjs check
       - name: Newest Xcode (Apple takes uploads only from Xcode 26 or later)
         run: |
@@ -68,22 +68,27 @@ jobs:
           PROFILE_ID=$(node asc.mjs profile "$CERT_ID" "$NAME" "$S/app.mobileprovision")
           echo "PROFILE_ID=$PROFILE_ID" >> "$GITHUB_ENV"
           echo "PROFILE_NAME=$NAME" >> "$GITHUB_ENV"
-          UUID=$(security cms -D -i "$S/app.mobileprovision" | plutil -extract UUID raw -)
-          for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
-            mkdir -p "$D"; cp "$S/app.mobileprovision" "$D/$UUID.mobileprovision"
+          # the home-screen widgets (ios/App/ShiWidgets) are signed with a profile of their own
+          WNAME="ShiHanzi Widgets CI $BUILD_NO"
+          WPROFILE_ID=$(node asc.mjs profile "$CERT_ID" "$WNAME" "$S/widgets.mobileprovision" widgets)
+          echo "WPROFILE_ID=$WPROFILE_ID" >> "$GITHUB_ENV"
+          echo "WPROFILE_NAME=$WNAME" >> "$GITHUB_ENV"
+          for F in app widgets; do
+            UUID=$(security cms -D -i "$S/$F.mobileprovision" | plutil -extract UUID raw -)
+            for D in "$HOME/Library/MobileDevice/Provisioning Profiles" "$HOME/Library/Developer/Xcode/UserData/Provisioning Profiles"; do
+              mkdir -p "$D"; cp "$S/$F.mobileprovision" "$D/$UUID.mobileprovision"
+            done
           done
-      - name: Sign the app target by hand with this run's profile
-        run: |
-          P=ios/App/App.xcodeproj/project.pbxproj
-          [ "$(grep -c 'CODE_SIGN_STYLE = Automatic;' $P)" = 2 ]
-          sed -i '' "s|CODE_SIGN_STYLE = Automatic;|CODE_SIGN_STYLE = Manual; DEVELOPMENT_TEAM = $TEAM_ID; PROVISIONING_PROFILE_SPECIFIER = \"$PROFILE_NAME\"; \"CODE_SIGN_IDENTITY[sdk=iphoneos*]\" = \"Apple Distribution\";|" $P
-          grep -c 'CODE_SIGN_STYLE = Manual;' $P
+      - name: Sign the app and its widgets by hand with this run's profiles
+        run: node sign-project.mjs
       - name: Archive (version 1.0, build ${{ github.run_number }}.${{ github.run_attempt }})
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ShiHanzi.xcarchive" \
             CURRENT_PROJECT_VERSION="$BUILD_NO" archive -quiet
-          codesign -d --entitlements :- "$RUNNER_TEMP/ShiHanzi.xcarchive/Products/Applications/App.app" | grep -q applesignin
+          A="$RUNNER_TEMP/ShiHanzi.xcarchive/Products/Applications/App.app"
+          codesign -d --entitlements :- "$A" | grep -q applesignin
+          codesign -d --entitlements :- "$A/PlugIns/ShiWidgets.appex" | grep -q "$TEAM_ID.app.shihanzi.shared"   # the keychain group it shares with the app
       - name: Send to App Store Connect
         run: |
           mkdir -p "$HOME/private_keys"
@@ -93,7 +98,7 @@ jobs:
           plutil -replace signingStyle -string manual "$E"
           plutil -insert teamID -string "$TEAM_ID" "$E"
           plutil -insert signingCertificate -string "Apple Distribution" "$E"
-          plutil -insert provisioningProfiles -json "{\"app.shihanzi.ios\":\"$PROFILE_NAME\"}" "$E"
+          plutil -insert provisioningProfiles -json "{\"app.shihanzi.ios\":\"$PROFILE_NAME\",\"app.shihanzi.ios.widgets\":\"$WPROFILE_NAME\"}" "$E"
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/ShiHanzi.xcarchive" -exportOptionsPlist "$E" \
             -exportPath "$RUNNER_TEMP/export" \
             -authenticationKeyPath "$HOME/private_keys/AuthKey_$ASC_KEY_ID.p8" \
@@ -103,5 +108,5 @@ jobs:
       - name: Remove this run's certificate and profile
         if: always()
         run: |
-          [ -z "${CERT_ID:-}" ] || node asc.mjs cleanup "$CERT_ID" "${PROFILE_ID:-}"
+          [ -z "${CERT_ID:-}" ] || node asc.mjs cleanup "$CERT_ID" "${PROFILE_ID:-}" "${WPROFILE_ID:-}"
           rm -rf "$HOME/private_keys" "$RUNNER_TEMP/sign"

@@ -36,6 +36,7 @@ jobs:
           ! grep -q selftest www/index.html
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/device" CODE_SIGNING_ALLOWED=NO build -quiet
           du -sh "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app
+          test -f "$RUNNER_TEMP"/device/Build/Products/Release-iphoneos/App.app/PlugIns/ShiWidgets.appex/ShiWidgets || { echo "the widgets are not inside the app"; exit 1; }
       - name: Crash-report symbols (dSYM) match the app, privacy manifest is inside
         run: |
           P="$RUNNER_TEMP/device/Build/Products/Release-iphoneos"
@@ -52,7 +53,10 @@ jobs:
           SHI_SELFTEST: '1'
         run: |
           npm run sync
-          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGNING_ALLOWED=NO build -quiet
+          # signed for this computer only ("-"), so the app and its widgets carry their keychain group (Shared/ShiWidgetData.swift)
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Debug -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/sim" CODE_SIGN_STYLE=Manual CODE_SIGN_IDENTITY=- DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build -quiet
+          A="$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app"
+          for B in "$A" "$A/PlugIns/ShiWidgets.appex"; do echo "$B"; codesign -d --entitlements :- "$B" 2>/dev/null | grep -A3 keychain || true; done
       - name: Run it in an iPhone simulator
         run: bash simulator.sh "$RUNNER_TEMP/sim/Build/Products/Debug-iphonesimulator/App.app" "$RUNNER_TEMP/result/iphone" iphone
       - name: Run it in an iPad simulator

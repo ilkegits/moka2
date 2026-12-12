@@ -7,6 +7,7 @@ class AppViewController: CAPBridgeViewController {
     override func capacitorDidLoad() {
         bridge?.registerPluginInstance(SignInPlugin())
         bridge?.registerPluginInstance(SystemPlugin())
+        bridge?.registerPluginInstance(WidgetPlugin())
     }
 }
 

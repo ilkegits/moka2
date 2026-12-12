@@ -172,6 +172,73 @@
     });
     await shot('7-web-page', async () => { await check('safari', () => { webPage('privacy.html'); return true; }); });   // last: it covers the app
   } else {
+    // the home-screen widgets on iPhone (ios/App/ShiWidgets). The simulator's home screen can't be given a widget by a
+    // script, so the widgets' own views draw what the home screen would show, from what the app handed over
+    // (WidgetPlugin.render, in test builds only), for today and for tomorrow; simulator.sh checks the system knows them
+    closeSheet(); await wait(700);
+    Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
+    const W = Capacitor.Plugins.Widget, tomorrow = dayStart(Date.now(), 1) + 3600e3;
+    const word = { day: dayKey(Date.now()), h: '朋友', p: 'péngyou', e: 'friend', lv: 1, py: 'péngyou', en: ['friend'] };
+    const ahead = { day: dayKey(dayStart(Date.now(), 1)), h: '茶', p: 'chá', e: 'tea', lv: 1, py: 'chá', en: ['tea'] };
+    const drawn = [], draw = async (label, which, at) => { const r = await W.render({ which, at: at || Date.now() }); drawn.push([label, r.png]); return r; };
+    const board = name => shot(name, async () => {   // the pictures drawn so far, side by side, for the screenshot
+      document.getElementById('wTest')?.remove();
+      const b = document.createElement('div'); b.id = 'wTest';
+      b.style.cssText = 'position:fixed;inset:0;z-index:99999;background:#7d8b99;display:flex;flex-wrap:wrap;align-content:flex-start;gap:14px;padding:70px 14px;overflow:auto';
+      b.innerHTML = drawn.map(([l, png]) => `<figure style="margin:0;color:#fff;font:600 12px system-ui"><img src="data:image/png;base64,${png}" style="display:block;height:110px">${l}</figure>`).join('');
+      document.body.append(b); drawn.length = 0;
+    });
+    await check('widget', async () => {
+      must(Capacitor.isPluginAvailable('Widget') && NAT.widget && NAT.streakWidget && !NAT.pinWidget, 'no widget part, or an Add-widget question that iPhone has not got');
+      const n = await NAT.widget([{ ...word, rev: false }, { ...ahead }]);
+      must(n === 0, n + ' widgets on a new simulator’s home screen');
+      const a = await draw('gold, 朋友 under it', 'word');
+      must(a.day === word.day && a.have && !a.open, 'today: ' + JSON.stringify({ day: a.day, have: a.have, open: a.open }));
+      return true;
+    });
+    await check('widgetReveal', async () => {   // a tap on the gold (RevealWord): uncovered on the widget, and the app hears it
+      await W.reveal();
+      const s = await W.seen(); must(s.h === word.h && s.day === word.day, 'not uncovered: ' + JSON.stringify(s));
+      document.dispatchEvent(new Event('visibilitychange')); for (let i = 0; i < 20 && NAT.widgetSeen?.h !== word.h; i++) await wait(250);
+      must(NAT.widgetSeen?.h === word.h, 'the app did not hear it: ' + JSON.stringify(NAT.widgetSeen));
+      const a = await draw('tapped: 朋友', 'word'); must(a.open, 'still gold');
+      return true;
+    });
+    await check('widgetTomorrow', async () => {   // after midnight the next day's word is under gold again
+      const a = await draw('tomorrow: gold, 茶 under it', 'word', tomorrow);
+      return must(a.day === ahead.day && a.have && !a.open, 'tomorrow: ' + JSON.stringify({ day: a.day, have: a.have, open: a.open }));
+    });
+    const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
+    await check('streakWidget', async () => {
+      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture before any was sent');
+      db.roundFrom = 1; for (const back of [0, 1, 2]) db.days[dayKey(dayStart(t, -back))] = { decks: {}, round: 1 };   // practised today and the two days before
+      const days = week();
+      must(days[0].n === 3 && days[0].mode === 'done' && days[1].mode === 'wait' && days.length === 7, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
+      const n = await NAT.streakWidget(days);
+      must(n === 0, n + ' streak widgets on a new simulator’s home screen');
+      a = await draw('3 days, practised', 'streakSmall'); must(a.own, 'today’s small picture missing');
+      a = await draw('3 days, practised', 'streakMedium'); must(a.own, 'today’s medium picture missing');
+      a = await draw('tomorrow: waiting', 'streakMedium', tomorrow); must(a.own && a.day === ahead.day, 'tomorrow’s picture missing');
+      return true;
+    });
+    await board('widget-1-drawn');
+    document.getElementById('wTest')?.remove();
+    await check('widgetTap', async () => {   // what a tap on Word of the day does: the app opens on today's word
+      nav('#/read'); await wait(1200);
+      console.log('SIM openurl shihanzi-widget://word');
+      for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
+      return must(document.querySelector('.hdx') && location.hash === '#/', 'today’s word did not open, on ' + location.hash);
+    });
+    await shot('widget-2-tapped');
+    hdxClose(true); await wait(700);
+    await check('streakTap', async () => {
+      nav('#/read'); await wait(1200);
+      console.log('SIM openurl shihanzi-widget://streak');
+      for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
+      return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
+    });
+    nav('#/'); await wait(700);
+    window.acctGate = () => {}; Object.defineProperty(CLOUD, 'user', { get: () => null, configurable: true });
     await shot('6-reminder', async () => { closeSheet(); await wait(700); remindSheet(); });
     await shot('7-safari', async () => { closeSheet(); await wait(700); await check('safari', () => { webPage('privacy.html'); return true; }); });   // last but one: it covers the app
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up

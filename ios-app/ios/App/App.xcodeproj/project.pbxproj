@@ -7,6 +7,14 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		B1D6E7000000000000000011 /* ShiWidgets.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000002 /* ShiWidgets.swift */; };
+		B1D6E7000000000000000012 /* ShiWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000006 /* ShiWidgetData.swift */; };
+		B1D6E7000000000000000013 /* ShiWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000007 /* ShiWidgetViews.swift */; };
+		B1D6E7000000000000000014 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000005 /* Assets.xcassets */; };
+		B1D6E7000000000000000015 /* ShiWidgetData.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000006 /* ShiWidgetData.swift */; };
+		B1D6E7000000000000000016 /* ShiWidgetViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000007 /* ShiWidgetViews.swift */; };
+		B1D6E7000000000000000017 /* WidgetPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000008 /* WidgetPlugin.swift */; };
+		B1D6E7000000000000000018 /* ShiWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = B1D6E7000000000000000001 /* ShiWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		2FAD9763203C412B000D30F8 /* config.xml in Resources */ = {isa = PBXBuildFile; fileRef = 2FAD9762203C412B000D30F8 /* config.xml */; };
 		4D22ABE92AF431CB00220026 /* CapApp-SPM in Frameworks */ = {isa = PBXBuildFile; productRef = 4D22ABE82AF431CB00220026 /* CapApp-SPM */; };
 		50379B232058CBB4000EE86E /* capacitor.config.json in Resources */ = {isa = PBXBuildFile; fileRef = 50379B222058CBB4000EE86E /* capacitor.config.json */; };
@@ -22,7 +30,39 @@
 		A1C0DE010000000000000003 /* SystemPlugin.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0DE010000000000000004 /* SystemPlugin.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		B1D6E7000000000000000051 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 504EC2FC1FED79650016851F /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = B1D6E7000000000000000041;
+			remoteInfo = ShiWidgets;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		B1D6E7000000000000000034 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				B1D6E7000000000000000018 /* ShiWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
 /* Begin PBXFileReference section */
+		B1D6E7000000000000000001 /* ShiWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = ShiWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B1D6E7000000000000000002 /* ShiWidgets.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiWidgets.swift; sourceTree = "<group>"; };
+		B1D6E7000000000000000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B1D6E7000000000000000004 /* ShiWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = ShiWidgets.entitlements; sourceTree = "<group>"; };
+		B1D6E7000000000000000005 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B1D6E7000000000000000006 /* ShiWidgetData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiWidgetData.swift; sourceTree = "<group>"; };
+		B1D6E7000000000000000007 /* ShiWidgetViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShiWidgetViews.swift; sourceTree = "<group>"; };
+		B1D6E7000000000000000008 /* WidgetPlugin.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetPlugin.swift; sourceTree = "<group>"; };
 		2FAD9762203C412B000D30F8 /* config.xml */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = config.xml; sourceTree = "<group>"; };
 		50379B222058CBB4000EE86E /* capacitor.config.json */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = text.json; path = capacitor.config.json; sourceTree = "<group>"; };
 		504EC3041FED79650016851F /* App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = App.app; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -48,6 +88,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B1D6E7000000000000000032 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -55,6 +102,8 @@
 			isa = PBXGroup;
 			children = (
 				504EC3061FED79650016851F /* App */,
+				B1D6E7000000000000000022 /* Shared */,
+				B1D6E7000000000000000021 /* ShiWidgets */,
 				504EC3051FED79650016851F /* Products */,
 			);
 			sourceTree = "<group>";
@@ -63,6 +112,7 @@
 			isa = PBXGroup;
 			children = (
 				504EC3041FED79650016851F /* App.app */,
+				B1D6E7000000000000000001 /* ShiWidgets.appex */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -77,6 +127,7 @@
 				9575E848302683D5004C1ED7 /* SceneDelegate.swift */,
 				A1C0DE010000000000000002 /* SignInPlugin.swift */,
 				A1C0DE010000000000000004 /* SystemPlugin.swift */,
+				B1D6E7000000000000000008 /* WidgetPlugin.swift */,
 				504EC30E1FED79650016851F /* Assets.xcassets */,
 				504EC3101FED79650016851F /* LaunchScreen.storyboard */,
 				504EC3131FED79650016851F /* Info.plist */,
@@ -85,6 +136,26 @@
 				50B271D01FEDC1A000F3C39B /* public */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		B1D6E7000000000000000021 /* ShiWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				B1D6E7000000000000000002 /* ShiWidgets.swift */,
+				B1D6E7000000000000000005 /* Assets.xcassets */,
+				B1D6E7000000000000000003 /* Info.plist */,
+				B1D6E7000000000000000004 /* ShiWidgets.entitlements */,
+			);
+			path = ShiWidgets;
+			sourceTree = "<group>";
+		};
+		B1D6E7000000000000000022 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				B1D6E7000000000000000006 /* ShiWidgetData.swift */,
+				B1D6E7000000000000000007 /* ShiWidgetViews.swift */,
+			);
+			path = Shared;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -97,10 +168,12 @@
 				504EC3001FED79650016851F /* Sources */,
 				504EC3011FED79650016851F /* Frameworks */,
 				504EC3021FED79650016851F /* Resources */,
+				B1D6E7000000000000000034 /* Embed Foundation Extensions */,
 			);
 			buildRules = (
 			);
 			dependencies = (
+				B1D6E7000000000000000052 /* PBXTargetDependency */,
 			);
 			name = App;
 			packageProductDependencies = (
@@ -109,6 +182,23 @@
 			productName = App;
 			productReference = 504EC3041FED79650016851F /* App.app */;
 			productType = "com.apple.product-type.application";
+		};
+		B1D6E7000000000000000041 /* ShiWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B1D6E7000000000000000042 /* Build configuration list for PBXNativeTarget "ShiWidgets" */;
+			buildPhases = (
+				B1D6E7000000000000000031 /* Sources */,
+				B1D6E7000000000000000032 /* Frameworks */,
+				B1D6E7000000000000000033 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = ShiWidgets;
+			productName = ShiWidgets;
+			productReference = B1D6E7000000000000000001 /* ShiWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
 		};
 /* End PBXNativeTarget section */
 
@@ -123,6 +213,9 @@
 						CreatedOnToolsVersion = 9.2;
 						LastSwiftMigration = 1100;
 						ProvisioningStyle = Automatic;
+					};
+					B1D6E7000000000000000041 = {
+						CreatedOnToolsVersion = 16.0;
 					};
 				};
 			};
@@ -143,6 +236,7 @@
 			projectRoot = "";
 			targets = (
 				504EC3031FED79650016851F /* App */,
+				B1D6E7000000000000000041 /* ShiWidgets */,
 			);
 		};
 /* End PBXProject section */
@@ -161,6 +255,14 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B1D6E7000000000000000033 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1D6E7000000000000000014 /* Assets.xcassets in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -174,10 +276,31 @@
 				9575E849302683D7004C1ED7 /* SceneDelegate.swift in Sources */,
 				A1C0DE010000000000000001 /* SignInPlugin.swift in Sources */,
 				A1C0DE010000000000000003 /* SystemPlugin.swift in Sources */,
+				B1D6E7000000000000000017 /* WidgetPlugin.swift in Sources */,
+				B1D6E7000000000000000015 /* ShiWidgetData.swift in Sources */,
+				B1D6E7000000000000000016 /* ShiWidgetViews.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B1D6E7000000000000000031 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1D6E7000000000000000011 /* ShiWidgets.swift in Sources */,
+				B1D6E7000000000000000012 /* ShiWidgetData.swift in Sources */,
+				B1D6E7000000000000000013 /* ShiWidgetViews.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		B1D6E7000000000000000052 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = B1D6E7000000000000000041 /* ShiWidgets */;
+			targetProxy = B1D6E7000000000000000051 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin PBXVariantGroup section */
 		504EC3101FED79650016851F /* LaunchScreen.storyboard */ = {
@@ -344,6 +467,54 @@
 			};
 			name = Release;
 		};
+		B1D6E7000000000000000043 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShiWidgets/ShiWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShiWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.shihanzi.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B1D6E7000000000000000044 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = ShiWidgets/ShiWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = ShiWidgets/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = app.shihanzi.ios.widgets;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SKIP_INSTALL = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -361,6 +532,15 @@
 			buildConfigurations = (
 				504EC3171FED79650016851F /* Debug */,
 				504EC3181FED79650016851F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B1D6E7000000000000000042 /* Build configuration list for PBXNativeTarget "ShiWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B1D6E7000000000000000043 /* Debug */,
+				B1D6E7000000000000000044 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
