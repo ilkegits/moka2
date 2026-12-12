@@ -807,6 +807,31 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body{--jade-hi:#12A672}
 .tq-go.btn-jade{background:linear-gradient(#38C48E,var(--jade-hi) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .tq-body .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
+.tqs-say.hear{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tqs-say.hear:active{transform:scale(.96)}
+/* 3.45.288 the speaker: a round soft-red chip with the app's sound mark; its waves pulse while the word is said */
+.tq-spk{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--seal-soft);color:var(--seal-btn)}
+.tq-spk svg{width:21px;height:21px;stroke-width:2.2}
+.on .tq-spk svg path+path{animation:spkWave .5s ease-in-out 3 alternate}
+@keyframes spkWave{to{opacity:.2}}
+.tq-hear{position:relative;display:inline-block;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tq-hear:active{transform:scale(.96)}
+.tq-hear .tq-spk{position:absolute;left:100%;top:50%;margin:-18px 0 0 12px}
+/* 3.45.288 the found grid card turns over: its word big and green, the other side in a soft green tag */
+.tq-body .qb-card.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+@keyframes qbFlip{from{transform:perspective(700px) rotateY(-85deg);opacity:.5}to{transform:none;opacity:1}}
+.tq-body .qb-card .qb-top{margin:0 0 8px;font:500 15px/1 var(--ui);color:var(--jade-hi)}
+.tq-body .qb-card .qb-more{margin-top:14px;max-width:calc(100% - 20px);padding:6px 12px;border-radius:12px;background:var(--jade-soft);display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:600 14px/1.15 var(--ui);color:var(--ink-2)}
+.tq-body .qb-card .qb-more i{font-style:normal;font-weight:500;color:var(--jade-hi)}
+.tq-body .qb-card .qb-more span[lang]{font:400 21px/1 var(--hanzi);color:var(--ink)}
+.tq-body .qb-card.yes b,.tq-body .qb-card.yes b.en,.tq-body .tqs-opt.yes b,.tq-body .tqs-opt.yes .py{color:var(--jade-hi)}
+/* 3.45.288 a wrong guess: shakes, then sits greyed and flat with a faint red edge, out of the game */
+.tq .tq-body .qb-card.gone:disabled,.tq-body .tqs-opt.gone{opacity:.5;background:color-mix(in srgb,var(--card) 55%,#ECE4D6);transform:translateY(3px);
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E8DFD0)}
+.tq-body .gone b,.tq-body .gone b.en,.tq-body .gone .py{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
+.tq-body .gone.no{animation:tqNo .4s}
+@keyframes tqNo{0%,100%{translate:0}20%{translate:-8px}40%{translate:7px}60%{translate:-4px}80%{translate:3px}}
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
@@ -16949,23 +16974,34 @@ function testOpts(d) {   // the four cards of this question: same deck first, th
   const others = shuffle(testPool(d).filter(x => x.hanzi !== c.hanzi && x.en !== c.en)).sort((a, b) => rank(a) - rank(b));
   T.say = T.i % 2 === 1;   // 3.45.280 (ilkem: "it doesn't always have to be the 2x2 grid"): every other question Shi Shi asks it, three answers in a column
   T.opts = shuffle([c, ...others.slice(0, T.say ? 2 : 3)].map(x => ({ h: x.hanzi, p: x.pinyin, en: x.en }))); T.pick = null; T.ok = false;
+  T.wrong = new Set(); T.lastWrong = -1;   // 3.45.288: the wrong guesses of this question, greyed out; you guess on until you find it
 }
+/* 3.45.288 (ilkem: the found card "doesn't look very aesthetically pleasing" with the word, pinyin and character piled up):
+   the right card turns over; what it showed stays the big word, in green, and its other side sits under it in a soft green
+   tag: the pinyin and the character under an English card, the English under a character card (its pinyin over it, as in
+   Shi Shi's rows). A wrong guess shakes, then greys out and can't be picked again */
 function testCard(o, k, c) {
-  const T = S.test, done = T.pick != null, right = o.h === c.hanzi, cls = !done ? '' : right ? ' yes' : k === T.pick ? ' bad' : ' off';
-  const sz = [74, 74, 54, 40, 31][Math.min(4, [...o.h].length)] * (done && right ? .8 : 1);
-  const face = T.en ? `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>` : `<b class="en">${esc(o.en)}</b>`;
-  return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${face}${done && right ? `<span class="py">${esc(PY(o.h, o.p))}</span>${T.en ? `<span class="en">${esc(o.en)}</span>` : `<span class="en" lang="zh">${esc(o.h)}</span>`}` : ''}</button>`;
+  const T = S.test, done = T.pick != null, right = o.h === c.hanzi, gone = T.wrong.has(k), found = done && right;
+  const cls = found ? ' yes' : gone ? ' gone' + (k === T.lastWrong ? ' no' : '') : done ? ' off' : '';
+  const sz = [74, 74, 54, 40, 31][Math.min(4, [...o.h].length)] * (found ? .74 : 1);
+  const hz = `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>`;
+  const face = T.en ? (found ? `<span class="qb-top">${esc(PY(o.h, o.p))}</span>${hz}<span class="qb-more">${esc(o.en)}</span>` : hz)
+    : `<b class="en">${esc(o.en)}</b>` + (found ? `<span class="qb-more"><i>${esc(PY(o.h, o.p))}</i><span lang="zh">${esc(o.h)}</span></span>` : '');
+  return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done || gone ? ' disabled' : ''}>${face}</button>`;
 }
+/* 3.45.288 (ilkem: "whenever a hanzi is asked for ... they should first be able to listen to the hanzi"): the asked characters
+   carry a round speaker; tapping them says the word */
+const tqHear = (c, inner) => `<button class="tq-hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it">${inner}<span class="tq-spk">${I.sound}</span></button>`;
 /* 3.45.280 the other kind of question: Shi Shi (head to feet, ilkem's pick: the path's shiBody) says the word in a speech
    bubble; the answers are three wide rows under him. He looks focused while you think, happy once you have it */
 function testSay(d, c) {
   const T = S.test, done = T.pick != null;
   // 3.45.282 (ilkem, after Duolingo's "Select the correct translation"): big rows, the pinyin small and grey over the characters
   // from the start; the right row turns green, pinyin and all; the others stay as they were
-  const row = (o, k) => { const right = o.h === c.hanzi, cls = !done ? '' : right ? ' yes' : k === T.pick ? ' bad' : '';
-    return `<button class="tqs-opt${cls}" data-act="tpick" data-k="${k}"${done ? ' disabled' : ''}>${T.en ? `<span class="py">${esc(PY(o.h, o.p))}</span><b lang="zh">${esc(o.h)}</b>` : `<b>${esc(o.en)}</b>`}</button>`; };
-  return `<div class="tqs-stage"><span class="tqs-shi">${shiBody(done && T.ok ? 'happy' : 'focus')}</span>
-      <div class="tqs-say">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div></div>
+  const row = (o, k) => { const right = o.h === c.hanzi, gone = T.wrong.has(k), cls = done && right ? ' yes' : gone ? ' gone' + (k === T.lastWrong ? ' no' : '') : '';
+    return `<button class="tqs-opt${cls}" data-act="tpick" data-k="${k}"${done || gone ? ' disabled' : ''}>${T.en ? `<span class="py">${esc(PY(o.h, o.p))}</span><b lang="zh">${esc(o.h)}</b>` : `<b>${esc(o.en)}</b>`}</button>`; };
+  return `<div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span>
+      ${T.en ? `<div class="tqs-say"><b>${esc(c.en)}</b></div>` : `<button class="tqs-say hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it"><span class="tq-spk">${I.sound}</span><b class="zh" lang="zh">${esc(c.hanzi)}</b></button>`}</div>
     <div class="tqs-opts">${T.opts.map(row).join('')}</div>`;
 }
 /* 3.45.281 (ilkem: "keep the 2x2 grid even after a wrong answer, don't put the right and wrong next to each other"): a wrong
@@ -16976,12 +17012,13 @@ function testBody(d) {
   const T = S.test, c = cardById(d, T.order[T.i]), n = T.order.length, done = T.pick != null;
   // ilkem: like Duolingo, Continue after every answer, right or wrong. 3.45.282: it is there from the start, grey until you answer,
   // then green for a right answer and red for a wrong one
-  const dock = `<div class="tq-dock"><button class="btn wide tq-go ${!done ? 'off' : T.ok ? 'btn-jade' : 'btn-seal'}" data-act="tnext"${done ? '' : ' disabled'}>Continue</button></div>`;
+  // 3.45.288: you guess on until you find it, so Continue comes once you have, always green
+  const dock = `<div class="tq-dock"><button class="btn wide tq-go ${!done ? 'off' : 'btn-jade'}" data-act="tnext"${done ? '' : ' disabled'}>Continue</button></div>`;
   if (T.say) return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <p class="tq-hint tqs-hint">${T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?'}</p>
     ${testSay(d, c)}${dock}`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
-    <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`}</div>
+    <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : tqHear(c, `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`)}</div>
     <p class="tq-hint">${T.en ? 'Which card means this?' : 'What does this mean?'}</p>
     <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
 }
@@ -16992,16 +17029,24 @@ function TestView(d) {
     <header class="bar"><button class="icon-btn" data-act="back-deck" aria-label="Close">${I.close}</button>${sbHtml(T, (T.i + 1) / T.order.length)}</header>
     <div class="tq-body" id="tqBody">${testBody(d)}</div></div>`;
 }
+/* 3.45.288 (ilkem: "when you guess wrong, it should show it's wrong, but it shouldn't immediately show the right one ... a second
+   guess and a third guess until you find the right one"): a wrong pick greys out and you pick again; only the first try counts
+   (XP, the bar, the word's review), so the round's score is as before. Every answer you tap says its Chinese */
 function testPick(t) {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick != null) return;
-  const c = cardById(d, T.order[T.i]), k = +t.dataset.k, ok = T.opts[k].h === c.hanzi;
-  T.pick = k; T.ok = ok; freeUse('cards');
-  if (ok) { T.right++; xpAdd(2, T); chime(); haptic([22, 45, 34]); }   // 3.45.283 (ilkem): a buzz you feel on every answer
-  else {
-    T.missed.push(c.id); buzz(); haptic([45, 40, 45]); if (c.srs) srsGrade(c, 0);
+  const c = cardById(d, T.order[T.i]), k = +t.dataset.k, o = T.opts[k]; if (!o || T.wrong.has(k)) return;
+  const ok = o.h === c.hanzi, first = !T.wrong.size;
+  sayZh(o.h, o.p);
+  if (first) { freeUse('cards'); noteDeck(d, c.id); }
+  if (ok) {
+    T.pick = k; T.ok = first; chime(); haptic([22, 45, 34]);   // 3.45.283 (ilkem): a buzz you feel on every answer
+    if (first) { T.right++; xpAdd(2, T); sbHit(T, true); }
+  } else {
+    T.wrong.add(k); T.lastWrong = k; buzz(); haptic([45, 40, 45]);
+    if (first) { T.missed.push(c.id); if (c.srs) srsGrade(c, 0); sbHit(T, false); }
   }
-  noteDeck(d, c.id); sbHit(T, ok); save();
-  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: T.opts[k].h });
+  save();
+  LOG.add('test-answer', { hz: c.hanzi, right: ok, picked: o.h, guess: T.wrong.size + (ok ? 1 : 0) });
   const body = $('#tqBody'); if (body) body.innerHTML = testBody(d);
   sbPaint(T, (T.i + 1) / T.order.length);
 }
@@ -17316,7 +17361,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.287';
+const APP_VERSION = '3.45.288';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19575,7 +19620,8 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => { haptic(18); testNext(); }, 'test-again': () => route(),   // 3.45.251
+  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => { haptic(18); testNext(); },
+  'tsay': t => { haptic(10); sayZh(t.dataset.h, t.dataset.p); t.classList.add('on'); clearTimeout(t._on); t._on = setTimeout(() => t.classList.remove('on'), 1600); },   // 3.45.288 the asked characters' speaker 'test-again': () => route(),   // 3.45.251
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
   'today-start': () => { const P = todayPile(); if (!P.cards.length) return render(); S.today = { id: 'today', name: 'Today', accent: ACCENTS[0], cards: P.cards }; S.study = null;
