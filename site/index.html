@@ -29,7 +29,7 @@
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600,700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600&text=%E7%8B%AE%E6%B1%89%E5%AD%97%E5%86%99%E5%8D%A1%E8%AF%BB%E6%9F%A5%E8%AF%8D%E7%BA%A7%E6%97%A5%E7%B9%81%E5%A4%A9%E4%BA%91%E4%BA%BA%E5%A4%A7%E5%A5%BD%E8%8C%B6&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@600&text=%E6%BC%A2%E7%8D%85%E5%AD%97%E6%9B%B8%E6%9C%AD%E8%AA%AD%E8%AA%BF%E8%AA%9E%E7%B4%9A%E6%97%A5%E4%BB%AE%E6%AF%8E%E9%9B%B2%E4%BA%BA%E5%B1%B1%E6%B0%B4&display=swap" rel="stylesheet">
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=%ED%95%9C%EC%93%B0%EC%B9%B4%EC%9D%BD%EC%B0%BE%EB%82%98%EC%82%B0%EB%AC%BC%EA%B8%B8&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600&text=%ED%95%9C%EC%B9%98%EC%B9%B4%EC%9D%BD%EC%B0%BE%EB%82%98%EC%82%B0%EB%AC%BC%EA%B8%B8%EC%82%AC%EB%AC%B4%EA%B8%B0%E3%84%B1%E3%84%B4%E3%84%B9%E3%85%81%E3%85%85%E3%85%8F%E3%85%9C%E3%85%A3&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js" defer></script>
 <style>
   /* Three apps, one page. Each app has its own accent (--acc), and the faint lines and washes lean the same way:
@@ -66,7 +66,6 @@
   .top { display:flex; align-items:center; gap:28px; padding:22px 0; }
   .brand { display:flex; align-items:center; gap:10px; margin-right:auto; text-decoration:none; font:600 21px var(--display); letter-spacing:-.01em; }
   .brand img { width:38px; height:38px; display:block; border-radius:10px; }
-  .brand .mark { width:38px; height:38px; border-radius:10px; background:var(--acc); color:#fff; display:grid; place-items:center; font:600 22px/1 var(--hz); }
   .top nav { display:flex; gap:26px; }
   .top nav a { text-decoration:none; font-size:15.5px; font-weight:500; color:var(--mute); }
   .top nav a:hover { color:var(--ink); }
@@ -136,6 +135,25 @@
   .tzg > .hw { position:absolute; inset:0; }
   .tzg > .hw svg { display:block; }
   .tzg.ok { box-shadow:0 0 0 1.5px var(--jade), 0 0 0 5px var(--jade), 0 18px 40px -18px rgba(43,119,82,.35); }
+  /* ShiHangul has no handwriting: Korean is typed. Its box holds what you typed and a small Hangul keyboard */
+  [data-app="hangul"] .tzg { cursor:default; touch-action:manipulation; }
+  [data-app="hangul"] .tzg > svg.lines, [data-app="hangul"] .tzg > .hw { display:none; }
+  .type { position:absolute; inset:0; display:flex; flex-direction:column; padding:14px; }
+  .typed { flex:1; display:grid; place-items:center; font-size:clamp(92px, 32vw, 128px); line-height:1; }
+  .typed:empty::after { content:''; width:3px; height:.62em; border-radius:2px; background:var(--acc); animation:caret 1.1s steps(2, jump-none) infinite; }
+  @keyframes caret { to { opacity:0; } }
+  .keys { display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:8px; }
+  .key { height:54px; padding:0; border:0; border-radius:10px; background:var(--wash); box-shadow:0 0 0 1px var(--field), 0 2px 0 var(--field); color:var(--ink);
+    display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; cursor:pointer; transition:box-shadow .15s, transform .08s; }
+  .key b { font:600 22px/1 var(--hz-ko); }
+  .key small { font:500 11.5px/1 var(--ui); color:var(--soft); }
+  .key:active { transform:translateY(2px); box-shadow:0 0 0 1px var(--field); }
+  .key.hint { box-shadow:0 0 0 2px var(--acc), 0 2px 0 var(--acc); }
+  .key.no { animation:no .28s; }
+  @keyframes no { 25% { transform:translateX(-4px); } 75% { transform:translateX(4px); } }
+  .key:focus-visible { outline-offset:2px; border-radius:10px; }
+  .cell.txt { display:grid; place-items:center; }
+  .cell.txt b { position:relative; z-index:1; font:600 30px/1 var(--hz-ko); }
   .status { min-height:26px; margin:14px 0 0; font-size:15.5px; color:var(--mute); }
   .status.ok { color:var(--jade); font-weight:700; }
   .sheet { display:flex; justify-content:center; gap:8px; margin:14px 0 0; }
@@ -212,7 +230,7 @@
   footer { padding:44px 0 56px; }
   .foot { display:flex; flex-wrap:wrap; align-items:center; gap:18px 32px; }
   .foot .brand { font-size:18px; }
-  .foot .brand img, .foot .brand .mark { width:30px; height:30px; border-radius:8px; font-size:17px; }
+  .foot .brand img { width:30px; height:30px; border-radius:8px; }
   .foot .brand .hz { font-size:16px; color:var(--mute); margin-left:2px; }
   .foot nav { display:flex; flex-wrap:wrap; gap:8px 26px; }
   .foot nav a { font-size:15px; color:var(--mute); text-decoration:none; }
@@ -253,7 +271,7 @@
     .pick-b strong { font-size:15px; }
     .pick-b small { font-size:12px; }
   }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, .swap, .swap * { transition:none !important; } }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } *, .swap, .swap * { transition:none !important; } .key.no, .typed:empty::after { animation:none; } }
 </style>
 </head>
 <body>
@@ -261,7 +279,7 @@
 <div class="wrap">
   <header class="top">
     <a class="brand" href="./" data-home>
-      <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><span class="mark" lang="ko" aria-hidden="true" data-for="hangul">한</span>
+      <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><img src="img/icon-hangul.svg" alt="" data-for="hangul">
       <span data-name>ShiHanzi</span>
     </a>
     <nav aria-label="On this page">
@@ -288,10 +306,10 @@
 
       <h1 data-for="hanzi">Learn Chinese characters by writing them.</h1>
       <h1 data-for="kanji">Learn Japanese kanji by writing them.</h1>
-      <h1 data-for="hangul">Learn Korean by writing it.</h1>
+      <h1 data-for="hangul">Learn Korean words by typing them.</h1>
       <p class="lede" data-for="hanzi">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
       <p class="lede" data-for="kanji">ShiKanji is a flashcard app for Japanese. You see a word, you write its kanji by hand from memory, and the app checks what you wrote.</p>
-      <p class="lede" data-for="hangul">ShiHangul is being built now. It is ShiHanzi for Korean: you see a word, you write it by hand from memory, and the app checks what you wrote.</p>
+      <p class="lede" data-for="hangul">ShiHangul is being built now. It is ShiHanzi for Korean: you see a word, you type it in Hangul from memory, and the app checks what you typed.</p>
 
       <div class="cta" data-for="hanzi">
         <a class="btn" href="account.html">Create your free account</a>
@@ -323,7 +341,7 @@
     </div>
 
     <div class="try" id="try">
-      <p class="try-label">Try it here, with your finger or mouse</p>
+      <p class="try-label"><span data-for="hanzi kanji">Try it here, with your finger or mouse</span><span data-for="hangul">Try it here: tap the letters</span></p>
       <span class="p-en" id="pEn">person</span>
       <span class="p-zh"><span class="hz" id="pHz" lang="zh">人</span><span class="py" id="pPy">rén</span></span>
       <div class="tzg" id="box" role="img" aria-label="Writing box. Draw the character stroke by stroke.">
@@ -331,6 +349,7 @@
           <path d="M50 3V97M3 50H97" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
         </svg>
         <div class="hw" id="hw"></div>
+        <div class="type" data-for="hangul"><div class="typed hz" id="typed" lang="ko"></div><div class="keys" id="keys"></div></div>
       </div>
       <p class="status" id="status" aria-live="polite">Draw over the grey strokes</p>
       <div class="sheet" id="sheet" aria-hidden="true"></div>
@@ -473,10 +492,10 @@
     <div data-for="hangul">
       <div class="sec-head">
         <h2>Four things you’ll do in ShiHangul</h2>
-        <p>The same four as in ShiHanzi and ShiKanji, made for Korean. Each one has its own Korean word.</p>
+        <p>The same idea as ShiHanzi and ShiKanji, made for Korean: there you write by hand, here you type in Hangul. Each of the four has its own Korean word.</p>
       </div>
       <div class="more-grid two">
-        <div><p class="word"><span class="cell"><b lang="ko">쓰</b></span><span><i lang="ko">쓰다</i> <i>sseuda</i> · to write</span></p><h3>Write each word from memory</h3><p>You get the meaning, and an empty box. Writing a word yourself is what makes it stay, far more than looking at it.</p></div>
+        <div><p class="word"><span class="cell"><b lang="ko">치</b></span><span><i lang="ko">치다</i> <i>chida</i> · to type</span></p><h3>Type each word from memory</h3><p>You get the meaning, and an empty line. Spelling a word yourself on a Hangul keyboard is what makes it stay, far more than looking at it.</p></div>
         <div><p class="word"><span class="cell"><b lang="ko">카</b></span><span><i lang="ko">카드</i> <i>kadeu</i> · card</span></p><h3>Flashcards that return at the right time</h3><p>A word you forgot comes back soon. A word you knew waits a few days.</p></div>
         <div><p class="word"><span class="cell"><b lang="ko">읽</b></span><span><i lang="ko">읽다</i> <i>ikda</i> · to read</span></p><h3>Read a short story every day</h3><p>Stories put together from the words you already know.</p></div>
         <div><p class="word"><span class="cell"><b lang="ko">찾</b></span><span><i lang="ko">찾다</i> <i>chatda</i> · to look up</span></p><h3>A dictionary for every word you meet</h3><p>Look a word up and add it to your word bank.</p></div>
@@ -572,7 +591,7 @@
   <div class="wrap">
     <div class="foot">
       <a class="brand" href="./" data-home>
-        <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><span class="mark" lang="ko" aria-hidden="true" data-for="hangul">한</span>
+        <img src="img/icon-hanzi.svg" alt="" data-for="hanzi"><img src="img/icon-kanji.svg" alt="" data-for="kanji"><img src="img/icon-hangul.svg" alt="" data-for="hangul">
         <span data-name>ShiHanzi</span> <span class="hz" lang="zh" data-for="hanzi">狮汉字</span><span class="hz" lang="ja" data-for="kanji">獅漢字</span>
       </a>
       <nav aria-label="More">
@@ -596,45 +615,30 @@
 
 <script>
 /* ---------- three apps on one page ----------
-   Each app: its name, the four words of the writing box ([what you write, how it is read, meaning]) and where the
-   strokes come from. Chinese strokes load from Hanzi Writer's own data (jsDelivr). Japanese ones are four of ShiKanji's
-   own stroke files (strokes/ja-*.json: Japanese stroke order, from animCJK). Korean ones are drawn here from a few
-   lines each (HANGUL below), because no stroke data for hangul exists in that form. */
+   Each app: its name, the four words of the box ([the word, how it is read, meaning]) and how you make them.
+   Chinese and Japanese are written by hand: Chinese strokes load from Hanzi Writer's own data (jsDelivr), Japanese ones
+   are four of ShiKanji's own stroke files (strokes/ja-*.json: Japanese stroke order, from animCJK).
+   Korean is typed, as in ShiHangul (it has no handwriting): each word also carries its letters in order, and KEYS is the
+   small keyboard, the eight letters the four words need. */
 const APPS = {
   hanzi: { name: 'ShiHanzi', lang: 'zh', what: 'character', title: 'ShiHanzi · Learn Chinese characters by writing them',
     words: [['人', 'rén', 'person'], ['大', 'dà', 'big'], ['好', 'hǎo', 'good'], ['茶', 'chá', 'tea']], end: 'Four characters, written by you. That is ShiHanzi.' },
   kanji: { name: 'ShiKanji', lang: 'ja', what: 'kanji', title: 'ShiKanji · Learn Japanese kanji by writing them',
     words: [['人', 'ひと · hito', 'person'], ['山', 'やま · yama', 'mountain'], ['水', 'みず · mizu', 'water'], ['日', 'ひ · hi', 'day, sun']], end: 'Four kanji, written by you. That is ShiKanji.',
     load: (c, ok, bad) => fetch(`strokes/ja-${c.codePointAt(0).toString(16)}.json`).then(r => r.ok ? r.json() : Promise.reject(r.status)).then(ok, bad) },
-  hangul: { name: 'ShiHangul', lang: 'ko', what: 'word', title: 'ShiHangul · Learn Korean by writing it',
-    words: [['나', 'na', 'I, me'], ['산', 'san', 'mountain'], ['물', 'mul', 'water'], ['길', 'gil', 'road']], end: 'Four words, written by you. That is ShiHangul.',
-    load: (c, ok, bad) => HANGUL[c] ? ok(hangulData(HANGUL[c])) : bad() }
+  hangul: { name: 'ShiHangul', lang: 'ko', typed: true, title: 'ShiHangul · Learn Korean words by typing them',
+    words: [['나', 'na', 'I, me', 'ㄴㅏ'], ['산', 'san', 'mountain', 'ㅅㅏㄴ'], ['물', 'mul', 'water', 'ㅁㅜㄹ'], ['길', 'gil', 'road', 'ㄱㅣㄹ']], end: 'Four words, typed by you. That is ShiHangul.' }
 };
-/* Hangul, stroke by stroke, in the usual order: each stroke is the line the pen follows, on a 100 by 100 square
-   (0,0 top left). hangulData() turns them into what Hanzi Writer wants: the same lines in its own 1024 square with y
-   pointing up, and for each stroke an outline (the line made 7 units thick with round ends and corners). */
-const HANGUL = {
-  '나': [[[24,24],[24,68],[54,68]], [[70,12],[70,90]], [[70,49],[88,49]]],
-  '산': [[[36,10],[31,28],[15,46]], [[33,24],[53,46]], [[71,8],[71,56]], [[71,31],[88,31]], [[27,64],[27,88],[82,88]]],
-  '물': [[[31,9],[31,35]], [[31,9],[69,9],[69,35]], [[31,35],[69,35]], [[14,48],[86,48]], [[50,48],[50,59]], [[29,66],[71,66],[71,77]], [[29,77],[71,77]], [[29,77],[29,89],[73,89]]],
-  '길': [[[18,15],[53,15],[47,34],[30,49]], [[73,7],[73,55]], [[29,63],[75,63],[75,75]], [[29,75],[75,75]], [[29,75],[29,89],[77,89]]]
-};
-function hangulData(lines) {
-  const R = 36, P = ([x, y]) => [Math.round(x * 10.24), Math.round(900 - y * 10.24)];
-  const poly = pts => { let a = 0; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length]; a += p[0] * q[1] - q[0] * p[1]; }); if (a < 0) pts.reverse();   // every piece turns the same way, so overlapping pieces add up
-    return 'M' + pts.map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('L') + 'Z'; };
-  const dot = ([x, y]) => poly([...Array(20)].map((_, i) => [x + R * Math.cos(i * Math.PI / 10), y + R * Math.sin(i * Math.PI / 10)]));
-  const bar = ([x1, y1], [x2, y2]) => { const d = Math.hypot(x2 - x1, y2 - y1) || 1, nx = -(y2 - y1) / d * R, ny = (x2 - x1) / d * R;
-    return poly([[x1 + nx, y1 + ny], [x2 + nx, y2 + ny], [x2 - nx, y2 - ny], [x1 - nx, y1 - ny]]); };
-  const medians = lines.map(l => l.map(P));
-  return { strokes: medians.map(m => m.map(dot).join('') + m.slice(1).map((p, i) => bar(m[i], p)).join('')), medians };
-}
+const KEYS = [['ㄱ', 'g'], ['ㄴ', 'n'], ['ㄹ', 'l'], ['ㅁ', 'm'], ['ㅅ', 's'], ['ㅏ', 'a'], ['ㅜ', 'u'], ['ㅣ', 'i']];
+/* letters typed so far, as Korean writes them: one letter stays a letter, two or three join into one block (ㅅ, 사, 산) */
+const LEAD = 'ㄱㄲㄴㄷㄸㄹㅁㅂㅃㅅㅆㅇㅈㅉㅊㅋㅌㅍㅎ', VOWEL = 'ㅏㅐㅑㅒㅓㅔㅕㅖㅗㅘㅙㅚㅛㅜㅝㅞㅟㅠㅡㅢㅣ', TAIL = ' ㄱㄲㄳㄴㄵㄶㄷㄹㄺㄻㄼㄽㄾㄿㅀㅁㅂㅄㅅㅆㅇㅈㅊㅋㅌㅍㅎ';
+const block = j => j.length < 2 ? j : String.fromCharCode(0xAC00 + (LEAD.indexOf(j[0]) * 21 + VOWEL.indexOf(j[1])) * 28 + (j[2] ? TAIL.indexOf(j[2]) : 0));
 
 const root = document.documentElement, INK = '#1C1A19';
 const $ = id => document.getElementById(id);
-const box = $('box'), hw = $('hw'), statusEl = $('status'), sheet = $('sheet'), showBtn = $('show');
+const box = $('box'), hw = $('hw'), statusEl = $('status'), sheet = $('sheet'), showBtn = $('show'), typedEl = $('typed'), keysEl = $('keys');
 let app = APPS[root.dataset.app] ? root.dataset.app : 'hanzi', A = APPS[app];
-let at = 0, writer = null, size = 0, busy = false, run = 0;
+let at = 0, writer = null, size = 0, busy = false, run = 0, got = '';
 
 /* ---------- the writing box ---------- */
 const say = (t, ok) => { statusEl.textContent = t; statusEl.classList.toggle('ok', !!ok); };
@@ -647,8 +651,10 @@ function setWord() {
   $('pEn').textContent = en; $('pHz').textContent = hz; $('pHz').lang = A.lang; $('pPy').textContent = py;
   [...sheet.children].forEach((c, n) => c.classList.toggle('now', n === at));
   box.classList.remove('ok');
-  box.setAttribute('aria-label', `Writing box. Draw the ${A.what} stroke by stroke.`);
-  hw.textContent = '';
+  hw.textContent = ''; writer = null;
+  if (A.typed) { box.setAttribute('role', 'group'); box.setAttribute('aria-label', 'Typing box. Tap the letters that spell the word.'); typing('Tap the letters that spell it'); return; }
+  if (!window.HanziWriter) { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; return; }
+  box.setAttribute('role', 'img'); box.setAttribute('aria-label', `Writing box. Draw the ${A.what} stroke by stroke.`);
   size = box.clientWidth;
   writer = HanziWriter.create(hw, hz, opts({ width: size, height: size, padding: Math.round(size * .12), showOutline: true, showCharacter: false,
     strokeColor: INK, outlineColor: '#E6E0DB', drawingColor: INK, drawingWidth: 9, highlightColor: accent(), highlightOnComplete: false,
@@ -656,6 +662,25 @@ function setWord() {
     onLoadCharDataError: () => { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; } }));
   quiz('Draw over the grey strokes');
 }
+/* Korean: type the word on the small keyboard */
+KEYS.forEach(([k, r]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'key'; b.dataset.k = k; b.setAttribute('aria-label', `${k}, ${r}`);
+  b.innerHTML = `<b lang="ko">${k}</b><small>${r}</small>`; keysEl.appendChild(b); });
+const keyOf = k => keysEl.querySelector(`[data-k="${k}"]`);
+const unhint = () => keysEl.querySelectorAll('.hint').forEach(b => b.classList.remove('hint'));
+function typing(first) { busy = false; got = ''; typedEl.textContent = ''; unhint(); showBtn.hidden = false; showBtn.textContent = 'Show me the letters'; say(first); }
+function typeKey(k) {
+  const want = A.words[at][3];
+  got += k; typedEl.textContent = block(got); unhint();
+  if (got.length < want.length) { say(`${got.length} of ${want.length} letters`); return; }
+  wrote();
+}
+keysEl.addEventListener('click', e => {
+  const b = e.target.closest('.key'); if (!b || busy || !A.typed) return;
+  const next = A.words[at][3][got.length];
+  if (b.dataset.k === next) { typeKey(next); return; }
+  b.classList.remove('no'); void b.offsetWidth; b.classList.add('no');   // the wrong letter: the right key lights up
+  unhint(); keyOf(next).classList.add('hint'); say('Not that one. The right letter is lit.');
+});
 function quiz(first) {
   busy = false; showBtn.hidden = false; showBtn.textContent = 'Show me the strokes';
   say(first);
@@ -669,7 +694,8 @@ function wrote() {
   const hz = A.words[at][0], cell = sheet.children[at], mine = run;
   box.classList.add('ok'); say('Correct ✓', true); showBtn.hidden = true; busy = true;
   cell.classList.remove('now'); cell.classList.add('got'); cell.textContent = '';
-  HanziWriter.create(cell, hz, opts({ width: 52, height: 52, padding: 6, showOutline: false, showCharacter: true, strokeColor: INK }));
+  if (A.typed) { cell.classList.add('txt'); const b = document.createElement('b'); b.lang = 'ko'; b.textContent = hz; cell.appendChild(b); }
+  else HanziWriter.create(cell, hz, opts({ width: 52, height: 52, padding: 6, showOutline: false, showCharacter: true, strokeColor: INK }));
   setTimeout(() => {
     if (mine !== run) return;   // the app was switched meanwhile
     if (at < A.words.length - 1) { at++; setWord(); return; }
@@ -677,16 +703,22 @@ function wrote() {
     showBtn.hidden = false; showBtn.textContent = 'Write them again'; busy = 'end';
   }, 1300);
 }
-function restart() { run++; at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); if (window.HanziWriter) setWord(); }
+function restart() { run++; at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); setWord(); }
 showBtn.addEventListener('click', () => {
   if (busy === 'end') { restart(); return; }
   if (busy) return;
   const mine = run;
+  if (A.typed) {   // the letters type themselves, then it is your turn
+    const want = A.words[at][3]; busy = true; got = ''; typedEl.textContent = ''; unhint(); say('Watch the letters join'); showBtn.hidden = true;
+    [...want].forEach((k, n) => setTimeout(() => { if (mine !== run) return; unhint(); keyOf(k).classList.add('hint'); got += k; typedEl.textContent = block(got); }, 500 + n * 650));
+    setTimeout(() => { if (mine === run) typing('Now you'); }, 500 + want.length * 650 + 700);
+    return;
+  }
   busy = true; writer.cancelQuiz(); say('Watch the order of the strokes'); showBtn.hidden = true;
   writer.animateCharacter({ onComplete: () => setTimeout(() => { if (mine !== run) return; writer.hideCharacter({ duration: 250 }); quiz('Now you'); }, 700) });
 });
 let rz; addEventListener('resize', () => { clearTimeout(rz); rz = setTimeout(() => { if (writer && box.clientWidth !== size && busy !== 'end') setWord(); }, 200); });
-addEventListener('DOMContentLoaded', () => { if (window.HanziWriter) setWord(); else { say('The writing box could not load. Check your connection.'); showBtn.hidden = true; } });
+addEventListener('DOMContentLoaded', setWord);
 
 /* ---------- switching app ---------- */
 function paintApp() {
