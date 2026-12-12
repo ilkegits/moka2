@@ -37,6 +37,7 @@
   .swap { margin: 20px 0 0; text-align: center; color: var(--mute); }
   .link { padding: 0; border: 0; background: none; font: inherit; font-weight: 500; color: var(--red); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
   .fine { margin: 26px 0 0; font-size: 13.5px; color: var(--soft); text-align: center; }
+  .field.code { font-size: 22px; letter-spacing: .3em; text-align: center; }
   .forgot { display: block; margin: -4px 0 12px auto; font-size: 14.5px; }
 
   /* signed in */
@@ -95,6 +96,29 @@
     <p class="swap"><button class="link" id="rBack" type="button">Back to sign in</button></p>
   </section>
 
+  <!-- new account: the 6-digit code from the email, then the first name (as in the app) -->
+  <section class="view" id="vCode" hidden>
+    <h1>Check your inbox</h1>
+    <p class="lead">Enter the 6-digit code we sent to <b id="cEmail"></b>. Check your spam folder too.</p>
+    <form id="cForm" novalidate>
+      <label>Code from the email <input class="field code" id="cCode" inputmode="numeric" autocomplete="one-time-code" maxlength="6" required></label>
+      <p class="msg" id="cMsg" role="alert"></p>
+      <button class="btn" id="cGo" type="submit">Continue</button>
+    </form>
+    <p class="swap">Didn’t get it? <button class="link" id="cAgain" type="button">Resend code</button></p>
+    <p class="fine">The code expires in 1 hour. Never share it.</p>
+    <p class="swap"><button class="link" id="cBack" type="button">Use a different email</button></p>
+  </section>
+  <section class="view" id="vName" hidden>
+    <h1>What’s your name?</h1>
+    <p class="lead">Just your first name. It shows on your profile in the app.</p>
+    <form id="nForm" novalidate>
+      <label>First name <input class="field" id="nName" autocomplete="given-name" autocapitalize="words" maxlength="24" required></label>
+      <p class="msg" id="nMsg" role="alert"></p>
+      <button class="btn" id="nGo" type="submit">Continue</button>
+    </form>
+  </section>
+
   <!-- signed in -->
   <section class="view" id="vIn" hidden>
     <h1>Your account is ready</h1>
@@ -113,7 +137,7 @@
 const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
 const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm';
 const $ = id => document.getElementById(id);
-const views = ['vLoad', 'vForm', 'vReset', 'vIn'], show = v => views.forEach(x => { $(x).hidden = x !== v; });
+const views = ['vLoad', 'vForm', 'vReset', 'vCode', 'vName', 'vIn'], show = v => views.forEach(x => { $(x).hidden = x !== v; });
 const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
 let sb, create = new URLSearchParams(location.search).get('have') == null;   // account.html?have opens on Sign in
 
@@ -155,8 +179,10 @@ $('form').onsubmit = async e => {
   go.disabled = true; go.textContent = create ? 'Creating…' : 'Signing in…'; say(msg, '');
   try {
     const r = create ? await sb.auth.signUp({ email, password: pass }) : await sb.auth.signInWithPassword({ email, password: pass });
+    // a new email account is made only once the 6-digit code from the email is typed back
+    if (r.error && !create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email }).catch(() => {}); return codeView(email); }
     if (r.error) throw r.error;
-    if (!r.data.session) { say(msg, 'Check your email and tap the link to finish', true); return; }
+    if (!r.data.session) { if (create && !r.data.user?.identities?.length) throw new Error('already registered'); return codeView(email); }
     $('pass').value = ''; await signedIn(r.data.user);
   } catch (x) { say(msg, why(x)); }
   finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
@@ -186,6 +212,39 @@ $('rForm').onsubmit = async e => {
     const u = await sb.auth.updateUser({ password: pass }); if (u.error) throw u.error;
     await signedIn(v.data.user);
   } catch (x) { say(msg, why(x)); } finally { go.disabled = false; }
+};
+let codeTick;
+function codeView(email) {
+  $('cEmail').textContent = email; $('cCode').value = ''; say($('cMsg'), ''); show('vCode'); $('cCode').focus(); wait();
+}
+function wait() {   // Supabase sends one email a minute to an address
+  clearInterval(codeTick); let left = 60; const b = $('cAgain'); b.disabled = true; b.textContent = 'Resend code (60s)';
+  codeTick = setInterval(() => { if (--left > 0) b.textContent = `Resend code (${left}s)`; else { clearInterval(codeTick); b.disabled = false; b.textContent = 'Resend code'; } }, 1000);
+}
+$('cAgain').onclick = async () => {
+  $('cAgain').disabled = true;
+  try { const { error } = await sb.auth.resend({ type: 'signup', email: $('cEmail').textContent }); if (error) throw error; say($('cMsg'), 'A new code is on its way', true); wait(); }
+  catch (x) { $('cAgain').disabled = false; say($('cMsg'), why(x)); }
+};
+$('cBack').onclick = () => { clearInterval(codeTick); create = true; paintForm(); show('vForm'); $('email').focus(); };
+let fresh;
+$('cForm').onsubmit = async e => {
+  e.preventDefault();
+  const token = $('cCode').value.replace(/\D/g, ''), msg = $('cMsg'), go = $('cGo');
+  if (token.length !== 6) { say(msg, 'The code has 6 digits'); $('cCode').focus(); return; }
+  go.disabled = true; say(msg, '');
+  try {
+    const v = await sb.auth.verifyOtp({ email: $('cEmail').textContent, token, type: 'email' }); if (v.error) throw v.error;
+    clearInterval(codeTick); fresh = v.data.user; $('pass').value = ''; $('nName').value = ''; say($('nMsg'), ''); show('vName'); $('nName').focus();
+  } catch (x) { say(msg, why(x)); } finally { go.disabled = false; }
+};
+$('nForm').onsubmit = async e => {
+  e.preventDefault();
+  const first = $('nName').value.trim().split(/\s+/)[0], go = $('nGo');
+  if (!first) { say($('nMsg'), 'Type your first name'); $('nName').focus(); return; }
+  go.disabled = true;
+  try { const u = await sb.auth.updateUser({ data: { full_name: first } }); if (!u.error) fresh = u.data.user; } catch (_) {}
+  go.disabled = false; await signedIn(fresh);
 };
 $('signOut').onclick = async () => { await sb.auth.signOut({ scope: 'local' }).catch(() => {}); create = false; paintForm(); show('vForm'); };
 
