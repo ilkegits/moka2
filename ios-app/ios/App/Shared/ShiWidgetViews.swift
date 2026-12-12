@@ -51,16 +51,12 @@ struct RevealWord: AppIntent {
     }
 }
 
+/// a picture filling the widget, in full colour also on a tinted or clear home screen (iOS 18 and later): the pictures
+/// are the app's own colours
 private func fill(_ image: Image) -> some View {
-    image.resizable().scaledToFill().frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
-}
-
-@available(iOS 17.0, *)
-private extension View {
-    /// full colour also on a tinted or clear home screen (iOS 18 and later), as the pictures are the app's own colours
-    @ViewBuilder func fullColour() -> some View {
-        if #available(iOS 18.0, *) { self.widgetAccentedRenderingMode(.fullColor) } else { self }
-    }
+    var pic = image
+    if #available(iOS 18.0, *) { pic = image.widgetAccentedRenderingMode(.fullColor) }
+    return pic.resizable().scaledToFill().frame(maxWidth: .infinity, maxHeight: .infinity).clipped()
 }
 
 @available(iOS 17.0, *)
@@ -70,14 +66,14 @@ struct WordView: View {
     var body: some View {
         Group {
             if entry.open, let pic = ShiShared.wordPicture(entry.day) {
-                fill(Image(uiImage: pic)).fullColour()
+                fill(Image(uiImage: pic))
                     .transition(.asymmetric(insertion: .scale(scale: 1.07).combined(with: .opacity), removal: .opacity))
                     .widgetURL(URL(string: "shihanzi-widget://word"))
             } else if entry.have {
-                Button(intent: RevealWord(day: entry.day)) { fill(Image("WordGold", bundle: ShiShared.art)).fullColour() }
+                Button(intent: RevealWord(day: entry.day)) { fill(Image("WordGold", bundle: ShiShared.art)) }
                     .buttonStyle(.plain)
             } else {
-                fill(Image("WordGold", bundle: ShiShared.art)).fullColour()
+                fill(Image("WordGold", bundle: ShiShared.art))
                     .widgetURL(URL(string: "shihanzi-widget://word"))
             }
         }
@@ -96,7 +92,6 @@ struct StreakView: View {
         Group {
             if let own { fill(Image(uiImage: own)) } else { fill(Image(name, bundle: ShiShared.art)) }
         }
-        .fullColour()
         .widgetURL(URL(string: "shihanzi-widget://streak"))
         .containerBackground(for: .widget) { shiCard }
     }
