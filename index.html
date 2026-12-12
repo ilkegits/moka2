@@ -2832,15 +2832,21 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .pf-tl .pf-av{width:56px;height:56px;border-radius:14px;box-shadow:none}
 .pf-tl .pf-av svg{width:50px;height:50px;margin-top:7px}
 .pf-lvt,.pf-stk{display:flex;flex-direction:column;align-items:flex-start;min-height:156px;padding:14px;border-radius:16px;text-align:left;line-height:1.2}
-.pf-lvt{border:0;background:#E9F3EC;box-shadow:0 0 0 1px rgba(53,168,119,.16),0 1px 2px rgba(70,45,20,.05);color:var(--ink);font:inherit;line-height:1.2;transition:transform .15s}
+.pf-lvt{border:0;background:var(--card);box-shadow:var(--ring);color:var(--ink);font:inherit;line-height:1.2;transition:transform .15s}
 .pf-stk{border:0;background:var(--card);box-shadow:var(--ring);color:var(--ink);font:inherit;line-height:1.2;transition:transform .15s}
 .pf-stk:active,.pf-lvt:active{transform:scale(.97);transition:none}
 .pf-tl-n{font:600 34px/1 var(--display);font-variant-numeric:lining-nums tabular-nums;color:var(--ink)}
 .pf-tl-l{margin-top:4px;font-size:13px;font-weight:600;color:var(--ink-2)}
-.pf-lvt-ic{display:grid;place-items:center;width:34px;height:34px;margin-bottom:10px;border-radius:10px;background:#35A877;color:#fff;font:700 19px/1 var(--hanzi)}
-.pf-lvt-to{margin-top:auto;padding-top:10px;font-size:12px;font-weight:700;color:#2E7D59}
-.pf-lvt-bar{display:block;width:100%;height:8px;margin-top:6px;border-radius:4px;background:rgba(53,168,119,.18);overflow:hidden}
-.pf-lvt-bar i{display:block;height:100%;border-radius:4px;background:#35A877}
+/* 3.45.299 the newest proven word on a small pile (the Decks .wbp-pile, smaller), the +N today chip beside the count */
+.wbp-pile.pf-lvt-pile{width:48px;height:44px;margin:-2px 0 8px -3px}
+.pf-lvt-pile .e,.pf-lvt-pile .f{height:34px;border-radius:8px}
+.pf-lvt-pile .e{transform:translateY(calc(var(--k) * 3px))}
+.wbp-pile.pf-lvt-pile .f{font-size:22px}.wbp-pile.pf-lvt-pile .f.l2{font-size:16px}.wbp-pile.pf-lvt-pile .f.l3{font-size:12px}
+.pf-lvt-row{display:flex;align-items:center;gap:8px;width:100%}
+.pf-lvt-row .wbp-new{margin-left:auto}
+.pf-lvt-to{margin-top:auto;padding-top:10px;font-size:12px;font-weight:600;color:var(--muted)}
+.pf-lvt-bar{display:block;width:100%;height:6px;margin-top:6px;border-radius:3px;background:var(--fill);overflow:hidden}
+.pf-lvt-bar i{display:block;height:100%;border-radius:3px;background:var(--seal)}
 .pf-stk-fl{display:block;height:34px;margin-bottom:10px}
 .pf-stk-fl .flame{width:34px;height:34px}
 .pf-wk{display:flex;gap:4px;width:100%;margin-top:auto;padding-top:10px}
@@ -5420,7 +5426,7 @@ function render() {
   else if (S.view === 'build') { app.innerHTML = BuildView(); if (S.fb?.done) setTimeout(() => coinRain($('.fb-end'), S.fb?.pay), 450); }
   else if (S.view === 'read') { app.innerHTML = ReadView(); mountRead(); }
   else if (S.view === 'dict') { app.innerHTML = DictView(); mountDict(); }
-  else if (S.view === 'profile') { app.innerHTML = ProfileView(); }
+  else if (S.view === 'profile') { app.innerHTML = ProfileView(); inkFit(app); }
   else if (S.view === 'streak') { app.innerHTML = StreakView(); }
   else if (S.view === 'bank') { app.innerHTML = BankView(); mountBank(); }
   else if (S.view === 'hsk') { app.innerHTML = HskView(); mountHsk(); }
@@ -9857,8 +9863,16 @@ function pfStudyDays() {
 function pfLevelTile(lv, left, known, f) {
   const next = lv < 7 ? HSK_NAME(lv + 1) : '', pv = provenCount();
   const to = left ? `${left.toLocaleString('en')} ${left === 1 ? 'word' : 'words'} to ${next || 'go'}` : `All ${HSK_NAME(lv)} words known`;
-  return `<button class="pf-lvt" data-act="open-bank" aria-label="${plural(pv, 'word')} learned, ${to}. Open your word bank">
-      <span class="pf-lvt-ic" aria-hidden="true">字</span><b class="pf-tl-n">${pv.toLocaleString('en')}</b><span class="pf-tl-l">${pv === 1 ? 'word' : 'words'} learned</span>
+  // 3.45.299 (ilkem picked A of five in HANZI/profile-words-options, with B's "+N today"): white like the word bank, the newest
+  // proven word on a small pile of cards (the Decks Word bank pile), the count with the words proven today (or this week)
+  // beside it, and a seal red bar to the next level
+  const pr = db.bank.filter(x => x.pf?.at), w = pr.reduce((a, x) => !a || x.pf.at > a.pf.at ? x : a, null), t0 = dayStart();
+  const today = pr.filter(x => x.pf.at >= t0).length, week = today ? 0 : pr.filter(x => x.pf.at >= t0 - 6 * 864e5).length;
+  const len = w ? [...w.hanzi].length : 1, k = Math.min(3, Math.max(0, pv - 1));
+  const pile = `<span class="wbp-pile pf-lvt-pile" aria-hidden="true">${[3, 2, 1].map(j => `<i class="e" style="--k:${j}${j > k ? ';opacity:0' : ''}"></i>`).join('')}<b class="f${w ? (len >= 3 ? ' l3' : len === 2 ? ' l2' : '') : ' none'}" lang="zh">${w ? `<span class="ink-c">${esc(w.hanzi)}<i class="ink-b"></i></span>` : ''}</b></span>`;
+  const gain = today || week ? `<span class="wbp-new">+${today || week} ${today ? 'today' : 'this week'}</span>` : '';
+  return `<button class="pf-lvt" data-act="open-bank" aria-label="${plural(pv, 'word')} learned${gain ? `, ${today || week} ${today ? 'today' : 'this week'}` : ''}, ${to}. Open your word bank">
+      ${pile}<span class="pf-lvt-row"><b class="pf-tl-n">${pv.toLocaleString('en')}</b>${gain}</span><span class="pf-tl-l">${pv === 1 ? 'word' : 'words'} learned</span>
       <span class="pf-lvt-to" aria-hidden="true">${to}</span>
       <span class="pf-lvt-bar" aria-hidden="true"><i style="width:${gBar(f)}%"></i></span></button>`;
 }
@@ -17468,7 +17482,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.298';
+const APP_VERSION = '3.45.299';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
