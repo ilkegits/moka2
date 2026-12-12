@@ -1130,10 +1130,11 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.265 (ilkem: no dots on the words, "the 3 dots ... add edit deck, so u can also get like minus symbols to delete cards"):
    Edit deck from the deck's ··· puts a red minus before every card; a tap on it takes the card out at once (Undo on the toast).
    Done, top right, ends it, and so does leaving the deck */
-.crow-del{flex:none;display:grid;place-items:center;width:26px;height:26px;margin:0 -2px 0 -4px;border-radius:50%;background:var(--seal);color:#fff;position:relative}
+/* 3.45.295 (ilkem: redder, the pink red, and a bit smaller): the buttons' pinkish red, 22px instead of 26 */
+.crow-del{flex:none;display:grid;place-items:center;width:22px;height:22px;margin:0 0 0 -2px;border-radius:50%;background:var(--seal-btn);color:#fff;position:relative}
 .cards.editing.in .crow-del{animation:dkDelIn .22s cubic-bezier(.3,1.3,.5,1) both}   /* only as Edit deck opens, not after each delete */
-.crow-del::before{content:"";width:11px;height:2.4px;border-radius:2px;background:currentColor}
-.crow-del::after{content:"";position:absolute;inset:-9px}
+.crow-del::before{content:"";width:10px;height:2.2px;border-radius:2px;background:currentColor}
+.crow-del::after{content:"";position:absolute;inset:-11px}
 @keyframes dkDelIn{from{transform:scale(.4);opacity:0}}
 .cards.editing .crow{cursor:default}
 .cards.editing .crow:active{background:none}
@@ -17423,7 +17424,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.294';
+const APP_VERSION = '3.45.295';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
