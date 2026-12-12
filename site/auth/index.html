@@ -30,13 +30,17 @@
    one, and only the places listed here can receive it, so no other site can collect a token through this page. The app
    checks the state and the nonce itself before it signs in. When ShiHanzi gets its own domain, Google's redirect address
    (G_BACK in the app's index.html, and Google Cloud's list) moves with this page */
-const TO = { w: 'https://ilkegits.github.io/moka2/', a: 'com.shihanzi.app://auth' };
-if (location.hostname === 'localhost') TO.w = 'http://localhost:8765/';   // tests on this computer
-const answer = location.hash.slice(1), to = TO[(new URLSearchParams(answer).get('state') || '').split('-')[0]];
+const TO = { w: 'https://ilkegits.github.io/moka2/', a: 'com.shihanzi.app://auth',
+  k: 'https://ilkegits.github.io/shikanji/', h: 'https://ilkegits.github.io/shihangul/' };   // k ShiKanji (0.3.6), h ShiHangul: the sister apps share this page and ShiHanzi's accounts
+if (location.hostname === 'localhost') { TO.w = 'http://localhost:8765/'; TO.k = 'http://localhost:5188/'; TO.h = 'http://localhost:5199/'; }   // tests on this computer
+const answer = location.hash.slice(1), who = (new URLSearchParams(answer).get('state') || '').split('-')[0], to = TO[who];
+const APP = { k: 'ShiKanji', h: 'ShiHangul' }[who] || 'ShiHanzi';
+document.title = 'Signing you in to ' + APP;
 history.replaceState(null, '', location.pathname);   // the token doesn't stay in this page's address or history
-if (!to || !answer) document.getElementById('say').textContent = 'This sign-in link is not complete. Go back to ShiHanzi and try again.';
+if (!to || !answer) document.getElementById('say').textContent = `This sign-in link is not complete. Go back to ${APP} and try again.`;
 else {
   const go = to + '#' + answer, back = document.getElementById('back');
+  back.textContent = 'Back to ' + APP;
   back.href = go;
   location.replace(go);
   // a phone app: some browsers only open the app after a tap
