@@ -800,8 +800,13 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tqs-opt .py{margin:0;font:500 15px/1 var(--ui);color:var(--muted)}   /* margin 0: a general .py rule gave it 14px on top, which pushed the pair down */
 .tqs-opt:not(:disabled):active{transform:translateY(3px);box-shadow:0 0 0 2px #E8DFD0,0 0 0 2px #E8DFD0}
 .tqs-opt:disabled{opacity:1}
-.tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade),0 3px 0 2.5px color-mix(in srgb,var(--jade) 55%,#E8DFD0)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
+.tqs-opt.yes{background:var(--jade-soft);box-shadow:0 0 0 2.5px var(--jade-hi),0 3px 0 2.5px color-mix(in srgb,var(--jade-hi) 55%,#E8DFD0)}.tqs-opt.yes b,.tqs-opt.yes .py{color:var(--jade)}
 .tqs-opt.bad{box-shadow:0 0 0 2.5px var(--seal),0 3px 0 2.5px color-mix(in srgb,var(--seal) 55%,#E8DFD0)}.tqs-opt.bad b{color:var(--seal)}
+/* 3.45.287 (ilkem picked C "Bright jade" of six greens: the old jade "doesn't compete with the red"): in Test, Continue after a
+   right answer and the outline round the right answer are bright jade, as lively as the red Continue */
+.tq-body{--jade-hi:#12A672}
+.tq-go.btn-jade{background:linear-gradient(#38C48E,var(--jade-hi) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
+.tq-body .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
 .tq-go.off{background:var(--fill);color:var(--muted);box-shadow:none;opacity:1}
 @keyframes tqsIn{from{transform:translateY(14px) scale(.92);opacity:0}}
 @keyframes tqsUp{from{transform:translateX(-8px);opacity:0}}
@@ -17311,7 +17316,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.286';
+const APP_VERSION = '3.45.287';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
