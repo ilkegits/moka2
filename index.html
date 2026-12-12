@@ -776,6 +776,14 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-ask b.zh{font:400 76px/1.1 var(--hanzi);letter-spacing:0}
 .tq-hint{margin:8px 0 14px;height:24px;display:flex;align-items:center;justify-content:center;font-size:14.5px;color:var(--muted)}
 .tq .qb-grid{margin-bottom:auto}
+/* 3.45.294 the question over the English word, and the grey Reveal pinyin hint button (bulb in front) under it */
+.tq-ask .tq-q{margin:0 0 6px;height:auto}
+.tq-pyb{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px 0 11px;border-radius:10px;background:var(--fill);font:600 14px/1 var(--ui);color:var(--ink-2);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tq-hint:has(.tq-pyb){height:34px;margin:14px 0 16px}
+.tq-pyb:active{transform:scale(.96)}
+.tq-pyb svg{width:18px;height:18px;color:var(--muted);stroke-width:2}
+.tq-pyb[hidden]{display:inline-flex;visibility:hidden}
+.tq-body .qb-card .qb-py{margin:0 0 8px;font:500 15px/1 var(--ui);color:var(--muted)}
 .tq-dock{width:100%;display:flex;flex-direction:column;align-items:center;padding:14px 0 calc(18px + env(safe-area-inset-bottom))}
 .tq-dock .btn[hidden]{display:inline-flex!important;visibility:hidden}
 /* 3.45.280 Shi Shi asks (testSay): him with a speech bubble, then three answer rows */
@@ -3387,6 +3395,8 @@ button.st-d:active{transform:scale(.9);transition:none}
 @media (prefers-reduced-motion:reduce){.les-bar i,.lb-tip .flame,.lb-tag,.lb-sparks span,.les-bar::before{animation:none!important}}
 /* the round's XP, right of the bar (ShiHanzi2's coin count): it bumps on every answer */
 .les-xp{display:flex;align-items:center;gap:4px;flex:none;min-width:58px;font:800 17px/1 var(--ui);font-variant-numeric:tabular-nums;color:#9A6412}
+/* 3.45.294: no + before the number, and the number ends as far from the screen's edge as the X starts on the left (24px) */
+.bar .les-xp{justify-content:flex-end;padding-right:14px}
 .les-xp b,.xp-gain b{text-shadow:0 0 10px rgba(255,200,90,.35)}
 .coin.xp{overflow:visible}
 .les-xp .coin{width:24px;height:24px;flex:none}
@@ -13487,7 +13497,7 @@ function sbHtml(R, f) {   // R: S.study or S.write (combo, barT, flash, xp); f: 
   const tag = t ? `<span class="lb-tag${ms ? ' big' : R.flash ? ' bump' : ''}${t >= 2 ? ' on' : ''}" style="left:clamp(60px,${w / 2}%,calc(100% - 60px))">${t >= 2 ? FLAME : ''}${c} in a row${ms ? '!' : ''}</span>` : '';
   const up = R.xpUp; R.flash = false; R.xpUp = false;
   return `<span class="les-bar sb lb-t${t}${fx}" id="sbar"${t ? ` aria-label="${c} in a row"` : ''}><i style="width:${w}%${ph}">${t >= 2 ? `<b class="lb-tip on">${FLAME}</b>` : ''}</i>${sparks}${tag}</span>
-    <span class="les-xp${up ? ' up' : ''}" id="sxp" role="status" aria-label="${R.xp || 0} XP earned in this round">${xpSvg()}<b>+${R.xp || 0}</b></span>`;
+    <span class="les-xp${up ? ' up' : ''}" id="sxp" role="status" aria-label="${R.xp || 0} XP earned in this round">${xpSvg()}<b>${R.xp || 0}</b></span>`;
 }
 function sbPaint(R, f) {   // after an answer: the bar and the XP count drawn again (so their flare plays)
   const a = $('#sbar'), x = $('#sxp'); if (!a || !x) return;
@@ -17027,7 +17037,7 @@ function testCard(o, k, c) {
   const cls = found ? ' yes' : gone ? ' gone' + (k === T.lastWrong ? ' no' : '') : done ? ' off' : '';
   const sz = [74, 74, 54, 40, 31][Math.min(4, [...o.h].length)] * (found ? .74 : 1);
   const hz = `<b lang="zh" style="font-size:${Math.round(sz)}px">${esc(o.h)}</b>`;
-  const face = T.en ? (found ? `<span class="qb-top">${esc(PY(o.h, o.p))}</span>${hz}<span class="qb-more">${esc(o.en)}</span>` : hz)
+  const face = T.en ? (found ? `<span class="qb-top">${esc(PY(o.h, o.p))}</span>${hz}<span class="qb-more">${esc(o.en)}</span>` : T.py ? `<span class="qb-py">${esc(PY(o.h, o.p))}</span>${hz}` : hz)
     : `<b class="en">${esc(o.en)}</b>` + (found ? `<span class="qb-more"><i>${esc(PY(o.h, o.p))}</i><span lang="zh">${esc(o.h)}</span></span>` : '');
   return `<button class="qb-card${cls}" data-act="tpick" data-k="${k}"${done || gone ? ' disabled' : ''}>${face}</button>`;
 }
@@ -17063,9 +17073,15 @@ function testBody(d) {
   if (T.say) return `<p class="tq-count">${T.i + 1} / ${n}</p>
     <p class="tq-hint tqs-hint">${T.en ? 'How does Shi Shi say it?' : 'What does Shi Shi mean?'}</p>
     ${testSay(d, c)}${dock}`;
+  // 3.45.294 (ilkem: "users might want to see the pinyin before they guess"): when the cards are characters, the question sits
+  // over the English word and a grey Reveal pinyin button under it puts the pinyin over every card, for this question only
+  if (T.en) return `<p class="tq-count">${T.i + 1} / ${n}</p>
+    <div class="tq-ask"><p class="tq-hint tq-q">Which card means this?</p><b>${esc(c.en)}</b></div>
+    <p class="tq-hint"><button class="tq-pyb" data-act="tpy"${T.py || done ? ' hidden' : ''}>${I.bulb}Reveal pinyin</button></p>
+    <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
   return `<p class="tq-count">${T.i + 1} / ${n}</p>
-    <div class="tq-ask">${T.en ? `<b>${esc(c.en)}</b>` : tqHear(c, `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`)}</div>
-    <p class="tq-hint">${T.en ? 'Which card means this?' : 'What does this mean?'}</p>
+    <div class="tq-ask">${tqHear(c, `<b class="zh" lang="zh">${esc(c.hanzi)}</b>`)}</div>
+    <p class="tq-hint">What does this mean?</p>
     <div class="qb-grid">${T.opts.map((o, k) => testCard(o, k, c)).join('')}</div>${dock}`;
 }
 function TestView(d) {
@@ -17099,7 +17115,7 @@ function testPick(t) {
 function testNext() {
   const T = S.test, d = curDeck(); if (!T || T.done || T.pick == null) return;
   if (T.i + 1 >= T.order.length) { testEnd(); return; }
-  T.i++; testOpts(d); T.flash = false;
+  T.i++; testOpts(d); T.flash = false; T.py = false;
   const body = $('#tqBody'); if (body) { body.classList.remove('calm'); body.innerHTML = testBody(d); }
   sbPaint(T, (T.i + 1) / T.order.length);
 }
@@ -17407,7 +17423,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.293';
+const APP_VERSION = '3.45.294';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19666,7 +19682,7 @@ const A = {
   'learn-study': t => nav(`#/deck/${t.dataset.id}/study`),
   'learn-write': t => { S.write = null; nav(`#/deck/${t.dataset.id}/write`); },
   'study': () => nav(`#/deck/${S.deckId}/study`),
-  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tnext': () => { haptic(18); testNext(); },
+  'practise': () => { haptic(16); deckPractise(); }, 'test': () => nav(`#/deck/${S.deckId}/test`), 'tpick': t => testPick(t), 'tpy': () => { const T = S.test; if (!T || T.pick != null) return; haptic(10); T.py = true; LOG.add('test-pinyin', {}); const b = $('#tqBody'); if (b) { b.classList.add('calm'); b.innerHTML = testBody(curDeck()); } }, 'tnext': () => { haptic(18); testNext(); },
   'tsay': t => { haptic(10); sayZh(t.dataset.h, t.dataset.p); t.classList.add('on'); clearTimeout(t._on); t._on = setTimeout(() => t.classList.remove('on'), 1600); },   // 3.45.288 the asked characters' speaker 'test-again': () => route(),   // 3.45.251
   'write': () => { S.write = null; nav(`#/deck/${S.deckId}/write`); },
   'back-deck': () => goBack(S.deckId === 'today' ? '#/' : '#/deck/' + S.deckId),
