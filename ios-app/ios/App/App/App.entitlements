@@ -6,5 +6,12 @@
 	<array>
 		<string>Default</string>
 	</array>
+	<!-- the app's own group first, so its other keychain items stay where they were; then the one it shares with its
+	     widgets (Shared/ShiWidgetData.swift) -->
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)app.shihanzi.ios</string>
+		<string>$(AppIdentifierPrefix)app.shihanzi.shared</string>
+	</array>
 </dict>
 </plist>

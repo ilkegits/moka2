@@ -1,7 +1,7 @@
 /* ShiHanzi on iPhone and Android: what the website can't do by itself. Bundled into www/native.js by build.mjs and loaded after
    hanzi-writer and before the app, which sees it as window.SHI_NATIVE (and as nothing at all on the web). Vibration, saving a file,
    sharing, the voice and the stroke data replace browser features under the same names, so the app's own code stays the same everywhere.
-   The home-screen widget (Android) is the one thing the app has to know about: NAT.widget and NAT.onWidget. */
+   The home-screen widgets (Android and iPhone) are the one thing the app has to know about: NAT.widget and NAT.onWidget. */
 import { Capacitor, registerPlugin } from '@capacitor/core';
 import { LocalNotifications } from '@capacitor/local-notifications';
 import { Haptics, ImpactStyle } from '@capacitor/haptics';
@@ -149,11 +149,13 @@ LocalNotifications.addListener('localNotificationActionPerformed', e => {
   const x = e?.notification?.extra || {}; if (nOpen) nOpen(x); else nTapped = x;
 }).catch?.(() => {});
 
-/* ---------- the home-screen widget, Word of the day (Android; WordWidget.java). Gold foil with a shine until the day's word
-   is uncovered, in the app or by scratching the widget itself (ScratchActivity.java); then the word as a flashcard: drawn
-   here, with the app's fonts, and handed over as a picture (widget-art.js). The app hands over today's word and the next
-   six days' (3.45.206), so the gold can be scratched before the app is opened that day; the same news twice is sent once ---------- */
-const Widget = ANDROID ? registerPlugin('Widget') : null;
+/* ---------- the home-screen widget, Word of the day (Android: WordWidget.java; iPhone: ios/App/ShiWidgets). Gold foil (with a
+   shine on Android) until the day's word is uncovered, in the app or on the widget itself (scratched on Android,
+   ScratchActivity.java; tapped on iPhone, RevealWord); then the word as a flashcard: drawn here, with the app's fonts, and
+   handed over as a picture (widget-art.js; with square corners on iPhone, which rounds widgets itself). The app hands over
+   today's word and the next six days' (3.45.206), so the gold can be uncovered before the app is opened that day; the
+   same news twice is sent once ---------- */
+const Widget = registerPlugin('Widget');
 let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
 async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
@@ -165,7 +167,7 @@ async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [mean
     const out = [];
     for (const d of days) {
       const pk = d.h + '|' + d.py + '|' + (d.en || []).join(';');
-      if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d)).toDataURL('image/png').split(',')[1]);
+      if (!wPics.has(pk)) wPics.set(pk, (await widgetAfter(d, 480, ANDROID)).toDataURL('image/png').split(',')[1]);
       out.push({ day: d.day, h: d.h, p: d.p || '', e: d.e || '', lv: d.lv || 0, rev: !!d.rev, png: wPics.get(pk) });
     }
     if (wPics.size > 30) [...wPics.keys()].slice(0, wPics.size - 30).forEach(k => wPics.delete(k));
@@ -186,9 +188,11 @@ document.addEventListener('visibilitychange', () => { if (!document.hidden) read
 // a tap on a widget: 'word' or 'streak'. Heard once the scratched word is known, so the app opens on it uncovered
 Widget?.addListener('open', e => { const what = e?.what || 'word'; seenFirst.then(() => { if (wOpen) wOpen(what); else wTapped = what; }); });
 
-/* The streak widgets (Android; StreakWidget.java), small and wide. They have to be right on days the app is not opened, so
-   the app hands over a week of pictures at once: today's, and each of the next six days as it will look if nothing more is
-   practised (index.html, streakAhead). The phone shows the one for the day it is. Lossy WebP keeps the fourteen pictures small */
+/* The streak widgets (Android: StreakWidget.java, small and wide; iPhone: ios/App/ShiWidgets, square and medium). They have to
+   be right on days the app is not opened, so the app hands over a week of pictures at once: today's, and each of the next
+   six days as it will look if nothing more is practised (index.html, streakAhead). The phone shows the one for the day it
+   is. Lossy WebP keeps the fourteen pictures small; the iPhone's web view can't make WebP, so there it is JPEG (its
+   pictures have square corners: nothing needs to be see-through) */
 const S_KEY = 'shicards2.streakWidget', S_LOOK = 3;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
 let sShown = null;
 try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
@@ -197,7 +201,8 @@ async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame 
   if (key === sShown) return;
   sShown = key;
   try {
-    const pic = async (d, wide) => (await streakArt(d, wide)).toDataURL('image/webp', .92).split(',')[1], out = [];
+    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide)).toDataURL('image/webp', .92)
+      : (await streakArt(d, wide ? 'medium' : 'square', 3)).toDataURL('image/jpeg', .9)).split(',')[1], out = [];
     for (const d of days) out.push({ day: d.day, small: await pic(d, false), wide: await pic(d, true) });
     if (key !== sShown) return;   // newer news came while these were drawn
     const n = (await Widget.setStreak({ days: out })).widgets;   // how many streak widgets are on the home screen
@@ -228,12 +233,13 @@ window.SHI_NATIVE = {
   // Google's sign-in page over the app; null when the person closes it
   back: `${SCHEME}://auth`,
   web: url => SignIn.web({ url, scheme: SCHEME }).then(r => r.url, cancelled),
-  // Android only (null on iPhone): the home-screen widget. onWidget: what to do when it is tapped, also for the tap that
-  // started the app, before the app was ready to hear it. pinWidget: the home screen's own "add this widget?" question
-  widget: ANDROID ? widget : null,
-  streakWidget: ANDROID ? streakWidget : null,
+  // the home-screen widgets (Android and iPhone). onWidget: what to do when one is tapped, also for the tap that started
+  // the app, before the app was ready to hear it. pinWidget (Android only; an iPhone app can't offer to add a widget):
+  // the home screen's own "add this widget?" question
+  widget,
+  streakWidget,
   set onWidget(f) { wOpen = f; if (f && wTapped) { const what = wTapped; wTapped = false; f(what); } },   // f('word' | 'streak')
-  // today's word scratched off the widget on the home screen ({ day, h, p, e, lv }, or null), and what to do when that is new
+  // today's word uncovered on the widget on the home screen ({ day, h, p, e, lv }, or null), and what to do when that is new
   get widgetSeen() { return wSeen; },
   set onWidgetSeen(f) { wSeenHook = f; },
   pinWidget: ANDROID ? which => Widget.pin({ which: which || 'word' }).then(r => r.asked) : null,   // 'word', 'streakSmall' or 'streakWide'

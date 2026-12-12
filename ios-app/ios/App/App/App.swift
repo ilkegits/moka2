@@ -10,6 +10,7 @@ struct CapacitorApp: App {
             CapacitorView()
                 .ignoresSafeArea()
                 .onOpenURL { url in
+                    if WidgetTaps.heard(url) { return }   // a tap on a home-screen widget (WidgetPlugin.swift)
                     SceneDelegateProxy.shared.handle(openURL: url)
                 }
                 .onContinueUserActivity(NSUserActivityTypeBrowsingWeb) { activity in

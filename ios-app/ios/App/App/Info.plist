@@ -20,6 +20,19 @@
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
 	<string>$(CURRENT_PROJECT_VERSION)</string>
+	<key>CFBundleURLTypes</key>
+	<array>
+		<dict>
+			<key>CFBundleURLName</key>
+			<string>app.shihanzi.widget</string>
+			<key>CFBundleURLSchemes</key>
+			<array>
+				<string>shihanzi-widget</string>
+			</array>
+		</dict>
+	</array>
+	<key>ShiKeychainGroup</key>
+	<string>$(AppIdentifierPrefix)app.shihanzi.shared</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>UIApplicationSceneManifest</key>
