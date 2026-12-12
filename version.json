@@ -1,1 +1,1 @@
-{"version": "3.45.288", "notes": "Test: a wrong guess greys out and you guess again until you find it. Every answer you tap says its Chinese, the asked characters have a speaker you can tap to hear them, and the found card turns over to show its other side."}
+{"version": "3.45.289", "notes": "Test: Shi Shi's speech bubble keeps the characters in its middle, the speaker is a plain grey mark, and longer words fit without crowding."}

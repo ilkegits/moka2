@@ -807,16 +807,19 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body{--jade-hi:#12A672}
 .tq-go.btn-jade{background:linear-gradient(#38C48E,var(--jade-hi) 55%);color:#fff;--edge:rgba(0,50,20,.28);--drop:rgba(10,110,50,.6);text-shadow:0 1.5px 0 rgba(0,60,25,.35)}
 .tq-body .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF}
-.tqs-say.hear{display:flex;align-items:center;gap:10px;padding:10px 18px 10px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tqs-say.hear{display:flex;align-items:center;gap:6px;padding:12px 12px;color:var(--ink);-webkit-tap-highlight-color:transparent;transition:transform .12s}
+.tqs-say.hear::after{content:"";flex:none;width:22px}   /* 3.45.289: the speaker's width again on the right, so the characters sit in the middle */
+.tqs-say.hear b.zh{white-space:nowrap}
+.tqs-stage.long .tqs-shi{width:min(140px,36vw)} .tqs-stage.longer .tqs-shi{width:min(118px,30vw)}
 .tqs-say.hear:active{transform:scale(.96)}
 /* 3.45.288 the speaker: a round soft-red chip with the app's sound mark; its waves pulse while the word is said */
-.tq-spk{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--seal-soft);color:var(--seal-btn)}
-.tq-spk svg{width:21px;height:21px;stroke-width:2.2}
+.tq-spk{flex:none;width:22px;height:22px;display:grid;place-items:center;color:var(--muted)}   /* 3.45.289 (ilkem): no circle, grey */
+.tq-spk svg{width:22px;height:22px;stroke-width:2.1}
 .on .tq-spk svg path+path{animation:spkWave .5s ease-in-out 3 alternate}
 @keyframes spkWave{to{opacity:.2}}
 .tq-hear{position:relative;display:inline-block;color:inherit;-webkit-tap-highlight-color:transparent;transition:transform .12s}
 .tq-hear:active{transform:scale(.96)}
-.tq-hear .tq-spk{position:absolute;left:100%;top:50%;margin:-18px 0 0 12px}
+.tq-hear .tq-spk{position:absolute;left:100%;top:50%;width:28px;height:28px;margin:-14px 0 0 10px}.tq-hear .tq-spk svg{width:28px;height:28px}
 /* 3.45.288 the found grid card turns over: its word big and green, the other side in a soft green tag */
 .tq-body .qb-card.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
 @keyframes qbFlip{from{transform:perspective(700px) rotateY(-85deg);opacity:.5}to{transform:none;opacity:1}}
@@ -17000,8 +17003,12 @@ function testSay(d, c) {
   // from the start; the right row turns green, pinyin and all; the others stay as they were
   const row = (o, k) => { const right = o.h === c.hanzi, gone = T.wrong.has(k), cls = done && right ? ' yes' : gone ? ' gone' + (k === T.lastWrong ? ' no' : '') : '';
     return `<button class="tqs-opt${cls}" data-act="tpick" data-k="${k}"${done || gone ? ' disabled' : ''}>${T.en ? `<span class="py">${esc(PY(o.h, o.p))}</span><b lang="zh">${esc(o.h)}</b>` : `<b>${esc(o.en)}</b>`}</button>`; };
-  return `<div class="tqs-stage"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span>
-      ${T.en ? `<div class="tqs-say"><b>${esc(c.en)}</b></div>` : `<button class="tqs-say hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it"><span class="tq-spk">${I.sound}</span><b class="zh" lang="zh">${esc(c.hanzi)}</b></button>`}</div>
+  // 3.45.289 (ilkem: centre the characters in the bubble, try 2 and 3 characters, don't clutter it): the characters get smaller
+  // as the word gets longer, and Shi Shi too, so the bubble always has room; a blank the speaker's width on the right keeps
+  // the characters in the bubble's middle
+  const n = [...c.hanzi].length, fs = [44, 44, 40, 34, 28, 24][Math.min(5, n)], wide = T.en ? '' : n >= 4 ? ' longer' : n === 3 ? ' long' : '';
+  return `<div class="tqs-stage${wide}"><span class="tqs-shi">${shiBody(done ? 'happy' : 'focus')}</span>
+      ${T.en ? `<div class="tqs-say"><b>${esc(c.en)}</b></div>` : `<button class="tqs-say hear" data-act="tsay" data-h="${esc(c.hanzi)}" data-p="${esc(c.pinyin || '')}" aria-label="Hear it"><span class="tq-spk">${I.sound}</span><b class="zh" lang="zh" style="font-size:${fs}px">${esc(c.hanzi)}</b></button>`}</div>
     <div class="tqs-opts">${T.opts.map(row).join('')}</div>`;
 }
 /* 3.45.281 (ilkem: "keep the 2x2 grid even after a wrong answer, don't put the right and wrong next to each other"): a wrong
@@ -17361,7 +17368,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.288';
+const APP_VERSION = '3.45.289';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
