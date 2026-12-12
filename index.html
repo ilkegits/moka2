@@ -824,8 +824,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .tq-body .qb-card.yes{animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
 @keyframes qbFlip{from{transform:perspective(700px) rotateY(-85deg);opacity:.5}to{transform:none;opacity:1}}
 .tq-body .qb-card .qb-top{margin:0 0 8px;font:500 15px/1 var(--ui);color:var(--jade-hi)}
-.tq-body .qb-card .qb-more{margin-top:14px;max-width:calc(100% - 20px);padding:6px 12px;border-radius:12px;background:var(--jade-soft);display:inline-flex;align-items:center;justify-content:center;gap:7px;
-  font:600 14px/1.15 var(--ui);color:var(--ink-2)}
+.tq-body .qb-card .qb-more{margin-top:10px;max-width:calc(100% - 20px);display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  font:600 15px/1.15 var(--ui);color:var(--ink-2)}   /* 3.45.290 (ilkem: "I don't like the grey bg of the English word"): plain, no tag behind it */
 .tq-body .qb-card .qb-more i{font-style:normal;font-weight:500;color:var(--jade-hi)}
 .tq-body .qb-card .qb-more span[lang]{font:400 21px/1 var(--hanzi);color:var(--ink)}
 .tq-body .qb-card.yes b,.tq-body .qb-card.yes b.en,.tq-body .tqs-opt.yes b,.tq-body .tqs-opt.yes .py{color:var(--jade-hi)}
@@ -17368,7 +17368,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.289';
+const APP_VERSION = '3.45.290';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

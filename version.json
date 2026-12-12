@@ -1,1 +1,1 @@
-{"version": "3.45.289", "notes": "Test: Shi Shi's speech bubble keeps the characters in its middle, the speaker is a plain grey mark, and longer words fit without crowding."}
+{"version": "3.45.290", "notes": "Test: the found card's English (or pinyin and character) sits plain under the word, without a grey tag behind it."}
