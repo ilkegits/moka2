@@ -700,7 +700,7 @@ function wrote() {
     if (mine !== run) return;   // the app was switched meanwhile
     if (at < A.words.length - 1) { at++; setWord(); return; }
     say(A.end, true);
-    showBtn.hidden = false; showBtn.textContent = 'Write them again'; busy = 'end';
+    showBtn.hidden = false; showBtn.textContent = A.typed ? 'Type them again' : 'Write them again'; busy = 'end';
   }, 1300);
 }
 function restart() { run++; at = 0; [...sheet.children].forEach(c => { c.className = 'cell'; c.textContent = ''; }); setWord(); }
