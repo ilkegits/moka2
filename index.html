@@ -535,44 +535,27 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-link svg{flex:none;width:15px;height:15px}
 @media (prefers-reduced-motion:reduce){.rd-sw .th{transition:none}.rd-in{animation:none}}
 
-/* Story time (3.45.164, ilkem picked E of eight in HANZI/story-card-redesigns): the same rounded card as the Word of the day
-   ticket, as a lacquer-red book cover. A paper title slip (题签) down the left holds the story's Chinese title, written top to
-   bottom; beside it the story's first line with the pinyin over each word and your own words in gold, the English title and a
-   cream Read now. The deck now has three colours: the cream ticket, this red book and the night-blue Review card.
-   (3.45.163 was a stitched book on cream paper; 3.45.49-162 a handscroll whose rods stuck out past the deck) */
-.hd-cover{--hd:#8E2A24;display:flex;flex-direction:column;min-height:var(--hd-h,154px);border-radius:18px;padding:14px 16px 15px 70px;color:#FFF3E4;
-  background:radial-gradient(130% 120% at 80% 0%,#B8392C,#8E2A24 70%),#8E2A24}
-.hd-cover::before{content:"";position:absolute;inset:0;pointer-events:none;
-  background:repeating-linear-gradient(0deg,rgba(255,255,255,.025) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.03) 0 1px,transparent 1px 3px)}   /* a faint cloth weave */
-.cv-slip{position:absolute;left:16px;top:14px;bottom:15px;width:38px;display:grid;place-items:center;border-radius:3px;background:#F5EAD4;
-  box-shadow:inset 0 0 0 1.5px rgba(142,42,36,.35),inset 0 0 0 4px #F5EAD4,inset 0 0 0 5px rgba(142,42,36,.25),0 2px 4px rgba(40,6,4,.35)}
-.cv-slip b{writing-mode:vertical-rl;font:600 17px/1 var(--hanzi);letter-spacing:.18em;color:#2A140D}
-.cv-slip.long b{font-size:14px;letter-spacing:.08em}
-.hd-cover .hd-lbl{color:#FFD9A0;font-size:13.5px;font-weight:700;opacity:1}
-.hd-cover .hd-zh{font-size:12.5px;opacity:.8}
-.hd-cover .hd-meta{margin:0}
-.hd-cover .hd-meta span{background:rgba(255,248,242,.16);color:#FFF3E4}
-.hd-cover .sc-w small{color:rgba(255,236,214,.7)}
-.hd-cover .sc-w.sc-me,.hd-cover .sc-w.sc-me small{color:#FFD27A}
-.hd-cover .sc-none{color:rgba(255,243,228,.88)}
-.hd-cover .sc-foot{margin-top:auto;padding-top:10px}
-.hd-cover .sc-t{font:600 14px/1.2 var(--ui);color:#FFF3E4}
-.hd-cover .sc-t span{white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
-.hd-cover .tk-go{color:#B23A2C;background:linear-gradient(#FFFBF5,#FBEFDF 60%);box-shadow:inset 0 -3px 0 rgba(120,40,20,.18),0 10px 16px -10px rgba(40,6,4,.8)}
-.hd-cover .tk-go:active{box-shadow:inset 0 -1px 0 rgba(120,40,20,.18),0 6px 10px -8px rgba(40,6,4,.8)}
-@media (max-width:359px){.hd-cover{padding:12px 12px 13px 62px}.cv-slip{left:12px;top:12px;bottom:13px;width:36px}}
-.sc-line{position:relative;display:flex;align-items:flex-end;margin-top:7px;white-space:nowrap;overflow:hidden;font:600 21px/1.05 var(--hanzi);letter-spacing:.02em;
-  -webkit-mask-image:linear-gradient(90deg,#000 90%,transparent);mask-image:linear-gradient(90deg,#000 90%,transparent)}
-.sc-w{flex:none;display:inline-flex;flex-direction:column;align-items:center;padding:0 1px}
-.sc-w small{font:500 10.5px/1 var(--ui);letter-spacing:0;color:var(--muted);margin-bottom:3px}
-.sc-w.sc-me{color:var(--seal)}.sc-w.sc-me small{color:var(--seal);font-weight:700}
-.sc-p{flex:none}
-.sc-none{font:600 15px/1.3 var(--ui);color:var(--ink-2);margin-top:8px}
-.sc-foot{position:relative;display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
-.sc-t{min-width:0;display:flex;flex-direction:column;gap:3px;font-size:12.5px;font-weight:600;line-height:1.1;color:var(--muted)}
-.sc-t b{font:600 15px/1.1 var(--hanzi);color:var(--ink);letter-spacing:.03em}
-.sc-t b,.sc-t span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hd-cover .tk-go{flex:none;align-self:auto}
+/* Story time, 3.45.325 (ilkem picked look C, "First line", of five in HANZI/storytime-options, as in ShiKanji 0.4.4 and
+   ShiHangul 0.1.5): no picture, the card opens the story. Its first sentence runs off the right edge, your own words marked in
+   seal red with a dotted line, pinyin over the words only while the Read page's Pinyin switch is on; the title and its English
+   sit by the one button, the story's minutes top right. (3.45.164-323 was a lacquer-red book cover with a title slip) */
+.hd-first{--hd:#FEFCF9;display:block;min-height:var(--hd-h,154px);padding:0;border-radius:18px;background:#FEFCF9;color:var(--ink);
+  box-shadow:0 0 0 1px rgba(120,95,60,.12),0 18px 30px -18px rgba(70,45,20,.5),0 2px 6px -3px rgba(70,45,20,.25)}
+.fl-top{position:absolute;left:16px;right:16px;top:14px;display:flex;justify-content:space-between;align-items:baseline}
+.hd-first .hd-lbl{color:var(--seal);font-size:13.5px;font-weight:700;opacity:1}
+.fl-min{font:600 12.5px/1 var(--ui);color:var(--muted)}
+.fl-line{position:absolute;left:16px;right:0;top:40px;padding-bottom:6px;white-space:nowrap;overflow:hidden;font:500 21px/1.5 var(--hanzi);color:var(--ink);
+  -webkit-mask-image:linear-gradient(90deg,#000 72%,transparent 97%);mask-image:linear-gradient(90deg,#000 72%,transparent 97%)}
+.fl-line.fl-py{top:36px;line-height:1.85}
+.fl-line rt{font:600 10px/1 var(--ui);letter-spacing:0;color:var(--muted)}
+.fl-line .fl-me,.fl-line .fl-me rt{color:var(--seal)}
+.fl-line .fl-me{font-weight:700;background:radial-gradient(circle,var(--seal) 1px,transparent 1.4px) 0 100%/5px 3px repeat-x;padding-bottom:4px}
+.fl-line.plain{top:46px;font:500 17px/1.3 var(--ui);color:var(--ink-2)}
+.fl-foot{position:absolute;left:16px;right:14px;bottom:15px;display:flex;align-items:flex-end;justify-content:space-between;gap:10px}
+.fl-t{min-width:0;display:flex;flex-direction:column;gap:3px}
+.fl-t b{font:700 15px/1.15 var(--hanzi);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-t span{font:600 12.5px/1.1 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fl-foot .tk-go{flex:none;align-self:auto}
 @media (max-width:359px){.hd-card.rev.hd-story .hd-shi{width:88px;height:88px}.hd-card.rev.hd-story .hd-txt{padding-right:76px}.hd-story .hd-go{padding:0 14px;font-size:15px}}   /* small phones: the button keeps one line and stays clear of the book */
 @media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *{animation:none!important;transition:none!important}}
 /* the Hanzi of the day pop-up: meaning, stroke order step by step, write it yourself, add to the word bank */
@@ -11305,16 +11288,24 @@ function hdOrder() {
   for (const k of have) if (!o.includes(k)) o.splice(o.length, 0, k);
   return o;
 }
+function storyFirstLine(s) {   // the story's opening, as the Story time card shows it: your own words marked, pinyin if switched on
+  const py = !!db.prefs.readPy, out = [];
+  for (const l of storyTokens(s).slice(0, 2)) for (const t of l) {
+    if (READ_PUNCT.test(t.h)) { out.push(esc(t.h)); continue; }
+    const w = py && HAN.test(t.h) ? `<ruby>${esc(t.h)}<rt>${esc(PY(t.h, t.p))}</rt></ruby>` : esc(t.h);
+    out.push(t.h !== '狮狮' && bankHas(t.h) ? `<span class="fl-me">${w}</span>` : w);
+  }
+  return out.join('');
+}
 function HotdStoryCard() {
-  const s = db.readCur, H = db.hotd, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now', zh = s ? s.zh : '狮狮的故事';
-  let line = '<div class="sc-none">A short story with your words</div>';
-  if (s?.lines?.length) { let L = null; try { L = storyTokens(s)[0]; } catch (_) {}
-    if (L?.length) line = `<div class="sc-line" aria-hidden="true">${L.map(t => READ_PUNCT.test(t.h) ? `<span class="sc-p">${esc(t.h)}</span>`
-      : `<span class="sc-w${t.h !== '狮狮' && bankHas(t.h) ? ' sc-me' : ''}"><small>${esc(PY(t.h, t.p))}</small>${esc(t.h)}</span>`).join('')}</div>`; }
-  return `<section class="hd-card rev hd-cover${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
-    <span class="cv-slip${[...zh].length > 5 ? ' long' : ''}" aria-hidden="true"><b>${esc(zh)}</b></span><div class="hd-lbl">Story time${hdDone(H) ? `<div class="hd-meta"><span>Today’s word ${esc(H.h)} ✓</span></div>` : ''}</div>
-    ${line}
-    <div class="sc-foot"><span class="sc-t"><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></span><button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
+  const s = db.readCur, back = hdOrder()[0] !== 'story', go = s?.opened ? 'Keep reading' : 'Read now';
+  /* 3.45.325: look C, "First line" (see the CSS): the story's opening line instead of a picture, the title by the button */
+  let line = ''; try { line = s?.lines?.length ? storyFirstLine(s) : ''; } catch (_) {}
+  return `<section class="hd-card rev hd-first${back ? ' back' : ' front'}" id="hdStory" aria-label="Story time: ${s ? esc(s.en) : 'a short story'}"${back ? ' inert aria-hidden="true"' : ''}>
+    <div class="fl-top"><span class="hd-lbl">Story time</span>${s?.len ? `<span class="fl-min">${s.len} min</span>` : ''}</div>
+    ${line ? `<div class="fl-line${db.prefs.readPy ? ' fl-py' : ''}" lang="zh" aria-hidden="true">${line}</div>` : '<div class="fl-line plain">A short story with your words</div>'}
+    <div class="fl-foot"><div class="fl-t"><b lang="zh">${esc(s ? s.zh : '狮狮的故事')}</b><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></div>
+      <button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
@@ -17650,7 +17641,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.324';
+const APP_VERSION = '3.45.325';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
