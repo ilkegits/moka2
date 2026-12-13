@@ -508,15 +508,17 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-say{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(120,95,60,.08);color:var(--muted)}   /* 3.45.322: grey (ilkem) */
 .gr-say::before{content:"";position:absolute;inset:-5px}
 .gr-say svg{width:17px;height:17px}
-.gr-watch{margin-top:22px;padding:16px;border-radius:16px;background:#FFF6E6;box-shadow:inset 0 0 0 1px #F0DDB4}
-.gr-watch h3{margin:0 0 10px;font:700 16px/1.2 var(--ui);color:#7A4E05}
-.gr-wl{display:flex;align-items:flex-start;gap:10px;margin:8px 0}
-.gr-wl b{flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;display:grid;place-items:center;font:800 13px/1 var(--ui);color:#fff}
-.gr-wl b svg{width:12px;height:12px}
-.gr-wl .no{background:var(--seal)}.gr-wl .yes{background:var(--jade)}
-.gr-wl span{font:500 18px/1.3 "Noto Sans SC",var(--hanzi)}
-.gr-wl.x span{color:var(--muted);text-decoration:line-through;text-decoration-color:var(--seal)}
-.gr-watch p{margin:10px 0 0;font-size:14px;line-height:1.45;color:#6B5232}
+.gr-watch{margin-top:24px}   /* 3.45.323: ilkem picked D "Two rows" of five (HANZI/grammar-options/14-watch-out-options.png) */
+.gr-watch h3{margin:0 0 10px;font:700 16px/1.2 var(--ui)}
+.gr-wk{overflow:hidden;border-radius:16px;box-shadow:0 0 0 1px rgba(120,95,60,.1)}
+.gr-wr{display:flex;align-items:center;gap:12px;padding:13px 14px}
+.gr-wr+.gr-wr{border-top:1px solid rgba(120,95,60,.1)}
+.gr-wr.no{background:#FBEDEA}.gr-wr.yes{background:#E8F6EF}
+.gr-wr small{flex:none;width:58px;font:700 12px/1.2 var(--ui)}
+.gr-wr.no small{color:var(--seal)}.gr-wr.yes small{color:var(--jade)}
+.gr-wr span{font:500 19px/1.3 "Noto Sans SC",var(--hanzi);color:var(--ink)}
+.gr-wr.no span{color:#9B8C80}
+.gr-watch p{margin:10px 2px 0;font-size:14px;line-height:1.45;color:var(--ink-2)}
 .gr-donebox{margin-top:26px}
 .gr-done{width:100%}
 .gr-learned{width:100%;height:50px;display:flex;align-items:center;justify-content:center;gap:8px;border-radius:16px;background:rgba(18,166,114,.09);color:var(--jade);font:600 16.5px/1 var(--display)}
@@ -10525,7 +10527,7 @@ function GramView() {
     <div class="gr-card"><h3>Examples</h3>${(n.examples || []).map(x => `<div class="gr-ex"><button class="gr-say" data-act="say" data-h="${esc(x.p.map(c => c[0]).join(''))}" aria-label="Hear it">${I.sound}</button>
       <span class="zh gr-pz" lang="zh">${grPz(x.p)}</span><span class="gr-py">${esc(x.py)}</span><span class="gr-e">${grEn(x.en)}</span></div>`).join('')}</div>
     ${X ? `<div class="gr-card"><h3>${esc(X.title)}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="zh">${esc(w)}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
-    <div class="gr-watch"><h3>Watch out</h3>${W.no.map(z => `<div class="gr-wl x"><b class="no" aria-label="Wrong">✕</b><span lang="zh">${esc(z)}</span></div>`).join('')}${W.yes.map(z => `<div class="gr-wl"><b class="yes" aria-label="Right">${GR_TICK}</b><span lang="zh">${esc(z)}</span></div>`).join('')}
+    <div class="gr-watch"><h3>Watch out</h3><div class="gr-wk">${W.no.map((z, i) => `<div class="gr-wr no"><small>${i ? '' : 'Not this'}</small><span lang="zh" aria-label="Wrong: ${esc(z)}">${esc(z)}</span></div>`).join('')}${W.yes.map((z, i) => `<div class="gr-wr yes"><small>${i ? '' : 'Say this'}</small><span lang="zh">${esc(z)}</span></div>`).join('')}</div>
       ${W.why ? `<p>${grHtml(W.why)}</p>` : ''}</div>
     <div class="gr-donebox">${grDoneBtn(n.id)}</div>
     <div class="gr-pn">${pn(pv, 'pv')}${pn(nx, 'nx')}</div>
@@ -17652,7 +17654,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.322';
+const APP_VERSION = '3.45.323';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
