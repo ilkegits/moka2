@@ -551,6 +551,18 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .fl-t b{font:700 15px/1.15 var(--hanzi);color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-t span{font:600 12.5px/1.1 var(--ui);color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .fl-foot .tk-go{flex:none;align-self:auto}
+/* Grammar note, 3.45.328 (ilkem picked look B, "One example", of five in HANZI/grammar-card-options): a third card in the deck.
+   One example of the day's note, each piece tinted like the note page's pattern, the English under it with its words underlined in
+   the same colours, and the note's title by one Read note button. A new note each day: the next one you have not marked learned */
+.gc-sent{position:absolute;left:16px;right:0;top:40px;white-space:nowrap;overflow:hidden;font:500 25px/1.25 "Noto Sans SC",var(--hanzi);color:var(--ink);
+  -webkit-mask-image:linear-gradient(90deg,#000 80%,transparent 98%);mask-image:linear-gradient(90deg,#000 80%,transparent 98%)}
+.gc-sent.m{top:42px;font-size:22px}.gc-sent.l{top:44px;font-size:19px}
+.gc-sent i{margin-right:3px}.gc-sent i.gr-kx{font-weight:700}
+.gc-en{position:absolute;left:16px;right:16px;top:79px;font:500 14px/1.3 var(--ui);color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gc-en [class^=gr-q]{color:inherit;text-underline-offset:3px}
+.hd-gram .fl-foot{align-items:center}
+.gc-t{min-width:0;font:600 15px/1.2 var(--ui);color:var(--ink);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.gc-t em{font-style:normal;font-family:var(--hanzi)}
 @media (max-width:359px){.hd-card.rev.hd-story .hd-shi{width:88px;height:88px}.hd-card.rev.hd-story .hd-txt{padding-right:76px}.hd-story .hd-go{padding:0 14px;font-size:15px}}   /* small phones: the button keeps one line and stays clear of the book */
 @media (prefers-reduced-motion:reduce){.hd-shi,.hd-sheen,.hd-card.just *,.hdx-tile.pop *,.hdx-head.new>*,.hdx-after>*,.tk-word,.hd-card.back.up *{animation:none!important;transition:none!important}}
 /* the Hanzi of the day pop-up: meaning, stroke order step by step, write it yourself, add to the word bank */
@@ -10406,7 +10418,7 @@ function shelfOpen(zh) {   // a book on the shelf: the story, or the list of the
    six HSK levels; a level is a list of notes; a note is the rule, one sentence in coloured blocks, three examples to hear,
    a Watch out box and your own notes. The notes live in grammar/hsk<N>.json (checked by tools/grammar/check.mjs) and are
    fetched the first time Grammar or a story needs them. Stories link to the notes their sentences use.
-   db.gram = { side: 's' | 'g', read: { id: when first opened }, notes: { id: your text }, last: id } */
+   db.gram = { side: 's' | 'g', read: { id: when first opened }, notes: { id: your text }, last: id, card: { day, id } (3.45.328: the Grammar card's note of the day) } */
 db.gram = Object.assign({ side: 's', read: {}, notes: {}, last: null }, db.gram);
 /* 3.45.321 (ilkem): a note is ticked only when you tap Mark as learned, not when you open it. Until now opening one
    ticked it, so those ticks are cleared once */
@@ -11252,7 +11264,8 @@ function HotdCard(just) {   // the card on Decks: a ticket, today's word on the 
    Swipe the top card away to either side: it flies off and slides in at the bottom, the card under it comes up.
    Once today's character is in your word bank the deck turns over by itself, so the story card is on top. */
 function HotdStack() {   // only the top two cards are drawn; the third sheet under them stands for the rest
-  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : '';
+  hotdPick(); const o = hdOrder(), card = k => k === 'hotd' ? HotdCard() : k === 'story' ? HotdStoryCard() : k === 'grammar' ? HotdGramCard() : '';
+  if (!grHas()) loadGram().then(() => { const st = $('#hdStack'); if (grHas() && st && !st.querySelector('.up')) st.outerHTML = HotdStack(); });   // 3.45.328: the Grammar card joins once the notes are in
   return `<div class="hd-stack" id="hdStack">${card(o[1])}${card(o[0])}</div>`;
 }
 /* 3.45.312: two cards again, Word of the day and Story time (Review 3.45.44-309 and Building blocks 3.45.310-311 are gone).
@@ -11278,7 +11291,7 @@ function hdReview() {   // missed words due now, and how many lanterns are lit: 
   return { n, due: D, total, lit: done.size, done: !n && done.size > 0, show: n > 0 || done.size > 0, M };
 }
 function hdOrder() {
-  const H = db.hotd, have = ['hotd', 'story'];
+  const H = db.hotd, have = ['hotd', 'story', ...(grHas() ? ['grammar'] : [])];   // 3.45.328: Grammar is the third card, once its notes are loaded
   const o = (H?.deck || (H?.top === 'story' ? ['story', 'hotd'] : ['hotd', 'story'])).filter(k => have.includes(k));
   for (const k of have) if (!o.includes(k)) o.splice(o.length, 0, k);
   return o;
@@ -11302,6 +11315,30 @@ function HotdStoryCard() {
     <div class="fl-foot"><div class="fl-t"><b lang="zh">${esc(s ? s.zh : '狮狮的故事')}</b><span>${s ? esc(s.en) : 'Shi Shi’s story'}</span></div>
       <button class="tk-go" data-act="tab" data-h="#/read">${go}${I.chev}</button></div></section>`;
 }
+/* 3.45.328: the note on the Grammar card. One a day (db.gram.card: { day, id }): the next note after yesterday's that you have
+   not marked learned, going up from your level, then the levels under it; once you have learned them all, the next one in turn */
+function hdGramPick() {
+  if (!grHas()) return null;
+  const today = dayKey(Date.now()), C = db.gram.card;
+  if (C?.day === today) { const g = grNote(C.id); if (g) return g; }
+  const me = grMe(), all = [...GR_LV.filter(l => l >= me), ...GR_LV.filter(l => l < me)].flatMap(l => GR.lv[l]?.notes || []);
+  if (!all.length) return null;
+  const from = all.findIndex(n => n.id === C?.id) + 1, turn = [...all.slice(from), ...all.slice(0, from)];
+  const n = turn.find(n => !db.gram.read[n.id]) || turn[0];
+  db.gram.card = { day: today, id: n.id }; save();
+  return grNote(n.id);
+}
+function HotdGramCard() {
+  const g = hdGramPick(); if (!g) return '';
+  const n = g.n, back = hdOrder()[0] !== 'grammar';
+  const ex = (n.examples || []).reduce((a, x) => !a || (zhLen(a) > 12 && zhLen(x) < zhLen(a)) ? x : a, null), len = ex ? zhLen(ex) : 0;
+  const title = esc(n.title).replace(/([\u3400-\u9fff]+)/g, '<em lang="zh">$1</em>');
+  return `<section class="hd-card rev hd-first hd-gram${back ? ' back' : ' front'}" id="hdGram" aria-label="Grammar note: ${esc(n.title)}"${back ? ' inert aria-hidden="true"' : ''}>
+    <div class="fl-top"><span class="hd-lbl">Grammar note</span></div>
+    ${ex ? `<div class="gc-sent gr-pz${len > 11 ? ' l' : len > 8 ? ' m' : ''}" lang="zh" aria-hidden="true">${grPz(ex.p)}</div><div class="gc-en gr-e">${grEn(ex.en)}</div>` : ''}
+    <div class="fl-foot"><div class="gc-t">${title}</div><button class="tk-go" data-act="gr-note" data-id="${esc(n.id)}">Read note${I.chev}</button></div></section>`;
+}
+const zhLen = x => x.p.reduce((a, [zh]) => a + [...zh].length, 0);
 const HD_BACK = (p = 0) => `translateY(${9 * (1 - p)}px) scale(${.95 + .05 * p})`;   // the under card, p of the way up (3.45.66: straight, no tilt)
 function hdRotate(dir = 1, x = 0) {   // the top card flies off to one side and slides in at the bottom; the card under it rises
   const H = db.hotd, st = $('#hdStack'); if (!H || !st) return;
@@ -17642,7 +17679,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.327';
+const APP_VERSION = '3.45.328';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
