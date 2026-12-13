@@ -10486,7 +10486,7 @@ function GramHome() {
 /* the Stories | Grammar switch: the white sheet slides over and the page under it changes in place (the switch is not drawn again) */
 function grSide(s) {
   s = s === 'g' ? 'g' : 's'; if ((db.gram.side === 'g' ? 'g' : 's') === s) return;
-  db.gram.side = s; save(); LOG.add('read-side', s);
+  db.gram.side = s; save(); LOG.add('read-side', s); haptic(12);   // ilkem: a small buzz as the switch slides between Stories and Grammar
   const sw = $('.rd-sw'), box = $('#rdSide'); if (!sw || !box) { render(); return; }
   sw.classList.toggle('g', s === 'g');
   $$('button', sw).forEach(b => { const on = b.dataset.s === s; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); });
@@ -17694,7 +17694,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.331';
+const APP_VERSION = '3.45.332';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
