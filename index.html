@@ -17746,7 +17746,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.334';
+const APP_VERSION = '3.45.335';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19292,6 +19292,7 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
   if (stillMotion()) { cards.forEach(c => c.style.opacity = 0); for (let i = 0; i < 3; i++) land(); return; }
   cards.forEach((c, i) => obLater(el, 900 + i * 420, () => {
+    whoosh(.45, .7);   // 3.45.335 (ilkem): a whoosh as each card is swept into the word bank, loudest mid-air and fading out as it lands on the pile (the flight is 620ms)
     const a = c.getBoundingClientRect(), pr = body.querySelector('.tl-bk-pile').getBoundingClientRect(), dx = pr.left + pr.width / 2 - (a.left + a.width / 2), dy = pr.top + pr.height / 2 - (a.top + a.height / 2);
     c.animate([{ transform: 'none', opacity: 1 }, { transform: `translate(${dx * .5}px,${dy * .45 - 40}px) rotate(${(i - 1) * 8}deg) scale(.8)`, opacity: 1, offset: .55 },
       { transform: `translate(${dx}px,${dy}px) scale(.18)`, opacity: 0 }], { duration: 620, easing: 'cubic-bezier(.5,0,.6,1)', fill: 'forwards' }).onfinish = land;
