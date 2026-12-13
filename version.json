@@ -1,1 +1,1 @@
-{"version": "3.45.330", "notes": "Every flip card now gives the same XP (2), whichever of Forgot, Almost or Knew it you press, once per card in a round. Knew it used to pay 3 and Forgot 1, which nudged people to press Knew it for words they did not know, so the word came back too late. Writing and the Test still pay for right answers, because the app checks those itself."}
+{"version": "3.45.331", "notes": "Word of the day: a two-character word like 名人 now shows sentences that use the whole word, not sentences for each character on its own."}

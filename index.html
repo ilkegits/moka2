@@ -11595,23 +11595,34 @@ function mountHdx(el, H) {
   pager.addEventListener('click', e => { if (performance.now() < noClickUntil) { e.stopPropagation(); e.preventDefault(); } }, true);
   if (H.rev) hdxPages(el, H); else hdxScratch(el, H);
 }
+/* 3.45.331 (ilkem: Word of the day 名人 showed sentences with 名 in 名字 and 人 on its own): only the whole word is marked
+   in a sentence, each place it stands in full; a one-character word is marked wherever it is */
+function hzMarks(zh, h) {   // the places (counted in characters) of the sentence that belong to the word
+  const z = [...zh], w = [...(h || '')], on = new Set();
+  if (w.length) for (let i = 0; i + w.length <= z.length; i++) if (w.every((c, j) => z[i + j] === c)) w.forEach((_, j) => on.add(i + j));
+  return on;
+}
 function hdxRuby(zh, h) {   // a sentence with its pinyin over each character, read in context (so 一, 不 and 了 come out right)
+  const on = hzMarks(zh, h); let at = 0;
+  const me = c => { const k = at; at += [...c].length; return on.has(k) ? ' class="hz-me"' : ''; };
   if (ZH.jp) { let l = null; try { l = ToJyutping.getJyutpingList(zh); } catch (_) {}   // v4.68 Cantonese: Jyutping over each character
-    if (l?.length) return l.map(([c, j]) => j && ZH_HAN.test(c) ? `<ruby${h.includes(c) ? ' class="hz-me"' : ''}>${esc(c)}<rt>${esc(j)}</rt></ruby>` : esc(c)).join(''); }
+    if (l?.length) return l.map(([c, j]) => { const k = me(c); return j && ZH_HAN.test(c) ? `<ruby${k}>${esc(c)}<rt>${esc(j)}</rt></ruby>` : esc(c); }).join(''); }
   let a = null; try { a = window.pinyinPro && pinyinPro.pinyin(zh, { type: 'all' }); } catch (_) {}
   if (!Array.isArray(a) || !a.length) return esc(zh);
-  return a.map(o => o.isZh ? `<ruby${h.includes(o.origin) ? ' class="hz-me"' : ''}>${esc(o.origin)}<rt>${esc(o.pinyin)}</rt></ruby>` : esc(o.origin)).join('');
+  return a.map(o => { const k = me(o.origin); return o.isZh ? `<ruby${k}>${esc(o.origin)}<rt>${esc(o.pinyin)}</rt></ruby>` : esc(o.origin); }).join('');
 }
 function hdxPages(el, H) {   // the other pages fill in once the character is out
   mountHotdSheet(el, H); hdxTrace(el, H);
   const box = el.querySelector('#hdxSents');
   loadSentences().then(m => {
     if (!el.isConnected) return;
-    const cs = [...H.h], per = cs.length > 1 ? cs.map(c => m.get(c) || []) : [], seen = new Set();
-    const mix = []; for (let i = 0; per.some(l => i < l.length); i++) per.forEach(l => l[i] && mix.push(l[i]));   // a word's characters take turns
-    const L = [...(m.get(H.h) || []), ...mix].filter(x => !seen.has(x.zh) && seen.add(x.zh)).sort((a, b) => b.zh.includes(H.h) - a.zh.includes(H.h)).slice(0, cs.length > 1 ? 4 : 99);
-    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h)}</span><span class="hdx-tr">${esc(s.en)}</span>${I.sound}</button>`).join('')
-      : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet. The words above use it.</p>`;
+    /* 3.45.331 (ilkem): a word of two characters gets only sentences with the whole word in them (名人, never 名 in 名字 and
+       人 alone, which mean other things): its own sentences from dict/sentences.tsv (never one where it only stands inside a
+       longer word, as 朋友 in 女朋友), else any there with it in full; too few real ones and made ones fill up, marked made */
+    const two = [...H.h].length > 1, real = two ? m.get(H.h) || dcSentsFor(m, H.h) : m.get(H.h) || [];
+    const L = two ? [...real, ...(real.length < 2 ? madeSents(H.h, H.e) : [])].slice(0, 4) : real;
+    box.innerHTML = L.length ? L.map(s => `<button class="hdx-sent" data-act="say" data-h="${esc(s.zh)}"><span class="hdx-zh">${hdxRuby(s.zh, H.h)}</span><span class="hdx-tr">${esc(s.en)}${s.made ? ' <small class="dc-made">made</small>' : ''}</span>${I.sound}</button>`).join('')
+      : `<p class="hdx-none">No example sentences for ${esc(H.h)} yet.${two ? '' : ' The words above use it.'}</p>`;
   }, () => { box.innerHTML = '<p class="hdx-none">The sentences need the internet. Try again when you are online.</p>'; });
 }
 function hdxScratch(el, H) {   // page 1: rub the gold off the big tianzige
@@ -17683,7 +17694,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.330';
+const APP_VERSION = '3.45.331';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

@@ -1,5 +1,6 @@
 """Build dict/sentences.tsv: up to three short example sentences for every single-character HSK word,
-shown on the third page of Hanzi of the day.
+and up to three for every HSK word of two or more characters that has whole-word sentences (名人 gets sentences
+with 名人 in them, never ones with only 名 or only 人). Shown on the Use page of Word of the day and on Dictionary cards.
 
 Source (not stored in the repo, download it first):
   Tatoeba Mandarin-English pairs, packaged by manythings.org (CC-BY 2.0 France, tatoeba.org)
@@ -21,7 +22,7 @@ PER_CHAR = 3
 HAN = re.compile(r'[㐀-鿿]')
 
 # each character's level: the lowest HSK level of any word that uses it
-lvl, singles = {}, []
+lvl, singles, multis = {}, [], []
 for line in io.open(hsk, encoding='utf-8'):
     if not line.strip() or line[0] == '#':
         continue
@@ -32,8 +33,10 @@ for line in io.open(hsk, encoding='utf-8'):
             lvl[c] = lv
     if len(h) == 1 and HAN.match(h):
         singles.append(h)
+    elif len(h) > 1 and all(HAN.match(c) for c in h):
+        multis.append((lv, h))
 
-seen, cands = set(), {}
+seen, cands, pool = set(), {}, []
 for line in io.open(src, encoding='utf-8'):
     parts = line.rstrip('\n').split('\t')
     if len(parts) < 3:
@@ -49,6 +52,7 @@ for line in io.open(src, encoding='utf-8'):
     hard = max(lvl[c] for c in han)
     for c in set(han):
         cands.setdefault(c, []).append((hard, abs(len(han) - 9), zh, en, m.group(1) if m else ''))
+    pool.append((hard, abs(len(han) - 9), zh, en, m.group(1) if m else ''))
 
 n = 0
 with io.open(out, 'w', encoding='utf-8', newline='\n') as o:
@@ -57,4 +61,32 @@ with io.open(out, 'w', encoding='utf-8', newline='\n') as o:
         for hard, _, zh, en, sid in sorted(cands.get(c, []))[:PER_CHAR]:
             o.write(f'{c}\t{zh}\t{en}\t{sid}\n')
             n += 1
-print(f'{n} sentences for {len(set(singles))} characters -> {out}')
+    # words: every sentence that holds the whole word, found through its first character's sentences. A sentence where
+    # the word only stands inside a longer HSK word (朋友 in 女朋友, girlfriend) means something else and is left out
+    allw = {h for _, h in multis}
+    sup = {}
+    for w in allw:
+        for i in range(len(w)):
+            for j in range(i + 2, len(w) + 1):
+                if (i, j) != (0, len(w)):
+                    sup.setdefault(w[i:j], []).append((w, i))
+    def alone(h, zh):
+        for p in (k for k in range(len(zh)) if zh.startswith(h, k)):
+            if not any(zh.startswith(w, p - i) for w, i in sup.get(h, []) if p - i >= 0):
+                return True
+        return False
+    by1 = {}
+    for x in pool:
+        for c in set(HAN.findall(x[2])):
+            by1.setdefault(c, []).append(x)
+    done, nw = set(), 0
+    for lv, h in sorted(multis):
+        if h in done:
+            continue
+        done.add(h)
+        got = sorted(x for x in by1.get(h[0], []) if h in x[2] and alone(h, x[2]))[:PER_CHAR]
+        nw += bool(got)
+        for hard, _, zh, en, sid in got:
+            o.write(f'{h}\t{zh}\t{en}\t{sid}\n')
+            n += 1
+print(f'{n} sentences for {len(set(singles))} characters and {nw} words -> {out}')
