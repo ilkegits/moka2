@@ -17746,7 +17746,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.335';
+const APP_VERSION = '3.45.336';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18838,10 +18838,13 @@ function obCharsAt(lv) {   // how many different characters each level brings in
   for (const l of [1, 2, 3, 4, 5, 6, 7]) { n[l] = 0; for (const r of S.H.levels[l] || []) for (const c of r.h) if (HAN.test(c) && !seen.has(c)) { seen.add(c); n[l]++; } }
   return n[lv];
 }
+function obFirstLv() {   // the level that first uses each character
+  if (!S.obFirst) { S.obFirst = {}; for (const l of [1, 2, 3, 4, 5, 6, 7]) for (const r of S.H?.levels[l] || []) for (const c of r.h) S.obFirst[c] ??= l; }
+  return S.obFirst;
+}
 function obRound(lv) {
   const C = S.ob.chk, shown = new Set(C.rounds.flatMap(r => r.chars.map(x => x.h)));
-  if (!S.obFirst) { S.obFirst = {}; for (const l of [1, 2, 3, 4, 5, 6, 7]) for (const r of S.H.levels[l] || []) for (const c of r.h) S.obFirst[c] ??= l; }   // the level that first uses each character
-  const pool = shuffle((S.H.levels[lv] || []).filter(r => obPoolOk(r) && S.obFirst[r.h] === lv && !shown.has(r.h) && S.H.byHz.get(r.h) === r));
+  const pool = shuffle((S.H.levels[lv] || []).filter(r => obPoolOk(r) && obFirstLv()[r.h] === lv && !shown.has(r.h) && S.H.byHz.get(r.h) === r));
   C.rounds.push({ lv, chars: pool.slice(0, OB_ROUND), on: new Set() });
 }
 function obPlace() {   // after each round: go up, go down, or stop
@@ -19053,11 +19056,14 @@ function obTeach() {   // the words the how-it-works pages show: one you know, o
    you knew the third, pick the right one in a quick quiz, then watch the three cards go into your word bank. The real app's
    pieces (the lesson bar with its XP and flame, the cards, the writing box, the grade buttons), so the app feels familiar
    the moment the onboarding ends. About a minute. It replaces the four how-it-works pages, which only told the same thing */
+/* 3.45.336 (ilkem: "u sure hong is a hsk5 level word? lets stick to words ... in hsk5 but not in the previous hsks"): each word is
+   a character that no word of a lower level uses. 红 is a word of its own only at HSK 5, but 红色 is HSK 2, so it felt like a
+   beginner word; 手 (手机), 心, 活, 力, 眼, 网, 皮, 钟, 文 and 铁 had the same problem */
 const TRY_WORDS = {   // per level: [the word you trace, the word you write from memory, the word on a card]; short, common, clear meanings
-  1: [['人', 'person'], ['大', 'big'], ['好', 'good']], 2: [['走', 'to walk'], ['手', 'hand'], ['笑', 'to smile']],
-  3: [['变', 'to change'], ['加', 'to add'], ['信', 'letter']], 4: [['美', 'beautiful'], ['心', 'heart'], ['活', 'to live']],
-  5: [['红', 'red'], ['力', 'strength'], ['眼', 'eye']], 6: [['网', 'net'], ['皮', 'skin'], ['雷', 'thunder']],
-  7: [['钟', 'clock'], ['文', 'writing'], ['铁', 'iron']],
+  1: [['人', 'person'], ['大', 'big'], ['好', 'good']], 2: [['走', 'to walk'], ['门', 'door'], ['笑', 'to smile']],
+  3: [['变', 'to change'], ['加', 'to add'], ['信', 'letter']], 4: [['美', 'beautiful'], ['刀', 'knife'], ['梦', 'dream']],
+  5: [['龙', 'dragon'], ['古', 'ancient'], ['湖', 'lake']], 6: [['岛', 'island'], ['田', 'field'], ['雷', 'thunder']],
+  7: [['丝', 'silk'], ['瓦', 'roof tile'], ['鹰', 'eagle']],
 };
 const TRY_STEPS = ['meet0', 'trace0', 'meet1', 'write1', 'meet2', 'quiz', 'bank'];
 function tryWords() {
@@ -19070,11 +19076,11 @@ function tryWords() {
 const pinyinOf = h => ({ 人: 'rén', 大: 'dà', 好: 'hǎo' })[h] || '';
 function tryExtra() {   // 3.45.251: a fourth card for the quick check: another one-character word of your level (none while the word lists haven't loaded)
   const O = S.ob, lv = obLv(), W = tryWords(); if (O.tryW.x) return O.tryW.x;
-  const pool = (S.H?.levels[lv] || []).filter(r => [...r.h].length === 1 && HAN.test(r.h) && obMean(r) && !W.some(w => w.h === r.h));
+  const pool = (S.H?.levels[lv] || []).filter(r => [...r.h].length === 1 && HAN.test(r.h) && obMean(r) && !W.some(w => w.h === r.h) && obFirstLv()[r.h] === lv);   // 3.45.336: new at your level, as above
   const r = pool[Math.random() * pool.length | 0];
   return O.tryW.x = r ? [{ h: r.h, en: obMean(r), p: r.p, lv }] : [];
 }
-const tryHz = h => zhChars(h).join('');   // in the Chinese you picked (Traditional: 變, 紅, 網, 鐘, 鐵)
+const tryHz = h => zhChars(h).join('');   // in the Chinese you picked (Traditional: 門, 變, 夢, 龍, 島, 絲, 鷹)
 function tryHTML() {
   const O = S.ob, T = O.les ||= { k: 0, xp: 0, combo: 0, grade: null };
   return `<div class="tl-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button>${sbHtml(T, T.k / TRY_STEPS.length)}</div>
