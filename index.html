@@ -451,7 +451,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-pc{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.05)}
 .gr-pc small{font:700 12px/1 var(--ui);color:var(--seal)}
 .gr-pc b{margin-top:5px;font:700 19.5px/1.15 var(--display);letter-spacing:-.015em;color:var(--ink)}
-.gr-pc span{margin-top:8px;font:500 13.5px/1.2 "Noto Sans SC",var(--hanzi);color:var(--muted)}
+.gr-pc span{margin-top:4px;font:500 13.5px/1.2 "Noto Sans SC",var(--hanzi);color:var(--muted)}
 .gr-pc i{margin-top:6px;font:600 12px/1 var(--ui);font-style:normal;color:var(--muted)}
 .gr-pt:active .gr-pc{transform:scale(.985)}
 .gr-lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:14px 14px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.06);text-align:left}
@@ -462,8 +462,8 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-bar{margin-top:7px;width:100%;height:4px;border-radius:4px;background:rgba(120,95,60,.13);overflow:hidden}
 .gr-bar i{display:block;height:100%;background:var(--seal);border-radius:4px}
 .gr-sec{font-size:13px;font-weight:600;color:var(--muted);margin:24px 4px 10px}
-.gr-row .row-t{font-size:19.5px;font-weight:600;line-height:1.25;letter-spacing:-.015em}   /* 3.45.318-319 (ilkem: the title bigger, the grey line under it shorter and smaller) */
-.gr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:5px;font:400 12.5px/1.4 var(--ui);color:var(--muted)}
+.gr-row .row-t{font-size:19.5px;font-weight:600;line-height:1.15;letter-spacing:-.015em}   /* 3.45.318-319 (ilkem: the title bigger, the grey line under it shorter and smaller) */
+.gr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font:400 12.5px/1.35 var(--ui);color:var(--muted)}   /* 3.45.320: closer to its title */
 .gr-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
 .gr-f i{font-style:normal;padding:3px 6px;border-radius:6px;font:700 11.5px/1.1 var(--ui)}
 .gr-f em{font-style:normal;color:var(--muted);font-size:12px}
@@ -17626,7 +17626,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.319';
+const APP_VERSION = '3.45.320';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
