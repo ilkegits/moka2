@@ -4567,6 +4567,58 @@ button.scene-tile:active svg{opacity:.92}
 .tl-xpl.on{opacity:1;transform:none}
 .tl-xpl .coin{width:22px;height:22px}
 .tl-xpl b{color:#9A6412;font-weight:800}
+.tl-xpl{justify-content:center;gap:20px}
+.tl-xpl>span{display:flex;align-items:center;gap:6px}
+.tl-xpl .tl-day .flame{width:22px;height:22px}
+.tl-xpl .tl-day b{color:#C2410C}
+.tl-xpl.on .tl-day{animation:ob2Pop .55s cubic-bezier(.3,1.6,.5,1) .3s backwards}
+/* 3.45.333: the widget page, just before the paywall: a phone's home screen at dusk, the real gold widget (icons/widget-gold.png,
+   the Android widget's own picture), a thumb scratches it and today's word shows */
+#ob.obs-widget{--obbg:var(--paper)}
+.obs-widget .ob2-q{text-align:center;text-wrap:balance}
+.obs-widget .ob2-sub{margin-bottom:6px;text-wrap:balance}
+.wg-hero{flex:1;min-height:250px;position:relative;display:flex;justify-content:center;overflow:hidden;margin:10px -24px 0;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent 98%);mask-image:linear-gradient(#000 70%,transparent 98%)}
+.wg-phone{position:absolute;top:8px;left:50%;width:322px;margin-left:-161px;padding:9px 9px 0;border-radius:54px 54px 0 0;background:#1C1917;
+  box-shadow:inset 0 0 0 1.5px #3A3531,0 34px 50px -30px rgba(50,30,15,.55);transform-origin:50% 0;transform:scale(var(--wgk,1))}
+.wg-scr{position:relative;height:470px;border-radius:46px 46px 0 0;padding:15px 22px 0;overflow:hidden;color:#fff;
+  background:radial-gradient(110% 70% at 85% 112%,rgba(244,162,97,.75),transparent 60%),radial-gradient(80% 50% at 0% 40%,rgba(120,80,170,.35),transparent 70%),linear-gradient(180deg,#1D2A4A 0%,#3B3260 52%,#6E3E5E 100%)}
+.wg-scr::before{content:"";position:absolute;top:11px;left:50%;width:92px;height:27px;margin-left:-46px;border-radius:14px;background:#0B0A09}
+.wg-bar{display:flex;justify-content:space-between;align-items:center;height:22px;padding:0 10px 0 14px;font:600 14px/1 var(--ui);letter-spacing:-.01em}
+.wg-bat{width:24px;height:11px;border-radius:3.5px;box-shadow:inset 0 0 0 1.2px rgba(255,255,255,.55);padding:2px}
+.wg-bat::before{content:"";display:block;width:70%;height:100%;border-radius:1.5px;background:#fff}
+.wg-grid{display:grid;grid-template-columns:repeat(4,1fr);column-gap:16px;row-gap:12px;margin-top:26px}
+.wg-ic{display:flex;flex-direction:column;align-items:center;gap:6px}
+.wg-ic i,.wg-ic img{display:block;width:100%;aspect-ratio:1;border-radius:23%;background:rgba(255,255,255,.17);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.18)}
+.wg-ic:nth-child(4n+2) i{background:rgba(255,255,255,.12)}
+.wg-ic img{background:none}
+.wg-ic u{display:block;width:62%;height:5px;border-radius:3px;background:rgba(255,255,255,.3)}
+.wg-ic small{font-size:10px;font-weight:600;line-height:5px;letter-spacing:-.01em;color:rgba(255,255,255,.92)}
+.wg-w{grid-column:span 2;grid-row:span 2;position:relative;aspect-ratio:1;border-radius:13%;box-shadow:0 10px 22px -10px rgba(0,0,0,.55)}
+.wg-face{position:absolute;inset:0;border-radius:inherit;background:#FFFDF8;color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8px}
+.wg-face b{font:400 46px/1.05 var(--hanzi)}
+.wg-face b.l2{font-size:40px}
+.wg-face i{margin-top:6px;font-style:normal;font-size:14px;font-weight:600;color:#4A4540}
+.wg-face small{margin-top:3px;max-width:100%;font-size:12.5px;line-height:1.25;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wg-gold{position:absolute;inset:0;width:100%;height:100%;display:block}
+.wg-gold g{transition:opacity .5s ease}
+.wg-sheen{opacity:0}
+.wg-w.shine .wg-sheen{animation:wgSheen 1.15s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes wgSheen{0%{opacity:1;transform:translateX(0)}100%{opacity:1;transform:translateX(200px)}}
+.wg-thumb{position:absolute;left:14%;top:30%;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;opacity:0;pointer-events:none;
+  background:radial-gradient(circle at 40% 35%,rgba(255,255,255,.75),rgba(255,255,255,.35));box-shadow:0 0 0 1px rgba(255,255,255,.55),0 6px 14px rgba(0,0,0,.28)}
+.wg-w.rub .wg-thumb{animation:wgRub 1.4s linear forwards}
+.wg-w.done .wg-thumb{animation:wgLift .35s ease-out forwards}
+@keyframes wgRub{0%{left:14%;top:30%;opacity:0;transform:scale(1.25)}5%{opacity:1;transform:none}20%{left:84%;top:24%}40%{left:16%;top:50%}60%{left:86%;top:46%}80%{left:18%;top:72%}100%{left:84%;top:74%;opacity:1}}
+@keyframes wgLift{from{left:84%;top:74%;opacity:1}to{left:88%;top:80%;opacity:0;transform:scale(1.35)}}
+.wg-w.done .wg-gold g{opacity:0}
+.wg-w.done{animation:wgPop .55s cubic-bezier(.3,1.6,.5,1) .05s}
+@keyframes wgPop{40%{transform:scale(1.06)}}
+.wg-plus{display:flex;align-items:center;justify-content:center;gap:8px;margin:2px 0 0;font-size:15px;font-weight:600;color:var(--ink)}
+.wg-plus .pf-ck{width:18px;height:18px;margin:0;stroke:#B23A2C;stroke-width:2.4}
+@media (max-height:760px){.wg-phone{--wgk:.86}}
+@media (max-height:680px){.wg-phone{--wgk:.74}.obs-widget .ob2-q{font-size:24px}}
+@media (prefers-reduced-motion:reduce){.wg-w,.wg-w .wg-thumb,.wg-sheen{animation:none!important}.wg-gold g{transition:none}}
 @media (prefers-reduced-motion:reduce){.tl-card,.tl-mini,.tl-xpl{transition:none;animation:none}}
 #ob.mo .ob-top{height:9vh}
 @media (prefers-reduced-motion:reduce){#ob,#ob.out,.ob-hi .ob-big,.ob-hi .ob-big .shi-face{animation:none}}
@@ -17694,7 +17746,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.332';
+const APP_VERSION = '3.45.333';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18593,8 +18645,8 @@ const OB_FOR = [['exam', '考', 'The HSK exam', 'Words from the exam lists, plan
    The test's code (check, words, read) is still in the file, unused */
 // 3.45.59: 'habit' (the reminder time and the drawn notification prompt) is out: ilkem found it redundant; a phone asks
 // for notifications with its own system prompt, and moka2 sends no reminders. Its code is still below, unused.
-const OB_STEPS = ['hi', 'hello', 'why', 'sys', 'level', 'plan', 'try', 'goal', 'chart', 'pay', 'save'];   // 3.45.249: 'try', the first lesson, played, in place of how1-how4   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
-const OB_PROG = { why: .06, sys: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
+const OB_STEPS = ['hi', 'hello', 'why', 'sys', 'level', 'plan', 'try', 'goal', 'chart', 'widget', 'pay', 'save'];   // 3.45.333: 'widget', Word of the day on the home screen, just before the paywall   // 3.45.249: 'try', the first lesson, played, in place of how1-how4   // moka2 v3.45.11: 'save' (make an account, from the real app's v4.57) comes last
+const OB_PROG = { why: .06, sys: .12, level: .24, plan: .34, try: .5, how1: .44, how2: .52, how3: .6, how4: .67, goal: .76, chart: .86, widget: .94, habit: .94, save: 1 };   // 3.45.23: no exam date page   // jumps early, then slows (progress bars that start fast keep more people going)
 const OB_ROUND = 12, OB_ROUNDS = 4;
 /* the short reading test: hand-written passages per HSK level (two each, one picked at random), each with one question */
 const OB_READ = {
@@ -18634,6 +18686,7 @@ function obStart(replay, demo, night) {
 }
 function obGo(step) {
   if (step === 'pay' && !S.ob.dev && (NAT && !store() || isPlus() && store())) { if (obSaveAsk()) step = 'save'; else { obFinish(S.ob.how || 'done'); return; } }   // no paywall preview in an iPhone app that can't sell (Apple turns down prices for things that aren't sold); 3.45.249: none once you have Plus
+  if (step === 'pay' && plusHard() && !S.ob.replay && !S.ob.kept) { const O = S.ob; obFinish('paywall', true); S.ob = O; O.kept = true; }   // 3.45.333: your level, goal and words are kept, so closing the app on the paywall brings you back to it (plusGate), not to the first page
   S.ob.hist.push(S.ob.i); S.ob.i = OB_STEPS.indexOf(step); LOG.add('onboarding', { step }); obShow(); }
 const obClamp = l => Math.min(7, Math.max(1, l));
 const obKnownN = () => S.ob.chk ? S.ob.chk.rounds.reduce((a, r) => a + r.on.size, 0) : 0;
@@ -18905,11 +18958,11 @@ function obShow() {
       <div class="ob-dock">${NAT?.apple ? APPLE_BTN('data-ob="apple"') : ''}<button class="btn btn-ghost acct-g wide" data-ob="google">${GOOGLE_G}<span>Continue with Google</span></button>
         <button class="btn btn-ghost acct-mail wide" data-ob="email">${MAIL_ICON}<span>Continue with email</span></button><button class="ob-link" data-ob="signin">I already have an account</button>${LEGAL}</div>`;   // signin-night: onboarding (black): design A of sign-in-redesigns (ilkem: "i love A, it is a bit dark tho"), a lighter warm night
   else if (step === 'pay') {   // 3.45.254: the offer, the reminder, the plans (O.pp); with no free week to give, the plans alone
-    const PP = plusPrices(), rest = 'data-ob="restore"', x = O.only ? `<button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button>` : ''; if (!PP.trial) O.pp = 2;
+    const PP = plusPrices(), rest = 'data-ob="restore"', x = O.only || O.replay ? `<button class="icon-btn" data-ob="quit" aria-label="Close">${I.close}</button>` : ''; if (!PP.trial) O.pp = 2;
     O.pp = Math.min(2, Math.max(0, O.pp || 0));
     html = O.pp === 0 ? pfOffer(PP, rest, x) : O.pp === 1 ? pfRemind(PP, rest)
       : pfPlans(O.plan, PP, { left: PP.trial ? pfBack : x, rest, buy: 'data-ob="buy"', head: PP.trial ? 'Start your free week<br>of <em>ShiHanzi Plus</em>.' : 'Learn without limits<br>with <em>ShiHanzi Plus</em>.',
-        link: PP.trial ? '' : `<button class="ob-link" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button>` });
+        link: PP.trial || store() ? '' : `<button class="ob-link" data-ob="done">Not now</button>` });
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
@@ -18959,6 +19012,7 @@ function obShow() {
       <p class="ob-note">Estimates. One round a day keeps your streak; the goal is extra.</p>
       <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.goal ? '' : ' disabled'}>Commit to my goal</button></div>`;
   }
+  else if (step === 'widget') html = obTop() + obWidgetHTML();
   else if (step === 'habit') {
     if (canRemind() || O.replay) html = obTop() + `<h2 class="ob2-q ob2-in">Shi Shi reminds you before you forget</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">One message a day, only on days you haven’t practised.</p>
         <div class="ob2-perm ob2-pop" style="--d:.35s" aria-hidden="true"><b>“ShiHanzi” wants to send you notifications</b><p>Alerts and sounds. You can change this in Settings.</p><div class="pb"><span>Don’t allow</span><span class="al">Allow</span></div></div>
@@ -19001,7 +19055,7 @@ const obExamWeeks = () => { const n = obExamDays(); return n > 0 ? Math.max(1, M
 const obHabit = () => S.ob.replay || canRemind() || !isInstalled();
 function obNext() {   // the next page, skipping the exam date for readers and the reminder page when there is nothing to ask
   const O = S.ob; let i = O.i + 1;
-  while (i < OB_STEPS.length - 1 && (OB_STEPS[i] === 'date' && O.for !== 'exam' || OB_STEPS[i] === 'habit' && !obHabit())) i++;
+  while (i < OB_STEPS.length - 1 && (OB_STEPS[i] === 'date' && O.for !== 'exam' || OB_STEPS[i] === 'habit' && !obHabit() || OB_STEPS[i] === 'widget' && !obWidgetOk())) i++;
   return OB_STEPS[i];
 }
 function obTeach() {   // the words the how-it-works pages show: one you know, one tricky one at your level, and a wall of your level's words
@@ -19235,7 +19289,9 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     W.forEach((w, i) => { if (have.has(w.h)) return;
       db.bank.push({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.en, added: now + i, hsk: w.lv,
         srs: { first: now, seen: now, iv: due[i], n: 1, miss: due[i] ? 0 : 1, due: due[i] ? dayStart(now, due[i]) : now } }); });
-    xpAdd(T.xp + XP_ROUND); save();
+    xpAdd(T.xp + XP_ROUND);
+    const day = db.days[dayKey(now)] ||= { decks: {} }; day.round = (day.round || 0) + 1;   // 3.45.333: the first lesson is a real round: your streak starts today (it said 0 on Decks after it)
+    save(); streakWidgetSync();
     LOG.add('onboarding-try-done', { lv: W[0].lv, words: W.map(w => w.h), grade: T.grade, xp: T.xp + XP_ROUND });
   }
   if (!T.endXp) { T.endXp = true; T.xp += XP_ROUND; T.xpUp = true; }
@@ -19244,7 +19300,7 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
   body.innerHTML = `<div class="tl-end">${obSay('cheer', 'Lesson done! These are yours now.')}
     <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="zh">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
     <div class="tl-bank" id="tlBank"><span class="tl-bk-pile" aria-hidden="true"><i class="e" style="--k:3"></i><i class="e" style="--k:2"></i><i class="e" style="--k:1"></i><b class="f" lang="zh"></b></span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
-    <p class="tl-xpl" id="tlXp">${xpSvg()}<b>+${T.xp} XP</b> in your first lesson</p></div>`;
+    <div class="tl-xpl" id="tlXp"><span>${xpSvg()}<b>+${T.xp} XP</b></span><span class="tl-day on">${FLAME}<b>Day 1</b> of your streak</span></div></div>`;
   dock.innerHTML = '<button class="btn btn-primary" data-tl="end" hidden>Continue</button>';
   const cards = [...body.querySelectorAll('.tl-mini')], bank = body.querySelector('#tlBank'), btn = dock.querySelector('[data-tl="end"]');
   let got = 0;
@@ -19363,6 +19419,7 @@ function obAnim(el, step) {
   }
   if (step === 'how4') obDraw(el, [...obTeach().hard.h][0], true);
   if (step === 'try') { el.querySelector('.ob-in').addEventListener('click', e => tryClick(e, el)); tryPage(el); }
+  if (step === 'widget') obWidgetRun(el);   // 3.45.333
   if (step === 'date') {
     const col = c => el.querySelector(`[data-col="${c}"]`), C = { m: col('m'), d: col('d'), y: col('y') }, y0 = new Date().getFullYear();
     C.m.scrollTop = O.exam.getMonth() * 40; C.d.scrollTop = (O.exam.getDate() - 1) * 40; C.y.scrollTop = Math.max(0, O.exam.getFullYear() - y0) * 40;
@@ -19405,19 +19462,66 @@ function obUnder(open) {   // moka2 3.45.22: a pop-up opens over the last page a
 /* 3.45.152 (ilkem: no way in without signing up or logging in): the account page covers the app until you are signed in, and
    nothing on it leads past it. It shows at start-up, at the end of the welcome pages (end), and after you sign out or delete
    the account. Called again after every account change, it takes itself away once you are signed in. */
+/* 3.45.333 (ilkem: "a daily hanzi widget page ... just before the paywall, to make it even more alluring"): Word of the day on a
+   phone's home screen, with the learner's real word for today, which then waits under the gold on Decks too (obFinish).
+   Shown only where the widget exists: Android (real Add button) and the website (before its paywall preview or test).
+   The iPhone gets it once its widget is in the app (NAT.widget there); until then promising one would not be true. */
+const obWidgetOk = () => NAT ? !!NAT.widget : true;
+function obWotd() {   // today's word for the level picked, as Decks will show it (hotdChoose reads the saved level, so it is lent for a moment)
+  const O = S.ob, lv = obLv(); if (O.wotd?.lv === lv) return O.wotd;
+  if (!S.H) return null;
+  const keep = db.prefs.level; let r = null;
+  try { db.prefs.level = lv; r = hotdChoose(dayKey(Date.now()), new Set(db.hotd?.day === dayKey(Date.now()) ? [] : db.hotd?.past || []), knownWords()); } finally { db.prefs.level = keep; }
+  return r ? (O.wotd = { lv, h: r.h, p: r.p, e: r.e.trim(), en: meanOf(r).split(/\s*;\s*/)[0] }) : null;
+}
+function obWidgetHTML() {
+  const W = obWotd() || { ...tryWords()[0], en: tryWords()[0].en }, z = tryHz(W.h), now = new Date();
+  const time = now.toLocaleTimeString('en-GB', { hour: 'numeric', minute: '2-digit' });
+  const ic = (k, label) => `<span class="wg-ic">${label ? `<img src="icons/icon-192.png" alt=""><small>${label}</small>` : '<i></i><u></u>'}</span>`;
+  const add = !!NAT?.widget;
+  return `<h2 class="ob2-q ob2-in">Your daily hanzi,<br>on your home screen</h2>
+    <p class="ob2-sub ob2-c ob2-in" style="--i:1">A new word under gold every morning. Scratch it off with your thumb.</p>
+    <div class="wg-hero ob2-in" style="--i:2" aria-hidden="true"><div class="wg-phone"><div class="wg-scr">
+      <div class="wg-bar"><span>${esc(time)}</span><span class="wg-bat"></span></div>
+      <div class="wg-grid">
+        <div class="wg-w" id="wgW">
+          <div class="wg-face"><b lang="zh"${[...z].length > 1 ? ' class="l2"' : ''}>${esc(z)}</b><i>${esc(PY(z, W.p))}</i><small>${esc(W.en)}</small></div>
+          <svg class="wg-gold" viewBox="0 0 100 100"><defs>
+            <mask id="wgM" maskUnits="userSpaceOnUse" x="0" y="0" width="100" height="100"><rect width="100" height="100" fill="#fff"/>
+              <path pathLength="1" stroke-dasharray="1 1" stroke-dashoffset="1" d="M14 30L84 24L16 50L86 46L18 72L84 74" fill="none" stroke="#000" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"><animate id="wgRubA" attributeName="stroke-dashoffset" from="1" to="0" dur="1.4s" begin="indefinite" fill="freeze"/></path></mask>
+            <linearGradient id="wgSh" x1="0" y1="0" x2="1" y2=".35"><stop offset=".3" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".6"/><stop offset=".7" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>
+            <g mask="url(#wgM)"><image href="icons/widget-gold.png" width="100" height="100"/><rect class="wg-sheen" x="-100" y="0" width="100" height="100" fill="url(#wgSh)"/></g></svg>
+          <span class="wg-thumb"></span>
+        </div>
+        ${ic(0)}${ic(1, 'ShiHanzi')}${ic(2)}${ic(3)}${ic(4)}${ic(5)}${ic(6)}${ic(7)}${ic(8)}${ic(9)}${ic(10)}${ic(11)}
+      </div></div></div></div>
+    ${store() ? `<p class="wg-plus ob2-in" style="--i:3">${PF_CK}Comes with ShiHanzi Plus</p>` : ''}
+    <div class="ob-dock ob2-in" style="--i:4">${add ? '<button class="btn btn-seal" data-ob="widget-add">Add it to my home screen</button><button class="ob-link" data-ob="next">Maybe later</button>'
+      : '<button class="btn btn-seal" data-ob="next">Get my daily hanzi</button>'}</div>`;
+}
+function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three strokes, the word pops
+  const w = el.querySelector('#wgW'); if (!w) return;
+  if (stillMotion()) { w.classList.add('done'); return; }
+  obLater(el, 450, () => w.classList.add('shine'));
+  obLater(el, 1650, () => { w.classList.add('rub'); try { el.querySelector('#wgRubA')?.beginElement(); } catch (_) { w.classList.add('done'); } });
+  [1750, 2030, 2310, 2590, 2870].forEach(t => obBuzz(el, t, 7));   // a light tick for each sweep of the thumb
+  obLater(el, 3080, () => w.classList.add('done'));
+  obBuzz(el, 3120, [12, 50, 24], true);
+}
 function acctGate(end) {
   const O = S.ob, out = !CLOUD.user;
   if (out && !O) {
     S.ob = { i: OB_STEPS.indexOf('save'), hist: [], why: [], gate: end ? 'end' : 'open', prog: end ? OB_PROG.chart : 0 };
     LOG.add('account-page', { end: !!end }); obShow();
   } else if (!out && (O?.gate || O?.join) && !cloudLock) obFinish(O.gate ? 'signed-in' : 'skipped');   // cloudLock: the app is restarting on the account's save
-  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out;   // the Tab key can't reach the app behind the page either
+  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = out || !!S.ob?.wall;   // the Tab key can't reach the app behind the page either
+  if (!out && !cloudLock && (!S.ob || S.ob.gate)) plusGate();   // 3.45.333: signed in without Plus: the paywall
 }
 addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
 const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re already signed in as ' + (CLOUD.user.email || CLOUD.user.name)); return true; };
 function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
-  if (S.ob?.gate) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page has no answers of its own
+  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
     LOG.add('onboarding-done', { how, demo: true, for: S.ob.for, exam_days: obExamDays() || null, goal: S.ob.goal });
@@ -19440,6 +19544,10 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (another
   if (!O.replay) { db.prefs.ob2Seen = Date.now(); db.prefs.ob = { done: Date.now(), why: O.why, for: O.for, level: O.level, est: O.chk && { ...O.chk.est, lv, chars: obCharsEst() }, sig, how }; if (O.goal) db.prefs.goalMin = O.goal; if (lv) db.prefs.level = lv;
     if (obExamDays() > 0) db.prefs.exam = { day: dayKey(+O.exam), lv: lv || 1 };
     if (lv && db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }   // today's character was picked before your level was known
+    const today = dayKey(Date.now()), wd = O.wotd;   // 3.45.333: the word on the widget page waits under the gold on Decks
+    if (wd && (wd.lv === lv || !lv) && !(db.hotd?.day === today && db.hotd.rev) && db.hotd?.h !== wd.h) {
+      db.hotd = { day: today, h: wd.h, p: wd.p, e: wd.e, lv: wd.lv, n: 0, rev: false, past: [wd.h, ...(db.hotd?.day === today ? (db.hotd.past || []).slice(1) : db.hotd?.past || []).filter(x => x !== wd.h)].slice(0, 60) };
+      widgetSync(db.hotd); }
     save(); }
   else if (lv) {   // a replay keeps your words and goal, but the level it finds becomes yours (it unlocks the HSK levels up to it)
     db.prefs.level = lv;
@@ -19496,6 +19604,7 @@ async function obClick(e) {
     if (!store()) { toast('Preview only. There is nothing to restore'); return; }
     await plusRestore(b); if (S.ob !== O || !isPlus()) return; a = 'done'; O.how = 'restored';
   }
+  if (a === 'test-off') { db.prefs.payTest = false; save(); LOG.add('dev', 'free version off (paywall)'); toast('Free version test off'); if (!plusGate() && S.ob === O && !O.wall) obShow(); return; }   // 3.45.333
   if (a === 'done' && step === 'habit') { O.how = 'not-now'; obGo('pay'); return; }
   if (a === 'done' || a === 'buy') {   // the paywall ends the pages
     if (a === 'buy' && (!store() || O.dev && (store() === NAT || isPlus()))) toast('Preview only. Nothing was bought');   // 3.45.257: in the Developer replay too
@@ -19505,6 +19614,7 @@ async function obClick(e) {
       if (O.plan === 'year' && db.prefs.trialEnd) trialRemindOn();   // 3.45.254: the reminder is promised on its own page, so it is always on
     }
     if (O.only) { LOG.add('onboarding-done', { how: a, dev: 'plus' }); S.ob = null; closeLayer(); return; }   // the Developer's Plus pages on their own end here
+    if (O.wall) { if (!isPlus()) return; LOG.add('plus-wall-done', { how: O.how }); S.ob = null; if (CLOUD.user) closeLayer(() => { S.instant = true; render(); }); else acctGate(true); return; }   // 3.45.333: the hard paywall opens the app only with Plus
     const how = O.how || 'done'; if (obSaveAsk()) { O.how = how; obGo('save'); return; }   // moka2: the account page comes after the paywall preview
     obFinish(how); if (how === 'install-help') setTimeout(installHelp, 350); return;
   }
@@ -19543,6 +19653,11 @@ async function obClick(e) {
     if (installEvt) { installEvt.prompt(); const { outcome } = await installEvt.userChoice; installEvt = null; LOG.add('install', { outcome, from: 'onboarding' }); O.how = 'install-' + outcome; }
     else O.how = 'install-help';
     if (S.ob === O) obGo('pay'); return;
+  }
+  if (a === 'widget-add') {   // 3.45.333: Android: the home screen's own "add this widget?" question, then on
+    LOG.add('onboarding-widget', { add: true }); b.disabled = true;
+    try { await NAT.pinWidget('word'); } catch (_) {}
+    if (S.ob === O) obGo(obNext()); return;
   }
   // next
   if (step === 'check') {
@@ -19781,14 +19896,14 @@ function plusSet(ids) {
   if (!Array.isArray(ids)) return;
   const was = isPlus(); plusOwned = ids.filter(id => PLUS_IDS.includes(id));
   try { localStorage.setItem(PLUS_KEY, JSON.stringify(plusOwned)); } catch (_) {}
-  if (was !== isPlus()) { LOG.add('plus', { on: isPlus(), ids: plusOwned }); if (!S.ob) render(); }
+  if (was !== isPlus()) { LOG.add('plus', { on: isPlus(), ids: plusOwned }); if (!S.ob) render(); if (!plusBuying) plusGate(); }   // a purchase closes the paywall itself, after its reminder and welcome
 }
 function plusStart() {   // at every start: what this Apple Account owns now (a renewal, a refund or a purchase on another phone)
   const s = store(); if (!s) return;
   s.owned().then(plusSet, e => LOG.add('plus-error', String(e?.message || e).slice(0, 120)));
   if (s === NAT) NAT.onOwned = plusSet;
 }
-let plusProducts = null;   // [{ id, price, value, currency, period, trial }] once the shop answered
+let plusProducts = null, plusBuying = false;   // [{ id, price, value, currency, period, trial }] once the shop answered
 const plusLoad = () => { const s = store(); return s ? s.products(PLUS_IDS).then(l => (plusProducts = l), e => { LOG.add('plus-error', String(e?.message || e).slice(0, 120)); return []; }) : Promise.resolve([]); };
 /* the free limits: what is left today (Infinity with Plus, in the onboarding and its demo lesson) and counting a use */
 function freeDay() { const k = dayKey(Date.now()), F = db.free ||= {}; if (F.day !== k) Object.assign(F, { day: k, write: 0, cards: 0, draw: 0 }); return F; }
@@ -19797,6 +19912,25 @@ const freeLeft = k => freeOff() ? Infinity : Math.max(0, FREE[k] - (freeDay()[k]
 function freeUse(k, n = 1) { if (freeOff()) return; freeDay()[k] = (freeDay()[k] || 0) + n; save(); }
 const ownDecks = () => db.decks.filter(d => !d.seed && !d.topic);   // the starter deck doesn't count; topic decks are Plus anyway
 const plusNeed = why => { if (isPlus()) return true; paywall(why); return false; };   // true: go on; false: the paywall is up
+/* 3.45.333, the hard paywall (ilkem: "even more strict, a hard paywall ... without a not now option"). Where Plus can be bought
+   (the iPhone app, or the website's "Test: free version"), the app opens only with Plus: the welcome pages end on the Plus
+   pages with no way past them but the free week, a plan or Restore, and anyone without Plus later (a free week cancelled, a
+   plan run out, a new phone) meets the same pages over the app, at every start. The free limits below stay in the code but
+   are never reached. The website and Android sell nothing, so they stay open. */
+const plusHard = () => !!store() && !isPlus();
+function plusGate() {   // true: the paywall is up (or the welcome pages are on their way to it)
+  const O = S.ob;
+  if (!plusHard() || cloudLock || !db.prefs.ob) {   // Plus on (or nothing to sell): the wall goes, and the account page comes if you aren't signed in
+    if (O?.wall) { S.ob = null; closeLayer(() => { S.instant = true; render(); acctGate(); }); }
+    return false;
+  }
+  if (O && (O.wall || !O.gate)) return true;   // already up, or the welcome pages are running (their own Plus page comes)
+  if (!plusProducts) plusLoad().then(() => { if (S.ob?.wall && OB_STEPS[S.ob.i] === 'pay') obShow(); });
+  S.ob = { i: OB_STEPS.indexOf('pay'), hist: [], why: [], wall: true, plan: 'year', pp: 0, prog: 1, how: null };
+  LOG.add('plus-wall', { signedIn: !!CLOUD.user }); obShow();
+  for (const el of $('#frame').children) if (!['ob', 'sheet-root', 'toast'].includes(el.id)) el.inert = true;
+  return true;
+}
 /* why the paywall opened: its title and line (each says what Free has, then what Plus adds) */
 const PW_WHY = {
   write: ['You wrote 3 characters today', `Free has ${FREE.write} a day. With Plus, write every word you have, as often as you like.`, 'happy'],
@@ -19830,7 +19964,7 @@ const PF_BENS = [['No daily limits', 'Cards, writing and dictionary drawing, as 
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();
-  return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : `<span class="pf-tag">${st ? 'Test · nothing is charged' : 'Preview · nothing is sold'}</span>`}<button class="pf-rest" ${rest}>Restore</button></div>`; };
+  return `<div class="pf-top">${left || '<span class="pf-sp"></span>'}${st === NAT && NAT ? '' : st ? '<button class="pf-tag" data-ob="test-off" aria-label="Test, nothing is charged. Tap to end the test">Test · nothing is charged ✕</button>' : '<span class="pf-tag">Preview · nothing is sold</span>'}<button class="pf-rest" ${rest}>Restore</button></div>`; };
 const pfBack = '<button class="icon-btn" data-ob="pf-back" aria-label="Back"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>';
 const pfShort = PP => `${PP.trial} days free, then ${esc(PP.year)} a year (${esc(PP.perMonth)} a month)`;
 function pfOffer(PP, rest, left) {   // page 1: the offer. left: the Developer's close X
@@ -19838,7 +19972,7 @@ function pfOffer(PP, rest, left) {   // page 1: the offer. left: the Developer's
   return pfTop(left || '', rest) + `<h2 class="pf-h ${pfIn(0)}">We want you to try<br><em>ShiHanzi Plus</em> for free.</h2>
     <div class="pf-hero" aria-hidden="true"><div class="pf-box"><div class="ob2-hw"></div></div>${chip(0, '谢谢', 'xiè xie', 'thank you')}${chip(1, '老师', 'lǎo shī', 'teacher')}${chip(2, '朋友', 'péng you', 'friend')}</div>
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="pf-cta sheen ${pfIn(5)}" data-ob="pf-next">Try for ${esc(PP.zero)}</button>
-      <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p><button class="ob-link ${pfIn(7)}" data-ob="done">${store() ? 'Continue with Free' : 'Not now'}</button></div>`;
+      <p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p>${store() ? '' : `<button class="ob-link ${pfIn(7)}" data-ob="done">Not now</button>`}</div>`;   // 3.45.333: a hard paywall; "Not now" only on the website's preview, where nothing can be bought
 }
 function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notification notifPlan really sends
   return pfTop(pfBack, rest) + `<h2 class="pf-h pf-low ${pfIn(0)}">We’ll remind you before<br>your free week ends.</h2>
@@ -19876,7 +20010,7 @@ async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on
   const s = store(); if (!s || btn?.disabled) return false;
   const label = btn?.textContent; if (btn) { btn.disabled = true; btn.textContent = 'Opening the App Store…'; }
   const trial = plusPrices().trial;
-  LOG.add('plus-buy', { plan, trial });
+  LOG.add('plus-buy', { plan, trial }); plusBuying = true;
   try {
     const r = await s.buy(PLUS_ID[plan]);
     if (r === 'pending') { toast('Waiting for approval. Plus opens once it’s approved'); return false; }
@@ -19888,7 +20022,7 @@ async function plusBuy(plan, btn) {   // Apple's pay sheet; true when Plus is on
     LOG.add('plus-error', String(e?.message || e).slice(0, 120));
     toast(e?.code === 'MISSING' ? 'Plus isn’t in the App Store yet. Try again later' : 'The App Store didn’t answer. Try again');
     return false;
-  } finally { if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
+  } finally { plusBuying = false; if (btn?.isConnected) { btn.disabled = false; btn.textContent = label; } }
 }
 async function plusRestore(btn) {
   const s = store(); if (!s || btn?.disabled) return;
@@ -20423,6 +20557,7 @@ if (NAT) NAT.onNotif = notifTap;   // also hears the tap that started the app
 function begin() {
   if (cloudLock || S.ob && !S.ob.gate) return;
   if (!db.prefs.ob && (FRESH || !CLOUD.used)) obStart();
+  else if (plusGate()) {}   // 3.45.333: the hard paywall comes first, then the account page (the order of the welcome pages)
   else if (!CLOUD.user) acctGate();
   else if (!db.prefs.ob2Seen && !CLOUD.back) setTimeout(() => { if (!$('#ob') && !S.ob) obStart(true, true); }, 900);   // moka2: the new first-run pages, once, as a preview
 }

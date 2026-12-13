@@ -48,20 +48,26 @@
   // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
   await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => AND
     ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.pf-tiles,.pf-chip'), 'the Plus page shows on Android')
-    : must(OB_STEPS[S.ob.i] === 'pay' && document.querySelector('#ob [data-ob="restore"]') && (document.querySelectorAll('.pf-chip').length === 3 && document.querySelector('#ob [data-ob="pf-next"]') && document.querySelector('#ob .ob-link[data-ob="done"]') || document.querySelectorAll('.pf-tiles [data-plan]').length === 2), 'the offer (word cards, Try, Restore, Continue with Free) or the plans are missing')); });
+    : must(OB_STEPS[S.ob.i] === 'pay' && document.querySelector('#ob [data-ob="restore"]') && (document.querySelectorAll('.pf-chip').length === 3 && document.querySelector('#ob [data-ob="pf-next"]') || document.querySelectorAll('.pf-tiles [data-plan]').length === 2), 'the offer (word cards, Try, Restore) or the plans are missing')); });
   if (!AND && document.querySelector('.pf-chip')) {
     await shot('2a-plus-reminder', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); await check('plusReminder', () => { const im = document.querySelector('.pf-note img'); return must(im && im.complete && im.naturalWidth > 0 && /2 days/.test(document.querySelector('.pf-note').textContent), 'the notification or its app icon is missing'); }); });
     await shot('2a-plus-plans', async () => { document.querySelector('#ob [data-ob="pf-next"]').click(); await wait(1500); });
   }
   if (!AND) await check('plusPlans', () => must(document.querySelectorAll('.pf-tiles [data-plan]').length === 2 && document.querySelector('#ob .pf-cta[data-ob="buy"]') && document.querySelector('#ob [data-ob="restore"]') && document.querySelector('#ob .pf-fine .on [data-pw="terms"]') && document.querySelector('#ob .pf-fine .on [data-pw="privacy"]'), 'plans, the buy button, Restore, Terms or Privacy missing'));
-  if (!AND) await shot('2b-save-progress', async () => { if (!document.querySelector('#ob .ob-link[data-ob="done"]')) { S.ob.pp = 0; obShow(); await wait(600); }
-    document.querySelector('#ob .ob-link[data-ob="done"]').click(); await wait(800); await check('freeGoesOn', () => must(OB_STEPS[S.ob.i] === 'save', 'Continue with Free did not lead to the sign-in')); });
+  // 3.45.333: a hard paywall: no Continue with Free, no Not now, no close on any of the Plus pages. The test steps past it by hand
+  if (!AND) await shot('2b-save-progress', async () => {
+    for (const pp of [0, 2]) { S.ob.pp = pp; obShow(); await wait(500); await check('hardPaywall' + pp, () => must(!document.querySelector('#ob .ob-link[data-ob="done"],#ob [data-ob="quit"],#ob [data-act="mo-close"]'), 'there is a way past the Plus page')); }
+    obGo('save'); await wait(800); await check('toSignIn', () => must(OB_STEPS[S.ob.i] === 'save', 'the sign-in page did not come')); });
   await check('accountNeeded', () => must(S.ob?.gate && !document.querySelector('[data-ob="nosave"]') && [...$('#frame').children].some(e => e.inert), 'the sign-in page can be skipped'));
   await check('gateLinks', () => must(document.querySelectorAll('#ob .ob-legal button').length === 3, 'Support, Privacy or Report is missing'));
   // the app needs an account (3.45.152): look as if signed in, without making one
   await shot('3-home', async () => {
     Object.defineProperty(CLOUD, 'user', { get: () => ({ id: 'test', email: 'test@example.com', name: 'Test' }), configurable: true });
     acctGate(); await wait(800);
+    if (!AND) {   // 3.45.333: signed in without Plus: the paywall covers the app; with Plus (pretended here) it goes
+      await check('plusWall', () => must(S.ob?.wall && OB_STEPS[S.ob.i] === 'pay' && !document.querySelector('#ob .ob-link[data-ob="done"]'), 'no paywall over the app without Plus'));
+      plusSet([PLUS_ID.year]); await wait(800);
+    }
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === !AND && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
