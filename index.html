@@ -429,11 +429,12 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .hd-story .shi-read{width:100%;height:100%;display:block;filter:drop-shadow(0 10px 14px rgba(40,6,4,.45))}
 /* Read: Stories | Grammar (3.45.313, ilkem picked Paper in HANZI/grammar-options): a warm sunken track in the middle of the
    top, the chosen half a white sheet lifted off it. The sheet slides across; the page under it changes in place */
-.rd-swt{display:flex;justify-content:center;padding:16px 0 18px}
-.rd-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:4px;border-radius:15px;background:rgba(120,95,60,.09);box-shadow:inset 0 1px 2px rgba(70,45,20,.08)}
-.rd-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:42px;min-width:128px;padding:0 20px;font:600 15.5px/1 var(--ui);color:var(--muted);transition:color .3s}
+.rd-swt{display:flex;justify-content:center;padding:12px 0 14px}   /* 3.45.314 (ilkem: "make the stories-grammar slimmer"): 34px high, was 50 */
+.rd-sw{position:relative;display:grid;grid-template-columns:1fr 1fr;padding:3px;border-radius:12px;background:rgba(120,95,60,.09);box-shadow:inset 0 1px 2px rgba(70,45,20,.08)}
+.rd-sw button{position:relative;z-index:1;display:flex;align-items:center;justify-content:center;height:28px;min-width:104px;padding:0 16px;font:600 14px/1 var(--ui);color:var(--muted);transition:color .3s}
 .rd-sw button.on{color:var(--ink)}
-.rd-sw .th{position:absolute;z-index:0;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);border-radius:11px;background:#fff;box-shadow:0 1px 1px rgba(70,45,20,.06),0 4px 12px -4px rgba(70,45,20,.22);transition:transform .45s cubic-bezier(.32,1.25,.5,1)}
+.rd-sw button::after{content:"";position:absolute;inset:-8px 0}   /* still a 44px place to tap */
+.rd-sw .th{position:absolute;z-index:0;top:3px;bottom:3px;left:3px;width:calc(50% - 3px);border-radius:9px;background:#fff;box-shadow:0 1px 1px rgba(70,45,20,.06),0 3px 9px -3px rgba(70,45,20,.22);transition:transform .45s cubic-bezier(.32,1.25,.5,1)}
 .rd-sw.g .th{transform:translateX(100%)}
 .rd-in{animation:rdIn .3s ease both}
 @keyframes rdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
@@ -441,13 +442,10 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-wait{min-height:60vh}
 .gr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gr-lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:14px 14px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.06);text-align:left}
-.gr-lv.gr-me{box-shadow:0 0 0 2px var(--seal),0 6px 16px -10px rgba(120,30,20,.5)}
 .gr-lv .n{font:700 13px/1 var(--ui);color:var(--seal)}
 .gr-lv .t{margin-top:6px;padding-right:4px;font:700 17px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink)}
-.gr-lv.gr-me .t{padding-right:0}
 .gr-lv .zh{margin-top:auto;padding-top:12px;font:500 17px/1.2 "Noto Sans SC",var(--hanzi);color:var(--ink-2);letter-spacing:.02em}
 .gr-lv .c{margin-top:6px;font:600 12px/1 var(--ui);color:var(--muted)}
-.gr-lv .gr-tag{position:absolute;right:10px;top:10px;padding:4px 7px;border-radius:7px;background:var(--seal-soft);color:var(--seal);font:700 11px/1 var(--ui)}
 .gr-bar{margin-top:7px;width:100%;height:4px;border-radius:4px;background:rgba(120,95,60,.13);overflow:hidden}
 .gr-bar i{display:block;height:100%;background:var(--seal);border-radius:4px}
 .gr-sec{font-size:13px;font-weight:600;color:var(--muted);margin:24px 4px 10px}
@@ -10434,10 +10432,9 @@ function GramHome() {
     loadGram().then(() => { const el = $('#rdSide'); if (el && S.view === 'read' && !S.readId && db.gram.side === 'g' && grHas()) el.innerHTML = GramHome(); });
     return '<div class="gr-wait" aria-busy="true"></div>';
   }
-  const me = grMe();
+  const me = grMe();   // 3.45.314 (ilkem: "get rid of the permanent 'ur level' thing"): no ring or tag on any tile; your level only picks where to start
   const tiles = GR_LV.filter(l => GR.lv[l]).map(l => { const d = GR.lv[l], c = d.notes.length, r = d.notes.filter(n => db.gram.read[n.id]).length;
-    return `<button class="gr-lv${l === me ? ' gr-me' : ''}" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${l}, ${esc(d.name)}, ${r ? `${r} of ${c} read` : plural(c, 'note')}">${l === me ? '<span class="gr-tag">Your level</span>' : ''}
-      <span class="n">HSK ${l}</span><span class="t">${esc(d.name)}</span><span class="zh" lang="zh">${esc(d.sample)}</span>
+    return `<button class="gr-lv" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${l}, ${esc(d.name)}, ${r ? `${r} of ${c} read` : plural(c, 'note')}"><span class="n">HSK ${l}</span><span class="t">${esc(d.name)}</span><span class="zh" lang="zh">${esc(d.sample)}</span>
       <span class="c">${r ? `${r} of ${c} read` : plural(c, 'note')}</span>${r ? `<span class="gr-bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</button>`; }).join('');
   let g = db.gram.last && grNote(db.gram.last), head = 'Keep reading';
   if (!g) { const d = GR.lv[me] || GR.lv[1], n = d?.notes.find(n => !db.gram.read[n.id]); if (n) { g = grNote(n.id); head = 'Start here'; } }
@@ -17611,7 +17608,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.313';
+const APP_VERSION = '3.45.314';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
