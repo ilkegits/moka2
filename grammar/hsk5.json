@@ -7,240 +7,3164 @@
       "id": "h5-lian-not-even",
       "title": "连…都/也 + 没: not even one",
       "tag": "Emphasis",
-      "rule": "You already know <b>连…都</b> for \"even\". Put a tiny amount after 连, like <b>一口</b> or <b>一个</b>, then add <b>没</b> or <b>不</b>, and you get a strong <b>not even one</b>.",
-      "chips": [["w","Who"],["x","连"],["o","一 + amount"],["x","都/也"],["x","没"],["v","Action"]],
-      "blocks": { "parts": [["他","tā","w","Who"],["连一口饭","lián yì kǒu fàn","o","Even a bite"],["都没","dōu méi","x","Not"],["吃","chī","v","Eats"]], "en": "He didn't eat even one bite" },
-      "extra": { "title": "都 or 也", "text": "After 连, 都 and 也 mean the same. With a negative, 也 is very common: 连一个人也没有 (not a single person)." },
-      "examples": [
-        ["他<u>连一口</u>饭<u>都没</u>吃就走了。","Tā lián yì kǒu fàn dōu méi chī jiù zǒu le.","He left without eating a single bite."],
-        ["教室里<u>连一个</u>人<u>也没有</u>。","Jiàoshì lǐ lián yí gè rén yě méiyǒu.","There isn't a single person in the classroom."],
-        ["我累得<u>连</u>话<u>都不</u>想说了。","Wǒ lèi de lián huà dōu bù xiǎng shuō le.","I'm so tired I don't even want to talk."]
+      "rule": "Subject, then <b>连</b> + a tiny amount like <b>一口饭</b> or <b>一个人</b>, then <b>都没</b> or <b>也不</b> + the verb: a strong <b>not even one</b>. The 都 or 也 must stay.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "连"
+        ],
+        [
+          "o",
+          "一 + amount"
+        ],
+        [
+          "x",
+          "都/也"
+        ],
+        [
+          "x",
+          "没"
+        ],
+        [
+          "v",
+          "Action"
+        ]
       ],
-      "watch": { "no": ["他连一口饭没吃。"], "yes": ["他连一口饭都没吃。"], "why": "English \"not even\" has no extra word, so learners drop 都 or 也. In Chinese it must stay, right before 没 or 不." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or where"
+        ],
+        [
+          "x",
+          "Even",
+          "",
+          "连",
+          "lián"
+        ],
+        [
+          "o",
+          "Tiny amount",
+          "一 + counter + thing"
+        ],
+        [
+          "x",
+          "Not",
+          "都没, 也没, 也不"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ]
+      ],
+      "extra": {
+        "title": "都 or 也",
+        "text": "After 连, 都 and 也 mean the same. With a negative, 也 is very common: 连一个人也没有 (not a single person)."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "连",
+              "x"
+            ],
+            [
+              "一口饭",
+              "o"
+            ],
+            [
+              "都没",
+              "x"
+            ],
+            [
+              "吃",
+              "v"
+            ],
+            [
+              "就走了。",
+              ""
+            ]
+          ],
+          "py": "Tā lián yì kǒu fàn dōu méi chī jiù zǒu le.",
+          "en": "He left without eating a single bite."
+        },
+        {
+          "p": [
+            [
+              "教室里",
+              "w"
+            ],
+            [
+              "连",
+              "x"
+            ],
+            [
+              "一个人",
+              "o"
+            ],
+            [
+              "也没",
+              "x"
+            ],
+            [
+              "有",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jiàoshì li lián yí ge rén yě méiyǒu.",
+          "en": "There isn't a single person in the classroom."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "连",
+              "x"
+            ],
+            [
+              "一分钱",
+              "o"
+            ],
+            [
+              "都没",
+              "x"
+            ],
+            [
+              "有",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ lián yì fēn qián dōu méiyǒu.",
+          "en": "I don't have a single cent."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "连",
+              "x"
+            ],
+            [
+              "一个字",
+              "o"
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "说",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā lián yí ge zì yě bù shuō.",
+          "en": "She won't say a single word."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "连",
+              "x"
+            ],
+            [
+              "一次",
+              "o"
+            ],
+            [
+              "都没",
+              "x"
+            ],
+            [
+              "来过",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā lián yí cì dōu méi láiguo.",
+          "en": "He hasn't come even once."
+        }
+      ],
+      "watch": {
+        "no": [
+          "他连一口饭没吃。"
+        ],
+        "yes": [
+          "他连一口饭都没吃。"
+        ],
+        "why": "English \"not even\" has no extra word, so learners drop 都 or 也. In Chinese it must stay, right before 没 or 不."
+      },
       "find": "连[^，。！？]{1,10}[都也](没|不)"
     },
     {
       "id": "h5-zai-ye",
       "title": "再…也: no matter how…",
       "tag": "Linking",
-      "rule": "<b>再</b> + a describing word, then <b>也</b> in the second part: however much it is, the result doesn't change. It's a short, spoken way to say \"no matter how\".",
-      "chips": [["x","再"],["v","Describing"],["w","Who"],["x","也"],["o","Still"]],
-      "blocks": { "parts": [["再忙","zài máng","v","However busy"],["我","wǒ","w","Who"],["也要","yě yào","x","Still"],["吃早饭","chī zǎofàn","o","Eat breakfast"]], "en": "However busy I am, I still eat breakfast" },
-      "extra": { "title": "Compare 不管…都", "text": "不管多忙，我都吃早饭 says the same thing. 再…也 is shorter and sounds livelier in speech." },
-      "examples": [
-        ["<u>再</u>难我<u>也</u>要学。","Zài nán wǒ yě yào xué.","However hard it is, I'll still learn it."],
-        ["雨<u>再</u>大，我们<u>也</u>得去。","Yǔ zài dà, wǒmen yě děi qù.","However hard it rains, we still have to go."],
-        ["这个菜<u>再</u>便宜，我<u>也</u>不买。","Zhège cài zài piányi, wǒ yě bù mǎi.","However cheap this dish is, I won't buy it."]
+      "rule": "Subject + <b>再</b> + a describing word, then <b>也</b> + the result: however much it is, the result doesn't change. It's a short, spoken way to say \"no matter how\".",
+      "chips": [
+        [
+          "x",
+          "再"
+        ],
+        [
+          "v",
+          "Describing"
+        ],
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "也"
+        ],
+        [
+          "o",
+          "Still"
+        ]
       ],
-      "watch": { "no": ["再我忙，也要吃早饭。"], "yes": ["我再忙，也要吃早饭。"], "why": "English puts \"however\" at the very start. 再 must sit right before the describing word, after the person." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "However",
+          "",
+          "再",
+          "zài"
+        ],
+        [
+          "v",
+          "Describing word",
+          "how much"
+        ],
+        [
+          "x",
+          "Still",
+          "",
+          "也",
+          "yě"
+        ],
+        [
+          "o",
+          "Result",
+          "stays the same"
+        ]
+      ],
+      "extra": {
+        "title": "Compare 不管…都",
+        "text": "不管多忙，我都吃早饭 says the same thing. 再…也 is shorter and sounds livelier in speech."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "再",
+              "x"
+            ],
+            [
+              "忙",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "要吃早饭",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ zài máng, yě yào chī zǎofàn.",
+          "en": "However busy I am, I still eat breakfast."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "再",
+              "x"
+            ],
+            [
+              "累",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "会陪孩子玩",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā zài lèi, yě huì péi háizi wán.",
+          "en": "However tired he is, he still plays with the kids."
+        },
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "再",
+              "x"
+            ],
+            [
+              "生气",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "不能打人",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǐ zài shēngqì, yě bù néng dǎ rén.",
+          "en": "However angry you are, you can't hit people."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "再",
+              "x"
+            ],
+            [
+              "饿",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "不吃快餐",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā zài è, yě bù chī kuàicān.",
+          "en": "However hungry she is, she won't eat fast food."
+        },
+        {
+          "p": [
+            [
+              "这个包",
+              "w"
+            ],
+            [
+              "再",
+              "x"
+            ],
+            [
+              "便宜",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "不值得买",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège bāo zài piányi, yě bù zhíde mǎi.",
+          "en": "However cheap this bag is, it isn't worth buying."
+        }
+      ],
+      "watch": {
+        "no": [
+          "再我忙，也要吃早饭。"
+        ],
+        "yes": [
+          "我再忙，也要吃早饭。"
+        ],
+        "why": "English puts \"however\" at the very start. 再 must sit right before the describing word, after the person."
+      },
       "find": "再(多|少|大|小|难|忙|累|贵|远|好|冷|热|晚|苦|便宜|努力|怎么)[^。！？]{0,10}也"
     },
     {
       "id": "h5-ningke-ye-bu",
       "title": "宁可…也不: would rather… than",
       "tag": "Choosing",
-      "rule": "<b>宁可</b> + the hard choice you'd still take, then <b>也不</b> + what you refuse to do. Both options are bad, and you say which one you'd pick.",
-      "chips": [["w","Who"],["x","宁可"],["v","Hard choice"],["x","也不"],["o","Refused"]],
-      "blocks": { "parts": [["我","wǒ","w","Who"],["宁可走路","nìngkě zǒulù","v","Rather walk"],["也不","yě bú","x","Than"],["坐他的车","zuò tā de chē","o","Take his car"]], "en": "I'd rather walk than ride in his car" },
-      "extra": { "title": "宁可…也要", "text": "Flip it with 也要: 宁可 + the price you'll pay, 也要 + what you want. 宁可不睡觉，也要看完这本书 (I'll skip sleep to finish this book)." },
-      "examples": [
-        ["我<u>宁可</u>走路，<u>也不</u>坐他的车。","Wǒ nìngkě zǒulù, yě bú zuò tā de chē.","I'd rather walk than ride in his car."],
-        ["他<u>宁可</u>饿着，<u>也不</u>吃快餐。","Tā nìngkě èzhe, yě bù chī kuàicān.","He'd rather go hungry than eat fast food."],
-        ["她<u>宁可</u>少赚点钱，<u>也要</u>多陪孩子。","Tā nìngkě shǎo zhuàn diǎn qián, yě yào duō péi háizi.","She'd rather earn a bit less and spend more time with her kids."]
+      "rule": "Subject + <b>宁可</b> + the hard choice you'd still take, then <b>也不</b> + what you refuse. Both options are bad, and you say which one you'd pick.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "宁可"
+        ],
+        [
+          "v",
+          "Hard choice"
+        ],
+        [
+          "x",
+          "也不"
+        ],
+        [
+          "o",
+          "Refused"
+        ]
       ],
-      "watch": { "no": ["我宁可走路，比坐他的车。"], "yes": ["我宁可走路，也不坐他的车。"], "why": "English \"rather… than\" tempts learners to use 比 for \"than\". Here \"than\" is 也不." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Would rather",
+          "",
+          "宁可",
+          "nìngkě"
+        ],
+        [
+          "v",
+          "Hard choice",
+          "what you'd still do"
+        ],
+        [
+          "x",
+          "Than",
+          "",
+          "也不",
+          "yě bù"
+        ],
+        [
+          "o",
+          "What you refuse",
+          "what you won't do"
+        ]
+      ],
+      "extra": {
+        "title": "宁可…也要",
+        "text": "Flip it with 也要: 宁可 + the price you'll pay, 也要 + what you want. 宁可不睡觉，也要看完这本书 (I'll skip sleep to finish this book)."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "宁可",
+              "x"
+            ],
+            [
+              "走路",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "坐他的车",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ nìngkě zǒulù, yě bú zuò tā de chē.",
+          "en": "I'd rather walk than ride in his car."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "宁可",
+              "x"
+            ],
+            [
+              "饿着",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "吃快餐",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā nìngkě èzhe, yě bù chī kuàicān.",
+          "en": "He'd rather go hungry than eat fast food."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "宁可",
+              "x"
+            ],
+            [
+              "一个人去",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "跟他一起去",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā nìngkě yí ge rén qù, yě bù gēn tā yìqǐ qù.",
+          "en": "She'd rather go alone than go with him."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "宁可",
+              "x"
+            ],
+            [
+              "在家看书",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "去那个聚会",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ nìngkě zài jiā kàn shū, yě bú qù nàge jùhuì.",
+          "en": "I'd rather stay home and read than go to that party."
+        },
+        {
+          "p": [
+            [
+              "孩子们",
+              "w"
+            ],
+            [
+              "宁可",
+              "x"
+            ],
+            [
+              "不吃饭",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "也不",
+              "x"
+            ],
+            [
+              "关电视",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Háizimen nìngkě bù chī fàn, yě bù guān diànshì.",
+          "en": "The kids would rather skip dinner than turn off the TV."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我宁可走路，比坐他的车。"
+        ],
+        "yes": [
+          "我宁可走路，也不坐他的车。"
+        ],
+        "why": "English \"rather… than\" tempts learners to use 比 for \"than\". Here \"than\" is 也不."
+      },
       "find": "宁可[^。！？]{1,15}也(不|要)"
     },
     {
       "id": "h5-hekuang",
       "title": "何况: let alone",
       "tag": "Linking",
-      "rule": "Say an easier case first, usually with <b>都</b> or <b>连…都</b>, then <b>何况</b> + a harder case. If the easy one is true, the hard one surely is too.",
-      "chips": [["o","Easy case"],["x","都"],["v","Result"],["x","何况"],["o","Harder case"]],
-      "blocks": { "parts": [["大人","dàrén","w","Adults"],["都搬不动","dōu bān bu dòng","v","Can't move it"],["何况","hékuàng","x","Let alone"],["孩子","háizi","w","A child"]], "en": "Even adults can't move it, let alone a child" },
-      "extra": { "title": "何况 vs 况且", "text": "何况 compares an easy case with a harder one. 况且 (HSK 6) just adds one more reason." },
-      "examples": [
-        ["<u>连</u>老师<u>都</u>不认识这个字，<u>何况</u>我呢？","Lián lǎoshī dōu bú rènshi zhège zì, hékuàng wǒ ne?","Even the teacher doesn't know this character, let alone me."],
-        ["这么简单的题他<u>都</u>做错了，<u>何况</u>难的呢？","Zhème jiǎndān de tí tā dōu zuòcuò le, hékuàng nán de ne?","He got even such an easy question wrong, let alone the hard ones."],
-        ["周末他<u>都</u>在工作，<u>何况</u>平时。","Zhōumò tā dōu zài gōngzuò, hékuàng píngshí.","He works even at weekends, so weekdays go without saying."]
+      "rule": "Say an <b>easy case</b> with <b>都</b> and its result, then <b>何况</b> + a <b>harder case</b>. If the easy one is true, the harder one surely is too.",
+      "chips": [
+        [
+          "o",
+          "Easy case"
+        ],
+        [
+          "x",
+          "都"
+        ],
+        [
+          "v",
+          "Result"
+        ],
+        [
+          "x",
+          "何况"
+        ],
+        [
+          "o",
+          "Harder case"
+        ]
       ],
-      "watch": { "no": ["大人搬不动，何况孩子呢？"], "yes": ["大人都搬不动，何况孩子呢？"], "why": "The first half needs 都 or 也 (often with 连) to mean \"even\". Without it, 何况 has nothing to build on and the sentence sounds unfinished." },
+      "pattern": [
+        [
+          "w",
+          "Easy case",
+          "even this one"
+        ],
+        [
+          "x",
+          "Even",
+          "",
+          "都",
+          "dōu"
+        ],
+        [
+          "v",
+          "Result",
+          "what's true of it"
+        ],
+        [
+          "x",
+          "Let alone",
+          "",
+          "何况",
+          "hékuàng"
+        ],
+        [
+          "o",
+          "Harder case",
+          "the bigger one"
+        ]
+      ],
+      "extra": {
+        "title": "何况 vs 况且",
+        "text": "何况 compares an easy case with a harder one. 况且 (HSK 6) just adds one more reason."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "大人",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "搬不动",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "何况",
+              "x"
+            ],
+            [
+              "孩子",
+              "o"
+            ],
+            [
+              "呢？",
+              ""
+            ]
+          ],
+          "py": "Dàrén dōu bān bu dòng, hékuàng háizi ne?",
+          "en": "Even adults can't move it, let alone a child."
+        },
+        {
+          "p": [
+            [
+              "连老师",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "不认识这个字",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "何况",
+              "x"
+            ],
+            [
+              "我",
+              "o"
+            ],
+            [
+              "呢？",
+              ""
+            ]
+          ],
+          "py": "Lián lǎoshī dōu bú rènshi zhège zì, hékuàng wǒ ne?",
+          "en": "Even the teacher doesn't know this character, let alone me."
+        },
+        {
+          "p": [
+            [
+              "中国人",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "觉得这个字难写",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "何况",
+              "x"
+            ],
+            [
+              "外国人",
+              "o"
+            ],
+            [
+              "呢？",
+              ""
+            ]
+          ],
+          "py": "Zhōngguó rén dōu juéde zhège zì nán xiě, hékuàng wàiguórén ne?",
+          "en": "Even Chinese people find this character hard to write, let alone foreigners."
+        },
+        {
+          "p": [
+            [
+              "简单的题",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "不会做",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "何况",
+              "x"
+            ],
+            [
+              "难的",
+              "o"
+            ],
+            [
+              "呢？",
+              ""
+            ]
+          ],
+          "py": "Jiǎndān de tí dōu bú huì zuò, hékuàng nán de ne?",
+          "en": "You can't even do the easy questions, let alone the hard ones."
+        },
+        {
+          "p": [
+            [
+              "一百块",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "太贵了",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "何况",
+              "x"
+            ],
+            [
+              "一千块",
+              "o"
+            ],
+            [
+              "呢？",
+              ""
+            ]
+          ],
+          "py": "Yìbǎi kuài dōu tài guì le, hékuàng yìqiān kuài ne?",
+          "en": "Even 100 yuan is too much, let alone 1,000."
+        }
+      ],
+      "watch": {
+        "no": [
+          "大人搬不动，何况孩子呢？"
+        ],
+        "yes": [
+          "大人都搬不动，何况孩子呢？"
+        ],
+        "why": "The first half needs 都 or 也 (often with 连) to mean \"even\". Without it, 何况 has nothing to build on and the sentence sounds unfinished."
+      },
       "find": "何况"
     },
     {
       "id": "h5-yimian",
       "title": "以免: so as not to, in case",
       "tag": "Purpose",
-      "rule": "Say what you do first, then <b>以免</b> + the bad thing you want to avoid. It opens the second half of the sentence.",
-      "chips": [["v","What you do"],["x","以免"],["o","Bad result"]],
-      "blocks": { "parts": [["早点出发","zǎo diǎn chūfā","v","Leave early"],["以免","yǐmiǎn","x","So as not to"],["迟到","chídào","o","Be late"]], "en": "Leave a bit early so you won't be late" },
-      "extra": { "title": "A bit formal", "text": "以免 sounds a little written, so you see it on signs and in notices. In speech people often say 免得 instead." },
-      "examples": [
-        ["出门带把伞，<u>以免</u>被雨淋湿。","Chūmén dài bǎ sǎn, yǐmiǎn bèi yǔ línshī.","Take an umbrella when you go out so you don't get wet."],
-        ["把密码写下来，<u>以免</u>忘记。","Bǎ mìmǎ xiě xiàlái, yǐmiǎn wàngjì.","Write your password down so you don't forget it."],
-        ["开车要小心，<u>以免</u>发生事故。","Kāichē yào xiǎoxīn, yǐmiǎn fāshēng shìgù.","Drive carefully to avoid accidents."]
+      "rule": "Say <b>what you do</b> first, then <b>以免</b> + <b>what to avoid</b>. 以免 opens the second half of the sentence, never the first.",
+      "chips": [
+        [
+          "v",
+          "What you do"
+        ],
+        [
+          "x",
+          "以免"
+        ],
+        [
+          "o",
+          "Bad result"
+        ]
       ],
-      "watch": { "no": ["以免迟到，我早点出发。"], "yes": ["我早点出发，以免迟到。"], "why": "English can start with \"To avoid being late…\". 以免 can't open the sentence: say what you do first." },
+      "pattern": [
+        [
+          "v",
+          "What you do",
+          "the action"
+        ],
+        [
+          "x",
+          "So as not to",
+          "",
+          "以免",
+          "yǐmiǎn"
+        ],
+        [
+          "o",
+          "What to avoid",
+          "the bad result"
+        ]
+      ],
+      "extra": {
+        "title": "A bit formal",
+        "text": "以免 sounds a little written, so you see it on signs and in notices. In speech people often say 免得 instead."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "出门带把伞",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以免",
+              "x"
+            ],
+            [
+              "被雨淋湿",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Chūmén dài bǎ sǎn, yǐmiǎn bèi yǔ línshī.",
+          "en": "Take an umbrella when you go out so you don't get wet."
+        },
+        {
+          "p": [
+            [
+              "把密码写下来",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以免",
+              "x"
+            ],
+            [
+              "忘记",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Bǎ mìmǎ xiě xiàlái, yǐmiǎn wàngjì.",
+          "en": "Write your password down so you don't forget it."
+        },
+        {
+          "p": [
+            [
+              "开车要小心",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以免",
+              "x"
+            ],
+            [
+              "发生事故",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Kāichē yào xiǎoxīn, yǐmiǎn fāshēng shìgù.",
+          "en": "Drive carefully to avoid accidents."
+        },
+        {
+          "p": [
+            [
+              "我们早点出发",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以免",
+              "x"
+            ],
+            [
+              "迟到",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen zǎo diǎn chūfā, yǐmiǎn chídào.",
+          "en": "Let's leave a bit early so we're not late."
+        },
+        {
+          "p": [
+            [
+              "请保存好你的票",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以免",
+              "x"
+            ],
+            [
+              "丢失",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Qǐng bǎocún hǎo nǐ de piào, yǐmiǎn diūshī.",
+          "en": "Please keep your ticket safe so it doesn't get lost."
+        }
+      ],
+      "watch": {
+        "no": [
+          "以免迟到，我早点出发。"
+        ],
+        "yes": [
+          "我早点出发，以免迟到。"
+        ],
+        "why": "English can start with \"To avoid being late…\". 以免 can't open the sentence: say what you do first."
+      },
       "find": "以免"
     },
     {
       "id": "h5-yidan",
       "title": "一旦: once (something happens)",
       "tag": "Condition",
-      "rule": "<b>一旦</b> + something that might happen, then <b>就</b> + what follows. It means \"once\" or \"the moment\", often for something big or hard to undo.",
-      "chips": [["x","一旦"],["v","It happens"],["x","就"],["o","Result"]],
-      "blocks": { "parts": [["一旦","yídàn","x","Once"],["开始","kāishǐ","v","It starts"],["就","jiù","x","Then"],["停不下来","tíng bu xiàlái","o","Can't stop"]], "en": "Once it starts, you can't stop" },
-      "extra": { "title": "一旦 vs 如果", "text": "如果 is any \"if\". 一旦 is \"if and when\": it points to a moment that changes things, often a risk." },
-      "examples": [
-        ["<u>一旦</u>决定了，<u>就</u>别后悔。","Yídàn juédìng le, jiù bié hòuhuǐ.","Once you've decided, don't regret it."],
-        ["这种习惯<u>一旦</u>养成，<u>就</u>很难改。","Zhè zhǒng xíguàn yídàn yǎngchéng, jiù hěn nán gǎi.","Once a habit like this forms, it's hard to change."],
-        ["<u>一旦</u>有消息，我<u>就</u>告诉你。","Yídàn yǒu xiāoxi, wǒ jiù gàosu nǐ.","The moment there's news, I'll tell you."]
+      "rule": "Subject + <b>一旦</b> + what happens, then <b>就</b> + the result. It means \"once\" or \"the moment\", often for something big or hard to undo.",
+      "chips": [
+        [
+          "x",
+          "一旦"
+        ],
+        [
+          "v",
+          "It happens"
+        ],
+        [
+          "x",
+          "就"
+        ],
+        [
+          "o",
+          "Result"
+        ]
       ],
-      "watch": { "no": ["我一旦去过北京。"], "yes": ["我去过一次北京。"], "why": "English \"once\" also means \"one time\". 一旦 only means \"once this happens\"; for \"one time\" say 一次." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Once",
+          "",
+          "一旦",
+          "yídàn"
+        ],
+        [
+          "v",
+          "What happens",
+          "the event"
+        ],
+        [
+          "x",
+          "Then",
+          "",
+          "就",
+          "jiù"
+        ],
+        [
+          "o",
+          "Result",
+          "what follows"
+        ]
+      ],
+      "extra": {
+        "title": "一旦 vs 如果",
+        "text": "如果 is any \"if\". 一旦 is \"if and when\": it points to a moment that changes things, often a risk."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "这种习惯",
+              "w"
+            ],
+            [
+              "一旦",
+              "x"
+            ],
+            [
+              "养成",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就",
+              "x"
+            ],
+            [
+              "很难改",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè zhǒng xíguàn yídàn yǎngchéng, jiù hěn nán gǎi.",
+          "en": "Once a habit like this forms, it's hard to change."
+        },
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "一旦",
+              "x"
+            ],
+            [
+              "决定了",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就",
+              "x"
+            ],
+            [
+              "别后悔",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǐ yídàn juédìng le, jiù bié hòuhuǐ.",
+          "en": "Once you've decided, don't regret it."
+        },
+        {
+          "p": [
+            [
+              "机会",
+              "w"
+            ],
+            [
+              "一旦",
+              "x"
+            ],
+            [
+              "错过",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就",
+              "x"
+            ],
+            [
+              "不会再来",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jīhuì yídàn cuòguò, jiù bú huì zài lái.",
+          "en": "Once you miss a chance, it won't come again."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "一旦",
+              "x"
+            ],
+            [
+              "开始玩游戏",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就",
+              "x"
+            ],
+            [
+              "停不下来",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā yídàn kāishǐ wán yóuxì, jiù tíng bu xiàlái.",
+          "en": "Once he starts playing games, he can't stop."
+        },
+        {
+          "p": [
+            [
+              "秘密",
+              "w"
+            ],
+            [
+              "一旦",
+              "x"
+            ],
+            [
+              "说出去",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就",
+              "x"
+            ],
+            [
+              "收不回来了",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Mìmì yídàn shuō chūqù, jiù shōu bu huílái le.",
+          "en": "Once a secret is out, you can't take it back."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我一旦去过北京。"
+        ],
+        "yes": [
+          "我去过一次北京。"
+        ],
+        "why": "English \"once\" also means \"one time\". 一旦 only means \"once this happens\"; for \"one time\" say 一次."
+      },
       "find": "一旦"
     },
     {
       "id": "h5-juran-guoran",
       "title": "居然 and 果然: surprisingly vs as expected",
       "tag": "Attitude",
-      "rule": "Both go after the person, right before the action. <b>居然</b> says \"I didn't expect that!\" <b>果然</b> says \"just as I thought\".",
-      "chips": [["w","Who"],["x","居然/果然"],["v","Action"]],
-      "blocks": { "parts": [["他","tā","w","Who"],["居然","jūrán","x","Surprisingly"],["忘了","wàng le","v","Forgot"],["我的生日","wǒ de shēngrì","o","My birthday"]], "en": "He actually forgot my birthday" },
-      "extra": { "title": "One word flips the feeling", "text": "预报说下雨，果然下了: you saw it coming. 预报说晴天，居然下雨了: a surprise. 竟然 means the same as 居然." },
-      "examples": [
-        ["这么难的题，他<u>居然</u>做对了。","Zhème nán de tí, tā jūrán zuòduì le.","Such a hard question, and he actually got it right."],
-        ["天气预报说有雨，下午<u>果然</u>下雨了。","Tiānqì yùbào shuō yǒu yǔ, xiàwǔ guǒrán xià yǔ le.","The forecast said rain, and sure enough it rained in the afternoon."],
-        ["我以为他不会来，他<u>居然</u>来了。","Wǒ yǐwéi tā bú huì lái, tā jūrán lái le.","I thought he wouldn't come, but he actually came."]
+      "rule": "<b>居然</b> means \"I didn't expect that!\" and <b>果然</b> means \"just as I thought\"; both go between the subject and what happened.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "居然/果然"
+        ],
+        [
+          "v",
+          "Action"
+        ]
       ],
-      "watch": { "no": ["我就知道他会迟到，他居然迟到了。"], "yes": ["我就知道他会迟到，他果然迟到了。"], "why": "If you saw it coming, it's 果然, not 居然. English \"actually\" can cover both, so learners mix them up." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Feeling word",
+          "居然 or 果然"
+        ],
+        [
+          "v",
+          "What happened",
+          "the action"
+        ]
+      ],
+      "extra": {
+        "title": "One word flips the feeling",
+        "text": "预报说下雨，果然下了: you saw it coming. 预报说晴天，居然下雨了: a surprise. 竟然 means the same as 居然."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "居然",
+              "x"
+            ],
+            [
+              "忘了我的生日",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā jūrán wàng le wǒ de shēngrì.",
+          "en": "He actually forgot my birthday."
+        },
+        {
+          "p": [
+            [
+              "这么难的题，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "居然",
+              "x"
+            ],
+            [
+              "做对了",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhème nán de tí, tā jūrán zuòduì le.",
+          "en": "Such a hard question, and he actually got it right."
+        },
+        {
+          "p": [
+            [
+              "我以为他不会来，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "居然",
+              "x"
+            ],
+            [
+              "来了",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ yǐwéi tā bú huì lái, tā jūrán lái le.",
+          "en": "I thought he wouldn't come, but he actually came."
+        },
+        {
+          "p": [
+            [
+              "我就知道他会迟到，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "果然",
+              "x"
+            ],
+            [
+              "迟到了",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ jiù zhīdào tā huì chídào, tā guǒrán chídào le.",
+          "en": "I knew he would be late, and sure enough he was."
+        },
+        {
+          "p": [
+            [
+              "听说她很会唱歌，",
+              ""
+            ],
+            [
+              "她",
+              "w"
+            ],
+            [
+              "果然",
+              "x"
+            ],
+            [
+              "唱得很好",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tīngshuō tā hěn huì chàng gē, tā guǒrán chàng de hěn hǎo.",
+          "en": "I heard she was a great singer, and sure enough she sings really well."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我就知道他会迟到，他居然迟到了。"
+        ],
+        "yes": [
+          "我就知道他会迟到，他果然迟到了。"
+        ],
+        "why": "If you saw it coming, it's 果然, not 居然. English \"actually\" can cover both, so learners mix them up."
+      },
       "find": "(居然|果然)"
     },
     {
       "id": "h5-weibi-bujiande",
       "title": "未必 and 不见得: not necessarily",
       "tag": "Attitude",
-      "rule": "<b>未必</b> or <b>不见得</b> before the action or describing word means \"not necessarily\". It's a soft, polite way to disagree.",
-      "chips": [["w","Thing"],["x","未必"],["v","Describing"]],
-      "blocks": { "parts": [["贵的","guì de","w","Pricey ones"],["未必","wèibì","x","Not necessarily"],["好","hǎo","v","Good"]], "en": "Expensive doesn't necessarily mean good" },
-      "extra": { "title": "Written vs spoken", "text": "未必 is a little more written. 不见得 (bú jiàndé) is more spoken. Both are softer than a plain 不." },
-      "examples": [
-        ["他说的<u>未必</u>是真的。","Tā shuō de wèibì shì zhēn de.","What he says isn't necessarily true."],
-        ["成绩好的人<u>不见得</u>工作能力强。","Chéngjì hǎo de rén bú jiàndé gōngzuò nénglì qiáng.","People with good grades aren't necessarily good at their jobs."],
-        ["明天<u>未必</u>会下雨，别担心。","Míngtiān wèibì huì xià yǔ, bié dānxīn.","It won't necessarily rain tomorrow, don't worry."]
+      "rule": "Put <b>未必</b> or <b>不见得</b> between the subject and the claim to say \"not necessarily\". It's a soft, polite way to disagree.",
+      "chips": [
+        [
+          "w",
+          "Thing"
+        ],
+        [
+          "x",
+          "未必"
+        ],
+        [
+          "v",
+          "Describing"
+        ]
       ],
-      "watch": { "no": ["你未必来，我一个人可以。"], "yes": ["你不必来，我一个人可以。"], "why": "未必 (not necessarily) and 不必 (no need to) look alike. Say 不必 when you mean \"you don't have to\"." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Not necessarily",
+          "未必 or 不见得"
+        ],
+        [
+          "v",
+          "The claim",
+          "verb or describing word"
+        ]
+      ],
+      "extra": {
+        "title": "Written vs spoken",
+        "text": "未必 is a little more written. 不见得 (bú jiàndé) is more spoken. Both are softer than a plain 不."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "贵的",
+              "w"
+            ],
+            [
+              "未必",
+              "x"
+            ],
+            [
+              "好",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Guì de wèibì hǎo.",
+          "en": "Expensive doesn't necessarily mean good."
+        },
+        {
+          "p": [
+            [
+              "他说的",
+              "w"
+            ],
+            [
+              "未必",
+              "x"
+            ],
+            [
+              "是真的",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā shuō de wèibì shì zhēn de.",
+          "en": "What he says isn't necessarily true."
+        },
+        {
+          "p": [
+            [
+              "成绩好的人",
+              "w"
+            ],
+            [
+              "不见得",
+              "x"
+            ],
+            [
+              "工作能力强",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Chéngjì hǎo de rén bú jiàndé gōngzuò nénglì qiáng.",
+          "en": "People with good grades aren't necessarily good at their jobs."
+        },
+        {
+          "p": [
+            [
+              "这个办法",
+              "w"
+            ],
+            [
+              "不见得",
+              "x"
+            ],
+            [
+              "有用",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège bànfǎ bú jiàndé yǒuyòng.",
+          "en": "This method won't necessarily work."
+        },
+        {
+          "p": [
+            [
+              "外国人",
+              "w"
+            ],
+            [
+              "未必",
+              "x"
+            ],
+            [
+              "都会说英语",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wàiguórén wèibì dōu huì shuō Yīngyǔ.",
+          "en": "Foreigners don't necessarily all speak English."
+        }
+      ],
+      "watch": {
+        "no": [
+          "你未必来，我一个人可以。"
+        ],
+        "yes": [
+          "你不必来，我一个人可以。"
+        ],
+        "why": "未必 (not necessarily) and 不必 (no need to) look alike. Say 不必 when you mean \"you don't have to\"."
+      },
       "find": "(未必|不见得)"
     },
     {
       "id": "h5-bijing",
       "title": "毕竟: after all",
       "tag": "Attitude",
-      "rule": "<b>毕竟</b> brings in the simple fact that explains everything, often to be fair or forgiving. Put it before the action or the describing part.",
-      "chips": [["w","Who"],["x","毕竟"],["o","Key fact"]],
-      "blocks": { "parts": [["他","tā","w","Who"],["毕竟","bìjìng","x","After all"],["还是","háishi","x","Is still"],["个孩子","gè háizi","o","A child"]], "en": "He's only a child, after all" },
-      "extra": { "title": "毕竟 vs 到底", "text": "到底 can also mean \"after all\", but it more often asks \"what on earth\": 你到底去不去？ 毕竟 never asks." },
-      "examples": [
-        ["别生气了，他<u>毕竟</u>还是个孩子。","Bié shēngqì le, tā bìjìng háishi gè háizi.","Don't be angry, he's only a child after all."],
-        ["<u>毕竟</u>是第一次，做得不好也正常。","Bìjìng shì dì-yī cì, zuò de bù hǎo yě zhèngcháng.","It's the first time after all, so it's normal not to do it well."],
-        ["他<u>毕竟</u>在中国住了十年，中文当然好。","Tā bìjìng zài Zhōngguó zhù le shí nián, Zhōngwén dāngrán hǎo.","He did live in China for ten years, so of course his Chinese is good."]
+      "rule": "Subject + <b>毕竟</b> + the key fact that explains everything, often to be fair or forgiving. 毕竟 goes before the fact, never at the very end.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "毕竟"
+        ],
+        [
+          "o",
+          "Key fact"
+        ]
       ],
-      "watch": { "no": ["他是个孩子，毕竟。"], "yes": ["他毕竟是个孩子。"], "why": "English often tacks \"after all\" onto the end. 毕竟 must come before the action, never at the very end." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "After all",
+          "",
+          "毕竟",
+          "bìjìng"
+        ],
+        [
+          "o",
+          "Key fact",
+          "what explains it"
+        ]
+      ],
+      "extra": {
+        "title": "毕竟 vs 到底",
+        "text": "到底 can also mean \"after all\", but it more often asks \"what on earth\": 你到底去不去？ 毕竟 never asks."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "别生气了，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "毕竟",
+              "x"
+            ],
+            [
+              "还是个孩子",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Bié shēngqì le, tā bìjìng háishi ge háizi.",
+          "en": "Don't be angry, he's only a child after all."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "毕竟",
+              "x"
+            ],
+            [
+              "在中国住了十年",
+              "o"
+            ],
+            [
+              "，中文当然好。",
+              ""
+            ]
+          ],
+          "py": "Tā bìjìng zài Zhōngguó zhù le shí nián, Zhōngwén dāngrán hǎo.",
+          "en": "He did live in China for ten years, so of course his Chinese is good."
+        },
+        {
+          "p": [
+            [
+              "这",
+              "w"
+            ],
+            [
+              "毕竟",
+              "x"
+            ],
+            [
+              "是第一次",
+              "o"
+            ],
+            [
+              "，做得不好也正常。",
+              ""
+            ]
+          ],
+          "py": "Zhè bìjìng shì dì-yī cì, zuò de bù hǎo yě zhèngcháng.",
+          "en": "It's the first time after all, so it's normal not to do it well."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "毕竟",
+              "x"
+            ],
+            [
+              "是你妈妈",
+              "o"
+            ],
+            [
+              "，你应该听她的。",
+              ""
+            ]
+          ],
+          "py": "Tā bìjìng shì nǐ māma, nǐ yīnggāi tīng tā de.",
+          "en": "She's your mum after all, so you should listen to her."
+        },
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "毕竟",
+              "x"
+            ],
+            [
+              "刚来",
+              "o"
+            ],
+            [
+              "，慢慢习惯吧。",
+              ""
+            ]
+          ],
+          "py": "Nǐ bìjìng gāng lái, mànmàn xíguàn ba.",
+          "en": "You've only just arrived after all, so take your time getting used to it."
+        }
+      ],
+      "watch": {
+        "no": [
+          "他是个孩子，毕竟。"
+        ],
+        "yes": [
+          "他毕竟是个孩子。"
+        ],
+        "why": "English often tacks \"after all\" onto the end. 毕竟 must come before the action, never at the very end."
+      },
       "find": "毕竟"
     },
     {
       "id": "h5-wanyi",
       "title": "万一: just in case, what if",
       "tag": "Condition",
-      "rule": "<b>万一</b> + an unlikely, unwelcome event means \"what if\" or \"just in case\". It's often followed by <b>怎么办</b> or by a plan to be ready.",
-      "chips": [["x","万一"],["v","Unlikely event"],["o","Plan or worry"]],
-      "blocks": { "parts": [["万一","wànyī","x","What if"],["下雨","xià yǔ","v","It rains"],["怎么办","zěnme bàn","o","What then"]], "en": "What if it rains" },
-      "extra": { "title": "以防万一", "text": "以防万一 (yǐ fáng wànyī) is a set phrase for \"just in case\" at the end of a sentence: 带把伞吧，以防万一." },
-      "examples": [
-        ["带上手机吧，<u>万一</u>有急事呢。","Dàishang shǒujī ba, wànyī yǒu jíshì ne.","Take your phone, just in case something urgent comes up."],
-        ["<u>万一</u>他不来，怎么办？","Wànyī tā bù lái, zěnme bàn?","What if he doesn't come?"],
-        ["<u>万一</u>找不到路，就给我打电话。","Wànyī zhǎo bu dào lù, jiù gěi wǒ dǎ diànhuà.","If by any chance you get lost, just call me."]
+      "rule": "<b>万一</b> + an unlikely event, then your plan or worry, means \"what if\" or \"just in case\". The plan often uses <b>就</b>; the worry is often just <b>怎么办</b>.",
+      "chips": [
+        [
+          "x",
+          "万一"
+        ],
+        [
+          "v",
+          "Unlikely event"
+        ],
+        [
+          "o",
+          "Plan or worry"
+        ]
       ],
-      "watch": { "no": ["万一你有空，我们一起吃饭吧。"], "yes": ["如果你有空，我们一起吃饭吧。"], "why": "万一 is only for unlikely, usually unwelcome things. For a normal \"if\", use 如果." },
+      "pattern": [
+        [
+          "x",
+          "What if",
+          "",
+          "万一",
+          "wànyī"
+        ],
+        [
+          "v",
+          "Unlikely event",
+          "what might go wrong"
+        ],
+        [
+          "o",
+          "Plan or worry",
+          "what then"
+        ]
+      ],
+      "extra": {
+        "title": "以防万一",
+        "text": "以防万一 (yǐ fáng wànyī) is a set phrase for \"just in case\" at the end of a sentence: 带把伞吧，以防万一."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "万一",
+              "x"
+            ],
+            [
+              "下雨",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "怎么办",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wànyī xià yǔ, zěnme bàn?",
+          "en": "What if it rains?"
+        },
+        {
+          "p": [
+            [
+              "万一",
+              "x"
+            ],
+            [
+              "他不来",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "怎么办",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wànyī tā bù lái, zěnme bàn?",
+          "en": "What if he doesn't come?"
+        },
+        {
+          "p": [
+            [
+              "万一",
+              "x"
+            ],
+            [
+              "找不到路",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "就给我打电话",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wànyī zhǎo bu dào lù, jiù gěi wǒ dǎ diànhuà.",
+          "en": "If by any chance you get lost, just call me."
+        },
+        {
+          "p": [
+            [
+              "万一",
+              "x"
+            ],
+            [
+              "电脑坏了",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们就用手机",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wànyī diànnǎo huài le, wǒmen jiù yòng shǒujī.",
+          "en": "If the computer breaks, we'll use a phone."
+        },
+        {
+          "p": [
+            [
+              "万一",
+              "x"
+            ],
+            [
+              "明天下雪",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们就不去了",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wànyī míngtiān xià xuě, wǒmen jiù bú qù le.",
+          "en": "If it happens to snow tomorrow, we won't go."
+        }
+      ],
+      "watch": {
+        "no": [
+          "万一你有空，我们一起吃饭吧。"
+        ],
+        "yes": [
+          "如果你有空，我们一起吃饭吧。"
+        ],
+        "why": "万一 is only for unlikely, usually unwelcome things. For a normal \"if\", use 如果."
+      },
       "find": "万一"
     },
     {
       "id": "h5-zhisuoyi-shi-yinwei",
       "title": "之所以…是因为: the reason… is that",
       "tag": "Reason",
-      "rule": "Say the result first with <b>之所以</b>, then the reason with <b>是因为</b>. It puts the spotlight on the reason.",
-      "chips": [["w","Who"],["x","之所以"],["v","Result"],["x","是因为"],["o","Reason"]],
-      "blocks": { "parts": [["我","wǒ","w","Who"],["之所以","zhī suǒyǐ","x","The reason"],["学中文","xué Zhōngwén","v","Learn Chinese"],["是因为","shì yīnwèi","x","Is that"],["喜欢中国菜","xǐhuan Zhōngguó cài","o","Love the food"]], "en": "The reason I learn Chinese is that I love Chinese food" },
-      "extra": { "title": "Flipped order", "text": "The usual order is 因为…所以, reason first. 之所以…是因为 flips it: result first, reason last. It sounds a bit formal." },
-      "examples": [
-        ["我<u>之所以</u>迟到，<u>是因为</u>路上堵车。","Wǒ zhī suǒyǐ chídào, shì yīnwèi lùshang dǔchē.","The reason I was late is that there was traffic."],
-        ["他<u>之所以</u>成功，<u>是因为</u>从来不放弃。","Tā zhī suǒyǐ chénggōng, shì yīnwèi cónglái bú fàngqì.","The reason he succeeded is that he never gives up."],
-        ["这家店<u>之所以</u>人多，<u>是因为</u>便宜又好吃。","Zhè jiā diàn zhī suǒyǐ rén duō, shì yīnwèi piányi yòu hǎochī.","This place is busy because it's cheap and tasty."]
+      "rule": "Subject + <b>之所以</b> + the result, then <b>是因为</b> + the cause. It puts the spotlight on the reason.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "之所以"
+        ],
+        [
+          "v",
+          "Result"
+        ],
+        [
+          "x",
+          "是因为"
+        ],
+        [
+          "o",
+          "Reason"
+        ]
       ],
-      "watch": { "no": ["我之所以迟到，所以路上堵车。"], "yes": ["我之所以迟到，是因为路上堵车。"], "why": "Learners pair it with 所以 out of habit. After 之所以, the second half starts with 是因为." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "The reason",
+          "",
+          "之所以",
+          "zhī suǒyǐ"
+        ],
+        [
+          "v",
+          "Result",
+          "what happened"
+        ],
+        [
+          "x",
+          "Is because",
+          "",
+          "是因为",
+          "shì yīnwèi"
+        ],
+        [
+          "o",
+          "Cause",
+          "why it happened"
+        ]
+      ],
+      "extra": {
+        "title": "Flipped order",
+        "text": "The usual order is 因为…所以, reason first. 之所以…是因为 flips it: result first, reason last. It sounds a bit formal."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "之所以",
+              "x"
+            ],
+            [
+              "迟到",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "是因为",
+              "x"
+            ],
+            [
+              "路上堵车",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ zhī suǒyǐ chídào, shì yīnwèi lùshang dǔchē.",
+          "en": "The reason I was late is that there was traffic."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "之所以",
+              "x"
+            ],
+            [
+              "成功",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "是因为",
+              "x"
+            ],
+            [
+              "从来不放弃",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā zhī suǒyǐ chénggōng, shì yīnwèi cónglái bú fàngqì.",
+          "en": "The reason he succeeded is that he never gives up."
+        },
+        {
+          "p": [
+            [
+              "这家店",
+              "w"
+            ],
+            [
+              "之所以",
+              "x"
+            ],
+            [
+              "人多",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "是因为",
+              "x"
+            ],
+            [
+              "便宜又好吃",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè jiā diàn zhī suǒyǐ rén duō, shì yīnwèi piányi yòu hǎochī.",
+          "en": "The reason this place is busy is that it's cheap and tasty."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "之所以",
+              "x"
+            ],
+            [
+              "学中文",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "是因为",
+              "x"
+            ],
+            [
+              "喜欢中国菜",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ zhī suǒyǐ xué Zhōngwén, shì yīnwèi xǐhuan Zhōngguó cài.",
+          "en": "The reason I learn Chinese is that I love Chinese food."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "之所以",
+              "x"
+            ],
+            [
+              "这么累",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "是因为",
+              "x"
+            ],
+            [
+              "昨天没睡好",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā zhī suǒyǐ zhème lèi, shì yīnwèi zuótiān méi shuì hǎo.",
+          "en": "The reason she's so tired is that she slept badly last night."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我之所以迟到，所以路上堵车。"
+        ],
+        "yes": [
+          "我之所以迟到，是因为路上堵车。"
+        ],
+        "why": "Learners pair it with 所以 out of habit. After 之所以, the second half starts with 是因为."
+      },
       "find": "之所以[^。！？]{1,20}是因为"
     },
     {
       "id": "h5-napa-ye",
       "title": "哪怕…也: even if",
       "tag": "Linking",
-      "rule": "<b>哪怕</b> + an extreme case, then <b>也</b> + what still holds. It's like 即使 but stronger and more spoken, and the case is often very unlikely.",
-      "chips": [["x","哪怕"],["v","Extreme case"],["w","Who"],["x","也"],["o","Still"]],
-      "blocks": { "parts": [["哪怕","nǎpà","x","Even if"],["只有一天","zhǐ yǒu yì tiān","v","Just one day"],["我","wǒ","w","Who"],["也想去","yě xiǎng qù","o","Still want to go"]], "en": "Even if it's just one day, I still want to go" },
-      "extra": { "title": "哪怕 vs 即使", "text": "Both mean \"even if\". 即使 is more neutral and a bit written; 哪怕 is more spoken and carries more feeling." },
-      "examples": [
-        ["<u>哪怕</u>只有一天，我<u>也</u>想去看看。","Nǎpà zhǐ yǒu yì tiān, wǒ yě xiǎng qù kànkan.","Even if it's just one day, I still want to go and see."],
-        ["<u>哪怕</u>失败了，<u>也</u>没关系。","Nǎpà shībài le, yě méi guānxi.","Even if it fails, that's okay."],
-        ["<u>哪怕</u>再忙，他<u>也</u>每天给妈妈打电话。","Nǎpà zài máng, tā yě měitiān gěi māma dǎ diànhuà.","Even when he's really busy, he calls his mum every day."]
+      "rule": "<b>哪怕</b> + an extreme case, then the subject + <b>也</b> + the result that still holds. It's like 即使 but stronger and more spoken.",
+      "chips": [
+        [
+          "x",
+          "哪怕"
+        ],
+        [
+          "v",
+          "Extreme case"
+        ],
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "也"
+        ],
+        [
+          "o",
+          "Still"
+        ]
       ],
-      "watch": { "no": ["哪怕下雨，我去。"], "yes": ["哪怕下雨，我也去。"], "why": "English \"even if… I'll go\" has no second linking word. Chinese needs 也 (or 都) before the action in the second half." },
+      "pattern": [
+        [
+          "x",
+          "Even if",
+          "",
+          "哪怕",
+          "nǎpà"
+        ],
+        [
+          "v",
+          "Extreme case",
+          "even this"
+        ],
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Still",
+          "",
+          "也",
+          "yě"
+        ],
+        [
+          "o",
+          "Result",
+          "what still holds"
+        ]
+      ],
+      "extra": {
+        "title": "哪怕 vs 即使",
+        "text": "Both mean \"even if\". 即使 is more neutral and a bit written; 哪怕 is more spoken and carries more feeling."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "哪怕",
+              "x"
+            ],
+            [
+              "只有一天",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "想去看看",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǎpà zhǐ yǒu yì tiān, wǒ yě xiǎng qù kànkan.",
+          "en": "Even if it's just one day, I still want to go and see."
+        },
+        {
+          "p": [
+            [
+              "哪怕",
+              "x"
+            ],
+            [
+              "下雨",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "去",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǎpà xià yǔ, wǒ yě qù.",
+          "en": "Even if it rains, I'm going."
+        },
+        {
+          "p": [
+            [
+              "哪怕",
+              "x"
+            ],
+            [
+              "再忙",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "每天给妈妈打电话",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǎpà zài máng, tā yě měitiān gěi māma dǎ diànhuà.",
+          "en": "Even when he's really busy, he calls his mum every day."
+        },
+        {
+          "p": [
+            [
+              "哪怕",
+              "x"
+            ],
+            [
+              "失败了",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "不后悔",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǎpà shībài le, wǒmen yě bú hòuhuǐ.",
+          "en": "Even if we fail, we won't regret it."
+        },
+        {
+          "p": [
+            [
+              "哪怕",
+              "x"
+            ],
+            [
+              "别人都不同意",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "她",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "要试试",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǎpà biérén dōu bù tóngyì, tā yě yào shìshi.",
+          "en": "Even if nobody else agrees, she still wants to try."
+        }
+      ],
+      "watch": {
+        "no": [
+          "哪怕下雨，我去。"
+        ],
+        "yes": [
+          "哪怕下雨，我也去。"
+        ],
+        "why": "English \"even if… I'll go\" has no second linking word. Chinese needs 也 (or 都) before the action in the second half."
+      },
       "find": "哪怕[^。！？]{1,15}[也都]"
     },
     {
       "id": "h5-dui-laishuo",
       "title": "对…来说: for (someone), to (someone)",
       "tag": "Viewpoint",
-      "rule": "<b>对</b> + a person + <b>来说</b> means \"for them\" or \"from their side\". It usually opens the sentence.",
-      "chips": [["x","对"],["w","Who"],["x","来说"],["o","How it is"]],
-      "blocks": { "parts": [["对","duì","x","For"],["我","wǒ","w","Me"],["来说","lái shuō","x","Speaking"],["中文","Zhōngwén","w","Chinese"],["不难","bù nán","v","Not hard"]], "en": "For me, Chinese isn't hard" },
-      "extra": { "title": "对 vs 对…来说", "text": "对我很重要 already means \"important to me\". Add 来说 when the person sets the point of view for the whole sentence: 对我来说，这份工作很重要." },
-      "examples": [
-        ["<u>对</u>我<u>来说</u>，家人最重要。","Duì wǒ lái shuō, jiārén zuì zhòngyào.","For me, family matters most."],
-        ["<u>对</u>孩子<u>来说</u>，这本书有点难。","Duì háizi lái shuō, zhè běn shū yǒudiǎn nán.","For children, this book is a bit hard."],
-        ["<u>对</u>外国人<u>来说</u>，声调不太容易。","Duì wàiguórén lái shuō, shēngdiào bú tài róngyì.","For foreigners, tones aren't very easy."]
+      "rule": "<b>对</b> + a person + <b>来说</b>, then how it is, means \"for them, it's like this\". It usually opens the sentence.",
+      "chips": [
+        [
+          "x",
+          "对"
+        ],
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "来说"
+        ],
+        [
+          "o",
+          "How it is"
+        ]
       ],
-      "watch": { "no": ["为我来说，中文不难。"], "yes": ["对我来说，中文不难。"], "why": "English \"for me\" makes learners reach for 为 (for). The fixed frame is 对…来说." },
+      "pattern": [
+        [
+          "x",
+          "For",
+          "",
+          "对",
+          "duì"
+        ],
+        [
+          "w",
+          "Person",
+          "who"
+        ],
+        [
+          "x",
+          "Speaking",
+          "",
+          "来说",
+          "lái shuō"
+        ],
+        [
+          "o",
+          "How it is",
+          "from their side"
+        ]
+      ],
+      "extra": {
+        "title": "对 vs 对…来说",
+        "text": "对我很重要 already means \"important to me\". Add 来说 when the person sets the point of view for the whole sentence: 对我来说，这份工作很重要."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "对",
+              "x"
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "来说",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "家人最重要",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Duì wǒ lái shuō, jiārén zuì zhòngyào.",
+          "en": "For me, family matters most."
+        },
+        {
+          "p": [
+            [
+              "对",
+              "x"
+            ],
+            [
+              "孩子",
+              "w"
+            ],
+            [
+              "来说",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "这本书有点难",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Duì háizi lái shuō, zhè běn shū yǒudiǎn nán.",
+          "en": "For children, this book is a bit hard."
+        },
+        {
+          "p": [
+            [
+              "对",
+              "x"
+            ],
+            [
+              "外国人",
+              "w"
+            ],
+            [
+              "来说",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "声调不太容易",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Duì wàiguórén lái shuō, shēngdiào bú tài róngyì.",
+          "en": "For foreigners, tones aren't very easy."
+        },
+        {
+          "p": [
+            [
+              "对",
+              "x"
+            ],
+            [
+              "学生",
+              "w"
+            ],
+            [
+              "来说",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "时间最宝贵",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Duì xuésheng lái shuō, shíjiān zuì bǎoguì.",
+          "en": "For students, time is the most precious thing."
+        },
+        {
+          "p": [
+            [
+              "对",
+              "x"
+            ],
+            [
+              "老人",
+              "w"
+            ],
+            [
+              "来说",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "用手机付钱不太方便",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Duì lǎorén lái shuō, yòng shǒujī fù qián bú tài fāngbiàn.",
+          "en": "For older people, paying by phone isn't very convenient."
+        }
+      ],
+      "watch": {
+        "no": [
+          "为我来说，中文不难。"
+        ],
+        "yes": [
+          "对我来说，中文不难。"
+        ],
+        "why": "English \"for me\" makes learners reach for 为 (for). The fixed frame is 对…来说."
+      },
       "find": "对[^，。！？]{1,8}来说"
     },
     {
       "id": "h5-dao",
       "title": "倒: actually, not what you'd expect",
       "tag": "Attitude",
-      "rule": "<b>倒</b> before the describing word says \"this isn't what you'd expect\". You thought it would be pricey, but it actually isn't.",
-      "chips": [["w","Thing"],["x","倒"],["v","Describing"]],
-      "blocks": { "parts": [["这件衣服","zhè jiàn yīfu","w","This top"],["倒","dào","x","Actually"],["不贵","bú guì","v","Not pricey"]], "en": "This top actually isn't expensive" },
-      "extra": { "title": "倒是 and 反而", "text": "In speech people often say 倒是: 这个主意倒是不错. For a stronger \"on the contrary\", use 反而." },
-      "examples": [
-        ["这家店看着很高级，东西<u>倒</u>不贵。","Zhè jiā diàn kànzhe hěn gāojí, dōngxi dào bú guì.","This shop looks fancy, but things there actually aren't expensive."],
-        ["他平时话很少，今天<u>倒</u>说了很多。","Tā píngshí huà hěn shǎo, jīntiān dào shuō le hěn duō.","He usually says little, but today he actually talked a lot."],
-        ["你这个主意<u>倒</u>是不错。","Nǐ zhège zhǔyi dào shì búcuò.","That idea of yours is actually not bad."]
+      "rule": "Subject + <b>倒</b> + a describing word says \"this isn't what you'd expect\". You thought it would be pricey, but it actually isn't.",
+      "chips": [
+        [
+          "w",
+          "Thing"
+        ],
+        [
+          "x",
+          "倒"
+        ],
+        [
+          "v",
+          "Describing"
+        ]
       ],
-      "watch": { "no": ["倒这件衣服不贵。"], "yes": ["这件衣服倒不贵。"], "why": "English \"actually\" can open a sentence. 倒 always goes after the thing or person, right before the describing word." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Actually",
+          "",
+          "倒",
+          "dào"
+        ],
+        [
+          "v",
+          "Describing word",
+          "not what you'd expect"
+        ]
+      ],
+      "extra": {
+        "title": "倒是 and 反而",
+        "text": "In speech people often say 倒是: 这个主意倒是不错. For a stronger \"on the contrary\", use 反而."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "这件衣服",
+              "w"
+            ],
+            [
+              "倒",
+              "x"
+            ],
+            [
+              "不贵",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè jiàn yīfu dào bú guì.",
+          "en": "This top actually isn't expensive."
+        },
+        {
+          "p": [
+            [
+              "这家店看着很高级，",
+              ""
+            ],
+            [
+              "东西",
+              "w"
+            ],
+            [
+              "倒",
+              "x"
+            ],
+            [
+              "不贵",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè jiā diàn kànzhe hěn gāojí, dōngxi dào bú guì.",
+          "en": "This shop looks fancy, but things there actually aren't expensive."
+        },
+        {
+          "p": [
+            [
+              "这个主意",
+              "w"
+            ],
+            [
+              "倒",
+              "x"
+            ],
+            [
+              "不错",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège zhǔyi dào búcuò.",
+          "en": "That idea is actually not bad."
+        },
+        {
+          "p": [
+            [
+              "这个地方不大，",
+              ""
+            ],
+            [
+              "人",
+              "w"
+            ],
+            [
+              "倒",
+              "x"
+            ],
+            [
+              "挺多",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège dìfang bú dà, rén dào tǐng duō.",
+          "en": "This place isn't big, but there are actually lots of people."
+        },
+        {
+          "p": [
+            [
+              "题目很长，",
+              ""
+            ],
+            [
+              "内容",
+              "w"
+            ],
+            [
+              "倒",
+              "x"
+            ],
+            [
+              "很简单",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tímù hěn cháng, nèiróng dào hěn jiǎndān.",
+          "en": "The question is long, but what it asks is actually simple."
+        }
+      ],
+      "watch": {
+        "no": [
+          "倒这件衣服不贵。"
+        ],
+        "yes": [
+          "这件衣服倒不贵。"
+        ],
+        "why": "English \"actually\" can open a sentence. 倒 always goes after the thing or person, right before the describing word."
+      },
       "find": "[^摔跌打推]倒(是|不|没|挺|还|很|也|说)"
     },
     {
       "id": "h5-zongzhi",
       "title": "总之: in short, anyway",
       "tag": "Linking",
-      "rule": "After a few points, <b>总之</b> wraps everything up in one line. It opens the final sentence, often with a comma after it.",
-      "chips": [["o","Points…"],["x","总之"],["o","Bottom line"]],
-      "blocks": { "parts": [["总之","zǒngzhī","x","In short"],["我","wǒ","w","Who"],["不去","bú qù","v","Not going"]], "en": "Anyway, I'm not going" },
-      "extra": { "title": "总之 vs 反正", "text": "总之 sums up what was said. 反正 means \"anyway, whatever happens\" and brushes reasons aside: 反正我不去." },
-      "examples": [
-        ["这里有山有水，东西也好吃，<u>总之</u>很值得来。","Zhèlǐ yǒu shān yǒu shuǐ, dōngxi yě hǎochī, zǒngzhī hěn zhíde lái.","There are hills and lakes, and the food is good: in short, it's well worth coming."],
-        ["下雨也好，堵车也好，<u>总之</u>你别迟到。","Xià yǔ yě hǎo, dǔchē yě hǎo, zǒngzhī nǐ bié chídào.","Rain or traffic, whatever happens, don't be late."],
-        ["<u>总之</u>，这次考试我们都过了。","Zǒngzhī, zhè cì kǎoshì wǒmen dōu guò le.","In short, we all passed this exam."]
+      "rule": "After a few points, <b>总之</b> + the bottom line wraps everything up in one line. It opens the final sentence, often with a comma after it.",
+      "chips": [
+        [
+          "o",
+          "Points…"
+        ],
+        [
+          "x",
+          "总之"
+        ],
+        [
+          "o",
+          "Bottom line"
+        ]
       ],
-      "watch": { "no": ["总之，我想讲三个问题。"], "yes": ["总之，这三个问题都很重要。"], "why": "总之 closes a talk; it never opens one. To start a list of points, say 首先 (first)." },
+      "pattern": [
+        [
+          "w",
+          "Points",
+          "what you said"
+        ],
+        [
+          "x",
+          "In short",
+          "",
+          "总之",
+          "zǒngzhī"
+        ],
+        [
+          "o",
+          "Bottom line",
+          "the summing up"
+        ]
+      ],
+      "extra": {
+        "title": "总之 vs 反正",
+        "text": "总之 sums up what was said. 反正 means \"anyway, whatever happens\" and brushes reasons aside: 反正我不去."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "这里有山有水，东西也好吃",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "总之",
+              "x"
+            ],
+            [
+              "很值得来",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhèlǐ yǒu shān yǒu shuǐ, dōngxi yě hǎochī, zǒngzhī hěn zhíde lái.",
+          "en": "There are hills and lakes, and the food is good: in short, it's well worth coming."
+        },
+        {
+          "p": [
+            [
+              "下雨也好，堵车也好",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "总之",
+              "x"
+            ],
+            [
+              "你别迟到",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Xià yǔ yě hǎo, dǔchē yě hǎo, zǒngzhī nǐ bié chídào.",
+          "en": "Rain or traffic, whatever happens, don't be late."
+        },
+        {
+          "p": [
+            [
+              "他这个人很好，工作也努力",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "总之",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我很喜欢他",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā zhège rén hěn hǎo, gōngzuò yě nǔlì, zǒngzhī, wǒ hěn xǐhuan tā.",
+          "en": "He's kind and works hard. In short, I really like him."
+        },
+        {
+          "p": [
+            [
+              "房子太小，离公司也远",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "总之",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们不租了",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Fángzi tài xiǎo, lí gōngsī yě yuǎn, zǒngzhī, wǒmen bù zū le.",
+          "en": "The flat is too small and far from work. In short, we won't rent it."
+        },
+        {
+          "p": [
+            [
+              "今天迟到了，手机也丢了",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "总之",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "真倒霉",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jīntiān chídào le, shǒujī yě diū le, zǒngzhī, zhēn dǎoméi.",
+          "en": "I was late today and lost my phone too. In short, what bad luck."
+        }
+      ],
+      "watch": {
+        "no": [
+          "总之，我想讲三个问题。"
+        ],
+        "yes": [
+          "总之，这三个问题都很重要。"
+        ],
+        "why": "总之 closes a talk; it never opens one. To start a list of points, say 首先 (first)."
+      },
       "find": "总之"
     }
   ]

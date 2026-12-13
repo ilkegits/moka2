@@ -19,13 +19,23 @@ for (const lv of levels) {
     if (ids.has(id)) E('id used twice'); ids.add(id);
     for (const k of ['title', 'tag', 'rule']) if (typeof n[k] !== 'string' || !n[k].trim()) E(`needs ${k}`);
     if (!Array.isArray(n.chips) || n.chips.length < 1 || n.chips.length > 6 || n.chips.some(c => !Array.isArray(c) || c.length !== 2 || !KINDS.includes(c[0]) || !c[1])) E('chips: 1-6 of [kind, label]');
-    const B = n.blocks; if (!B || !Array.isArray(B.parts) || B.parts.length < 2 || B.parts.length > 6 || !B.en
-      || B.parts.some(p => !Array.isArray(p) || p.length !== 4 || !p[0] || !TONES.test(p[1]) && !/^[a-z]+$/i.test(p[1]) || !KINDS.includes(p[2]) || !p[3])) E('blocks: {parts: 2-6 of [zh, pinyin, kind, label], en}');
-    if (B?.parts?.some(p => [...p[0]].length > 6)) E('a block is longer than 6 characters (it will not fit)');
+    // 3.45.321: the rule as a pattern of 2-5 coloured slots: [kind, label, hint] for a slot you fill in, or
+    // [kind, label, '', zh, pinyin] for a fixed grammar word shown in Chinese (是, 吗, 也 / 都)
+    const P = n.pattern;
+    if (n.blocks) E('blocks are gone: use pattern');
+    if (!Array.isArray(P) || P.length < 2 || P.length > 5 || P.some(p => !Array.isArray(p) || ![3, 5].includes(p.length) || !KINDS.includes(p[0]) || !p[1] || typeof p[2] !== 'string'
+      || p.length === 5 && (!/[一-鿿]/.test(p[3]) || !TONES.test(p[4]) && !/^[a-z /]+$/i.test(p[4])))) E('pattern: 2-5 of [kind, label, hint] or [kind, label, "", zh, pinyin]');
+    if (P?.some(p => p[1].length > 16)) E('a pattern label is longer than 16 letters (it will not fit)');
+    if (P?.some(p => p.length === 3 && !p[2])) E('a slot you fill in needs a short hint');
+    if (P?.some(p => p.length === 5 && [...p[3]].length > 7)) E('a fixed word is longer than 7 characters');
     if (n.extra && (!n.extra.title || !n.extra.text || n.extra.ladder && (!Array.isArray(n.extra.ladder) || n.extra.ladder.length > 6))) E('extra: {title, text, ladder? (max 6)}');
-    if (!Array.isArray(n.examples) || n.examples.length !== 3 || n.examples.some(x => !Array.isArray(x) || x.length !== 3 || !/[一-鿿]/.test(x[0]) || !TONES.test(x[1]) || !x[2])) E('examples: exactly 3 of [zh, pinyin with tone marks, english]');
-    if (n.examples?.some(x => !/<u>.+?<\/u>/.test(x[0]))) E('each example marks the pattern with <u>…</u>');
-    if (n.examples?.some(x => /\d/.test(x[1]))) E('pinyin must use tone marks, not numbers');
+    // examples: 3-5 of {p: [[zh, kind], ...], py, en}; kind '' leaves a piece plain (punctuation, words outside the pattern)
+    const X = n.examples, kinds = new Set((P || []).map(p => p[0]));
+    if (!Array.isArray(X) || X.length < 3 || X.length > 5 || X.some(x => !x || !Array.isArray(x.p) || !x.p.length || !TONES.test(x.py || '') || !x.en
+      || x.p.some(c => !Array.isArray(c) || c.length !== 2 || !c[0] || c[1] !== '' && !kinds.has(c[1])))) E('examples: 3-5 of {p: [[zh, kind from the pattern or ""]], py with tone marks, en}');
+    if (X?.some(x => x.p?.filter(c => c[1]).length < 2)) E('each example colours at least two pieces of the pattern');
+    if (X?.some(x => /\d/.test(x.py || ''))) E('pinyin must use tone marks, not numbers');
+    if (X?.some(x => x.p?.some(c => /[<>]/.test(c[0])))) E('no markup inside example pieces');
     const W = n.watch; if (!W || !Array.isArray(W.no) || !W.no.length || !Array.isArray(W.yes) || !W.yes.length || !W.why) E('watch: {no: [..], yes: [..], why}');
     if (n.find != null) { try { new RegExp(n.find); } catch { E('find is not a valid regex'); } }
     if (!('find' in n)) E('needs find (a regex string, or null)');

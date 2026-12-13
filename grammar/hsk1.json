@@ -7,48 +7,493 @@
       "id": "svo",
       "title": "Who, does, what",
       "tag": "Word order",
-      "rule": "A Chinese sentence goes <b>who</b>, then <b>the action</b>, then <b>what</b>: the same order as English. The action word never changes its form: 吃 is 'eat' and 'eats' alike.",
-      "chips": [["w", "Who"], ["v", "Does"], ["o", "What"]],
-      "blocks": { "parts": [["我", "wǒ", "w", "Who"], ["吃", "chī", "v", "Eat"], ["米饭", "mǐfàn", "o", "What"]], "en": "I eat rice." },
-      "extra": { "title": "No word changes", "text": "There is no 'eats' or 'ate' in Chinese. 他吃米饭 is 'he eats rice': the verb stays the same whoever does it." },
-      "examples": [
-        ["我<u>喝</u>茶。", "Wǒ hē chá.", "I drink tea."],
-        ["她<u>看</u>书。", "Tā kàn shū.", "She reads books."],
-        ["我们<u>学习</u>汉语。", "Wǒmen xuéxí Hànyǔ.", "We study Chinese."]
+      "rule": "A sentence goes <b>subject</b>, then <b>verb</b>, then <b>object</b>: who, the action, then what. It's the same order as English, and the verb never changes its form.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "v",
+          "Does"
+        ],
+        [
+          "o",
+          "What"
+        ]
       ],
-      "watch": { "no": ["我是吃米饭。"], "yes": ["我吃米饭。"], "why": "English says 'I am eating', so it is tempting to add 是 for 'am'. Don't: the action word does the whole job." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "o",
+          "Object",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "No word changes",
+        "text": "There is no 'eats' or 'ate' in Chinese. 他吃米饭 is 'he eats rice': the verb stays the same whoever does it."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "喝",
+              "v"
+            ],
+            [
+              "茶",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hē chá.",
+          "en": "I drink tea."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "看",
+              "v"
+            ],
+            [
+              "书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā kàn shū.",
+          "en": "She reads books."
+        },
+        {
+          "p": [
+            [
+              "我们",
+              "w"
+            ],
+            [
+              "学习",
+              "v"
+            ],
+            [
+              "汉语",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen xuéxí Hànyǔ.",
+          "en": "We study Chinese."
+        },
+        {
+          "p": [
+            [
+              "我和爸爸",
+              "w"
+            ],
+            [
+              "看",
+              "v"
+            ],
+            [
+              "书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hé bàba kàn shū.",
+          "en": "Dad and I read books."
+        },
+        {
+          "p": [
+            [
+              "我的老师",
+              "w"
+            ],
+            [
+              "喜欢",
+              "v"
+            ],
+            [
+              "中国菜",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ de lǎoshī xǐhuan Zhōngguó cài.",
+          "en": "My teacher likes Chinese food."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我是吃米饭。"
+        ],
+        "yes": [
+          "我吃米饭。"
+        ],
+        "why": "English says 'I am eating', so it is tempting to add 是 for 'am'. Don't: the action word does the whole job."
+      },
       "find": null
     },
     {
       "id": "shi-is",
       "title": "是 for \"is\"",
       "tag": "Verbs",
-      "rule": "<b>是</b> joins two things that are the same: 我是学生, 'I am a student'. Use it between nouns, <b>not</b> before describing words like 高 or 好.",
-      "chips": [["w", "Who"], ["x", "是"], ["o", "What"]],
-      "blocks": { "parts": [["我", "wǒ", "w", "Who"], ["是", "shì", "x", "Is"], ["学生", "xuésheng", "o", "What"]], "en": "I am a student." },
-      "extra": { "title": "Saying no", "text": "The 'no' form is always 不是, said bú shì because 是 is a 4th tone: 他不是老师, 'he is not a teacher'." },
-      "examples": [
-        ["我<u>是</u>中国人。", "Wǒ shì Zhōngguó rén.", "I'm Chinese."],
-        ["这<u>是</u>我的书。", "Zhè shì wǒ de shū.", "This is my book."],
-        ["她<u>不是</u>老师。", "Tā bú shì lǎoshī.", "She isn't a teacher."]
+      "rule": "<b>是</b> links a subject to a noun: who or what it is. Use it between two nouns, <b>not</b> before describing words like 高 or 好.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "是"
+        ],
+        [
+          "o",
+          "What"
+        ]
       ],
-      "watch": { "no": ["她是漂亮。"], "yes": ["她很漂亮。"], "why": "English says 'she is pretty', so 是 feels right, but 是 never goes before a describing word. Use 很 instead." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Is",
+          "",
+          "是",
+          "shì"
+        ],
+        [
+          "o",
+          "Noun",
+          "what it is"
+        ]
+      ],
+      "extra": {
+        "title": "Saying no",
+        "text": "The 'no' form is always 不是, said bú shì because 是 is a 4th tone: 他不是老师, 'he is not a teacher'."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "是",
+              "x"
+            ],
+            [
+              "中国人",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ shì Zhōngguó rén.",
+          "en": "I'm Chinese."
+        },
+        {
+          "p": [
+            [
+              "这",
+              "w"
+            ],
+            [
+              "是",
+              "x"
+            ],
+            [
+              "我的书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè shì wǒ de shū.",
+          "en": "This is my book."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "是",
+              "x"
+            ],
+            [
+              "老师",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā shì lǎoshī.",
+          "en": "She's a teacher."
+        },
+        {
+          "p": [
+            [
+              "我爸爸",
+              "w"
+            ],
+            [
+              "是",
+              "x"
+            ],
+            [
+              "医生",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ bàba shì yīshēng.",
+          "en": "My dad is a doctor."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "不是",
+              "x"
+            ],
+            [
+              "学生",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bú shì xuésheng.",
+          "en": "He isn't a student."
+        }
+      ],
+      "watch": {
+        "no": [
+          "她是漂亮。"
+        ],
+        "yes": [
+          "她很漂亮。"
+        ],
+        "why": "English says 'she is pretty', so 是 feels right, but 是 never goes before a describing word. Use 很 instead."
+      },
       "find": "(?<![但还可要就总于])是(?!不是)"
     },
     {
       "id": "hen-describing",
       "title": "很 before describing words",
       "tag": "Describing",
-      "rule": "To say what someone or something is like, put <b>很</b> before the describing word: 她很高, 'she is tall'. Here 很 is mostly a link, not a strong 'very'.",
-      "chips": [["w", "Who"], ["x", "很"], ["v", "Like what"]],
-      "blocks": { "parts": [["她", "tā", "w", "Who"], ["很", "hěn", "x", "Link"], ["高", "gāo", "v", "Tall"]], "en": "She is tall." },
-      "extra": { "title": "Without 很", "text": "她高 on its own sounds unfinished, as if you are about to add 'but he is short'. To really mean 'very', stress 很 or say 太…了: 太好了!" },
-      "examples": [
-        ["今天<u>很</u>热。", "Jīntiān hěn rè.", "It's hot today."],
-        ["这个菜<u>很</u>好吃。", "Zhège cài hěn hǎochī.", "This dish is tasty."],
-        ["我<u>很</u>高兴。", "Wǒ hěn gāoxìng.", "I'm happy."]
+      "rule": "To say what a subject is like: the subject, then <b>很</b>, then the describing word. Here 很 is mostly a link, not a strong 'very'.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "很"
+        ],
+        [
+          "v",
+          "Like what"
+        ]
       ],
-      "watch": { "no": ["她是高。"], "yes": ["她很高。"], "why": "English needs 'is' here, Chinese does not. 是 joins two things; 很 comes before a describing word." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Link",
+          "",
+          "很",
+          "hěn"
+        ],
+        [
+          "v",
+          "Describing word",
+          "what it's like"
+        ]
+      ],
+      "extra": {
+        "title": "Without 很",
+        "text": "她高 on its own sounds unfinished, as if you are about to add 'but he is short'. To really mean 'very', stress 很 or say 太…了: 太好了!"
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "很",
+              "x"
+            ],
+            [
+              "高",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā hěn gāo.",
+          "en": "She's tall."
+        },
+        {
+          "p": [
+            [
+              "今天",
+              "w"
+            ],
+            [
+              "很",
+              "x"
+            ],
+            [
+              "热",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jīntiān hěn rè.",
+          "en": "It's hot today."
+        },
+        {
+          "p": [
+            [
+              "这个菜",
+              "w"
+            ],
+            [
+              "很",
+              "x"
+            ],
+            [
+              "好吃",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège cài hěn hǎochī.",
+          "en": "This dish is tasty."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "很",
+              "x"
+            ],
+            [
+              "高兴",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hěn gāoxìng.",
+          "en": "I'm happy."
+        },
+        {
+          "p": [
+            [
+              "我们的学校",
+              "w"
+            ],
+            [
+              "很",
+              "x"
+            ],
+            [
+              "大",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen de xuéxiào hěn dà.",
+          "en": "Our school is big."
+        }
+      ],
+      "watch": {
+        "no": [
+          "她是高。"
+        ],
+        "yes": [
+          "她很高。"
+        ],
+        "why": "English needs 'is' here, Chinese does not. 是 joins two things; 很 comes before a describing word."
+      },
       "find": "很"
     },
     {
@@ -56,175 +501,1920 @@
       "title": "Yes-or-no questions with 吗",
       "tag": "Questions",
       "rule": "Take any statement and put <b>吗</b> at the end: it becomes a yes-or-no question. The word order stays exactly the same.",
-      "chips": [["w", "Who"], ["v", "Does"], ["o", "What"], ["x", "吗"], ["x", "?"]],
-      "blocks": { "parts": [["你", "nǐ", "w", "Who"], ["喝", "hē", "v", "Drink"], ["茶", "chá", "o", "What"], ["吗", "ma", "x", "Question"]], "en": "Do you drink tea?" },
-      "extra": { "title": "Answering", "text": "There is no single word for 'yes'. Answer with the verb: 你喝茶吗? 喝 (yes) or 不喝 (no)." },
-      "examples": [
-        ["你是学生<u>吗</u>？", "Nǐ shì xuésheng ma?", "Are you a student?"],
-        ["你喜欢中国菜<u>吗</u>？", "Nǐ xǐhuan Zhōngguó cài ma?", "Do you like Chinese food?"],
-        ["他今天来<u>吗</u>？", "Tā jīntiān lái ma?", "Is he coming today?"]
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "v",
+          "Does"
+        ],
+        [
+          "o",
+          "What"
+        ],
+        [
+          "x",
+          "吗"
+        ],
+        [
+          "x",
+          "?"
+        ]
       ],
-      "watch": { "no": ["你吃什么吗？"], "yes": ["你吃什么？", "你吃米饭吗？"], "why": "吗 is only for yes-or-no questions. A question that already has a question word like 什么 never takes 吗." },
+      "pattern": [
+        [
+          "o",
+          "Statement",
+          "any sentence"
+        ],
+        [
+          "x",
+          "Question",
+          "",
+          "吗",
+          "ma"
+        ]
+      ],
+      "extra": {
+        "title": "Answering",
+        "text": "There is no single word for 'yes'. Answer with the verb: 你喝茶吗? 喝 (yes) or 不喝 (no)."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "你喝茶",
+              "o"
+            ],
+            [
+              "吗",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ hē chá ma?",
+          "en": "Do you drink tea?"
+        },
+        {
+          "p": [
+            [
+              "你是学生",
+              "o"
+            ],
+            [
+              "吗",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ shì xuésheng ma?",
+          "en": "Are you a student?"
+        },
+        {
+          "p": [
+            [
+              "你喜欢中国菜",
+              "o"
+            ],
+            [
+              "吗",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ xǐhuan Zhōngguó cài ma?",
+          "en": "Do you like Chinese food?"
+        },
+        {
+          "p": [
+            [
+              "他今天来",
+              "o"
+            ],
+            [
+              "吗",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Tā jīntiān lái ma?",
+          "en": "Is he coming today?"
+        },
+        {
+          "p": [
+            [
+              "你的朋友会说汉语",
+              "o"
+            ],
+            [
+              "吗",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ de péngyou huì shuō Hànyǔ ma?",
+          "en": "Can your friend speak Chinese?"
+        }
+      ],
+      "watch": {
+        "no": [
+          "你吃什么吗？"
+        ],
+        "yes": [
+          "你吃什么？",
+          "你吃米饭吗？"
+        ],
+        "why": "吗 is only for yes-or-no questions. A question that already has a question word like 什么 never takes 吗."
+      },
       "find": "吗[？?]"
     },
     {
       "id": "question-words",
       "title": "Question words stay in place",
       "tag": "Questions",
-      "rule": "To ask who, what or where, put the question word <b>where the answer will go</b>. Nothing moves: 你吃什么? 我吃米饭.",
-      "chips": [["w", "Who"], ["v", "Does"], ["x", "什么"], ["x", "?"]],
-      "blocks": { "parts": [["你", "nǐ", "w", "Who"], ["吃", "chī", "v", "Eat"], ["什么", "shénme", "x", "What"]], "en": "What are you eating?" },
-      "extra": { "title": "Answer in the same spot", "text": "Swap the question word for the answer and keep the rest: 他是谁? 他是我爸爸. 你去哪里? 我去商店." },
-      "examples": [
-        ["他是<u>谁</u>？", "Tā shì shéi?", "Who is he?"],
-        ["你去<u>哪里</u>？", "Nǐ qù nǎlǐ?", "Where are you going?"],
-        ["你<u>什么时候</u>回家？", "Nǐ shénme shíhou huí jiā?", "When are you going home?"]
+      "rule": "To ask who, what or where, put the question word <b>where the answer will go</b>. Nothing moves.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "v",
+          "Does"
+        ],
+        [
+          "x",
+          "什么"
+        ],
+        [
+          "x",
+          "?"
+        ]
       ],
-      "watch": { "no": ["什么你吃？"], "yes": ["你吃什么？"], "why": "English moves 'what' to the front. Chinese leaves it exactly where the answer goes." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "x",
+          "Question word",
+          "什么, 谁, 哪里"
+        ]
+      ],
+      "extra": {
+        "title": "Answer in the same spot",
+        "text": "Swap the question word for the answer and keep the rest: 他是谁? 他是我爸爸. 你去哪里? 我去商店."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "吃",
+              "v"
+            ],
+            [
+              "什么",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ chī shénme?",
+          "en": "What are you eating?"
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "是",
+              "v"
+            ],
+            [
+              "谁",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Tā shì shéi?",
+          "en": "Who is he?"
+        },
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "去",
+              "v"
+            ],
+            [
+              "哪里",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ qù nǎlǐ?",
+          "en": "Where are you going?"
+        },
+        {
+          "p": [
+            [
+              "你们",
+              "w"
+            ],
+            [
+              "想喝",
+              "v"
+            ],
+            [
+              "什么",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐmen xiǎng hē shénme?",
+          "en": "What would you like to drink?"
+        },
+        {
+          "p": [
+            [
+              "你妈妈",
+              "w"
+            ],
+            [
+              "叫",
+              "v"
+            ],
+            [
+              "什么名字",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ māma jiào shénme míngzi?",
+          "en": "What's your mum's name?"
+        }
+      ],
+      "watch": {
+        "no": [
+          "什么你吃？"
+        ],
+        "yes": [
+          "你吃什么？"
+        ],
+        "why": "English moves 'what' to the front. Chinese leaves it exactly where the answer goes."
+      },
       "find": "(什么|谁|哪里|哪个|多少|几)[^。！!？?]*[？?]"
     },
     {
       "id": "bu-no",
       "title": "不 to say no",
       "tag": "Saying no",
-      "rule": "Put <b>不</b> right before the action or describing word: 我不喝咖啡. 不 is said <b>bù</b>, but it turns into <b>bú</b> before a 4th tone: 不是 bú shì, 不去 bú qù.",
-      "chips": [["w", "Who"], ["x", "不"], ["v", "Does"], ["o", "What"]],
-      "blocks": { "parts": [["我", "wǒ", "w", "Who"], ["不", "bù", "x", "Not"], ["喝", "hē", "v", "Drink"], ["咖啡", "kāfēi", "o", "What"]], "en": "I don't drink coffee." },
-      "extra": { "title": "bù or bú", "text": "Only a 4th tone after it changes 不: 不好 bù hǎo, 不来 bù lái, but 不对 bú duì, 不贵 bú guì." },
-      "examples": [
-        ["我<u>不</u>喜欢下雨。", "Wǒ bù xǐhuan xià yǔ.", "I don't like rain."],
-        ["他今天<u>不</u>去学校。", "Tā jīntiān bú qù xuéxiào.", "He isn't going to school today."],
-        ["这个<u>不</u>贵。", "Zhège bú guì.", "This one isn't expensive."]
+      "rule": "Put <b>不</b> right before the verb or describing word to say no. 不 is said <b>bù</b>, but it turns into <b>bú</b> before a 4th tone: 不是 bú shì, 不去 bú qù.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "不"
+        ],
+        [
+          "v",
+          "Does"
+        ],
+        [
+          "o",
+          "What"
+        ]
       ],
-      "watch": { "no": ["我不有钱。"], "yes": ["我没有钱。"], "why": "有 is the one verb that never takes 不. Its 'no' form is always 没有." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Not",
+          "",
+          "不",
+          "bù"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "o",
+          "Object",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "bù or bú",
+        "text": "Only a 4th tone after it changes 不: 不好 bù hǎo, 不来 bù lái, but 不对 bú duì, 不贵 bú guì."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "不",
+              "x"
+            ],
+            [
+              "喝",
+              "v"
+            ],
+            [
+              "咖啡",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ bù hē kāfēi.",
+          "en": "I don't drink coffee."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "不",
+              "x"
+            ],
+            [
+              "喜欢",
+              "v"
+            ],
+            [
+              "下雨",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ bù xǐhuan xià yǔ.",
+          "en": "I don't like rain."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "不",
+              "x"
+            ],
+            [
+              "去",
+              "v"
+            ],
+            [
+              "学校",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bú qù xuéxiào.",
+          "en": "He isn't going to school."
+        },
+        {
+          "p": [
+            [
+              "我妈妈",
+              "w"
+            ],
+            [
+              "不",
+              "x"
+            ],
+            [
+              "吃",
+              "v"
+            ],
+            [
+              "肉",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ māma bù chī ròu.",
+          "en": "My mum doesn't eat meat."
+        },
+        {
+          "p": [
+            [
+              "他们",
+              "w"
+            ],
+            [
+              "不",
+              "x"
+            ],
+            [
+              "是",
+              "v"
+            ],
+            [
+              "老师",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tāmen bú shì lǎoshī.",
+          "en": "They aren't teachers."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我不有钱。"
+        ],
+        "yes": [
+          "我没有钱。"
+        ],
+        "why": "有 is the one verb that never takes 不. Its 'no' form is always 没有."
+      },
       "find": "(?<!对)不(?!客气|用谢)"
     },
     {
       "id": "mei-you",
       "title": "没有 for \"don't have\" and \"didn't\"",
       "tag": "Saying no",
-      "rule": "<b>没有</b>, or just <b>没</b>, is the 'no' for 有: 我没有钱. It also says something <b>didn't happen</b>: 他没来, 'he didn't come'.",
-      "chips": [["w", "Who"], ["x", "没"], ["v", "Did"]],
-      "blocks": { "parts": [["他", "tā", "w", "Who"], ["昨天", "zuótiān", "t", "When"], ["没", "méi", "x", "Didn't"], ["来", "lái", "v", "Come"]], "en": "He didn't come yesterday." },
-      "extra": { "title": "不 or 没", "text": "不 is for now, the future and habits: 我不去, 'I'm not going'. 没 is for what didn't happen: 我没去, 'I didn't go'." },
-      "examples": [
-        ["我<u>没有</u>猫。", "Wǒ méiyǒu māo.", "I don't have a cat."],
-        ["她昨天<u>没</u>去商店。", "Tā zuótiān méi qù shāngdiàn.", "She didn't go to the shop yesterday."],
-        ["我今天<u>没</u>看电视。", "Wǒ jīntiān méi kàn diànshì.", "I didn't watch TV today."]
+      "rule": "Put <b>没</b> before the verb to say something <b>didn't happen</b>. 没有, or just 没, is also the 'no' for 有: 我没有钱, 'I have no money'.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "没"
+        ],
+        [
+          "v",
+          "Did"
+        ]
       ],
-      "watch": { "no": ["我昨天不去商店。"], "yes": ["我昨天没去商店。"], "why": "For something that didn't happen, use 没, not 不. 不 says you won't or don't, not that you didn't." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Didn't",
+          "",
+          "没",
+          "méi"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "o",
+          "Object",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "不 or 没",
+        "text": "不 is for now, the future and habits: 我不去, 'I'm not going'. 没 is for what didn't happen: 我没去, 'I didn't go'."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "没",
+              "x"
+            ],
+            [
+              "去",
+              "v"
+            ],
+            [
+              "商店",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā méi qù shāngdiàn.",
+          "en": "She didn't go to the shop."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "没",
+              "x"
+            ],
+            [
+              "看",
+              "v"
+            ],
+            [
+              "电视",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ méi kàn diànshì.",
+          "en": "I didn't watch TV."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "没",
+              "x"
+            ],
+            [
+              "买",
+              "v"
+            ],
+            [
+              "那本书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā méi mǎi nà běn shū.",
+          "en": "He didn't buy that book."
+        },
+        {
+          "p": [
+            [
+              "我和我朋友",
+              "w"
+            ],
+            [
+              "没",
+              "x"
+            ],
+            [
+              "吃",
+              "v"
+            ],
+            [
+              "米饭",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hé wǒ péngyou méi chī mǐfàn.",
+          "en": "My friend and I didn't eat rice."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我昨天不去商店。"
+        ],
+        "yes": [
+          "我昨天没去商店。"
+        ],
+        "why": "For something that didn't happen, use 没, not 不. 不 says you won't or don't, not that you didn't."
+      },
       "find": "没(?!关系)"
     },
     {
       "id": "de-possessive",
       "title": "的 for 's",
       "tag": "Describing",
-      "rule": "<b>的</b> works like English <b>'s</b>: 妈妈的猫 is 'Mum's cat', 我的书 is 'my book'. The owner comes first, then 的, then the thing.",
-      "chips": [["w", "Owner"], ["x", "的"], ["o", "Thing"]],
-      "blocks": { "parts": [["妈妈", "māma", "w", "Owner"], ["的", "de", "x", "'s"], ["猫", "māo", "o", "Thing"]], "en": "Mum's cat." },
-      "extra": { "title": "Often left out", "text": "With family, close people and places you belong to, 的 is usually dropped: 我妈妈, 我朋友, 我们学校. With things, keep it: 我的书." },
-      "examples": [
-        ["这是我<u>的</u>书。", "Zhè shì wǒ de shū.", "This is my book."],
-        ["那是老师<u>的</u>杯子。", "Nà shì lǎoshī de bēizi.", "That's the teacher's cup."],
-        ["我朋友<u>的</u>狗很大。", "Wǒ péngyou de gǒu hěn dà.", "My friend's dog is big."]
+      "rule": "<b>的</b> works like English <b>'s</b>: the owner comes first, then 的, then the thing.",
+      "chips": [
+        [
+          "w",
+          "Owner"
+        ],
+        [
+          "x",
+          "的"
+        ],
+        [
+          "o",
+          "Thing"
+        ]
       ],
-      "watch": { "no": ["猫的妈妈"], "yes": ["妈妈的猫"], "why": "English can say 'the cat of my mum', but in Chinese the owner always comes first. 猫的妈妈 means the cat's mum." },
+      "pattern": [
+        [
+          "w",
+          "Owner",
+          "whose"
+        ],
+        [
+          "x",
+          "'s",
+          "",
+          "的",
+          "de"
+        ],
+        [
+          "o",
+          "Thing",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "Often left out",
+        "text": "With family, close people and places you belong to, 的 is usually dropped: 我妈妈, 我朋友, 我们学校. With things, keep it: 我的书."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "妈妈",
+              "w"
+            ],
+            [
+              "的",
+              "x"
+            ],
+            [
+              "猫",
+              "o"
+            ]
+          ],
+          "py": "Māma de māo",
+          "en": "Mum's cat"
+        },
+        {
+          "p": [
+            [
+              "这是",
+              ""
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "的",
+              "x"
+            ],
+            [
+              "书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè shì wǒ de shū.",
+          "en": "This is my book."
+        },
+        {
+          "p": [
+            [
+              "那是",
+              ""
+            ],
+            [
+              "老师",
+              "w"
+            ],
+            [
+              "的",
+              "x"
+            ],
+            [
+              "杯子",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nà shì lǎoshī de bēizi.",
+          "en": "That's the teacher's cup."
+        },
+        {
+          "p": [
+            [
+              "我朋友",
+              "w"
+            ],
+            [
+              "的",
+              "x"
+            ],
+            [
+              "狗",
+              "o"
+            ],
+            [
+              "很大。",
+              ""
+            ]
+          ],
+          "py": "Wǒ péngyou de gǒu hěn dà.",
+          "en": "My friend's dog is big."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "的",
+              "x"
+            ],
+            [
+              "电脑",
+              "o"
+            ],
+            [
+              "在桌子上。",
+              ""
+            ]
+          ],
+          "py": "Tā de diànnǎo zài zhuōzi shang.",
+          "en": "His computer is on the table."
+        }
+      ],
+      "watch": {
+        "no": [
+          "猫的妈妈"
+        ],
+        "yes": [
+          "妈妈的猫"
+        ],
+        "why": "English can say 'the cat of my mum', but in Chinese the owner always comes first. 猫的妈妈 means the cat's mum."
+      },
       "find": "(我|你|他|她|我们|你们|他们|她们|妈妈|爸爸|哥哥|姐姐|老师|朋友)的"
     },
     {
       "id": "measure-words",
       "title": "Number, measure word, thing",
       "tag": "Measure words",
-      "rule": "Between a number and a thing you need a <b>measure word</b>, a small counting word: 三<b>个</b>人, 一<b>本</b>书. When you're not sure which one, 个 works for most things.",
-      "chips": [["w", "Number"], ["x", "个 / 本"], ["o", "Thing"]],
-      "blocks": { "parts": [["三", "sān", "w", "Number"], ["个", "gè", "x", "Measure"], ["朋友", "péngyou", "o", "Thing"]], "en": "Three friends." },
-      "extra": { "title": "A few to learn first", "text": "个 for people and most things, 本 for books, 杯 for cups of a drink, 块 for money. Before a measure word, 2 is 两, not 二: 两个人." },
-      "examples": [
-        ["我有<u>三个</u>朋友。", "Wǒ yǒu sān ge péngyou.", "I have three friends."],
-        ["我想买<u>一本</u>书。", "Wǒ xiǎng mǎi yì běn shū.", "I want to buy a book."],
-        ["这里有<u>五个</u>人。", "Zhèlǐ yǒu wǔ ge rén.", "There are five people here."]
+      "rule": "Between a number and a thing goes a <b>measure word</b>, a small counting word. When you're not sure which one, 个 works for most things.",
+      "chips": [
+        [
+          "w",
+          "Number"
+        ],
+        [
+          "x",
+          "个 / 本"
+        ],
+        [
+          "o",
+          "Thing"
+        ]
       ],
-      "watch": { "no": ["我有三朋友。"], "yes": ["我有三个朋友。"], "why": "English goes straight from 'three' to the thing. Chinese needs the measure word in between, every time." },
+      "pattern": [
+        [
+          "w",
+          "Number",
+          "how many"
+        ],
+        [
+          "x",
+          "Measure word",
+          "个, 本, 杯"
+        ],
+        [
+          "o",
+          "Thing",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "A few to learn first",
+        "text": "个 for people and most things, 本 for books, 杯 for cups of a drink, 块 for money. Before a measure word, 2 is 两, not 二: 两个人."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "三",
+              "w"
+            ],
+            [
+              "个",
+              "x"
+            ],
+            [
+              "朋友",
+              "o"
+            ]
+          ],
+          "py": "sān ge péngyou",
+          "en": "three friends"
+        },
+        {
+          "p": [
+            [
+              "我有",
+              ""
+            ],
+            [
+              "三",
+              "w"
+            ],
+            [
+              "个",
+              "x"
+            ],
+            [
+              "朋友",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ yǒu sān ge péngyou.",
+          "en": "I have three friends."
+        },
+        {
+          "p": [
+            [
+              "我想买",
+              ""
+            ],
+            [
+              "一",
+              "w"
+            ],
+            [
+              "本",
+              "x"
+            ],
+            [
+              "书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ xiǎng mǎi yì běn shū.",
+          "en": "I want to buy a book."
+        },
+        {
+          "p": [
+            [
+              "我要",
+              ""
+            ],
+            [
+              "两",
+              "w"
+            ],
+            [
+              "杯",
+              "x"
+            ],
+            [
+              "茶",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ yào liǎng bēi chá.",
+          "en": "I'd like two cups of tea."
+        },
+        {
+          "p": [
+            [
+              "这里有",
+              ""
+            ],
+            [
+              "五",
+              "w"
+            ],
+            [
+              "个",
+              "x"
+            ],
+            [
+              "人",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhèlǐ yǒu wǔ ge rén.",
+          "en": "There are five people here."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我有三朋友。"
+        ],
+        "yes": [
+          "我有三个朋友。"
+        ],
+        "why": "English goes straight from 'three' to the thing. Chinese needs the measure word in between, every time."
+      },
       "find": "[一二两三四五六七八九十几](个|本|杯|块)"
     },
     {
       "id": "zai-location",
       "title": "在 for where something is",
       "tag": "Where",
-      "rule": "<b>在</b> says where someone or something is: 我在家, 'I'm at home'. For 'on', 'under' or 'in', add a place word <b>after</b> the thing: 桌子上, 'on the table'.",
-      "chips": [["w", "Who"], ["x", "在"], ["o", "Where"]],
-      "blocks": { "parts": [["书", "shū", "w", "What"], ["在", "zài", "x", "Is at"], ["桌子上", "zhuōzi shang", "o", "Where"]], "en": "The book is on the table." },
-      "extra": { "title": "上, 下, 里", "text": "The place word comes after the thing: 桌子上 'on the table', 桌子下面 'under the table', 杯子里 'in the cup'." },
-      "examples": [
-        ["我<u>在</u>家。", "Wǒ zài jiā.", "I'm at home."],
-        ["妈妈<u>在</u>医院。", "Māma zài yīyuàn.", "Mum is at the hospital."],
-        ["你的书<u>在</u>桌子上。", "Nǐ de shū zài zhuōzi shang.", "Your book is on the table."]
+      "rule": "<b>在</b> says where someone or something is: the subject, then 在, then the place. For 'on', 'under' or 'in', the place word goes <b>after</b> the thing: 桌子上.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "在"
+        ],
+        [
+          "o",
+          "Where"
+        ]
       ],
-      "watch": { "no": ["书在上桌子。"], "yes": ["书在桌子上。"], "why": "English puts 'on' before the table. Chinese puts 上 after it: 桌子上, the table's top." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who or what"
+        ],
+        [
+          "x",
+          "Is at",
+          "",
+          "在",
+          "zài"
+        ],
+        [
+          "o",
+          "Place",
+          "where"
+        ]
+      ],
+      "extra": {
+        "title": "上, 下, 里",
+        "text": "The place word comes after the thing: 桌子上 'on the table', 桌子下面 'under the table', 杯子里 'in the cup'."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "在",
+              "x"
+            ],
+            [
+              "家",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ zài jiā.",
+          "en": "I'm at home."
+        },
+        {
+          "p": [
+            [
+              "妈妈",
+              "w"
+            ],
+            [
+              "在",
+              "x"
+            ],
+            [
+              "医院",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Māma zài yīyuàn.",
+          "en": "Mum is at the hospital."
+        },
+        {
+          "p": [
+            [
+              "你的书",
+              "w"
+            ],
+            [
+              "在",
+              "x"
+            ],
+            [
+              "桌子上",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǐ de shū zài zhuōzi shang.",
+          "en": "Your book is on the table."
+        },
+        {
+          "p": [
+            [
+              "我的猫",
+              "w"
+            ],
+            [
+              "在",
+              "x"
+            ],
+            [
+              "椅子下面",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ de māo zài yǐzi xiàmiàn.",
+          "en": "My cat is under the chair."
+        },
+        {
+          "p": [
+            [
+              "我和爸爸",
+              "w"
+            ],
+            [
+              "在",
+              "x"
+            ],
+            [
+              "饭店",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hé bàba zài fàndiàn.",
+          "en": "Dad and I are at the restaurant."
+        }
+      ],
+      "watch": {
+        "no": [
+          "书在上桌子。"
+        ],
+        "yes": [
+          "书在桌子上。"
+        ],
+        "why": "English puts 'on' before the table. Chinese puts 上 after it: 桌子上, the table's top."
+      },
       "find": "(?<![现正])在(家|学校|医院|商店|饭店|这里|那里|哪里|中国|北京|[^，。！？\\s]{1,3}[上里](?![午课班]))"
     },
     {
       "id": "you-have",
       "title": "有 for \"have\" and \"there is\"",
       "tag": "Verbs",
-      "rule": "<b>有</b> means 'have': 我有一个哥哥. Start with a place and it means <b>'there is'</b>: 桌子上有一本书, 'there's a book on the table'.",
-      "chips": [["o", "Place"], ["x", "有"], ["w", "What"]],
-      "blocks": { "parts": [["桌子上", "zhuōzi shang", "o", "Place"], ["有", "yǒu", "x", "There is"], ["一本书", "yì běn shū", "w", "What"]], "en": "There's a book on the table." },
-      "extra": { "title": "有 or 在", "text": "有 starts with the place: 桌子上有一本书, 'there's a book on the table'. 在 starts with the thing: 书在桌子上, 'the book is on the table'." },
-      "examples": [
-        ["我<u>有</u>一个哥哥。", "Wǒ yǒu yí ge gēge.", "I have an older brother."],
-        ["桌子上<u>有</u>一本书。", "Zhuōzi shang yǒu yì běn shū.", "There's a book on the table."],
-        ["学校里<u>有</u>很多人。", "Xuéxiào li yǒu hěn duō rén.", "There are lots of people in the school."]
+      "rule": "<b>有</b> means 'have'. Start with a place instead of a person and it means <b>'there is'</b>: 桌子上有一本书, 'there's a book on the table'.",
+      "chips": [
+        [
+          "o",
+          "Place"
+        ],
+        [
+          "x",
+          "有"
+        ],
+        [
+          "w",
+          "What"
+        ]
       ],
-      "watch": { "no": ["那里是很多人。"], "yes": ["那里有很多人。"], "why": "English says 'there are', but 是 is wrong here. For 'there is' or 'there are', use 有 with the place first." },
+      "pattern": [
+        [
+          "w",
+          "Who or where",
+          "a person or a place"
+        ],
+        [
+          "x",
+          "Has",
+          "",
+          "有",
+          "yǒu"
+        ],
+        [
+          "o",
+          "Thing",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "有 or 在",
+        "text": "有 starts with the place: 桌子上有一本书, 'there's a book on the table'. 在 starts with the thing: 书在桌子上, 'the book is on the table'."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "有",
+              "x"
+            ],
+            [
+              "一个哥哥",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ yǒu yí ge gēge.",
+          "en": "I have an older brother."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "有",
+              "x"
+            ],
+            [
+              "很多书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā yǒu hěn duō shū.",
+          "en": "He has lots of books."
+        },
+        {
+          "p": [
+            [
+              "桌子上",
+              "w"
+            ],
+            [
+              "有",
+              "x"
+            ],
+            [
+              "一本书",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhuōzi shang yǒu yì běn shū.",
+          "en": "There's a book on the table."
+        },
+        {
+          "p": [
+            [
+              "学校里",
+              "w"
+            ],
+            [
+              "有",
+              "x"
+            ],
+            [
+              "很多人",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Xuéxiào li yǒu hěn duō rén.",
+          "en": "There are lots of people in the school."
+        },
+        {
+          "p": [
+            [
+              "杯子里",
+              "w"
+            ],
+            [
+              "有",
+              "x"
+            ],
+            [
+              "水",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Bēizi li yǒu shuǐ.",
+          "en": "There's water in the cup."
+        }
+      ],
+      "watch": {
+        "no": [
+          "那里是很多人。"
+        ],
+        "yes": [
+          "那里有很多人。"
+        ],
+        "why": "English says 'there are', but 是 is wrong here. For 'there is' or 'there are', use 有 with the place first."
+      },
       "find": "(?<!没)有(?!点|时候|意思)"
     },
     {
       "id": "ne-and-you",
       "title": "呢 for \"and you?\"",
       "tag": "Questions",
-      "rule": "After saying something about yourself, ask it back with just a name and <b>呢</b>: 我很好，你呢? means 'I'm fine, and you?'.",
-      "chips": [["w", "Who"], ["x", "呢"], ["x", "?"]],
-      "blocks": { "parts": [["我很好", "wǒ hěn hǎo", "o", "I'm fine"], ["你", "nǐ", "w", "You"], ["呢", "ne", "x", "And?"]], "en": "I'm fine, and you?" },
-      "extra": { "title": "Where is it?", "text": "With nothing said before it, a thing plus 呢 asks where it is: 我的猫呢? 'Where's my cat?'" },
-      "examples": [
-        ["我是老师，你<u>呢</u>？", "Wǒ shì lǎoshī, nǐ ne?", "I'm a teacher. How about you?"],
-        ["我喜欢喝茶，你<u>呢</u>？", "Wǒ xǐhuan hē chá, nǐ ne?", "I like tea. What about you?"],
-        ["妈妈<u>呢</u>？", "Māma ne?", "Where's Mum?"]
+      "rule": "Say something about yourself, then ask it back with just a person and <b>呢</b>: 'and you?'.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "呢"
+        ],
+        [
+          "x",
+          "?"
+        ]
       ],
-      "watch": { "no": ["我很好，你吗？"], "yes": ["我很好，你呢？"], "why": "吗 needs a full question, like 你好吗? To bounce the same question back, use 呢." },
+      "pattern": [
+        [
+          "o",
+          "Your sentence",
+          "say it first"
+        ],
+        [
+          "w",
+          "Person",
+          "who"
+        ],
+        [
+          "x",
+          "And…?",
+          "",
+          "呢",
+          "ne"
+        ]
+      ],
+      "extra": {
+        "title": "Where is it?",
+        "text": "With nothing said before it, a thing plus 呢 asks where it is: 我的猫呢? 'Where's my cat?'"
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我很好",
+              "o"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "你",
+              "w"
+            ],
+            [
+              "呢",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wǒ hěn hǎo, nǐ ne?",
+          "en": "I'm fine, and you?"
+        },
+        {
+          "p": [
+            [
+              "我是老师",
+              "o"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "你",
+              "w"
+            ],
+            [
+              "呢",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wǒ shì lǎoshī, nǐ ne?",
+          "en": "I'm a teacher. How about you?"
+        },
+        {
+          "p": [
+            [
+              "我喜欢喝茶",
+              "o"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "你",
+              "w"
+            ],
+            [
+              "呢",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wǒ xǐhuan hē chá, nǐ ne?",
+          "en": "I like tea. What about you?"
+        },
+        {
+          "p": [
+            [
+              "我想去中国",
+              "o"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "你们",
+              "w"
+            ],
+            [
+              "呢",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wǒ xiǎng qù Zhōngguó, nǐmen ne?",
+          "en": "I want to go to China. What about you all?"
+        },
+        {
+          "p": [
+            [
+              "我明天不去",
+              "o"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "你朋友",
+              "w"
+            ],
+            [
+              "呢",
+              "x"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Wǒ míngtiān bú qù, nǐ péngyou ne?",
+          "en": "I'm not going tomorrow. What about your friend?"
+        }
+      ],
+      "watch": {
+        "no": [
+          "我很好，你吗？"
+        ],
+        "yes": [
+          "我很好，你呢？"
+        ],
+        "why": "吗 needs a full question, like 你好吗? To bounce the same question back, use 呢."
+      },
       "find": "(^|[，,])[^，,。！!？?]{1,3}呢[？?]"
     },
     {
       "id": "ye-dou",
       "title": "也 and 都 go before the verb",
       "tag": "Word order",
-      "rule": "<b>也</b> 'also, too' and <b>都</b> 'all, both' sit right <b>after who</b>, before the verb, never at the end: 我也是学生, 我们都喜欢茶.",
-      "chips": [["w", "Who"], ["x", "也 / 都"], ["v", "Does"], ["o", "What"]],
-      "blocks": { "parts": [["我们", "wǒmen", "w", "Who"], ["都", "dōu", "x", "All"], ["喜欢", "xǐhuan", "v", "Like"], ["茶", "chá", "o", "What"]], "en": "We all like tea." },
-      "extra": { "title": "Both at once", "text": "When you need both, 也 comes first: 他们也都是学生, 'they are all students too'." },
-      "examples": [
-        ["我<u>也</u>是学生。", "Wǒ yě shì xuésheng.", "I'm a student too."],
-        ["我们<u>都</u>喜欢喝茶。", "Wǒmen dōu xǐhuan hē chá.", "We all like tea."],
-        ["他<u>也</u>不去。", "Tā yě bú qù.", "He isn't going either."]
+      "rule": "<b>也</b> 'also, too' and <b>都</b> 'all, both' go right after the subject, before the verb, never at the end.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "也 / 都"
+        ],
+        [
+          "v",
+          "Does"
+        ],
+        [
+          "o",
+          "What"
+        ]
       ],
-      "watch": { "no": ["我是学生也。", "我们喜欢茶都。"], "yes": ["我也是学生。", "我们都喜欢茶。"], "why": "English puts 'too' at the end. In Chinese 也 and 都 always go before the verb." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Also / all",
+          "",
+          "也 / 都",
+          "yě / dōu"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "o",
+          "Object",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "Both at once",
+        "text": "When you need both, 也 comes first: 他们也都是学生, 'they are all students too'."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "是",
+              "v"
+            ],
+            [
+              "学生",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ yě shì xuésheng.",
+          "en": "I'm a student too."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "也",
+              "x"
+            ],
+            [
+              "喝",
+              "v"
+            ],
+            [
+              "咖啡",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā yě hē kāfēi.",
+          "en": "He drinks coffee too."
+        },
+        {
+          "p": [
+            [
+              "我们",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "喜欢喝",
+              "v"
+            ],
+            [
+              "茶",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen dōu xǐhuan hē chá.",
+          "en": "We all like tea."
+        },
+        {
+          "p": [
+            [
+              "他们",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "认识",
+              "v"
+            ],
+            [
+              "我",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tāmen dōu rènshi wǒ.",
+          "en": "They all know me."
+        },
+        {
+          "p": [
+            [
+              "我和我妹妹",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "会说",
+              "v"
+            ],
+            [
+              "汉语",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hé wǒ mèimei dōu huì shuō Hànyǔ.",
+          "en": "My little sister and I both speak Chinese."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我是学生也。",
+          "我们喜欢茶都。"
+        ],
+        "yes": [
+          "我也是学生。",
+          "我们都喜欢茶。"
+        ],
+        "why": "English puts 'too' at the end. In Chinese 也 and 都 always go before the verb."
+      },
       "find": "[也都]"
     },
     {
       "id": "xiang-hui-neng",
       "title": "想, 会, 能: want to, can",
       "tag": "Verbs",
-      "rule": "Put these before another verb: <b>想</b> 'want to', <b>会</b> 'know how to' (a skill you learned), <b>能</b> 'be able to' (you can right now, or you're allowed).",
-      "chips": [["w", "Who"], ["x", "想 / 会 / 能"], ["v", "Do"], ["o", "What"]],
-      "blocks": { "parts": [["我", "wǒ", "w", "Who"], ["会", "huì", "x", "Can"], ["说", "shuō", "v", "Speak"], ["汉语", "Hànyǔ", "o", "What"]], "en": "I can speak Chinese." },
-      "extra": { "title": "会 or 能", "text": "会 is a skill you learned: 我会开车. 能 is whether you can right now: 我今天不能开车, 'I can't drive today'. For no, put 不 in front: 不想, 不会 (bú huì), 不能." },
-      "examples": [
-        ["我<u>想</u>去中国。", "Wǒ xiǎng qù Zhōngguó.", "I want to go to China."],
-        ["她<u>会</u>做中国菜。", "Tā huì zuò Zhōngguó cài.", "She can cook Chinese food."],
-        ["明天你<u>能</u>来吗？", "Míngtiān nǐ néng lái ma?", "Can you come tomorrow?"]
+      "rule": "Put <b>想</b>, <b>会</b> or <b>能</b> before another verb: 想 'want to', 会 'know how to' (a skill you learned), 能 'be able to' (right now, or you're allowed).",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "想 / 会 / 能"
+        ],
+        [
+          "v",
+          "Do"
+        ],
+        [
+          "o",
+          "What"
+        ]
       ],
-      "watch": { "no": ["我想一杯茶。"], "yes": ["我想喝一杯茶。"], "why": "想 needs an action after it. 想 with just a person means 'miss': 我想妈妈, 'I miss Mum'." },
+      "pattern": [
+        [
+          "w",
+          "Subject",
+          "who"
+        ],
+        [
+          "x",
+          "Want to / can",
+          "想, 会, 能"
+        ],
+        [
+          "v",
+          "Verb",
+          "the action"
+        ],
+        [
+          "o",
+          "Object",
+          "what"
+        ]
+      ],
+      "extra": {
+        "title": "会 or 能",
+        "text": "会 is a skill you learned: 我会开车. 能 is whether you can right now: 我今天不能开车, 'I can't drive today'. For no, put 不 in front: 不想, 不会 (bú huì), 不能."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "想",
+              "x"
+            ],
+            [
+              "去",
+              "v"
+            ],
+            [
+              "中国",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ xiǎng qù Zhōngguó.",
+          "en": "I want to go to China."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "会",
+              "x"
+            ],
+            [
+              "做",
+              "v"
+            ],
+            [
+              "中国菜",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā huì zuò Zhōngguó cài.",
+          "en": "She can cook Chinese food."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "会",
+              "x"
+            ],
+            [
+              "说",
+              "v"
+            ],
+            [
+              "汉语",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ huì shuō Hànyǔ.",
+          "en": "I can speak Chinese."
+        },
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "能",
+              "x"
+            ],
+            [
+              "来",
+              "v"
+            ],
+            [
+              "我家",
+              "o"
+            ],
+            [
+              "吗？",
+              ""
+            ]
+          ],
+          "py": "Nǐ néng lái wǒ jiā ma?",
+          "en": "Can you come to my place?"
+        },
+        {
+          "p": [
+            [
+              "我和我朋友",
+              "w"
+            ],
+            [
+              "想",
+              "x"
+            ],
+            [
+              "看",
+              "v"
+            ],
+            [
+              "电影",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hé wǒ péngyou xiǎng kàn diànyǐng.",
+          "en": "My friend and I want to see a film."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我想一杯茶。"
+        ],
+        "yes": [
+          "我想喝一杯茶。"
+        ],
+        "why": "想 needs an action after it. 想 with just a person means 'miss': 我想妈妈, 'I miss Mum'."
+      },
       "find": "(?<![一机])(想|会|能)[去来吃喝说做看买写读开回听坐叫打]"
     }
   ]

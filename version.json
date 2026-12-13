@@ -1,1 +1,1 @@
-{"version": "3.45.320", "notes": "In Grammar, each title sits closer to the grey line under it."}
+{"version": "3.45.321", "notes": "Each grammar note now shows its pattern (like Subject + Verb + Object) in coloured tiles, then 3 to 5 examples coloured to match. The notes box is gone. A note is ticked only when you tap Mark as learned at the bottom, not when you open it."}
