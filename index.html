@@ -4528,6 +4528,7 @@ button.scene-tile:active svg{opacity:.92}
 @keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tl-dock .grades{padding:0}
 .tl-dock .grades[hidden]{display:grid!important;visibility:hidden;animation:none}.tl-dock .tl-next[hidden]{display:inline-flex!important;visibility:hidden}   /* 3.45.250: hidden buttons keep their room, so the card in the middle doesn't jump when they appear */
+.tl-dock [data-tl="end"][hidden]{display:flex!important;visibility:hidden}   /* 3.45.338 (ilkem: "the wordbank after you add the words bugs up"): the lesson-end Continue keeps its room while hidden too, so the Word bank doesn't jump up 27px when it appears after the third card lands */
 .tl-end{width:100%;flex:1;display:flex;flex-direction:column;align-items:center}
 .tl-end .tl-fly{margin-top:auto}
 .tl-end .tl-xpl{margin-bottom:auto}
@@ -17750,7 +17751,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.337';
+const APP_VERSION = '3.45.338';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
