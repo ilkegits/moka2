@@ -441,6 +441,19 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 /* Grammar notes (3.45.313): HSK 1-6 tiles, a level's list, a note page; notes to read, not practice */
 .gr-wait{min-height:60vh}
 .gr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.gr-keep{margin-bottom:20px}
+.gr-keep .row-s{margin:0 0 3px}
+.gr-path{padding:2px 0 8px 4px}
+.gr-pt{position:relative;display:flex;align-items:flex-start;gap:16px;width:100%;padding:0 0 14px;text-align:left}
+.gr-pt::before{content:"";position:absolute;left:15px;top:44px;bottom:-12px;width:2px;border-radius:2px;background:rgba(120,95,60,.14)}
+.gr-pt:last-child::before{display:none}
+.gr-dot{position:relative;z-index:1;flex:none;width:32px;height:32px;margin-top:12px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--ui);background:var(--card);color:var(--ink-2);box-shadow:0 0 0 1.5px rgba(120,95,60,.2)}
+.gr-pc{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.05)}
+.gr-pc small{font:700 12px/1 var(--ui);color:var(--seal)}
+.gr-pc b{margin-top:5px;font:700 16px/1.15 var(--display);color:var(--ink)}
+.gr-pc span{margin-top:8px;font:500 15px/1.2 "Noto Sans SC",var(--hanzi);color:var(--ink-2)}
+.gr-pc i{margin-top:6px;font:600 12px/1 var(--ui);font-style:normal;color:var(--muted)}
+.gr-pt:active .gr-pc{transform:scale(.985)}
 .gr-lv{position:relative;display:flex;flex-direction:column;align-items:flex-start;min-height:132px;padding:14px 14px 12px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.06);text-align:left}
 .gr-lv .n{font:700 13px/1 var(--ui);color:var(--seal)}
 .gr-lv .t{margin-top:6px;padding-right:4px;font:700 17px/1.15 var(--display);letter-spacing:-.01em;color:var(--ink)}
@@ -10432,15 +10445,17 @@ function GramHome() {
     loadGram().then(() => { const el = $('#rdSide'); if (el && S.view === 'read' && !S.readId && db.gram.side === 'g' && grHas()) el.innerHTML = GramHome(); });
     return '<div class="gr-wait" aria-busy="true"></div>';
   }
-  const me = grMe();   // 3.45.314 (ilkem: "get rid of the permanent 'ur level' thing"): no ring or tag on any tile; your level only picks where to start
-  const tiles = GR_LV.filter(l => GR.lv[l]).map(l => { const d = GR.lv[l], c = d.notes.length, r = d.notes.filter(n => db.gram.read[n.id]).length;
-    return `<button class="gr-lv" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${l}, ${esc(d.name)}, ${r ? `${r} of ${c} read` : plural(c, 'note')}"><span class="n">HSK ${l}</span><span class="t">${esc(d.name)}</span><span class="zh" lang="zh">${esc(d.sample)}</span>
-      <span class="c">${r ? `${r} of ${c} read` : plural(c, 'note')}</span>${r ? `<span class="gr-bar"><i style="width:${Math.round(r / c * 100)}%"></i></span>` : ''}</button>`; }).join('');
+  /* 3.45.315 (ilkem picked C "Path" of five in HANZI/grammar-options, but: "people ... with better HSK ... I don't want them
+     to see the path and have to traverse it"): the six levels stacked, a numbered circle for each on a quiet grey rail.
+     Every level looks the same: no line filling in, no circle marked done, no level marked as yours. The rail is only the look */
+  const me = grMe();
   let g = db.gram.last && grNote(db.gram.last), head = 'Keep reading';
   if (!g) { const d = GR.lv[me] || GR.lv[1], n = d?.notes.find(n => !db.gram.read[n.id]); if (n) { g = grNote(n.id); head = 'Start here'; } }
-  return `<div class="gr-grid">${tiles}</div>
-    ${g ? `<div class="gr-sec">${head}</div><div class="group"><button class="row gr-row" data-act="gr-note" data-id="${esc(g.n.id)}"><span class="row-main"><span class="row-t">${esc(g.n.title)}</span>
-      <span class="row-s">HSK ${g.lv} · ${esc(g.n.tag)}</span></span><span class="chev">${I.chev}</span></button></div>` : ''}`;
+  const lv = GR_LV.filter(l => GR.lv[l]).map(l => { const d = GR.lv[l], c = d.notes.length, r = d.notes.filter(n => db.gram.read[n.id]).length;
+    return `<button class="gr-pt" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${l}, ${esc(d.name)}, ${r ? `${r} of ${c} read` : plural(c, 'note')}"><span class="gr-dot" aria-hidden="true">${l}</span>
+      <span class="gr-pc"><small>HSK ${l}</small><b>${esc(d.name)}</b><span lang="zh">${esc(d.sample)}</span><i>${r ? `${r} of ${c} read` : plural(c, 'note')}</i></span></button>`; }).join('');
+  return `${g ? `<div class="group gr-keep"><button class="row gr-row" data-act="gr-note" data-id="${esc(g.n.id)}"><span class="row-main"><span class="row-s">${head}</span><span class="row-t">${esc(g.n.title)}</span>
+      </span><span class="chev">${I.chev}</span></button></div>` : ''}<div class="gr-path">${lv}</div>`;
 }
 /* the Stories | Grammar switch: the white sheet slides over and the page under it changes in place (the switch is not drawn again) */
 function grSide(s) {
@@ -17608,7 +17623,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.314';
+const APP_VERSION = '3.45.315';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
