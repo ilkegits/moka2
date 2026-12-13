@@ -1,0 +1,231 @@
+{
+  "level": 6,
+  "name": "Fine shades",
+  "sample": "与其…不如…",
+  "notes": [
+    {
+      "id": "h6-yuqi-buru",
+      "title": "与其…不如: rather than… better to",
+      "tag": "Choosing",
+      "rule": "<b>与其</b> + the choice you turn down, then <b>不如</b> + the better one. It's calm advice: this option makes more sense.",
+      "chips": [["x","与其"],["v","Worse choice"],["x","不如"],["o","Better choice"]],
+      "blocks": { "parts": [["与其","yǔqí","x","Rather than"],["在家等","zài jiā děng","v","Wait at home"],["不如","bùrú","x","Better to"],["去找他","qù zhǎo tā","o","Go find him"]], "en": "Rather than wait at home, better to go and find him" },
+      "extra": { "title": "Compare 宁可", "text": "宁可 (HSK 5) picks a hard option on purpose. 与其…不如 weighs two options and picks the smarter one. It sounds a little written." },
+      "examples": [
+        ["<u>与其</u>在家等，<u>不如</u>去找他。","Yǔqí zài jiā děng, bùrú qù zhǎo tā.","Rather than wait at home, we'd better go and find him."],
+        ["<u>与其</u>抱怨，<u>不如</u>想想办法。","Yǔqí bàoyuàn, bùrú xiǎngxiang bànfǎ.","Instead of complaining, better to think of a solution."],
+        ["<u>与其</u>花钱买新的，<u>还不如</u>把旧的修一修。","Yǔqí huā qián mǎi xīn de, hái bùrú bǎ jiù de xiū yi xiū.","Rather than spend money on a new one, you might as well fix the old one."]
+      ],
+      "watch": { "no": ["与其在家等，比去找他好。"], "yes": ["与其在家等，不如去找他。"], "why": "Learners build a 比 comparison out of habit. The second half starts with 不如 (or 还不如), which already means \"better to\"." },
+      "find": "与其(?!说)[^。！？]{1,15}不如(?!说)"
+    },
+    {
+      "id": "h6-yuqishuo-buru-shuo",
+      "title": "与其说…不如说: it's less… than…",
+      "tag": "Comparing",
+      "rule": "<b>与其说</b> + the label people might use, then <b>不如说</b> + the truer one. You're correcting a description, not choosing what to do.",
+      "chips": [["x","与其说"],["o","First label"],["x","不如说"],["o","Truer label"]],
+      "blocks": { "parts": [["与其说","yǔqí shuō","x","Not so much"],["他聪明","tā cōngming","o","He's smart"],["不如说","bùrú shuō","x","As"],["他努力","tā nǔlì","o","He works hard"]], "en": "It's not so much that he's smart as that he works hard" },
+      "extra": { "title": "Spot the 说", "text": "Without 说, the pattern gives advice about what to do (the note before this one). With 说 in both halves, it's about how best to describe something." },
+      "examples": [
+        ["<u>与其说</u>他聪明，<u>不如说</u>他努力。","Yǔqí shuō tā cōngming, bùrú shuō tā nǔlì.","It's not so much that he's smart as that he works hard."],
+        ["这<u>与其说</u>是旅行，<u>不如说</u>是工作。","Zhè yǔqí shuō shì lǚxíng, bùrú shuō shì gōngzuò.","This is less a trip than a job."],
+        ["<u>与其说</u>我喜欢这座城市，<u>不如说</u>我喜欢这里的人。","Yǔqí shuō wǒ xǐhuan zhè zuò chéngshì, bùrú shuō wǒ xǐhuan zhèlǐ de rén.","It's not so much this city I love as the people here."]
+      ],
+      "watch": { "no": ["与其说他聪明，不如他努力。"], "yes": ["与其说他聪明，不如说他努力。"], "why": "Keep 说 in both halves. Drop the second 说 and the sentence turns into advice that makes no sense." },
+      "find": "与其说[^。！？]{1,20}不如说"
+    },
+    {
+      "id": "h6-buliao",
+      "title": "不料: unexpectedly",
+      "tag": "Surprise",
+      "rule": "First say what you planned or thought, then <b>不料</b> + what happened instead. It adds a twist to a little story and sounds a bit written.",
+      "chips": [["o","The plan"],["x","不料"],["v","What happened"]],
+      "blocks": { "parts": [["本想出门","běn xiǎng chūmén","o","Meant to go out"],["不料","búliào","x","Unexpectedly"],["下起了雨","xià qǐ le yǔ","v","It rained"]], "en": "I meant to go out, but then it started to rain" },
+      "extra": { "title": "Written and spoken", "text": "不料 is mostly written, in stories and news. In speech, say 没想到: 没想到下雨了." },
+      "examples": [
+        ["我本想出去走走，<u>不料</u>下起了大雨。","Wǒ běn xiǎng chūqù zǒuzou, búliào xià qǐ le dà yǔ.","I meant to go for a walk, but then it started pouring."],
+        ["他以为考试很简单，<u>不料</u>一道题都不会。","Tā yǐwéi kǎoshì hěn jiǎndān, búliào yí dào tí dōu bú huì.","He thought the exam would be easy, but he couldn't do a single question."],
+        ["我想给她一个惊喜，<u>不料</u>她早就知道了。","Wǒ xiǎng gěi tā yí gè jīngxǐ, búliào tā zǎo jiù zhīdào le.","I wanted to surprise her, but it turned out she already knew."]
+      ],
+      "watch": { "no": ["明天不料会下雨。"], "yes": ["本以为是晴天，不料下雨了。"], "why": "不料 only looks back at something that already happened against your plan. For the future, say 说不定 (maybe)." },
+      "find": "不料"
+    },
+    {
+      "id": "h6-yizhiyu",
+      "title": "以至于: so much that",
+      "tag": "Result",
+      "rule": "Describe something strong first, then <b>以至于</b> + the result it led to. The result is often extreme or unwanted.",
+      "chips": [["v","Strong cause"],["x","以至于"],["o","Result"]],
+      "blocks": { "parts": [["他太专心了","tā tài zhuānxīn le","v","Too focused"],["以至于","yǐzhìyú","x","So that"],["没听见","méi tīngjiàn","o","Didn't hear"],["我叫他","wǒ jiào tā","o","Me calling"]], "en": "He was so focused that he didn't hear me call him" },
+      "extra": { "title": "以至于 vs 以致", "text": "以致 (yǐzhì) looks similar but is only for bad results and is more formal. 以至于 works for any strong result." },
+      "examples": [
+        ["他看书太专心了，<u>以至于</u>没听见我叫他。","Tā kàn shū tài zhuānxīn le, yǐzhìyú méi tīngjiàn wǒ jiào tā.","He was so absorbed in his book that he didn't hear me call him."],
+        ["这里变化太大了，<u>以至于</u>我都认不出来了。","Zhèlǐ biànhuà tài dà le, yǐzhìyú wǒ dōu rèn bu chūlái le.","This place has changed so much that I can't even recognise it."],
+        ["她工作太忙，<u>以至于</u>好几年没回过老家。","Tā gōngzuò tài máng, yǐzhìyú hǎo jǐ nián méi huíguo lǎojiā.","She's been so busy with work that she hasn't been home in years."]
+      ],
+      "watch": { "no": ["他以至于太专心，没听见。"], "yes": ["他太专心了，以至于没听见。"], "why": "English \"so… that\" wraps around the describing word. In Chinese the cause comes first, then 以至于 opens the second half." },
+      "find": "以至于"
+    },
+    {
+      "id": "h6-kuangqie",
+      "title": "况且: besides, moreover",
+      "tag": "Linking",
+      "rule": "Give one reason, then <b>况且</b> + one more reason pointing the same way. It's \"and besides\" when you argue a point.",
+      "chips": [["o","Reason 1"],["x","况且"],["o","Reason 2"]],
+      "blocks": { "parts": [["太晚了","tài wǎn le","o","Too late"],["况且","kuàngqiě","x","Besides"],["我也累了","wǒ yě lèi le","o","I'm tired too"]], "en": "It's too late, and besides, I'm tired too" },
+      "extra": { "title": "况且 vs 何况", "text": "况且 just adds a reason, often with 也 or 又 in it. 何况 (HSK 5) means \"let alone\" and compares an easy case with a harder one." },
+      "examples": [
+        ["今天就别去了，太晚了，<u>况且</u>我也累了。","Jīntiān jiù bié qù le, tài wǎn le, kuàngqiě wǒ yě lèi le.","Let's not go today. It's too late, and besides, I'm tired."],
+        ["这件衣服太贵，<u>况且</u>颜色我也不喜欢。","Zhè jiàn yīfu tài guì, kuàngqiě yánsè wǒ yě bù xǐhuan.","This top is too expensive, and besides, I don't like the colour."],
+        ["别担心，他很聪明，<u>况且</u>还有朋友帮他。","Bié dānxīn, tā hěn cōngming, kuàngqiě hái yǒu péngyou bāng tā.","Don't worry, he's smart, and besides, he has friends to help him."]
+      ],
+      "watch": { "no": ["况且太晚了，我不去。"], "yes": ["太晚了，况且我也累了，我不去。"], "why": "况且 adds a second reason, so a first one must come before it. It can't open your argument." },
+      "find": "况且"
+    },
+    {
+      "id": "h6-guran-dan",
+      "title": "固然…但: admittedly… but",
+      "tag": "Linking",
+      "rule": "<b>固然</b> agrees that a point is true, then <b>但</b> (or <b>但是</b>, <b>可是</b>) brings the point that matters more. It's how you say \"sure… but\".",
+      "chips": [["w","Thing"],["x","固然"],["v","Granted point"],["x","但"],["o","Bigger point"]],
+      "blocks": { "parts": [["钱","qián","w","Money"],["固然重要","gùrán zhòngyào","v","Matters, sure"],["但","dàn","x","But"],["健康更重要","jiànkāng gèng zhòngyào","o","Health more so"]], "en": "Money matters, sure, but health matters more" },
+      "extra": { "title": "固然 vs 虽然", "text": "虽然 just says \"although\". 固然 first agrees with the point, then moves past it. It sounds more written." },
+      "examples": [
+        ["钱<u>固然</u>重要，<u>但</u>健康更重要。","Qián gùrán zhòngyào, dàn jiànkāng gèng zhòngyào.","Money matters, of course, but health matters more."],
+        ["这个办法<u>固然</u>好，<u>但是</u>太花时间了。","Zhège bànfǎ gùrán hǎo, dànshì tài huā shíjiān le.","This method is good, admittedly, but it takes too much time."],
+        ["考试成绩<u>固然</u>重要，<u>可是</u>真正学到东西更重要。","Kǎoshì chéngjì gùrán zhòngyào, kěshì zhēnzhèng xuédào dōngxi gèng zhòngyào.","Exam scores do matter, but really learning something matters more."]
+      ],
+      "watch": { "no": ["固然钱重要，但健康更重要。"], "yes": ["钱固然重要，但健康更重要。"], "why": "Unlike 虽然, 固然 doesn't open the sentence: it goes after the thing you're talking about." },
+      "find": "固然[^。！？]{1,20}(但|可是|不过)"
+    },
+    {
+      "id": "h6-buzhiyu",
+      "title": "不至于: not so bad as to",
+      "tag": "Attitude",
+      "rule": "<b>不至于</b> + an extreme result means \"it won't go that far\". Use it to calm a worry: it's not that bad.",
+      "chips": [["w","Who or what"],["x","不至于"],["o","Extreme result"]],
+      "blocks": { "parts": [["他","tā","w","Who"],["不至于","búzhìyú","x","Won't go so far"],["生气吧","shēngqì ba","o","Get angry"]], "en": "He wouldn't get angry over that, would he" },
+      "extra": { "title": "A full reply on its own", "text": "不至于 alone is a complete answer: \"It's not that bad.\" The opposite, 至于吗？, asks \"Is that really necessary?\" when someone overreacts." },
+      "examples": [
+        ["就这么点事，他<u>不至于</u>生气吧？","Jiù zhème diǎn shì, tā búzhìyú shēngqì ba?","It's such a small thing, he wouldn't get angry over it, would he?"],
+        ["雨不大，<u>不至于</u>取消比赛。","Yǔ bú dà, búzhìyú qǔxiāo bǐsài.","The rain isn't heavy, they won't go as far as cancelling the match."],
+        ["你复习得这么好，<u>不至于</u>考不过。","Nǐ fùxí de zhème hǎo, búzhìyú kǎo bu guò.","You've revised so well, there's no way you'll fail."]
+      ],
+      "watch": { "no": ["这个问题不至于难。"], "yes": ["这个问题不至于那么难吧。"], "why": "不至于 points to an extreme. A bare describing word sounds cut off: add 那么 or 这么, or name the extreme result." },
+      "find": "不至于"
+    },
+    {
+      "id": "h6-jianyu",
+      "title": "鉴于: in view of (formal)",
+      "tag": "Formal",
+      "rule": "<b>鉴于</b> + a situation, then the decision it leads to. It's the formal \"in view of\" or \"given that\", used in notices, emails and reports.",
+      "chips": [["x","鉴于"],["o","Situation"],["w","Who"],["v","Decision"]],
+      "blocks": { "parts": [["鉴于","jiànyú","x","In view of"],["天气原因","tiānqì yuányīn","o","The weather"],["比赛","bǐsài","w","The match"],["推迟举行","tuīchí jǔxíng","v","Is postponed"]], "en": "Due to the weather, the match is postponed" },
+      "extra": { "title": "Formal only", "text": "In daily speech, say 因为 or 考虑到 (considering) instead. 鉴于 belongs in official writing." },
+      "examples": [
+        ["<u>鉴于</u>天气原因，比赛推迟举行。","Jiànyú tiānqì yuányīn, bǐsài tuīchí jǔxíng.","Due to the weather, the match has been postponed."],
+        ["<u>鉴于</u>他的表现，公司决定给他加薪。","Jiànyú tā de biǎoxiàn, gōngsī juédìng gěi tā jiā xīn.","In view of his performance, the company has decided to give him a raise."],
+        ["<u>鉴于</u>参加的人太多，会议改在大厅进行。","Jiànyú cānjiā de rén tài duō, huìyì gǎi zài dàtīng jìnxíng.","Since so many people are coming, the meeting will be held in the main hall."]
+      ],
+      "watch": { "no": ["鉴于我饿了，我们去吃饭吧。"], "yes": ["因为我饿了，我们去吃饭吧。"], "why": "鉴于 sounds like an official notice. In a chat with friends it sounds stiff and funny; use 因为." },
+      "find": "鉴于"
+    },
+    {
+      "id": "h6-hebi",
+      "title": "何必: why bother",
+      "tag": "Attitude",
+      "rule": "<b>何必</b> + an action asks \"why bother doing that?\" It's a gentle way to say there's no need, often ending with <b>呢</b>.",
+      "chips": [["w","Who"],["x","何必"],["v","Action"],["x","呢"]],
+      "blocks": { "parts": [["你","nǐ","w","Who"],["何必","hébì","x","Why bother"],["生气","shēngqì","v","Get angry"],["呢","ne","x","?"]], "en": "Why bother getting angry" },
+      "extra": { "title": "何必 vs 不必", "text": "不必 says it plainly: \"no need to\". 何必 asks it as a question, so it sounds warmer, or sometimes a little sharper." },
+      "examples": [
+        ["这么点小事，你<u>何必</u>生气<u>呢</u>？","Zhème diǎn xiǎo shì, nǐ hébì shēngqì ne?","It's such a small thing, why get angry?"],
+        ["走路十分钟就到了，<u>何必</u>打车？","Zǒulù shí fēnzhōng jiù dào le, hébì dǎchē?","It's only a ten-minute walk, why take a taxi?"],
+        ["大家都是朋友，<u>何必</u>这么客气<u>呢</u>？","Dàjiā dōu shì péngyou, hébì zhème kèqi ne?","We're all friends here, why be so formal?"]
+      ],
+      "watch": { "no": ["你何必学中文？(to ask your reason)"], "yes": ["你为什么学中文？"], "why": "何必 isn't a real question. It means \"there's no need\", so 你何必学中文？ tells someone not to bother. To ask for a reason, use 为什么." },
+      "find": "何必"
+    },
+    {
+      "id": "h6-jianzhi",
+      "title": "简直: simply, practically",
+      "tag": "Emphasis",
+      "rule": "<b>简直</b> turns up a feeling: \"simply\", \"practically\", \"just like\". It often goes with <b>太…了</b> or a comparison with <b>像</b>.",
+      "chips": [["w","Who or what"],["x","简直"],["v","Strong feeling"]],
+      "blocks": { "parts": [["这里","zhèlǐ","w","This place"],["简直","jiǎnzhí","x","Simply"],["太美了","tài měi le","v","So beautiful"]], "en": "This place is simply beautiful" },
+      "extra": { "title": "Exaggerating on purpose", "text": "简直 tells the listener you're stretching things a bit to show how you feel. It's not for plain facts or numbers." },
+      "examples": [
+        ["这里的风景<u>简直</u>太美了！","Zhèlǐ de fēngjǐng jiǎnzhí tài měi le!","The scenery here is just stunning!"],
+        ["他的中文<u>简直</u>像中国人一样。","Tā de Zhōngwén jiǎnzhí xiàng Zhōngguórén yíyàng.","His Chinese is practically like a native speaker's."],
+        ["我<u>简直</u>不敢相信自己的眼睛。","Wǒ jiǎnzhí bù gǎn xiāngxìn zìjǐ de yǎnjing.","I simply couldn't believe my eyes."]
+      ],
+      "watch": { "no": ["他简直二十岁了。"], "yes": ["他差不多二十岁了。"], "why": "English \"practically\" can mean \"almost\" with numbers. 简直 is only for strong feelings; for \"almost twenty\" say 差不多." },
+      "find": "简直"
+    },
+    {
+      "id": "h6-weimian",
+      "title": "未免: a bit too (gentle criticism)",
+      "tag": "Attitude",
+      "rule": "<b>未免</b> + <b>太</b> or <b>有点</b> + a describing word gently says \"that's a bit much\". It criticises politely, without sounding harsh.",
+      "chips": [["w","Who or what"],["x","未免"],["x","太"],["v","Describing"],["x","了"]],
+      "blocks": { "parts": [["这个价格","zhège jiàgé","w","This price"],["未免","wèimiǎn","x","Rather"],["太高了","tài gāo le","v","Too high"]], "en": "This price is rather too high" },
+      "extra": { "title": "未免 vs 难免", "text": "They look alike. 未免 criticises gently: \"a bit too\". 难免 (a few notes on) says something is hard to avoid." },
+      "examples": [
+        ["这个价格<u>未免太</u>高了。","Zhège jiàgé wèimiǎn tài gāo le.","This price is a bit too high."],
+        ["你这样说<u>未免有点</u>不公平。","Nǐ zhèyàng shuō wèimiǎn yǒudiǎn bù gōngpíng.","Saying it like that is a little unfair."],
+        ["为这点小事哭，<u>未免太</u>夸张了吧。","Wèi zhè diǎn xiǎo shì kū, wèimiǎn tài kuāzhāng le ba.","Crying over such a small thing is a bit over the top."]
+      ],
+      "watch": { "no": ["这个价格未免高。"], "yes": ["这个价格未免太高了。"], "why": "未免 rarely stands alone before a describing word. Add 太…了, 有点 or 过于 to complete the gentle \"too\"." },
+      "find": "未免"
+    },
+    {
+      "id": "h6-yi-wei",
+      "title": "以…为…: take… as…",
+      "tag": "Formal",
+      "rule": "<b>以</b> A <b>为</b> B means \"take A as B\" or \"treat A as B\". It's a compact, written way to say what something counts as.",
+      "chips": [["w","Who"],["x","以"],["o","A"],["x","为"],["o","B"]],
+      "blocks": { "parts": [["我们","wǒmen","w","Who"],["以","yǐ","x","Take"],["他","tā","o","Him"],["为","wéi","x","As"],["榜样","bǎngyàng","o","A role model"]], "en": "We take him as our role model" },
+      "extra": { "title": "Set phrases", "text": "You'll meet it in fixed phrases: 以…为主 (mainly…), 以…为荣 (be proud of…), 以人为本 (people first). 为 is said wéi here, not wèi." },
+      "examples": [
+        ["我们都<u>以</u>他<u>为</u>榜样。","Wǒmen dōu yǐ tā wéi bǎngyàng.","We all look up to him as a role model."],
+        ["这家店<u>以</u>川菜<u>为</u>主。","Zhè jiā diàn yǐ chuāncài wéi zhǔ.","This restaurant mainly serves Sichuan food."],
+        ["父母都<u>以</u>她<u>为</u>荣。","Fùmǔ dōu yǐ tā wéi róng.","Her parents are proud of her."]
+      ],
+      "watch": { "no": ["以他为 (wèi) 榜样"], "yes": ["以他为 (wéi) 榜样"], "why": "为 has two readings. In 以…为 it means \"as\" and is said wéi, not wèi (\"for\")." },
+      "find": "以[^，。！？]{1,6}为(主|荣|榜样|本|准|例|目标|中心|代价)"
+    },
+    {
+      "id": "h6-nanmian",
+      "title": "难免: hard to avoid, bound to",
+      "tag": "Attitude",
+      "rule": "<b>难免</b> + something that naturally happens says \"it's hard to avoid\" or \"that's only natural\". Use it to reassure: mistakes happen.",
+      "chips": [["t","When"],["x","难免"],["v","Natural result"]],
+      "blocks": { "parts": [["第一次","dì-yī cì","t","First time"],["难免","nánmiǎn","x","Bound to"],["紧张","jǐnzhāng","v","Be nervous"]], "en": "It's only natural to be nervous the first time" },
+      "extra": { "title": "Two ways to use it", "text": "难免 often comes with 会: 刚开始难免会出错. It can also end a sentence: 出错是难免的 (mistakes are bound to happen)." },
+      "examples": [
+        ["第一次上台，<u>难免</u>紧张。","Dì-yī cì shàng tái, nánmiǎn jǐnzhāng.","Going on stage for the first time, you're bound to be nervous."],
+        ["刚学中文，<u>难免</u>会说错。","Gāng xué Zhōngwén, nánmiǎn huì shuōcuò.","When you've just started Chinese, you're bound to make mistakes."],
+        ["人<u>难免</u>有不开心的时候。","Rén nánmiǎn yǒu bù kāixīn de shíhou.","Everyone has unhappy moments now and then."]
+      ],
+      "watch": { "no": ["我难免去上海。"], "yes": ["出门旅行，难免会累。"], "why": "难免 isn't \"I can't avoid going\". It's for things that just tend to happen, like mistakes or nerves, not for plans." },
+      "find": "难免"
+    },
+    {
+      "id": "h6-kewei",
+      "title": "可谓: one could say (written)",
+      "tag": "Formal",
+      "rule": "<b>可谓</b> + a strong description means \"it truly can be called…\". It's a written word for praise or a summing up.",
+      "chips": [["w","Who or what"],["x","可谓"],["o","Description"]],
+      "blocks": { "parts": [["这次旅行","zhè cì lǚxíng","w","This trip"],["可谓","kěwèi","x","Truly"],["收获很大","shōuhuò hěn dà","o","Very rewarding"]], "en": "This trip was truly rewarding" },
+      "extra": { "title": "Written only", "text": "可谓 is the written form of 可以说. In speech, say 可以说 or 真是." },
+      "examples": [
+        ["这次旅行<u>可谓</u>收获很大。","Zhè cì lǚxíng kěwèi shōuhuò hěn dà.","This trip was truly rewarding."],
+        ["这部电影<u>可谓</u>今年最好的作品。","Zhè bù diànyǐng kěwèi jīnnián zuì hǎo de zuòpǐn.","This film can fairly be called the best work of the year."],
+        ["这个小城<u>可谓</u>山清水秀。","Zhège xiǎo chéng kěwèi shān qīng shuǐ xiù.","This little town truly has green hills and clear water."]
+      ],
+      "watch": { "no": ["我可谓很饿。"], "yes": ["我真的很饿。"], "why": "可谓 is for written praise or judgement. Used about yourself in a chat, it sounds oddly grand." },
+      "find": "可谓"
+    }
+  ]
+}

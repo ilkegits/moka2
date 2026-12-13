@@ -1,0 +1,278 @@
+{
+  "level": 3,
+  "name": "How things turn out",
+  "sample": "我把书看完了",
+  "notes": [
+    {
+      "id": "h3-result-words",
+      "title": "Result words: 看完, 听懂, 找到",
+      "tag": "Results",
+      "rule": "Put a <b>result word</b> right after the verb to say what came of the action: 看 is look, 看完 is look until it's finished. To say the result didn't come, use <b>没</b>: 没找到.",
+      "chips": [["w","Who"],["v","Verb"],["o","Result"],["x","了"],["o","Thing"]],
+      "blocks": { "parts": [["我","wǒ","w","Who"],["找","zhǎo","v","Look for"],["到了","dào le","o","Result"],["我的钥匙","wǒ de yàoshi","o","Thing"]], "en": "I found my keys." },
+      "extra": { "title": "The result words you'll meet most", "text": "A handful of result words cover most sentences. Learn them stuck to the verbs you use every day.", "ladder": ["完 finished","懂 understood","到 got it","好 ready, done well","见 seen, heard","错 wrong"] },
+      "examples": [
+        ["这本书我<u>看完</u>了。","Zhè běn shū wǒ kàn wán le.","I've finished reading this book."],
+        ["老师说的话，你<u>听懂</u>了吗？","Lǎoshī shuō de huà, nǐ tīng dǒng le ma?","Did you understand what the teacher said?"],
+        ["饭<u>做好</u>了，快来吃吧！","Fàn zuò hǎo le, kuài lái chī ba!","Dinner's ready, come and eat!"]
+      ],
+      "watch": { "no": ["我找了钥匙。 (meaning: I found the keys)","我没看完了。"], "yes": ["我找到了钥匙。","我没看完。"], "why": "找 only means look for, and 听 only means listen. English 'find' and 'understand' include the success; Chinese needs the result word to say it worked. With 没, drop the 了." },
+      "find": "(看|听|找|做|写|吃|学|买|洗)(完|懂|到|好|错|见)"
+    },
+    {
+      "id": "h3-can-cant",
+      "title": "Can or can't: 看得懂, 看不懂",
+      "tag": "Results",
+      "rule": "Put <b>得</b> between a verb and its result word to say the result <b>can</b> happen, or <b>不</b> to say it <b>can't</b>: 看得懂 (can read and understand it), 看不懂 (can't).",
+      "chips": [["w","Who"],["v","Verb"],["x","得 / 不"],["o","Result"]],
+      "blocks": { "parts": [["我","wǒ","w","Who"],["听","tīng","v","Listen"],["不","bu","x","不"],["懂","dǒng","o","Result"]], "en": "I can't understand what's being said." },
+      "extra": { "title": "Ask with both", "text": "A natural yes-or-no question puts both forms side by side: 你听得懂听不懂？ Answer with just one of them: 听得懂." },
+      "examples": [
+        ["黑板上的字你<u>看得见</u>吗？","Hēibǎn shang de zì nǐ kàn de jiàn ma?","Can you see the words on the board?"],
+        ["他说得太快，我<u>听不懂</u>。","Tā shuō de tài kuài, wǒ tīng bu dǒng.","He talks too fast, I can't understand him."],
+        ["这么多菜，我们<u>吃不完</u>。","Zhème duō cài, wǒmen chī bu wán.","That's so much food, we can't finish it."]
+      ],
+      "watch": { "no": ["我不能听懂。"], "yes": ["我听不懂。"], "why": "English says 'can't understand', so learners reach for 不能. When it's about whether the result can come (too fast, too far, too much), Chinese puts 不 inside, between the verb and the result." },
+      "find": "(看|听|找|写|吃|买|拿|走|回|进|出|睡)(得|不)(懂|见|完|到|清楚|动|起|下|着|来|去)"
+    },
+    {
+      "id": "h3-direction",
+      "title": "Direction words: 走进来, 拿出去",
+      "tag": "Direction",
+      "rule": "After a moving verb, add where it goes (<b>进</b> in, <b>出</b> out, <b>上</b> up, <b>下</b> down, <b>回</b> back, <b>过</b> over), then <b>来</b> if it comes toward the speaker or <b>去</b> if it goes away.",
+      "chips": [["w","Who"],["v","Verb"],["o","Direction"],["x","来 / 去"]],
+      "blocks": { "parts": [["他","tā","w","Who"],["走","zǒu","v","Walk"],["进","jìn","o","In"],["来了","lái le","x","Toward me"]], "en": "He walked in." },
+      "extra": { "title": "A place goes before 来 / 去", "text": "If you name the place, put it between the direction word and 来 or 去: 跑上楼去, 走回家去." },
+      "examples": [
+        ["外面很冷，快<u>进来</u>吧！","Wàimiàn hěn lěng, kuài jìnlái ba!","It's cold outside, come on in!"],
+        ["他<u>走出去</u>了，一会就回来。","Tā zǒu chūqù le, yíhuì jiù huílái.","He's gone out, he'll be back in a moment."],
+        ["孩子们<u>跑上</u>楼<u>去</u>了。","Háizimen pǎo shàng lóu qù le.","The kids ran upstairs."]
+      ],
+      "watch": { "no": ["他进去了教室。"], "yes": ["他进教室去了。"], "why": "English puts the place last (went into the classroom). In Chinese the place sits before 来 or 去, never after." },
+      "find": "(走|跑|拿|带|搬|爬|飞|送|寄|站|坐|开)(进|出|上|下|回|过|起)[^，。！？的了]{0,3}?(来|去)"
+    },
+    {
+      "id": "h3-ba",
+      "title": "把: doing something to it",
+      "tag": "Word order",
+      "rule": "Use <b>把</b> to bring the thing forward when you <b>do something to it</b> and it changes: 我把书看完了. The verb can't stand alone after it; it needs something more, like a result, a place or where it went.",
+      "chips": [["w","Who"],["x","把"],["o","Thing"],["v","Verb"],["o","Result"]],
+      "blocks": { "parts": [["我","wǒ","w","Who"],["把","bǎ","x","把"],["书","shū","o","Thing"],["看完了","kàn wán le","v","Did it"]], "en": "I finished reading the book." },
+      "extra": { "title": "没 goes before 把", "text": "To say it didn't happen, put 没 in front of 把: 我没把作业写完. Not 我把作业没写完." },
+      "examples": [
+        ["我<u>把</u>门关上了。","Wǒ bǎ mén guānshang le.","I closed the door."],
+        ["请<u>把</u>手机放在桌子上。","Qǐng bǎ shǒujī fàng zài zhuōzi shang.","Please put your phone on the table."],
+        ["你<u>把</u>作业写完了吗？","Nǐ bǎ zuòyè xiě wán le ma?","Have you finished your homework?"]
+      ],
+      "watch": { "no": ["我把书看。"], "yes": ["我把书看完了。"], "why": "A 把 sentence has to show what happened to the thing. A bare verb at the end sounds cut off, so add a result, a place or a direction." },
+      "find": "(?<![一两几这那每])把(?!握)[^，。！？]{1,8}?(了|完|好|到|在|给|上|下|进|出|回|成)"
+    },
+    {
+      "id": "h3-bei",
+      "title": "被: it was done to it",
+      "tag": "Word order",
+      "rule": "Start with the thing something happened to, then <b>被</b>, then who did it (you can leave them out) and what they did: 我的手机被偷了. It's used most for <b>unlucky</b> things.",
+      "chips": [["o","Thing"],["x","被"],["w","Who did it"],["v","Verb"],["o","Result"]],
+      "blocks": { "parts": [["我的蛋糕","wǒ de dàngāo","o","Thing"],["被","bèi","x","被"],["弟弟","dìdi","w","Who did it"],["吃完了","chī wán le","v","Did it"]], "en": "My cake got eaten up by my little brother." },
+      "extra": { "title": "Like 把, it needs an ending", "text": "The verb after 被 also needs something after it, usually 了 or a result word: 被吃完了, 被偷走了." },
+      "examples": [
+        ["我的手机<u>被</u>偷了。","Wǒ de shǒujī bèi tōu le.","My phone was stolen."],
+        ["他的自行车<u>被</u>人骑走了。","Tā de zìxíngchē bèi rén qí zǒu le.","Someone rode off on his bike."],
+        ["那本书<u>被</u>同学借走了。","Nà běn shū bèi tóngxué jiè zǒu le.","A classmate has borrowed that book."]
+      ],
+      "watch": { "no": ["中文被很多人说。"], "yes": ["很多人说中文。"], "why": "English uses 'is spoken' or 'was built' all the time. Chinese uses 被 much less, mostly when something bad or surprising happened to someone; otherwise just say who does what." },
+      "find": "被(?!子)[^，。！？]{0,6}?(了|走|完|到|坏|错|成|在)"
+    },
+    {
+      "id": "h3-shi-de",
+      "title": "是…的: when, where or how it happened",
+      "tag": "Details",
+      "rule": "When something has already happened and you want to point out <b>when, where, how or with whom</b>, wrap that detail in <b>是…的</b>: 我是昨天来的. In speech 是 can be left out, but 的 stays.",
+      "chips": [["w","Who"],["x","是"],["t","When / how"],["v","Verb"],["x","的"]],
+      "blocks": { "parts": [["我","wǒ","w","Who"],["是","shì","x","是"],["昨天","zuótiān","t","When"],["来","lái","v","Came"],["的","de","x","的"]], "en": "I came yesterday." },
+      "extra": { "title": "The thing can go after 的", "text": "If the verb has a thing after it, that often moves after 的: 我是在北京学的中文 (I learned Chinese in Beijing)." },
+      "examples": [
+        ["你<u>是</u>什么时候到<u>的</u>？","Nǐ shì shénme shíhou dào de?","When did you arrive?"],
+        ["我们<u>是</u>坐飞机去<u>的</u>。","Wǒmen shì zuò fēijī qù de.","We went by plane."],
+        ["这件衣服<u>是</u>在哪里买<u>的</u>？","Zhè jiàn yīfu shì zài nǎlǐ mǎi de?","Where did you buy this top?"]
+      ],
+      "watch": { "no": ["你什么时候来了？"], "yes": ["你是什么时候来的？"], "why": "When everyone knows it happened and you're asking about a detail, use 是…的, not 了. 了 says that it happened; 是…的 says when, where or how." },
+      "find": "是(在|从|跟|和|坐|骑|走路|开车|打车|昨天|前天|今天|去年|上个|上星期|什么时候|怎么|几点|一个人|自己)[^，。！？]{0,8}?的(?=[。？！，]|$)"
+    },
+    {
+      "id": "h3-zhe",
+      "title": "着: a state that goes on",
+      "tag": "Describing",
+      "rule": "Put <b>着</b> after a verb to show a <b>state that stays</b> as it is: 门开着 (the door is open). Between two verbs, it shows how the second is done: 他笑着说 (he said, smiling).",
+      "chips": [["o","Thing"],["v","Verb"],["x","着"]],
+      "blocks": { "parts": [["门","mén","o","Thing"],["开","kāi","v","Open"],["着","zhe","x","着"]], "en": "The door is open." },
+      "extra": { "title": "着 or 在?", "text": "在 says an action is going on right now: 他在穿衣服 (he's getting dressed). 着 says the state it leaves: 他穿着红衣服 (he's wearing red)." },
+      "examples": [
+        ["他<u>笑着</u>说没关系。","Tā xiàozhe shuō méi guānxi.","He smiled and said it was fine."],
+        ["桌子上<u>放着</u>一本书。","Zhuōzi shang fàngzhe yì běn shū.","There's a book lying on the table."],
+        ["别<u>站着</u>，坐下吧。","Bié zhànzhe, zuò xià ba.","Don't just stand there, sit down."]
+      ],
+      "watch": { "no": ["我知道着这件事。"], "yes": ["我知道这件事。"], "why": "着 needs a verb that can hold a position or state: stand, sit, wear, open, hang. Verbs like 是, 知道 and 认识 already describe a state and never take 着." },
+      "find": "(开|关|站|坐|躺|笑|哭|穿|戴|拿|挂|放|写|看|听|等|带|唱|跑|走)着"
+    },
+    {
+      "id": "h3-yue-lai-yue",
+      "title": "越来越: more and more",
+      "tag": "Change",
+      "rule": "Put <b>越来越</b> right before a describing word to say something <b>keeps growing</b>: 天气越来越冷 (the weather is getting colder and colder). It already means 'more', so add nothing else.",
+      "chips": [["w","Thing"],["x","越来越"],["v","Describing"],["x","了"]],
+      "blocks": { "parts": [["天气","tiānqì","w","Thing"],["越来越","yuè lái yuè","x","越来越"],["冷了","lěng le","v","Cold"]], "en": "It's getting colder and colder." },
+      "extra": { "title": "越…越: the more… the more", "text": "With two different parts, use 越…越: 你越说，我越不懂 (the more you talk, the less I understand)." },
+      "examples": [
+        ["他的中文<u>越来越</u>好了。","Tā de Zhōngwén yuè lái yuè hǎo le.","His Chinese is getting better and better."],
+        ["这里的人<u>越来越</u>多。","Zhèlǐ de rén yuè lái yuè duō.","There are more and more people here."],
+        ["我<u>越来越</u>喜欢这个城市了。","Wǒ yuè lái yuè xǐhuan zhège chéngshì le.","I like this city more and more."]
+      ],
+      "watch": { "no": ["天气越来越很冷。"], "yes": ["天气越来越冷。"], "why": "越来越 already does the work of 'more and more'. Adding 很, 非常 or 更 after it is wrong." },
+      "find": "越来越"
+    },
+    {
+      "id": "h3-yibian",
+      "title": "一边…一边: two things at once",
+      "tag": "Linking",
+      "rule": "Put <b>一边</b> before each of two actions that happen <b>at the same time</b>: 一边吃饭一边看电视. The person doing both comes once, at the start.",
+      "chips": [["w","Who"],["x","一边"],["v","Action 1"],["x","一边"],["v","Action 2"]],
+      "blocks": { "parts": [["他","tā","w","Who"],["一边","yìbiān","x","一边"],["吃饭","chī fàn","v","Eats"],["一边","yìbiān","x","一边"],["看电视","kàn diànshì","v","Watches TV"]], "en": "He watches TV while he eats." },
+      "examples": [
+        ["她<u>一边</u>唱歌<u>一边</u>跳舞。","Tā yìbiān chàng gē yìbiān tiàowǔ.","She sings and dances at the same time."],
+        ["我喜欢<u>一边</u>听音乐<u>一边</u>做作业。","Wǒ xǐhuan yìbiān tīng yīnyuè yìbiān zuò zuòyè.","I like listening to music while I do my homework."],
+        ["我们<u>一边</u>走<u>一边</u>聊天吧。","Wǒmen yìbiān zǒu yìbiān liáotiān ba.","Let's chat as we walk."]
+      ],
+      "watch": { "no": ["一边我吃饭，一边我看电视。"], "yes": ["我一边吃饭一边看电视。"], "why": "English 'while' starts a new part with its own subject. Here the person comes once, before the first 一边, and both actions belong to them." },
+      "find": "一边[^，。！？]{1,8}一边"
+    },
+    {
+      "id": "h3-you-you",
+      "title": "又…又: both… and",
+      "tag": "Describing",
+      "rule": "Put <b>又</b> before each of two describing words to say something is <b>both</b>: 又便宜又好吃 (cheap and tasty). The two usually point the same way, both good or both bad.",
+      "chips": [["w","Thing"],["x","又"],["v","Quality 1"],["x","又"],["v","Quality 2"]],
+      "blocks": { "parts": [["这里的菜","zhèlǐ de cài","w","Thing"],["又","yòu","x","又"],["便宜","piányi","v","Cheap"],["又","yòu","x","又"],["好吃","hǎochī","v","Tasty"]], "en": "The food here is cheap and tasty." },
+      "extra": { "title": "Also for actions", "text": "又 can join two actions too: 孩子们又唱又跳 (the kids sang and danced)." },
+      "examples": [
+        ["她<u>又</u>聪明<u>又</u>努力。","Tā yòu cōngming yòu nǔlì.","She's both clever and hard-working."],
+        ["我今天<u>又</u>累<u>又</u>饿。","Wǒ jīntiān yòu lèi yòu è.","I'm tired and hungry today."],
+        ["这个房间<u>又</u>大<u>又</u>干净。","Zhège fángjiān yòu dà yòu gānjìng.","This room is big and clean."]
+      ],
+      "watch": { "no": ["她又聪明和努力。"], "yes": ["她又聪明又努力。"], "why": "English joins two qualities with 'and'. 和 can't join describing words in Chinese; repeat 又 instead." },
+      "find": "又[^，。！？又]{1,4}又"
+    },
+    {
+      "id": "h3-xian-zai",
+      "title": "先…再 / 然后: first… then",
+      "tag": "Order",
+      "rule": "Put <b>先</b> before the first action and <b>再</b> or <b>然后</b> before the next: 先洗手再吃饭. 再 sits right before the verb; 然后 starts the next part and can bring in a person.",
+      "chips": [["w","Who"],["x","先"],["v","First action"],["x","再 / 然后"],["v","Next action"]],
+      "blocks": { "parts": [["我们","wǒmen","w","Who"],["先","xiān","x","先"],["吃饭","chī fàn","v","Eat"],["再","zài","x","再"],["看电影","kàn diànyǐng","v","See a film"]], "en": "We'll eat first, then see a film." },
+      "extra": { "title": "再 is for what's still to come", "text": "先…再 plans ahead or gives steps. For things that already happened, use 先…然后: 我先去了银行，然后去了超市." },
+      "examples": [
+        ["你<u>先</u>洗手，<u>再</u>吃饭。","Nǐ xiān xǐ shǒu, zài chī fàn.","Wash your hands first, then eat."],
+        ["我<u>先</u>去银行，<u>然后</u>去超市。","Wǒ xiān qù yínháng, ránhòu qù chāoshì.","I'll go to the bank first, then the supermarket."],
+        ["我们<u>先</u>坐地铁，<u>然后</u>换公共汽车。","Wǒmen xiān zuò dìtiě, ránhòu huàn gōnggòng qìchē.","We'll take the subway first, then change to a bus."]
+      ],
+      "watch": { "no": ["我先做作业，再我看电视。"], "yes": ["我先做作业，然后我看电视。"], "why": "再 must come right before the verb, after any person. If you want to name the person again, use 然后." },
+      "find": "(?<!首)先(?!生)[^。！？]{1,12}?(再|然后)"
+    },
+    {
+      "id": "h3-yi-jiu",
+      "title": "一…就: as soon as",
+      "tag": "Linking",
+      "rule": "Put <b>一</b> before the first action and <b>就</b> before the second to say the second <b>follows right away</b>: 我一到家就睡觉. It also says 'every time': 我一喝咖啡就睡不着.",
+      "chips": [["w","Who"],["x","一"],["v","First action"],["x","就"],["v","What follows"]],
+      "blocks": { "parts": [["我","wǒ","w","Who"],["一","yí","x","一"],["到家","dào jiā","v","Get home"],["就","jiù","x","就"],["睡觉","shuìjiào","v","Sleep"]], "en": "As soon as I get home, I go to sleep." },
+      "extra": { "title": "Two different people", "text": "The two halves can have different people: 老师一说，我就懂了. 就 then comes after the second person." },
+      "examples": [
+        ["他<u>一</u>看见我<u>就</u>笑了。","Tā yí kànjiàn wǒ jiù xiào le.","He smiled as soon as he saw me."],
+        ["我<u>一</u>喝咖啡<u>就</u>睡不着。","Wǒ yì hē kāfēi jiù shuì bu zháo.","Whenever I drink coffee, I can't sleep."],
+        ["你<u>一</u>到机场<u>就</u>给我打电话。","Nǐ yí dào jīchǎng jiù gěi wǒ dǎ diànhuà.","Call me as soon as you get to the airport."]
+      ],
+      "watch": { "no": ["一我到家，就睡觉。"], "yes": ["我一到家就睡觉。"], "why": "English 'as soon as' opens the sentence. In Chinese, 一 comes after the person, right before the verb." },
+      "find": "(?<![第十百千万])一(看|听|到|进|出|开|说|想|喝|吃|上|见|走|有|放|醒)[^。！？]{0,8}?就"
+    },
+    {
+      "id": "h3-ruguo-jiu",
+      "title": "如果…就: if… then",
+      "tag": "Linking",
+      "rule": "Put <b>如果</b> before the condition and <b>就</b> before what follows: 如果下雨，我们就不去了. The 如果 part comes first, and 就 goes after the second person.",
+      "chips": [["x","如果"],["o","Condition"],["w","Who"],["x","就"],["v","What happens"]],
+      "blocks": { "parts": [["如果","rúguǒ","x","如果"],["下雨","xià yǔ","o","Condition"],["我们","wǒmen","w","Who"],["就","jiù","x","就"],["不去了","bú qù le","v","Don't go"]], "en": "If it rains, we won't go." },
+      "extra": { "title": "In speech: 要是", "text": "People often say 要是 instead of 如果 when chatting: 要是你忙，就别来了." },
+      "examples": [
+        ["<u>如果</u>你累了，<u>就</u>休息一下吧。","Rúguǒ nǐ lèi le, jiù xiūxi yíxià ba.","If you're tired, take a rest."],
+        ["<u>如果</u>明天天气好，我们<u>就</u>去爬山。","Rúguǒ míngtiān tiānqì hǎo, wǒmen jiù qù pá shān.","If the weather's good tomorrow, we'll go hiking."],
+        ["<u>如果</u>你有问题，<u>就</u>问我。","Rúguǒ nǐ yǒu wèntí, jiù wèn wǒ.","If you have any questions, just ask me."]
+      ],
+      "watch": { "no": ["我们不去，如果下雨。","如果下雨，就我们不去。"], "yes": ["如果下雨，我们就不去。"], "why": "English can put 'if' at the end. In Chinese the condition comes first, and 就 goes after the person, not before." },
+      "find": "如果[^。！？]{1,16}?就"
+    },
+    {
+      "id": "h3-chule",
+      "title": "除了…以外: besides, or except",
+      "tag": "Linking",
+      "rule": "<b>除了…以外</b> means <b>except</b> when the next part has <b>都</b>, and <b>besides</b> when it has <b>还</b> or <b>也</b>. 以外 can be left out.",
+      "chips": [["x","除了"],["o","This one"],["x","以外"],["w","Who"],["x","都 / 还"],["v","The rest"]],
+      "blocks": { "parts": [["除了他以外","chúle tā yǐwài","o","Except him"],["我们","wǒmen","w","Who"],["都","dōu","x","都"],["去了","qù le","v","Went"]], "en": "Except for him, we all went." },
+      "extra": { "title": "都 or 还 decides", "text": "都 leaves the one thing out: everyone came, but not him. 还 or 也 adds to it: Chinese, and Japanese too." },
+      "examples": [
+        ["<u>除了</u>小王<u>以外</u>，大家<u>都</u>来了。","Chúle Xiǎo Wáng yǐwài, dàjiā dōu lái le.","Everyone came except Xiao Wang."],
+        ["<u>除了</u>中文<u>以外</u>，他<u>还</u>会说日语。","Chúle Zhōngwén yǐwài, tā hái huì shuō Rìyǔ.","Besides Chinese, he also speaks Japanese."],
+        ["<u>除了</u>周末，我每天<u>都</u>上班。","Chúle zhōumò, wǒ měitiān dōu shàngbān.","I work every day except weekends."]
+      ],
+      "watch": { "no": ["除了他以外，我们去了。"], "yes": ["除了他以外，我们都去了。"], "why": "In English, 'except' and 'besides' carry the meaning by themselves. In Chinese the 都 or 还 in the second half tells the listener which one you mean, so don't drop it." },
+      "find": "除了"
+    },
+    {
+      "id": "h3-geng-zui",
+      "title": "更 and 最: more and most",
+      "tag": "Comparing",
+      "rule": "Put <b>更</b> before a describing word for <b>even more</b>, and <b>最</b> for <b>the most</b>: 好, 更好, 最好. They take the place of 很, so don't use both.",
+      "chips": [["w","Thing"],["x","更 / 最"],["v","Describing"]],
+      "blocks": { "parts": [["这个","zhège","w","Thing"],["更","gèng","x","更"],["好看","hǎokàn","v","Nice"]], "en": "This one is even nicer." },
+      "extra": { "title": "Climbing up", "text": "比较 means fairly, 更 even more, 最 the most.", "ladder": ["好","比较好","更好","最好"] },
+      "examples": [
+        ["今天比昨天<u>更</u>冷。","Jīntiān bǐ zuótiān gèng lěng.","Today is even colder than yesterday."],
+        ["我<u>最</u>喜欢吃饺子。","Wǒ zuì xǐhuan chī jiǎozi.","I like dumplings best."],
+        ["他是我们班<u>最</u>高的学生。","Tā shì wǒmen bān zuì gāo de xuésheng.","He's the tallest student in our class."]
+      ],
+      "watch": { "no": ["今天比昨天很冷。"], "yes": ["今天比昨天更冷。"], "why": "With 比, the English habit of adding 'very' doesn't fit. Use 更, or nothing at all: 今天比昨天冷." },
+      "find": "更(?![新换改])|最(?![近后初终])"
+    },
+    {
+      "id": "h3-zhiyao-jiu",
+      "title": "只要…就: as long as",
+      "tag": "Linking",
+      "rule": "<b>只要</b> names a condition that is <b>enough</b> on its own, and <b>就</b> brings the result: 只要你努力，就能学好. If this one thing is true, the rest follows.",
+      "chips": [["x","只要"],["o","Condition"],["w","Who"],["x","就"],["v","Result"]],
+      "blocks": { "parts": [["只要","zhǐyào","x","只要"],["你努力","nǐ nǔlì","o","Condition"],["就","jiù","x","就"],["能学好","néng xué hǎo","v","Result"]], "en": "As long as you work hard, you can learn it well." },
+      "extra": { "title": "只要 or 如果?", "text": "如果 is a plain 'if'. 只要 says this one thing is enough, nothing more is needed. At HSK 4 you'll meet the strict opposite, 只有…才." },
+      "examples": [
+        ["<u>只要</u>不下雨，我们<u>就</u>去公园。","Zhǐyào bú xià yǔ, wǒmen jiù qù gōngyuán.","As long as it doesn't rain, we'll go to the park."],
+        ["<u>只要</u>你喜欢，<u>就</u>拿去吧。","Zhǐyào nǐ xǐhuan, jiù ná qù ba.","As long as you like it, take it."],
+        ["<u>只要</u>每天练习，你的中文<u>就</u>会越来越好。","Zhǐyào měitiān liànxí, nǐ de Zhōngwén jiù huì yuè lái yuè hǎo.","As long as you practise every day, your Chinese will keep getting better."]
+      ],
+      "watch": { "no": ["只要你来，我会很高兴。"], "yes": ["只要你来，我就会很高兴。"], "why": "English 'as long as' needs nothing extra in the second half. Chinese wants 就 there to close the pattern." },
+      "find": "只要[^。！？]{1,16}?就"
+    },
+    {
+      "id": "h3-doubling",
+      "title": "Doubling describing words: 慢慢, 高高兴兴",
+      "tag": "Describing",
+      "rule": "Say a describing word <b>twice</b> to make it more vivid and a little softer: 慢慢 (nice and slowly). Two-character words double each half: 高兴 becomes <b>高高兴兴</b>.",
+      "chips": [["v","AA: 慢慢"],["v","AABB: 高高兴兴"]],
+      "blocks": { "parts": [["我们","wǒmen","w","Who"],["高高兴兴","gāogāoxìngxìng","v","Happily"],["地","de","x","地"],["回家了","huí jiā le","o","Went home"]], "en": "We went home happily." },
+      "extra": { "title": "Actions double differently", "text": "A doubled action means 'a little': 看看 (have a look), 休息休息 (take a short rest). Two-character actions double as ABAB, not AABB." },
+      "examples": [
+        ["你<u>慢慢</u>吃，别着急。","Nǐ mànmàn chī, bié zháojí.","Take your time eating, there's no rush."],
+        ["她把房间打扫得<u>干干净净</u>的。","Tā bǎ fángjiān dǎsǎo de gāngānjìngjìng de.","She cleaned the room until it was spotless."],
+        ["小女孩有一双<u>大大</u>的眼睛。","Xiǎo nǚhái yǒu yì shuāng dàdà de yǎnjing.","The little girl has big, big eyes."]
+      ],
+      "watch": { "no": ["她很高高兴兴。"], "yes": ["她高高兴兴地走了。"], "why": "A doubled word is already strong, so it never takes 很 or 非常." },
+      "find": "(慢慢|好好|高高兴兴|干干净净|快快乐乐|清清楚楚|认认真真|安安静静|舒舒服服|简简单单|热热闹闹|大大|小小|长长|轻轻|远远|早早)"
+    }
+  ]
+}
