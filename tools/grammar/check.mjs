@@ -35,6 +35,12 @@ for (const lv of levels) {
       || x.p.some(c => !Array.isArray(c) || c.length !== 2 || !c[0] || c[1] !== '' && !kinds.has(c[1])))) E('examples: 3-5 of {p: [[zh, kind from the pattern or ""]], py with tone marks, en}');
     if (X?.some(x => x.p?.filter(c => c[1]).length < 2)) E('each example colours at least two pieces of the pattern');
     if (X?.some(x => /\d/.test(x.py || ''))) E('pinyin must use tone marks, not numbers');
+    // 3.45.322: the English is coloured to match ({k:words} marks the words for slot kind k) and written in full
+    const enMarks = t => [...String(t || '').matchAll(/\{([a-z]):([^{}]+)\}/g)];
+    if (X?.some(x => enMarks(x.en).length < 2)) E('each example\'s English marks at least two slots, like {w:I} {v:drink} {o:tea}');
+    if (X?.some(x => enMarks(x.en).some(m => !kinds.has(m[1])))) E('English marks a kind that is not in the pattern');
+    if (X?.some(x => /[{}]/.test(String(x.en || '').replace(/\{([a-z]):([^{}]+)\}/g, '')))) E('English has a stray { or }');
+    if (X?.some(x => /n't\b|'(m|re|ve|ll|d)\b|\b(it|that|he|she|what|there|here|who|where|how)'s\b/i.test(String(x.en || '').replace(/\{[a-z]:|\}/g, '')))) E("English must be written in full: it is, do not, I am (not it's, don't, I'm)");
     if (X?.some(x => x.p?.some(c => /[<>]/.test(c[0])))) E('no markup inside example pieces');
     const W = n.watch; if (!W || !Array.isArray(W.no) || !W.no.length || !Array.isArray(W.yes) || !W.yes.length || !W.why) E('watch: {no: [..], yes: [..], why}');
     if (n.find != null) { try { new RegExp(n.find); } catch { E('find is not a valid regex'); } }

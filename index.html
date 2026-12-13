@@ -487,9 +487,11 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-slot{gap:4px;padding:13px 8px}
 .gr-slot strong{font:700 15px/1.15 var(--ui)}
 .gr-slot em{font:500 12px/1.2 var(--ui);font-style:normal;opacity:.8}
-.gr-pz i{display:inline-block;font-style:normal;padding:1px 3px;margin:0 1.5px 3px;border-radius:6px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.gr-pz i:first-child{margin-left:0}
+.gr-pz i{display:inline-block;font-style:normal;padding:1px 3px;margin:0 4px 3px 0;border-radius:6px;color:var(--ink);box-decoration-break:clone;-webkit-box-decoration-break:clone}
 .gr-nb{white-space:nowrap}
+.gr-e [class^=gr-q]{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-decoration-skip-ink:none}
+.gr-qt{color:#82560A;text-decoration-color:#EBD29C}.gr-qw{color:#2C3A63;text-decoration-color:#BFC8E6}.gr-qv{color:#A3352A;text-decoration-color:#EFBCB3}
+.gr-qo{color:#0D7650;text-decoration-color:#ABDDC6}.gr-qx{color:var(--ink);font-weight:600;text-decoration-color:#D8CCB6}
 .gr-pz i.gr-kx{font-weight:700;background:#ECE4D6}
 .gr-card{margin-top:22px;padding:16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08)}
 .gr-card h3{margin:0 0 4px;font:700 16px/1.2 var(--ui)}
@@ -503,7 +505,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-ex .zh u{text-decoration:none;background:linear-gradient(transparent 62%,#F2DCAA 62%)}
 .gr-ex .gr-py{font-size:13.5px;color:var(--muted)}
 .gr-ex .gr-e{font-size:14.5px;color:var(--ink-2)}
-.gr-say{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--seal-soft);color:var(--seal)}
+.gr-say{position:absolute;right:0;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(120,95,60,.08);color:var(--muted)}   /* 3.45.322: grey (ilkem) */
 .gr-say::before{content:"";position:absolute;inset:-5px}
 .gr-say svg{width:17px;height:17px}
 .gr-watch{margin-top:22px;padding:16px;border-radius:16px;background:#FFF6E6;box-shadow:inset 0 0 0 1px #F0DDB4}
@@ -10439,6 +10441,8 @@ const grPz = p => { let h = '', last = '';
     else { h += last + esc(zh); last = ''; }
   }
   return h + last; };
+/* the English under an example, its words coloured like the Chinese pieces they stand for: {w:I} {v:drink} {o:tea} */
+const grEn = t => esc(t).replace(/\{([twvox]):([^{}]+)\}/g, (m, k, w) => `<span class="gr-q${k}">${w}</span>`);
 const grDoneBtn = id => db.gram.read[id]
   ? `<button class="gr-learned" data-act="gr-done" data-id="${esc(id)}" aria-pressed="true">${GR_TICK}Learned<small>Tap to undo</small></button>`
   : `<button class="btn btn-jade gr-done" data-act="gr-done" data-id="${esc(id)}">Mark as learned</button>`;
@@ -10519,7 +10523,7 @@ function GramView() {
       ? `<div class="gr-b gr-k${esc(k)}"><b lang="zh">${esc(zh)}</b><small>${esc(py)}</small><span>${esc(l)}</span></div>`
       : `<div class="gr-b gr-slot gr-k${esc(k)}"><strong>${esc(l)}</strong><em>${esc(h)}</em></div>`).join('')}</div>
     <div class="gr-card"><h3>Examples</h3>${(n.examples || []).map(x => `<div class="gr-ex"><button class="gr-say" data-act="say" data-h="${esc(x.p.map(c => c[0]).join(''))}" aria-label="Hear it">${I.sound}</button>
-      <span class="zh gr-pz" lang="zh">${grPz(x.p)}</span><span class="gr-py">${esc(x.py)}</span><span class="gr-e">${esc(x.en)}</span></div>`).join('')}</div>
+      <span class="zh gr-pz" lang="zh">${grPz(x.p)}</span><span class="gr-py">${esc(x.py)}</span><span class="gr-e">${grEn(x.en)}</span></div>`).join('')}</div>
     ${X ? `<div class="gr-card"><h3>${esc(X.title)}</h3><p>${grHtml(X.text)}</p>${X.ladder?.length ? `<div class="gr-lad">${X.ladder.map(w => `<i lang="zh">${esc(w)}</i>`).join('<em>›</em>')}</div>` : ''}</div>` : ''}
     <div class="gr-watch"><h3>Watch out</h3>${W.no.map(z => `<div class="gr-wl x"><b class="no" aria-label="Wrong">✕</b><span lang="zh">${esc(z)}</span></div>`).join('')}${W.yes.map(z => `<div class="gr-wl"><b class="yes" aria-label="Right">${GR_TICK}</b><span lang="zh">${esc(z)}</span></div>`).join('')}
       ${W.why ? `<p>${grHtml(W.why)}</p>` : ''}</div>
@@ -17648,7 +17652,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.321';
+const APP_VERSION = '3.45.322';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

@@ -85,7 +85,7 @@
             ]
           ],
           "py": "Yǔqí zài jiā děng, bùrú qù zhǎo tā.",
-          "en": "Rather than wait at home, we'd better go and find him."
+          "en": "{x:Rather than} {w:wait at home}, {x:we had better} {o:go and find him}."
         },
         {
           "p": [
@@ -115,7 +115,7 @@
             ]
           ],
           "py": "Yǔqí bàoyuàn, bùrú xiǎngxiang bànfǎ.",
-          "en": "Instead of complaining, better to think of a solution."
+          "en": "{x:Instead of} {w:complaining}, {x:it is better to} {o:think of a solution}."
         },
         {
           "p": [
@@ -145,7 +145,7 @@
             ]
           ],
           "py": "Yǔqí zuò zài zhèlǐ dānxīn, bùrú zǎodiǎn zhǔnbèi.",
-          "en": "Rather than sit here worrying, better to get ready early."
+          "en": "{x:Rather than} {w:sit here worrying}, {x:it is better to} {o:get ready early}."
         },
         {
           "p": [
@@ -175,7 +175,7 @@
             ]
           ],
           "py": "Yǔqí dǎchē, bùrú zuò dìtiě, yòu kuài yòu piányi.",
-          "en": "Rather than take a taxi, better to take the underground: it's quicker and cheaper."
+          "en": "{x:Rather than} {w:take a taxi}, {x:it is better to} {o:take the underground}: it is quicker and cheaper."
         },
         {
           "p": [
@@ -205,7 +205,7 @@
             ]
           ],
           "py": "Yǔqí huā qián mǎi xīn de, hái bùrú bǎ jiù de xiū yi xiū.",
-          "en": "Rather than spend money on a new one, you might as well fix the old one."
+          "en": "{x:Rather than} {w:spend money on a new one}, you {x:might as well} {o:fix the old one}."
         }
       ],
       "watch": {
@@ -301,7 +301,7 @@
             ]
           ],
           "py": "Yǔqí shuō tā cōngming, bùrú shuō tā nǔlì.",
-          "en": "It's not so much that he's smart as that he works hard."
+          "en": "{x:It is not so much that} {w:he is smart} {x:as that} {o:he works hard}."
         },
         {
           "p": [
@@ -335,7 +335,7 @@
             ]
           ],
           "py": "Zhè yǔqí shuō shì lǚxíng, bùrú shuō shì gōngzuò.",
-          "en": "This is less a trip than a job."
+          "en": "This is {x:not so much} {w:a trip} {x:as} {o:a job}."
         },
         {
           "p": [
@@ -369,7 +369,7 @@
             ]
           ],
           "py": "Tā yǔqí shuō shì wǒ de lǎoshī, bùrú shuō shì wǒ de péngyou.",
-          "en": "She's less my teacher than my friend."
+          "en": "She is {x:not so much} {w:my teacher} {x:as} {o:my friend}."
         },
         {
           "p": [
@@ -403,7 +403,7 @@
             ]
           ],
           "py": "Tā yǔqí shuō shì shēngqì, bùrú shuō shì shāngxīn.",
-          "en": "He's not so much angry as hurt."
+          "en": "He is {x:not so much} {w:angry} {x:as} {o:hurt}."
         },
         {
           "p": [
@@ -433,7 +433,7 @@
             ]
           ],
           "py": "Yǔqí shuō wǒ xǐhuan zhè zuò chéngshì, bùrú shuō wǒ xǐhuan zhèlǐ de rén.",
-          "en": "It's not so much this city I love as the people here."
+          "en": "{x:It is not so much that} {w:I love this city} {x:as that} {o:I love the people here}."
         }
       ],
       "watch": {
@@ -514,7 +514,7 @@
             ]
           ],
           "py": "Wǒ běn xiǎng chūqù zǒuzou, búliào xià qǐ le dà yǔ.",
-          "en": "I meant to go for a walk, but then it started pouring."
+          "en": "{w:I meant to go for a walk}, {x:but unexpectedly} {o:it started pouring}."
         },
         {
           "p": [
@@ -540,7 +540,7 @@
             ]
           ],
           "py": "Tā yǐwéi kǎoshì hěn jiǎndān, búliào yí dào tí dōu bú huì.",
-          "en": "He thought the exam would be easy, but he couldn't do a single question."
+          "en": "{w:He thought the exam would be easy}, {x:but to his surprise} {o:he could not do a single question}."
         },
         {
           "p": [
@@ -566,7 +566,7 @@
             ]
           ],
           "py": "Wǒ xiǎng gěi tā yí ge jīngxǐ, búliào tā zǎo jiù zhīdào le.",
-          "en": "I wanted to surprise her, but it turned out she already knew."
+          "en": "{w:I wanted to surprise her}, {x:but it turned out} {o:she already knew}."
         },
         {
           "p": [
@@ -592,7 +592,7 @@
             ]
           ],
           "py": "Wǒmen dǎsuàn zhōumò qù pá shān, búliào nà tiān xià xuě le.",
-          "en": "We planned to go hiking at the weekend, but it snowed that day."
+          "en": "{w:We planned to go hiking at the weekend}, {x:but unexpectedly} {o:it snowed that day}."
         },
         {
           "p": [
@@ -618,7 +618,7 @@
             ]
           ],
           "py": "Wǒ yǐwéi tā huì shēngqì, búliào tā xiào le.",
-          "en": "I thought he'd be angry, but he laughed instead."
+          "en": "{w:I thought he would be angry}, {x:but unexpectedly} {o:he laughed}."
         }
       ],
       "watch": {
@@ -699,7 +699,7 @@
             ]
           ],
           "py": "Tā kàn shū tài zhuānxīn le, yǐzhìyú méi tīngjiàn wǒ jiào tā.",
-          "en": "He was so absorbed in his book that he didn't hear me call him."
+          "en": "{w:He was so absorbed in his book} {x:that} {o:he did not hear me call him}."
         },
         {
           "p": [
@@ -725,7 +725,7 @@
             ]
           ],
           "py": "Zhèlǐ biànhuà tài dà le, yǐzhìyú wǒ dōu rèn bu chūlái le.",
-          "en": "This place has changed so much that I can't even recognise it."
+          "en": "{w:This place has changed so much} {x:that} {o:I cannot even recognise it}."
         },
         {
           "p": [
@@ -751,7 +751,7 @@
             ]
           ],
           "py": "Tā gōngzuò tài máng, yǐzhìyú hǎo jǐ nián méi huíguo lǎojiā.",
-          "en": "She's been so busy with work that she hasn't been home in years."
+          "en": "{w:She has been so busy with work} {x:that} {o:she has not been home in years}."
         },
         {
           "p": [
@@ -777,7 +777,7 @@
             ]
           ],
           "py": "Tā tài jǐnzhāng le, yǐzhìyú wàng le yào shuō shénme.",
-          "en": "He was so nervous that he forgot what he wanted to say."
+          "en": "{w:He was so nervous} {x:that} {o:he forgot what he wanted to say}."
         },
         {
           "p": [
@@ -803,7 +803,7 @@
             ]
           ],
           "py": "Nà bù diànyǐng tài gǎnrén le, yǐzhìyú hěn duō rén dōu kū le.",
-          "en": "That film was so moving that lots of people cried."
+          "en": "{w:That film was so moving} {x:that} {o:lots of people cried}."
         }
       ],
       "watch": {
@@ -888,7 +888,7 @@
             ]
           ],
           "py": "Jīntiān jiù bié qù le, tài wǎn le, kuàngqiě wǒ yě lèi le.",
-          "en": "Let's not go today. It's too late, and besides, I'm tired."
+          "en": "We should not go today. {w:It is too late}, and {x:besides}, {o:I am tired too}."
         },
         {
           "p": [
@@ -914,7 +914,7 @@
             ]
           ],
           "py": "Zhè jiàn yīfu tài guì, kuàngqiě yánsè wǒ yě bù xǐhuan.",
-          "en": "This top is too expensive, and besides, I don't like the colour."
+          "en": "{w:This top is too expensive}, and {x:besides}, {o:I do not like the colour}."
         },
         {
           "p": [
@@ -944,7 +944,7 @@
             ]
           ],
           "py": "Bié dānxīn, tā hěn cōngming, kuàngqiě hái yǒu péngyou bāng tā.",
-          "en": "Don't worry, he's smart, and besides, he has friends to help him."
+          "en": "Do not worry, {w:he is smart}, and {x:besides}, {o:he has friends to help him}."
         },
         {
           "p": [
@@ -970,7 +970,7 @@
             ]
           ],
           "py": "Zuò dìtiě hěn fāngbiàn, kuàngqiě yě bú guì.",
-          "en": "The underground is convenient, and besides, it isn't expensive."
+          "en": "{w:The underground is convenient}, and {x:besides}, {o:it is not expensive}."
         },
         {
           "p": [
@@ -996,7 +996,7 @@
             ]
           ],
           "py": "Zhège fángzi hěn dà, kuàngqiě lí gōngsī yòu jìn, jiù zū zhège ba.",
-          "en": "This flat is big, and besides, it's close to work. Let's rent it."
+          "en": "{w:This flat is big}, and {x:besides}, {o:it is close to work}. We should take this one."
         }
       ],
       "watch": {
@@ -1103,7 +1103,7 @@
             ]
           ],
           "py": "Qián gùrán zhòngyào, dàn jiànkāng gèng zhòngyào.",
-          "en": "Money matters, of course, but health matters more."
+          "en": "{w:Money} is {x:of course} {v:important}, {x:but} {o:health is more important}."
         },
         {
           "p": [
@@ -1137,7 +1137,7 @@
             ]
           ],
           "py": "Zhège bànfǎ gùrán hǎo, dànshì tài huā shíjiān le.",
-          "en": "This method is good, admittedly, but it takes too much time."
+          "en": "{w:This method} is {x:admittedly} {v:good}, {x:but} {o:it takes too much time}."
         },
         {
           "p": [
@@ -1171,7 +1171,7 @@
             ]
           ],
           "py": "Dà chéngshì gùrán jīhuì duō, dàn shēnghuó yālì yě dà.",
-          "en": "Big cities have more chances, sure, but life there is more stressful too."
+          "en": "{w:Big cities} {x:certainly} {v:have more opportunities}, {x:but} {o:life there is more stressful too}."
         },
         {
           "p": [
@@ -1205,7 +1205,7 @@
             ]
           ],
           "py": "Zhè jiā fàndiàn gùrán yǒudiǎn guì, dànshì cài zuò de tèbié hǎo.",
-          "en": "This restaurant is a bit pricey, sure, but the food is excellent."
+          "en": "{w:This restaurant} is {x:admittedly} {v:a bit pricey}, {x:but} {o:the food is excellent}."
         },
         {
           "p": [
@@ -1239,7 +1239,7 @@
             ]
           ],
           "py": "Kǎoshì chéngjì gùrán zhòngyào, kěshì zhēnzhèng xuédào dōngxi gèng zhòngyào.",
-          "en": "Exam scores do matter, but really learning something matters more."
+          "en": "{w:Exam scores} {x:certainly} {v:matter}, {x:but} {o:really learning something matters more}."
         }
       ],
       "watch": {
@@ -1320,7 +1320,7 @@
             ]
           ],
           "py": "Jiù zhème diǎn shì, tā búzhìyú shēngqì ba?",
-          "en": "It's such a small thing, he wouldn't get angry over it, would he?"
+          "en": "It is such a small thing. {w:He} {x:would not} {o:get angry} over it, would he?"
         },
         {
           "p": [
@@ -1346,7 +1346,7 @@
             ]
           ],
           "py": "Yǔ bú dà, bǐsài búzhìyú qǔxiāo.",
-          "en": "The rain isn't heavy, so the match won't be cancelled."
+          "en": "The rain is not heavy, so {w:the match} {x:will not be} {o:cancelled}."
         },
         {
           "p": [
@@ -1372,7 +1372,7 @@
             ]
           ],
           "py": "Fùxí de zhème hǎo, nǐ búzhìyú kǎo bu guò.",
-          "en": "You've revised so well, there's no way you'll fail."
+          "en": "You have revised so well, {x:there is no way} {w:you} will {o:fail}."
         },
         {
           "p": [
@@ -1394,7 +1394,7 @@
             ]
           ],
           "py": "Zhège wèntí búzhìyú nàme nán ba.",
-          "en": "This problem can't be that hard, surely."
+          "en": "{w:This problem} {x:surely cannot be} {o:that hard}."
         },
         {
           "p": [
@@ -1416,7 +1416,7 @@
             ]
           ],
           "py": "Tā búzhìyú lián zhège dōu bù zhīdào ba.",
-          "en": "He can't be so clueless that he doesn't even know this."
+          "en": "{w:He} {x:surely is not so clueless as to} {o:not even know this}."
         }
       ],
       "watch": {
@@ -1501,7 +1501,7 @@
             ]
           ],
           "py": "Jiànyú tiānqì yuányīn, bǐsài tuīchí jǔxíng.",
-          "en": "Due to the weather, the match has been postponed."
+          "en": "{x:Due to} {w:the weather}, {o:the match has been postponed}."
         },
         {
           "p": [
@@ -1527,7 +1527,7 @@
             ]
           ],
           "py": "Jiànyú tā de biǎoxiàn, gōngsī juédìng gěi tā jiā xīn.",
-          "en": "In view of his performance, the company has decided to give him a raise."
+          "en": "{x:In view of} {w:his performance}, {o:the company has decided to give him a raise}."
         },
         {
           "p": [
@@ -1553,7 +1553,7 @@
             ]
           ],
           "py": "Jiànyú cānjiā de rén tài duō, huìyì gǎi zài dàtīng jìnxíng.",
-          "en": "Since so many people are coming, the meeting will be held in the main hall."
+          "en": "{x:Since} {w:so many people are coming}, {o:the meeting will be held in the main hall}."
         },
         {
           "p": [
@@ -1579,7 +1579,7 @@
             ]
           ],
           "py": "Jiànyú zuìjìn tiānqì hěn lěng, xuéxiào juédìng tuīchí shàngkè shíjiān.",
-          "en": "In view of the recent cold weather, the school has decided to start classes later."
+          "en": "{x:In view of} {w:the recent cold weather}, {o:the school has decided to start classes later}."
         },
         {
           "p": [
@@ -1605,7 +1605,7 @@
             ]
           ],
           "py": "Jiànyú dàjiā de yìjiàn, wǒmen xiūgǎi le jìhuà.",
-          "en": "In view of everyone's feedback, we have changed the plan."
+          "en": "{x:In view of} {w:everyone's feedback}, {o:we have changed the plan}."
         }
       ],
       "watch": {
@@ -1701,7 +1701,7 @@
             ]
           ],
           "py": "Zhème diǎn xiǎo shì, nǐ hébì shēngqì ne?",
-          "en": "It's such a small thing, why get angry?"
+          "en": "It is such a small thing. {x:Why should} {w:you} {v:get angry}?"
         },
         {
           "p": [
@@ -1731,7 +1731,7 @@
             ]
           ],
           "py": "Zǒulù shí fēnzhōng jiù dào le, wǒmen hébì dǎchē ne?",
-          "en": "It's only a ten-minute walk, why take a taxi?"
+          "en": "It is only a ten-minute walk. {x:Why should} {w:we} {v:take a taxi}?"
         },
         {
           "p": [
@@ -1761,7 +1761,7 @@
             ]
           ],
           "py": "Dàjiā dōu shì péngyou, nǐ hébì zhème kèqi ne?",
-          "en": "We're all friends here, why be so formal?"
+          "en": "We are all friends here. {x:Why should} {w:you} {v:be so formal}?"
         },
         {
           "p": [
@@ -1791,7 +1791,7 @@
             ]
           ],
           "py": "Jiā li yǒu hěn duō cài, nǐ hébì qù fàndiàn ne?",
-          "en": "There's plenty of food at home, why go to a restaurant?"
+          "en": "There is plenty of food at home. {x:Why should} {w:you} {v:go to a restaurant}?"
         },
         {
           "p": [
@@ -1821,7 +1821,7 @@
             ]
           ],
           "py": "Shìqing yǐjīng guòqù le, nǐ hébì zài xiǎng ne?",
-          "en": "It's all in the past, why keep thinking about it?"
+          "en": "It is all in the past. {x:Why should} {w:you} {v:keep thinking about it}?"
         }
       ],
       "watch": {
@@ -1898,7 +1898,7 @@
             ]
           ],
           "py": "Zhèlǐ de fēngjǐng jiǎnzhí tài měi le!",
-          "en": "The scenery here is just stunning!"
+          "en": "{w:The scenery here} is {x:simply} {v:stunning}!"
         },
         {
           "p": [
@@ -1920,7 +1920,7 @@
             ]
           ],
           "py": "Tā de Zhōngwén jiǎnzhí xiàng Zhōngguórén yíyàng.",
-          "en": "His Chinese is practically like a native speaker's."
+          "en": "{w:His Chinese} is {x:practically} {v:like a native speaker's}."
         },
         {
           "p": [
@@ -1942,7 +1942,7 @@
             ]
           ],
           "py": "Wǒ jiǎnzhí bù gǎn xiāngxìn zìjǐ de yǎnjing.",
-          "en": "I simply couldn't believe my eyes."
+          "en": "{w:I} {x:simply} {v:could not believe my eyes}."
         },
         {
           "p": [
@@ -1964,7 +1964,7 @@
             ]
           ],
           "py": "Jīntiān jiǎnzhí rè sǐ le!",
-          "en": "It's absolutely boiling today!"
+          "en": "It is {x:absolutely} {v:boiling} {w:today}!"
         },
         {
           "p": [
@@ -1986,7 +1986,7 @@
             ]
           ],
           "py": "Zhège xiāoxi jiǎnzhí tài hǎo le!",
-          "en": "This news is simply wonderful!"
+          "en": "{w:This news} is {x:simply} {v:wonderful}!"
         }
       ],
       "watch": {
@@ -2080,7 +2080,7 @@
             ]
           ],
           "py": "Zhège jiàgé wèimiǎn tài gāo le.",
-          "en": "This price is a bit too high."
+          "en": "{w:This price} is {x:a bit} {x:too} {v:high}."
         },
         {
           "p": [
@@ -2106,7 +2106,7 @@
             ]
           ],
           "py": "Nǐ zhèyàng shuō wèimiǎn yǒudiǎn bù gōngpíng.",
-          "en": "Saying it like that is a little unfair."
+          "en": "{w:Saying it like that} is {x:a little} {v:unfair}."
         },
         {
           "p": [
@@ -2132,7 +2132,7 @@
             ]
           ],
           "py": "Tā de yāoqiú wèimiǎn tài duō le.",
-          "en": "He's asking for rather too much."
+          "en": "{w:He is asking for} {x:rather} {x:too} {v:much}."
         },
         {
           "p": [
@@ -2158,7 +2158,7 @@
             ]
           ],
           "py": "Zhège fángjiān wèimiǎn yǒudiǎn xiǎo.",
-          "en": "This room is a little on the small side."
+          "en": "{w:This room} is {x:a little} {v:on the small side}."
         },
         {
           "p": [
@@ -2188,7 +2188,7 @@
             ]
           ],
           "py": "Wèi zhè diǎn xiǎo shì kū, wèimiǎn tài kuāzhāng le ba.",
-          "en": "Crying over such a small thing is a bit over the top."
+          "en": "{w:Crying over such a small thing} is {x:a bit} {x:too} {v:dramatic}."
         }
       ],
       "watch": {
@@ -2288,7 +2288,7 @@
             ]
           ],
           "py": "Wǒmen dōu yǐ tā wéi bǎngyàng.",
-          "en": "We all look up to him as a role model."
+          "en": "We all {x:take} {w:him} {x:as} {o:our role model}."
         },
         {
           "p": [
@@ -2318,7 +2318,7 @@
             ]
           ],
           "py": "Zhè jiā diàn yǐ chuāncài wéi zhǔ.",
-          "en": "This restaurant mainly serves Sichuan food."
+          "en": "This restaurant {x:takes} {w:Sichuan food} {x:as} its {o:mainstay}."
         },
         {
           "p": [
@@ -2348,7 +2348,7 @@
             ]
           ],
           "py": "Fùmǔ dōu yǐ tā wéi róng.",
-          "en": "Her parents are proud of her."
+          "en": "Her parents both {x:see} {w:her} {x:as} their {o:pride and joy}."
         },
         {
           "p": [
@@ -2378,7 +2378,7 @@
             ]
           ],
           "py": "Wǒmen gōngsī yǐ kèhù wéi zhōngxīn.",
-          "en": "Our company puts customers at the centre."
+          "en": "Our company {x:treats} {w:customers} {x:as} {o:the centre} of everything."
         },
         {
           "p": [
@@ -2408,7 +2408,7 @@
             ]
           ],
           "py": "Wǒmen yǐ zhège rìqī wéi zhǔn.",
-          "en": "We'll go by this date."
+          "en": "We will {x:take} {w:this date} {x:as} {o:the one that counts}."
         }
       ],
       "watch": {
@@ -2489,7 +2489,7 @@
             ]
           ],
           "py": "Dì-yī cì shàng tái, nánmiǎn jǐnzhāng.",
-          "en": "Going on stage for the first time, you're bound to be nervous."
+          "en": "{t:Going on stage for the first time}, you {x:are bound to} {v:be nervous}."
         },
         {
           "p": [
@@ -2515,7 +2515,7 @@
             ]
           ],
           "py": "Gāng xué Zhōngwén de shíhou, nánmiǎn huì shuōcuò.",
-          "en": "When you've just started Chinese, you're bound to make mistakes."
+          "en": "{t:When you have just started Chinese}, you {x:are bound to} {v:make mistakes}."
         },
         {
           "p": [
@@ -2541,7 +2541,7 @@
             ]
           ],
           "py": "Dì-yī cì jiànmiàn, nánmiǎn yǒudiǎn bù hǎoyìsi.",
-          "en": "Meeting for the first time, it's natural to feel a bit shy."
+          "en": "{t:Meeting for the first time}, {x:it is natural to} {v:feel a bit shy}."
         },
         {
           "p": [
@@ -2567,7 +2567,7 @@
             ]
           ],
           "py": "Gāng dào yí ge xīn dìfang, nánmiǎn huì xiǎng jiā.",
-          "en": "When you've just moved somewhere new, you're bound to feel homesick."
+          "en": "{t:When you have just moved somewhere new}, you {x:are bound to} {v:feel homesick}."
         },
         {
           "p": [
@@ -2593,7 +2593,7 @@
             ]
           ],
           "py": "Gōngzuò máng de shíhou, nánmiǎn huì wàngjì yìxiē shìqing.",
-          "en": "When work is busy, you're bound to forget a few things."
+          "en": "{t:When work is busy}, you {x:are bound to} {v:forget a few things}."
         }
       ],
       "watch": {
@@ -2670,7 +2670,7 @@
             ]
           ],
           "py": "Zhè cì lǚxíng kěwèi shōuhuò hěn dà.",
-          "en": "This trip was truly rewarding."
+          "en": "{w:This trip} was {x:truly} {o:rewarding}."
         },
         {
           "p": [
@@ -2692,7 +2692,7 @@
             ]
           ],
           "py": "Zhè bù diànyǐng kěwèi jīnnián zuì hǎo de zuòpǐn.",
-          "en": "This film can fairly be called the best work of the year."
+          "en": "{w:This film} {x:can fairly be called} {o:the best work of the year}."
         },
         {
           "p": [
@@ -2714,7 +2714,7 @@
             ]
           ],
           "py": "Zhège xiǎo chéng kěwèi shān qīng shuǐ xiù.",
-          "en": "This little town truly has green hills and clear water."
+          "en": "{w:This little town} {x:truly} {o:has green hills and clear water}."
         },
         {
           "p": [
@@ -2736,7 +2736,7 @@
             ]
           ],
           "py": "Tā kěwèi Zhōngguó zuì yǒumíng de zuòjiā zhī yī.",
-          "en": "He can truly be called one of China's most famous writers."
+          "en": "{w:He} {x:can truly be called} {o:one of China's most famous writers}."
         },
         {
           "p": [
@@ -2758,7 +2758,7 @@
             ]
           ],
           "py": "Zhè jiā fàndiàn de cài kěwèi yòu hǎochī yòu piányi.",
-          "en": "The food at this restaurant is truly both tasty and cheap."
+          "en": "{w:The food at this restaurant} is {x:truly} {o:both tasty and cheap}."
         }
       ],
       "watch": {

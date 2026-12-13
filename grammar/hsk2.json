@@ -84,7 +84,7 @@
             ]
           ],
           "py": "Jīntiān zǎoshang wǒmen qù xuéxiào.",
-          "en": "We're going to school this morning."
+          "en": "{w:We} {v:are going} to {o:school} {t:this morning}."
         },
         {
           "p": [
@@ -110,7 +110,7 @@
             ]
           ],
           "py": "Míngtiān wǒ qù Běijīng.",
-          "en": "I'm going to Beijing tomorrow."
+          "en": "{w:I} {v:am going} to {o:Beijing} {t:tomorrow}."
         },
         {
           "p": [
@@ -136,7 +136,7 @@
             ]
           ],
           "py": "Wǎnshang wǒmen yìqǐ kàn diànyǐng.",
-          "en": "We're watching a film together this evening."
+          "en": "{t:This evening} {w:we} {v:are watching} {o:a film} {v:together}."
         },
         {
           "p": [
@@ -162,7 +162,7 @@
             ]
           ],
           "py": "Měi tiān zǎoshang tā hē yì bēi niúnǎi.",
-          "en": "He drinks a glass of milk every morning."
+          "en": "{t:Every morning} {w:he} {v:drinks} {o:a glass of milk}."
         },
         {
           "p": [
@@ -188,7 +188,7 @@
             ]
           ],
           "py": "Xīngqīliù wǒ hé māma qù shāngdiàn.",
-          "en": "Mum and I are going to the shop on Saturday."
+          "en": "{t:On Saturday} {w:Mum and I} {v:are going} to {o:the shop}."
         }
       ],
       "watch": {
@@ -285,7 +285,7 @@
             ]
           ],
           "py": "Wǒ zài xuéxiào xuéxí.",
-          "en": "I study at school."
+          "en": "{w:I} {v:study} {x:at} {o:school}."
         },
         {
           "p": [
@@ -311,7 +311,7 @@
             ]
           ],
           "py": "Tā zài fàndiàn chī fàn.",
-          "en": "She's eating at a restaurant."
+          "en": "{w:She} {v:is eating} {x:at} {o:a restaurant}."
         },
         {
           "p": [
@@ -337,7 +337,7 @@
             ]
           ],
           "py": "Bàba zài yīyuàn gōngzuò.",
-          "en": "Dad works at a hospital."
+          "en": "{w:Dad} {v:works} {x:at} {o:a hospital}."
         },
         {
           "p": [
@@ -363,7 +363,7 @@
             ]
           ],
           "py": "Wǒ mèimei zài fángjiān li shuìjiào.",
-          "en": "My little sister is sleeping in her room."
+          "en": "{w:My little sister} {v:is sleeping} {x:in} {o:her room}."
         },
         {
           "p": [
@@ -389,7 +389,7 @@
             ]
           ],
           "py": "Wǒ hé wǒ péngyou zài jiā kàn diànshì.",
-          "en": "My friend and I are watching TV at home."
+          "en": "{w:My friend and I} {v:are watching TV} {x:at} {o:home}."
         }
       ],
       "watch": {
@@ -483,7 +483,7 @@
             ]
           ],
           "py": "Wǒ bǐ tā gāo.",
-          "en": "I'm taller than him."
+          "en": "{w:I} am {v:taller} {x:than} {o:him}."
         },
         {
           "p": [
@@ -509,7 +509,7 @@
             ]
           ],
           "py": "Jīntiān bǐ zuótiān lěng.",
-          "en": "Today is colder than yesterday."
+          "en": "{w:Today} is {v:colder} {x:than} {o:yesterday}."
         },
         {
           "p": [
@@ -535,7 +535,7 @@
             ]
           ],
           "py": "Zhè běn shū bǐ nà běn shū guì.",
-          "en": "This book is dearer than that one."
+          "en": "{w:This book} is {v:dearer} {x:than} {o:that one}."
         },
         {
           "p": [
@@ -561,7 +561,7 @@
             ]
           ],
           "py": "Zuò fēijī bǐ zuò huǒchē kuài.",
-          "en": "Flying is faster than taking the train."
+          "en": "{w:Flying} is {v:faster} {x:than} {o:taking the train}."
         },
         {
           "p": [
@@ -587,7 +587,7 @@
             ]
           ],
           "py": "Wǒ māma bǐ wǒ bàba máng.",
-          "en": "My mum is busier than my dad."
+          "en": "{w:My mum} is {v:busier} {x:than} {o:my dad}."
         }
       ],
       "watch": {
@@ -671,7 +671,7 @@
             ]
           ],
           "py": "Jīntiān bǐjiào lěng.",
-          "en": "It's fairly cold today."
+          "en": "It is {x:fairly} {v:cold} {w:today}."
         },
         {
           "p": [
@@ -693,7 +693,7 @@
             ]
           ],
           "py": "Zhège cài bǐjiào hǎochī.",
-          "en": "This dish is quite tasty."
+          "en": "{w:This dish} is {x:quite} {v:tasty}."
         },
         {
           "p": [
@@ -715,7 +715,7 @@
             ]
           ],
           "py": "Wǒ de fángjiān bǐjiào xiǎo.",
-          "en": "My room is rather small."
+          "en": "{w:My room} is {x:rather} {v:small}."
         },
         {
           "p": [
@@ -737,7 +737,7 @@
             ]
           ],
           "py": "Tā de Hànyǔ bǐjiào hǎo.",
-          "en": "His Chinese is fairly good."
+          "en": "{w:His Chinese} is {x:fairly} {v:good}."
         },
         {
           "p": [
@@ -759,7 +759,7 @@
             ]
           ],
           "py": "Nàge fàndiàn bǐjiào guì.",
-          "en": "That restaurant is rather expensive."
+          "en": "{w:That restaurant} is {x:rather} {v:expensive}."
         }
       ],
       "watch": {
@@ -853,7 +853,7 @@
             ]
           ],
           "py": "Wǒ mǎile sān běn shū.",
-          "en": "I bought three books."
+          "en": "{w:I} {v:bought} {o:three books}."
         },
         {
           "p": [
@@ -879,7 +879,7 @@
             ]
           ],
           "py": "Tā hēle liǎng bēi kāfēi.",
-          "en": "He drank two cups of coffee."
+          "en": "{w:He} {v:drank} {o:two cups of coffee}."
         },
         {
           "p": [
@@ -905,7 +905,7 @@
             ]
           ],
           "py": "Wǒmen kànle yí ge diànyǐng.",
-          "en": "We saw a film."
+          "en": "{w:We} {v:saw} {o:a film}."
         },
         {
           "p": [
@@ -931,7 +931,7 @@
             ]
           ],
           "py": "Māma zuòle hěn duō cài.",
-          "en": "Mum made lots of dishes."
+          "en": "{w:Mum} {v:made} {o:lots of dishes}."
         },
         {
           "p": [
@@ -957,7 +957,7 @@
             ]
           ],
           "py": "Wǒ hé wǒ péngyou qùle Běijīng.",
-          "en": "My friend and I went to Beijing."
+          "en": "{w:My friend and I} {v:went} to {o:Beijing}."
         }
       ],
       "watch": {
@@ -1047,7 +1047,7 @@
             ]
           ],
           "py": "Wǒ qùguo Zhōngguó.",
-          "en": "I've been to China."
+          "en": "{w:I} {x:have} {v:been} to {o:China}."
         },
         {
           "p": [
@@ -1073,7 +1073,7 @@
             ]
           ],
           "py": "Wǒ kànguo zhège diànyǐng.",
-          "en": "I've seen this film."
+          "en": "{w:I} {x:have} {v:seen} {o:this film}."
         },
         {
           "p": [
@@ -1099,7 +1099,7 @@
             ]
           ],
           "py": "Nǐ chīguo Zhōngguó cài ma?",
-          "en": "Have you ever had Chinese food?"
+          "en": "{x:Have} {w:you} {x:ever} {v:had} {o:Chinese food}?"
         },
         {
           "p": [
@@ -1125,7 +1125,7 @@
             ]
           ],
           "py": "Wǒ bàba xuéguo Hànyǔ.",
-          "en": "My dad has studied Chinese before."
+          "en": "{w:My dad} {x:has} {v:studied} {o:Chinese} {x:before}."
         },
         {
           "p": [
@@ -1151,7 +1151,7 @@
             ]
           ],
           "py": "Wǒ hé māma zuòguo fēijī.",
-          "en": "Mum and I have been on a plane."
+          "en": "{w:Mum and I} {x:have} {v:been on} {o:a plane}."
         }
       ],
       "watch": {
@@ -1246,7 +1246,7 @@
             ]
           ],
           "py": "Wǒ zhèngzài chī fàn.",
-          "en": "I'm eating right now."
+          "en": "{w:I} {x:am} {v:eating} {x:right now}."
         },
         {
           "p": [
@@ -1272,7 +1272,7 @@
             ]
           ],
           "py": "Māma zhèngzài zuò fàn.",
-          "en": "Mum is cooking right now."
+          "en": "{w:Mum} {x:is} {v:cooking} {x:right now}."
         },
         {
           "p": [
@@ -1298,7 +1298,7 @@
             ]
           ],
           "py": "Tāmen zhèngzài kàn diànshì ne.",
-          "en": "They're watching TV."
+          "en": "{w:They} {x:are} {v:watching} {o:TV} {x:right now}."
         },
         {
           "p": [
@@ -1324,7 +1324,7 @@
             ]
           ],
           "py": "Wǒ gēge zhèngzài dǎ diànhuà.",
-          "en": "My older brother is on the phone."
+          "en": "{w:My older brother} {x:is} {v:making} {o:a phone call} {x:right now}."
         },
         {
           "p": [
@@ -1350,7 +1350,7 @@
             ]
           ],
           "py": "Wǒ hé wǒ péngyou zhèngzài xuéxí Hànyǔ ne.",
-          "en": "My friend and I are studying Chinese right now."
+          "en": "{w:My friend and I} {x:are} {v:studying} {o:Chinese} {x:right now}."
         }
       ],
       "watch": {
@@ -1436,7 +1436,7 @@
             ]
           ],
           "py": "Tiān yào xià yǔ le.",
-          "en": "It's about to rain."
+          "en": "{w:It} {x:is about to} {v:rain}."
         },
         {
           "p": [
@@ -1462,7 +1462,7 @@
             ]
           ],
           "py": "Huǒchē yào kāi le.",
-          "en": "The train is about to leave."
+          "en": "{w:The train} {x:is about to} {v:leave}."
         },
         {
           "p": [
@@ -1488,7 +1488,7 @@
             ]
           ],
           "py": "Diànyǐng kuàiyào kāishǐ le.",
-          "en": "The film is about to start."
+          "en": "{w:The film} {x:is about to} {v:start}."
         },
         {
           "p": [
@@ -1514,7 +1514,7 @@
             ]
           ],
           "py": "Wǒ kuài dào jiā le.",
-          "en": "I'm almost home."
+          "en": "{w:I} {x:am almost} {v:home}."
         },
         {
           "p": [
@@ -1540,7 +1540,7 @@
             ]
           ],
           "py": "Wǒ de shēngrì kuài dào le.",
-          "en": "My birthday is nearly here."
+          "en": "{w:My birthday} {x:is nearly} {v:here}."
         }
       ],
       "watch": {
@@ -1625,7 +1625,7 @@
             ]
           ],
           "py": "Nǐ hē chá háishi kāfēi?",
-          "en": "Would you like tea or coffee?"
+          "en": "Would you like {w:tea} {x:or} {o:coffee}?"
         },
         {
           "p": [
@@ -1651,7 +1651,7 @@
             ]
           ],
           "py": "Nǐ jīntiān qù háishi míngtiān qù?",
-          "en": "Are you going today or tomorrow?"
+          "en": "Are you going {w:today} {x:or} {o:tomorrow}?"
         },
         {
           "p": [
@@ -1677,7 +1677,7 @@
             ]
           ],
           "py": "Tā shì lǎoshī háishi xuésheng?",
-          "en": "Is he a teacher or a student?"
+          "en": "Is he {w:a teacher} {x:or} {o:a student}?"
         },
         {
           "p": [
@@ -1703,7 +1703,7 @@
             ]
           ],
           "py": "Wǒmen míngtiān huòzhě hòutiān qù.",
-          "en": "We'll go tomorrow or the day after."
+          "en": "We will go {w:tomorrow} {x:or} {o:the day after}."
         },
         {
           "p": [
@@ -1729,7 +1729,7 @@
             ]
           ],
           "py": "Wǎnshang wǒmen kàn diànyǐng huòzhě kàn diànshì.",
-          "en": "This evening we'll watch a film or some TV."
+          "en": "This evening we will {w:watch a film} {x:or} {o:watch TV}."
         }
       ],
       "watch": {
@@ -1826,7 +1826,7 @@
             ]
           ],
           "py": "Yīnwèi xià yǔ, suǒyǐ wǒ bú qù.",
-          "en": "It's raining, so I'm not going."
+          "en": "{x:Because} {o:it is raining}, {v:I am not going}."
         },
         {
           "p": [
@@ -1856,7 +1856,7 @@
             ]
           ],
           "py": "Yīnwèi jīntiān xià yǔ, suǒyǐ wǒmen zài jiā.",
-          "en": "It's raining today, so we're staying at home."
+          "en": "{o:It is raining today}, {x:so} {v:we are staying at home}."
         },
         {
           "p": [
@@ -1886,7 +1886,7 @@
             ]
           ],
           "py": "Yīnwèi tā shēngbìng le, suǒyǐ méi lái xuéxiào.",
-          "en": "He was ill, so he didn't come to school."
+          "en": "{x:Because} {o:he was ill}, {v:he did not come to school}."
         },
         {
           "p": [
@@ -1916,7 +1916,7 @@
             ]
           ],
           "py": "Yīnwèi wǒ hěn lèi, suǒyǐ xiǎng zǎo diǎn shuìjiào.",
-          "en": "I'm tired, so I want to go to bed early."
+          "en": "{o:I am tired}, {x:so} {v:I want to go to bed early}."
         },
         {
           "p": [
@@ -1946,7 +1946,7 @@
             ]
           ],
           "py": "Yīnwèi zhè jiàn yīfu tài guì le, suǒyǐ wǒ méi mǎi.",
-          "en": "This top was too expensive, so I didn't buy it."
+          "en": "{x:Because} {o:this top was too expensive}, {v:I did not buy it}."
         }
       ],
       "watch": {
@@ -2039,7 +2039,7 @@
             ]
           ],
           "py": "Nǐ shìshi zhè jiàn yīfu.",
-          "en": "Try this on."
+          "en": "{v:Try} {o:this top} on {x:and see}."
         },
         {
           "p": [
@@ -2065,7 +2065,7 @@
             ]
           ],
           "py": "Wǒ kànkan nǐ de shū.",
-          "en": "Let me have a look at your book."
+          "en": "Let {w:me} {x:have a} {v:look} at {o:your book}."
         },
         {
           "p": [
@@ -2091,7 +2091,7 @@
             ]
           ],
           "py": "Nǐ wènwen lǎoshī.",
-          "en": "Try asking the teacher."
+          "en": "{x:Try} {v:asking} {o:the teacher}."
         },
         {
           "p": [
@@ -2117,7 +2117,7 @@
             ]
           ],
           "py": "Nǐmen xiǎngxiang zhège wèntí.",
-          "en": "Have a think about this question."
+          "en": "{w:All of you}, {x:have a} {v:think} about {o:this question}."
         },
         {
           "p": [
@@ -2143,7 +2143,7 @@
             ]
           ],
           "py": "Wǒ jièshào jièshào wǒ de péngyou ba.",
-          "en": "Let me introduce my friend."
+          "en": "Let {w:me} {x:quickly} {v:introduce} {o:my friend}."
         }
       ],
       "watch": {
@@ -2229,7 +2229,7 @@
             ]
           ],
           "py": "Nǐ kàn yíxià zhè běn shū.",
-          "en": "Have a look at this book."
+          "en": "{x:Have a quick} {v:look at} {o:this book}."
         },
         {
           "p": [
@@ -2255,7 +2255,7 @@
             ]
           ],
           "py": "Wǒ wèn yíxià lǎoshī.",
-          "en": "Let me just ask the teacher."
+          "en": "Let {w:me} {x:just} {v:ask} {o:the teacher}."
         },
         {
           "p": [
@@ -2281,7 +2281,7 @@
             ]
           ],
           "py": "Wǒ yòng yíxià nǐ de shǒujī, kěyǐ ma?",
-          "en": "Can I use your phone for a moment?"
+          "en": "Can {w:I} {v:use} {o:your phone} {x:for a moment}?"
         },
         {
           "p": [
@@ -2311,7 +2311,7 @@
             ]
           ],
           "py": "Qǐng nǐ xiě yíxià nǐ de míngzi.",
-          "en": "Please write your name."
+          "en": "Could {w:you} {x:just} {v:write} {o:your name}, please?"
         },
         {
           "p": [
@@ -2337,7 +2337,7 @@
             ]
           ],
           "py": "Nǐmen xǐ yíxià shǒu.",
-          "en": "Give your hands a wash."
+          "en": "{x:Quickly} {v:wash} {o:your hands}, {w:everyone}."
         }
       ],
       "watch": {
@@ -2427,7 +2427,7 @@
             ]
           ],
           "py": "Nǐ pǎo de hěn kuài.",
-          "en": "You run fast."
+          "en": "{w:You} {v:run} {o:fast}."
         },
         {
           "p": [
@@ -2453,7 +2453,7 @@
             ]
           ],
           "py": "Tā chàng de hěn hǎotīng.",
-          "en": "She sings beautifully."
+          "en": "{w:She} {v:sings} {o:beautifully}."
         },
         {
           "p": [
@@ -2479,7 +2479,7 @@
             ]
           ],
           "py": "Tā qǐ de hěn zǎo.",
-          "en": "He gets up early."
+          "en": "{w:He} {v:gets up} {o:early}."
         },
         {
           "p": [
@@ -2505,7 +2505,7 @@
             ]
           ],
           "py": "Wǒ gēge zǒu de hěn màn.",
-          "en": "My older brother walks slowly."
+          "en": "{w:My older brother} {v:walks} {o:slowly}."
         },
         {
           "p": [
@@ -2531,7 +2531,7 @@
             ]
           ],
           "py": "Wǒ hé wǒ péngyou wán de hěn gāoxìng.",
-          "en": "My friend and I had a great time."
+          "en": "{w:My friend and I} {v:had} {o:a great time}."
         }
       ],
       "watch": {
@@ -2619,7 +2619,7 @@
             ]
           ],
           "py": "Nǐ bié hē kāfēi.",
-          "en": "Don't drink coffee."
+          "en": "{x:Do not} {v:drink} {o:coffee}."
         },
         {
           "p": [
@@ -2645,7 +2645,7 @@
             ]
           ],
           "py": "Nǐ bié děng wǒ.",
-          "en": "Don't wait for me."
+          "en": "{x:Do not} {v:wait for} {o:me}."
         },
         {
           "p": [
@@ -2671,7 +2671,7 @@
             ]
           ],
           "py": "Nǐ bú yào mǎi nà jiàn yīfu.",
-          "en": "Don't buy that top."
+          "en": "{x:Do not} {v:buy} {o:that top}."
         },
         {
           "p": [
@@ -2697,7 +2697,7 @@
             ]
           ],
           "py": "Nǐmen bú yào kàn diànshì.",
-          "en": "Don't watch TV, all of you."
+          "en": "{w:All of you}, {x:do not} {v:watch} {o:TV}."
         },
         {
           "p": [
@@ -2723,7 +2723,7 @@
             ]
           ],
           "py": "Nǐ hé nǐ mèimei bié kāi mén.",
-          "en": "You and your little sister, don't open the door."
+          "en": "{w:You and your little sister}, {x:do not} {v:open} {o:the door}."
         }
       ],
       "watch": {
@@ -2829,7 +2829,7 @@
             ]
           ],
           "py": "Cóng Běijīng dào Shànghǎi yào wǔ ge xiǎoshí.",
-          "en": "It takes five hours from Beijing to Shanghai."
+          "en": "{v:It takes five hours} {x:from} {w:Beijing} {x:to} {o:Shanghai}."
         },
         {
           "p": [
@@ -2863,7 +2863,7 @@
             ]
           ],
           "py": "Wǒ cóng bā diǎn dào shí diǎn shàngkè.",
-          "en": "I have class from eight to ten."
+          "en": "I {v:have class} {x:from} {w:eight} {x:to} {o:ten}."
         },
         {
           "p": [
@@ -2893,7 +2893,7 @@
             ]
           ],
           "py": "Cóng wǒ jiā dào xuéxiào hěn jìn.",
-          "en": "It's not far from my home to the school."
+          "en": "{v:It is not far} {x:from} {w:my home} {x:to} {o:the school}."
         },
         {
           "p": [
@@ -2927,7 +2927,7 @@
             ]
           ],
           "py": "Tā cóng xīngqīyī dào xīngqīwǔ dōu gōngzuò.",
-          "en": "He works from Monday to Friday."
+          "en": "He {v:works} {x:from} {w:Monday} {x:to} {o:Friday}."
         },
         {
           "p": [
@@ -2961,7 +2961,7 @@
             ]
           ],
           "py": "Wǒmen cóng yīyuè dào liùyuè xuéxí Hànyǔ.",
-          "en": "We study Chinese from January to June."
+          "en": "We {v:study Chinese} {x:from} {w:January} {x:to} {o:June}."
         }
       ],
       "watch": {
@@ -3051,7 +3051,7 @@
             ]
           ],
           "py": "Tā bā diǎn jiù lái le.",
-          "en": "He was here by eight already."
+          "en": "{w:He} {x:was already} {v:here} by {t:eight}."
         },
         {
           "p": [
@@ -3077,7 +3077,7 @@
             ]
           ],
           "py": "Tā shí diǎn cái qǐchuáng.",
-          "en": "She didn't get up until ten."
+          "en": "{w:She} {x:did not} {v:get up} {x:until} {t:ten}."
         },
         {
           "p": [
@@ -3103,7 +3103,7 @@
             ]
           ],
           "py": "Wǒ wǔ fēnzhōng jiù dào.",
-          "en": "I'll be there in just five minutes."
+          "en": "{w:I} {v:will be there} in {x:just} {t:five minutes}."
         },
         {
           "p": [
@@ -3129,7 +3129,7 @@
             ]
           ],
           "py": "Wǒ mèimei liù diǎn jiù qǐchuáng le.",
-          "en": "My little sister was up by six already."
+          "en": "{w:My little sister} {x:was already} {v:up} by {t:six}."
         },
         {
           "p": [
@@ -3155,7 +3155,7 @@
             ]
           ],
           "py": "Wǒ hé wǒ péngyou wǎnshang shíyī diǎn cái huí jiā.",
-          "en": "My friend and I didn't get home until eleven at night."
+          "en": "{w:My friend and I} {x:did not} {v:get home} {x:until} {t:eleven at night}."
         }
       ],
       "watch": {

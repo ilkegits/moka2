@@ -85,7 +85,7 @@
             ]
           ],
           "py": "Suīrán xià yǔ le, dànshì wǒmen háishi qù le.",
-          "en": "Although it rained, we still went."
+          "en": "{x:Although} {w:it rained}, {o:we still went}."
         },
         {
           "p": [
@@ -115,7 +115,7 @@
             ]
           ],
           "py": "Suīrán gōngzuò hěn lèi, dànshì wǒ hěn kāixīn.",
-          "en": "Although work is tiring, I'm happy."
+          "en": "{x:Although} {w:work is tiring}, {o:I am happy}."
         },
         {
           "p": [
@@ -145,7 +145,7 @@
             ]
           ],
           "py": "Suīrán zhè jiàn yīfu yǒudiǎn guì, dànshì zhìliàng hěn hǎo.",
-          "en": "Although this top is a bit pricey, the quality is good."
+          "en": "{x:Although} {w:this top is a bit pricey}, {o:the quality is good}."
         },
         {
           "p": [
@@ -175,7 +175,7 @@
             ]
           ],
           "py": "Suīrán wǒ xué le liǎng nián Zhōngwén, kěshì hái shuō de bù hǎo.",
-          "en": "Although I've studied Chinese for two years, I still don't speak it well."
+          "en": "{x:Although} {w:I have studied Chinese for two years}, {o:I still do not speak it well}."
         },
         {
           "p": [
@@ -205,7 +205,7 @@
             ]
           ],
           "py": "Suīrán tā jiā lí xuéxiào hěn yuǎn, dànshì tā měitiān dōu lái de hěn zǎo.",
-          "en": "Although he lives far from school, he gets there early every day."
+          "en": "{x:Although} {w:he lives far from school}, {o:he gets there early every day}."
         }
       ],
       "watch": {
@@ -314,7 +314,7 @@
             ]
           ],
           "py": "Tā búdàn huì shuō Zhōngwén, érqiě hái huì xiě Hànzì.",
-          "en": "He can not only speak Chinese but also write characters."
+          "en": "{w:He} {x:not only} {v:can speak Chinese}, {x:but} {o:can also write characters}."
         },
         {
           "p": [
@@ -348,7 +348,7 @@
             ]
           ],
           "py": "Zhè jiā fàndiàn de cài búdàn hǎochī, érqiě hěn piányi.",
-          "en": "The food at this restaurant is not only tasty but also cheap."
+          "en": "{w:The food at this restaurant} is {x:not only} {v:tasty} {x:but also} {o:cheap}."
         },
         {
           "p": [
@@ -382,7 +382,7 @@
             ]
           ],
           "py": "Tā búdàn huì chàng gē, érqiě hái huì tiàowǔ.",
-          "en": "She can not only sing but also dance."
+          "en": "{w:She} {x:not only} {v:can sing}, {x:but} {o:can also dance}."
         },
         {
           "p": [
@@ -416,7 +416,7 @@
             ]
           ],
           "py": "Wǒ de xīn fángjiān búdàn hěn dà, érqiě hěn ānjìng.",
-          "en": "My new room is not only big but also quiet."
+          "en": "{w:My new room} is {x:not only} {v:big} {x:but also} {o:quiet}."
         },
         {
           "p": [
@@ -450,7 +450,7 @@
             ]
           ],
           "py": "Zhè běn shū búdàn hěn yǒu yìsi, érqiě yě bú guì.",
-          "en": "This book is not only interesting, it isn't expensive either."
+          "en": "{w:This book} is {x:not only} {v:interesting}, {x:but} {o:it is not expensive either}."
         }
       ],
       "watch": {
@@ -559,7 +559,7 @@
             ]
           ],
           "py": "Jíshǐ xià yǔ, wǒ yě yào qù.",
-          "en": "Even if it rains, I'll still go."
+          "en": "{x:Even if} {o:it rains}, {w:I} {v:will} {x:still} {v:go}."
         },
         {
           "p": [
@@ -593,7 +593,7 @@
             ]
           ],
           "py": "Jíshǐ nǐ bù shuō, wǒ yě zhīdào.",
-          "en": "Even if you don't say it, I know."
+          "en": "{x:Even if} {o:you do not say it}, {w:I} {x:still} {v:know}."
         },
         {
           "p": [
@@ -627,7 +627,7 @@
             ]
           ],
           "py": "Jíshǐ gōngzuò zài máng, tā yě měitiān gěi māma dǎ diànhuà.",
-          "en": "However busy work gets, he calls his mum every day."
+          "en": "{x:Even if} {o:work gets really busy}, {w:he} {x:still} {v:calls his mum every day}."
         },
         {
           "p": [
@@ -661,7 +661,7 @@
             ]
           ],
           "py": "Jíshǐ méiyǒu rén bāngmáng, wǒmen yě néng zuò wán.",
-          "en": "Even if nobody helps, we can finish it."
+          "en": "{x:Even if} {o:nobody helps}, {w:we} {v:can} {x:still} {v:finish it}."
         },
         {
           "p": [
@@ -695,7 +695,7 @@
             ]
           ],
           "py": "Jíshǐ míngtiān hěn lěng, háizimen yě xiǎng qù gōngyuán.",
-          "en": "Even if it's cold tomorrow, the kids still want to go to the park."
+          "en": "{x:Even if} {o:it is cold tomorrow}, {w:the kids} {x:still} {v:want to go to the park}."
         }
       ],
       "watch": {
@@ -810,7 +810,7 @@
             ]
           ],
           "py": "Bùguǎn duō máng, tā dōu huì lái.",
-          "en": "No matter how busy he is, he'll come."
+          "en": "{x:No matter} {o:how busy he is}, {w:he} {v:will} {x:still} {v:come}."
         },
         {
           "p": [
@@ -844,7 +844,7 @@
             ]
           ],
           "py": "Wúlùn nǐ qù nǎlǐ, wǒ dōu gēn nǐ qù.",
-          "en": "Wherever you go, I'll go with you."
+          "en": "{x:No matter} {o:where you go}, {w:I} will {x:always} {v:go with you}."
         },
         {
           "p": [
@@ -878,7 +878,7 @@
             ]
           ],
           "py": "Bùguǎn tiānqì zěnmeyàng, tā dōu qù pǎobù.",
-          "en": "Whatever the weather, he goes running."
+          "en": "{x:No matter} {o:what the weather is like}, {w:he} {x:always} {v:goes running}."
         },
         {
           "p": [
@@ -912,7 +912,7 @@
             ]
           ],
           "py": "Wúlùn duō guì, māma dōu yào mǎi.",
-          "en": "No matter how expensive it is, Mum wants to buy it."
+          "en": "{x:No matter} {o:how expensive it is}, {w:Mum} {x:still} {v:wants to buy it}."
         },
         {
           "p": [
@@ -946,7 +946,7 @@
             ]
           ],
           "py": "Bùguǎn shì dàrén háishi háizi, dàjiā dōu xǐhuan zhège gùshi.",
-          "en": "Adults and children alike love this story."
+          "en": "{x:No matter} {o:whether they are adults or children}, {w:everyone} {v:loves this story}."
         }
       ],
       "watch": {
@@ -1055,7 +1055,7 @@
             ]
           ],
           "py": "Jìrán nǐ lèi le, nǐ jiù zǎo diǎn shuì ba.",
-          "en": "Since you're tired, get to bed early."
+          "en": "{x:Since} {o:you are tired}, {w:you} {v:should} {x:just} {v:go to bed early}."
         },
         {
           "p": [
@@ -1089,7 +1089,7 @@
             ]
           ],
           "py": "Jìrán nǐ bù xǐhuan, wǒmen jiù huàn yí ge.",
-          "en": "Since you don't like it, let's swap it for another one."
+          "en": "{x:Since} {o:you do not like it}, {w:we} will {x:just} {v:swap it for another one}."
         },
         {
           "p": [
@@ -1123,7 +1123,7 @@
             ]
           ],
           "py": "Jìrán lái le, nǐ jiù duō zhù jǐ tiān ba.",
-          "en": "Since you're here, stay a few more days."
+          "en": "{x:Since} {o:you have come}, {w:you} {x:might as well} {v:stay a few more days}."
         },
         {
           "p": [
@@ -1157,7 +1157,7 @@
             ]
           ],
           "py": "Jìrán yǐjīng juédìng le, wǒmen jiù bié zài xiǎng le.",
-          "en": "Since it's already decided, let's stop thinking about it."
+          "en": "{x:Since} {o:it is already decided}, {w:we} should {x:just} {v:stop thinking about it}."
         },
         {
           "p": [
@@ -1191,7 +1191,7 @@
             ]
           ],
           "py": "Jìrán dàjiā dōu tóngyì, wǒmen jiù zhèyàng zuò ba.",
-          "en": "Since everyone agrees, let's do it this way."
+          "en": "{x:Since} {o:everyone agrees}, {w:we} will {x:go ahead and} {v:do it this way}."
         }
       ],
       "watch": {
@@ -1300,7 +1300,7 @@
             ]
           ],
           "py": "Zhǐyǒu duō liànxí, nǐ cái néng shuō hǎo.",
-          "en": "Only with lots of practice can you speak it well."
+          "en": "{x:Only} {o:with lots of practice} {v:can} {w:you} {v:speak it well}."
         },
         {
           "p": [
@@ -1334,7 +1334,7 @@
             ]
           ],
           "py": "Zhǐyǒu nǐ qù, tā cái huì qù.",
-          "en": "He'll only go if you go."
+          "en": "{w:He} {v:will} {x:only} {v:go} {x:if} {o:you go}."
         },
         {
           "p": [
@@ -1368,7 +1368,7 @@
             ]
           ],
           "py": "Zhǐyǒu dào le wǎnshang, zhèlǐ cái ānjìng xiàlái.",
-          "en": "It only gets quiet here at night."
+          "en": "It {x:only} {v:gets quiet} {w:here} {x:once} {o:night falls}."
         },
         {
           "p": [
@@ -1402,7 +1402,7 @@
             ]
           ],
           "py": "Zhǐyǒu duō dú duō xiě, wǒmen cái néng jìzhù Hànzì.",
-          "en": "Only by reading and writing a lot can we remember characters."
+          "en": "{x:Only} {o:by reading and writing a lot} {v:can} {w:we} {v:remember characters}."
         },
         {
           "p": [
@@ -1436,7 +1436,7 @@
             ]
           ],
           "py": "Zhǐyǒu zuò wán zuòyè, háizimen cái kěyǐ kàn diànshì.",
-          "en": "Only once their homework is done can the kids watch TV."
+          "en": "{x:Only} {o:once their homework is done} {v:can} {w:the kids} {v:watch TV}."
         }
       ],
       "watch": {
@@ -1543,7 +1543,7 @@
             ]
           ],
           "py": "Jǐnguǎn hěn lèi, tā háishi qù shàngbān le.",
-          "en": "Even though he was tired, he still went to work."
+          "en": "{x:Even though} {o:he was tired}, {w:he} {x:still} {v:went to work}."
         },
         {
           "p": [
@@ -1577,7 +1577,7 @@
             ]
           ],
           "py": "Jǐnguǎn wàimiàn hěn lěng, háizimen háishi zài wàimiàn wán.",
-          "en": "Even though it's cold out, the kids are still playing outside."
+          "en": "{x:Even though} {o:it is cold outside}, {w:the kids} are {x:still} {v:playing outside}."
         },
         {
           "p": [
@@ -1611,7 +1611,7 @@
             ]
           ],
           "py": "Jǐnguǎn zhè cì kǎoshì hěn nán, dàjiā yě dōu tōngguò le.",
-          "en": "Even though the exam was hard, everyone passed."
+          "en": "{x:Even though} {o:the exam was hard}, {w:everyone} {x:still} {v:passed}."
         },
         {
           "p": [
@@ -1645,7 +1645,7 @@
             ]
           ],
           "py": "Jǐnguǎn wǒ bú tài xǐhuan tā, wǒ yě bù xiǎng ràng tā nánguò.",
-          "en": "Even though I don't really like him, I don't want to upset him."
+          "en": "{x:Even though} {o:I do not really like him}, {w:I} {x:still} {v:do not want to upset him}."
         },
         {
           "p": [
@@ -1679,7 +1679,7 @@
             ]
           ],
           "py": "Jǐnguǎn xià zhe dà yǔ, tāmen háishi ànshí dào le.",
-          "en": "Even though it was pouring, they still arrived on time."
+          "en": "{x:Even though} {o:it was pouring}, {w:they} {x:still} {v:arrived on time}."
         }
       ],
       "watch": {
@@ -1754,7 +1754,7 @@
             ]
           ],
           "py": "Wǒ yǐwéi jīntiān shì xīngqīliù.",
-          "en": "I thought today was Saturday (it isn't)."
+          "en": "{w:I} {x:thought} {o:today was Saturday} (it is not)."
         },
         {
           "p": [
@@ -1776,7 +1776,7 @@
             ]
           ],
           "py": "Wǒ yǐwéi nǐ zǒu le, yuánlái nǐ hái zài zhèlǐ.",
-          "en": "I thought you'd left, but you're still here."
+          "en": "{w:I} {x:thought} {o:you had left}, but you are still here."
         },
         {
           "p": [
@@ -1798,7 +1798,7 @@
             ]
           ],
           "py": "Wǒmen yǐwéi tā shì Zhōngguó rén.",
-          "en": "We thought he was Chinese (he isn't)."
+          "en": "{w:We} {x:thought} {o:he was Chinese} (he is not)."
         },
         {
           "p": [
@@ -1820,7 +1820,7 @@
             ]
           ],
           "py": "Lǎoshī rènwéi zhège bànfǎ hěn hǎo.",
-          "en": "The teacher thinks this method is good."
+          "en": "{w:The teacher} {x:thinks} {o:this method is good}."
         },
         {
           "p": [
@@ -1842,7 +1842,7 @@
             ]
           ],
           "py": "Wǒ rènwéi xuéxí yǔyán zuì zhòngyào de shì duō shuō.",
-          "en": "I think the most important thing in learning a language is speaking a lot."
+          "en": "{w:I} {x:think} {o:the most important thing in learning a language is speaking a lot}."
         }
       ],
       "watch": {
@@ -1934,7 +1934,7 @@
             ]
           ],
           "py": "Guānyú zhè jiàn shì, wǒ bú tài qīngchu.",
-          "en": "About this matter, I'm not too sure."
+          "en": "{x:About} {o:this matter}, {w:I} {v:am not too sure}."
         },
         {
           "p": [
@@ -1964,7 +1964,7 @@
             ]
           ],
           "py": "Duìyú zhège wèntí, dàjiā de kànfǎ bù yíyàng.",
-          "en": "People see this question differently."
+          "en": "{x:On} {o:this question}, {w:people's views} {v:differ}."
         },
         {
           "p": [
@@ -1994,7 +1994,7 @@
             ]
           ],
           "py": "Duìyú nǐ de jiànyì, jīnglǐ fēicháng mǎnyì.",
-          "en": "The manager is very happy with your suggestion."
+          "en": "{w:The manager} {v:is very happy} {x:with} {o:your suggestion}."
         },
         {
           "p": [
@@ -2024,7 +2024,7 @@
             ]
           ],
           "py": "Guānyú zhè cì lǚxíng, wǒmen míngtiān zài shuō.",
-          "en": "We'll talk about this trip tomorrow."
+          "en": "{w:We} {v:will talk} {x:about} {o:this trip} {v:tomorrow}."
         },
         {
           "p": [
@@ -2054,7 +2054,7 @@
             ]
           ],
           "py": "Guānyú tā de shì, wǒ zhīdào de bù duō.",
-          "en": "I don't know much about him."
+          "en": "{w:I} {v:do not know much} {x:about} {o:his situation}."
         }
       ],
       "watch": {
@@ -2144,7 +2144,7 @@
             ]
           ],
           "py": "Suízhe tiānqì biàn lěng, gǎnmào de rén duō le.",
-          "en": "As the weather gets colder, more people catch colds."
+          "en": "{x:As} {o:the weather gets colder}, {v:more} {w:people catch colds}."
         },
         {
           "p": [
@@ -2174,7 +2174,7 @@
             ]
           ],
           "py": "Suízhe niánlíng de zēngzhǎng, tā yuè lái yuè xiàng tā bàba le.",
-          "en": "As he gets older, he looks more and more like his dad."
+          "en": "{x:As} {o:he gets older}, {w:he} {v:looks more and more like his dad}."
         },
         {
           "p": [
@@ -2204,7 +2204,7 @@
             ]
           ],
           "py": "Suízhe jīngjì de fāzhǎn, rénmen de shēnghuó yuè lái yuè hǎo le.",
-          "en": "As the economy grows, people's lives keep getting better."
+          "en": "{x:As} {o:the economy grows}, {w:people's lives} {v:keep getting better}."
         },
         {
           "p": [
@@ -2234,7 +2234,7 @@
             ]
           ],
           "py": "Suízhe Zhōngwén shuǐpíng de tígāo, tā jiāo le hěn duō Zhōngguó péngyou.",
-          "en": "As his Chinese improved, he made lots of Chinese friends."
+          "en": "{x:As} {o:his Chinese improved}, {w:he} {v:made lots of Chinese friends}."
         },
         {
           "p": [
@@ -2264,7 +2264,7 @@
             ]
           ],
           "py": "Suízhe chūntiān de dàolái, gōngyuán li de huā dōu kāi le.",
-          "en": "As spring arrives, the flowers in the park are all out."
+          "en": "{x:As} {o:spring arrives}, {w:the flowers in the park} {v:are all in bloom}."
         }
       ],
       "watch": {
@@ -2345,7 +2345,7 @@
             ]
           ],
           "py": "Tā tài máng le, shènzhì wàng le chī fàn.",
-          "en": "He was so busy he even forgot to eat."
+          "en": "{w:He was so busy} that he {x:even} {o:forgot to eat}."
         },
         {
           "p": [
@@ -2371,7 +2371,7 @@
             ]
           ],
           "py": "Zhège wèntí hěn jiǎndān, shènzhì xiǎohái dōu huì.",
-          "en": "This question is easy, even kids can do it."
+          "en": "{w:This question is easy}; {x:even} {o:kids can do it}."
         },
         {
           "p": [
@@ -2397,7 +2397,7 @@
             ]
           ],
           "py": "Tā měitiān dōu xuéxí, shènzhì zhōumò yě bù xiūxi.",
-          "en": "She studies every day; she doesn't even rest at weekends."
+          "en": "{w:She studies every day}; she {o:does not} {x:even} {o:rest at weekends}."
         },
         {
           "p": [
@@ -2423,7 +2423,7 @@
             ]
           ],
           "py": "Zhèlǐ dōngtiān hěn lěng, shènzhì huì dào língxià èrshí dù.",
-          "en": "Winters here are cold, even down to minus twenty."
+          "en": "{w:Winters here are very cold}; it {x:even} {o:gets down to minus twenty}."
         },
         {
           "p": [
@@ -2449,7 +2449,7 @@
             ]
           ],
           "py": "Tā de Zhōngwén hěn hǎo, shènzhì néng kàn Zhōngwén bàozhǐ.",
-          "en": "His Chinese is good; he can even read Chinese newspapers."
+          "en": "{w:His Chinese is very good}; he {o:can} {x:even} {o:read Chinese newspapers}."
         }
       ],
       "watch": {
@@ -2530,7 +2530,7 @@
             ]
           ],
           "py": "Kuài diǎn zǒu, fǒuzé huì chídào.",
-          "en": "Hurry up, or we'll be late."
+          "en": "{w:Hurry up}, {x:or} {o:we will be late}."
         },
         {
           "p": [
@@ -2556,7 +2556,7 @@
             ]
           ],
           "py": "Nǐ děi duō chuān diǎn yīfu, fǒuzé huì gǎnmào de.",
-          "en": "You should wear more layers, or you'll catch a cold."
+          "en": "{w:You should wear more layers}, {x:or} {o:you will catch a cold}."
         },
         {
           "p": [
@@ -2582,7 +2582,7 @@
             ]
           ],
           "py": "Wǒmen děi tíqián dìng piào, fǒuzé jiù mǎi bu dào le.",
-          "en": "We need to book tickets early, otherwise there won't be any left."
+          "en": "{w:We need to book tickets early}, {x:otherwise} {o:we will not be able to get any}."
         },
         {
           "p": [
@@ -2608,7 +2608,7 @@
             ]
           ],
           "py": "Bié zài wán shǒujī le, fǒuzé zuòyè xiě bu wán.",
-          "en": "Stop playing on your phone, or you won't finish your homework."
+          "en": "{w:Stop playing on your phone}, {x:or} {o:you will not finish your homework}."
         },
         {
           "p": [
@@ -2634,7 +2634,7 @@
             ]
           ],
           "py": "Nǐ yào ànshí chī yào, fǒuzé bìng bú huì hǎo.",
-          "en": "Take your medicine on time, or you won't get better."
+          "en": "{w:Take your medicine on time}, {x:or} {o:you will not get better}."
         }
       ],
       "watch": {
@@ -2728,7 +2728,7 @@
             ]
           ],
           "py": "Chī le yào, tā fǎn'ér gèng nánshòu le.",
-          "en": "He took the medicine but felt even worse."
+          "en": "{o:After taking the medicine}, {w:he} {v:felt even worse} {x:instead}."
         },
         {
           "p": [
@@ -2758,7 +2758,7 @@
             ]
           ],
           "py": "Wǒ xiǎng bāng tā, tā fǎn'ér shēngqì le.",
-          "en": "I wanted to help him, but he got angry instead."
+          "en": "{o:I wanted to help him}, but {w:he} {v:got angry} {x:instead}."
         },
         {
           "p": [
@@ -2788,7 +2788,7 @@
             ]
           ],
           "py": "Fàngjià le, wǒ fǎn'ér gèng máng le.",
-          "en": "The holidays started, and I'm even busier."
+          "en": "{o:The holidays have started}, but {w:I} am {x:actually} {v:even busier}."
         },
         {
           "p": [
@@ -2818,7 +2818,7 @@
             ]
           ],
           "py": "Lùshang chē tài duō, zuò chūzūchē fǎn'ér bǐ zǒulù màn.",
-          "en": "With so much traffic, taking a taxi is actually slower than walking."
+          "en": "{o:With so much traffic}, {w:taking a taxi} is {x:actually} {v:slower than walking}."
         },
         {
           "p": [
@@ -2848,7 +2848,7 @@
             ]
           ],
           "py": "Tiānqì lěng le, tā fǎn'ér chuān de gèng shǎo le.",
-          "en": "It's got colder, but he's wearing even less."
+          "en": "{o:It has got colder}, but {w:he} is {x:actually} {v:wearing even less}."
         }
       ],
       "watch": {
@@ -2936,7 +2936,7 @@
             ]
           ],
           "py": "Nándào nǐ bù zhīdào ma?",
-          "en": "Surely you know that?"
+          "en": "{x:Do you mean to say} {w:you} {v:do not know}?"
         },
         {
           "p": [
@@ -2962,7 +2962,7 @@
             ]
           ],
           "py": "Nándào nǐ wàng le ma?",
-          "en": "Don't tell me you forgot!"
+          "en": "{x:Do not tell me} {w:you} {v:forgot}!"
         },
         {
           "p": [
@@ -2992,7 +2992,7 @@
             ]
           ],
           "py": "Zhème jiǎndān de wèntí, nándào nǐ bú huì ma?",
-          "en": "A question this easy, surely you can do it?"
+          "en": "{x:Can it be that} {w:you} {v:cannot do} a question this easy?"
         },
         {
           "p": [
@@ -3018,7 +3018,7 @@
             ]
           ],
           "py": "Nándào tā shì nǐ gēge ma?",
-          "en": "You mean he really is your brother?"
+          "en": "{x:You mean} {w:he} {v:is really your brother}?"
         },
         {
           "p": [
@@ -3044,7 +3044,7 @@
             ]
           ],
           "py": "Nándào wǒmen yào zǒulù qù ma?",
-          "en": "Surely we're not walking there?"
+          "en": "{x:Are you saying} {w:we} {v:have to walk there}?"
         }
       ],
       "watch": {
@@ -3123,7 +3123,7 @@
             ]
           ],
           "py": "Zhège cài bìng bú là.",
-          "en": "This dish isn't actually spicy."
+          "en": "{w:This dish} {x:is not actually} {v:spicy}."
         },
         {
           "p": [
@@ -3149,7 +3149,7 @@
             ]
           ],
           "py": "Tā kàn qǐlái hěn máng, qíshí tā bìng bù máng.",
-          "en": "He looks busy, but actually he isn't."
+          "en": "He looks busy, but actually {w:he} {x:is not really} {v:busy}."
         },
         {
           "p": [
@@ -3171,7 +3171,7 @@
             ]
           ],
           "py": "Wǒ bìng méiyǒu shēngqì, nǐ bié dānxīn.",
-          "en": "I'm not angry at all, don't worry."
+          "en": "{w:I} {x:am not} {v:angry} {x:at all}, do not worry."
         },
         {
           "p": [
@@ -3193,7 +3193,7 @@
             ]
           ],
           "py": "Xué Zhōngwén bìng bú xiàng nǐ xiǎng de nàme nán.",
-          "en": "Learning Chinese isn't as hard as you think."
+          "en": "{w:Learning Chinese} {x:is not actually} {v:as hard as you think}."
         },
         {
           "p": [
@@ -3215,7 +3215,7 @@
             ]
           ],
           "py": "Wǒmen bìng méiyǒu jiàn guo miàn.",
-          "en": "We've never actually met."
+          "en": "{w:We} {x:have never actually} {v:met}."
         }
       ],
       "watch": {
@@ -3300,7 +3300,7 @@
             ]
           ],
           "py": "Xià yǔ le, yúshì wǒmen huí jiā le.",
-          "en": "It started raining, so we went home."
+          "en": "{w:It started raining}, {x:so} {o:we went home}."
         },
         {
           "p": [
@@ -3326,7 +3326,7 @@
             ]
           ],
           "py": "Tā juéde hěn lèi, yúshì zǎozǎo de shuì le.",
-          "en": "He felt very tired, so he went to bed early."
+          "en": "{w:He felt very tired}, {x:so} {o:he went to bed early}."
         },
         {
           "p": [
@@ -3352,7 +3352,7 @@
             ]
           ],
           "py": "Wǒ kàndào yīfu zài dǎzhé, yúshì mǎi le liǎng jiàn.",
-          "en": "I saw the clothes were on sale, so I bought two."
+          "en": "{w:I saw the clothes were on sale}, {x:so} {o:I bought two}."
         },
         {
           "p": [
@@ -3378,7 +3378,7 @@
             ]
           ],
           "py": "Péngyou shuō zhè bù diànyǐng hěn hǎokàn, yúshì wǒ yě qù kàn le.",
-          "en": "A friend said this film was good, so I went to see it too."
+          "en": "{w:A friend said this film was good}, {x:so} {o:I went to see it too}."
         },
         {
           "p": [
@@ -3404,7 +3404,7 @@
             ]
           ],
           "py": "Tā zhǎo bu dào yàoshi, yúshì gěi qīzi dǎ le diànhuà.",
-          "en": "He couldn't find his keys, so he called his wife."
+          "en": "{w:He could not find his keys}, {x:so} {o:he called his wife}."
         }
       ],
       "watch": {
@@ -3494,7 +3494,7 @@
             ]
           ],
           "py": "Nǐ kàn qǐlái yǒudiǎn lèi.",
-          "en": "You look a bit tired."
+          "en": "{w:You} {v:look} {o:a bit tired}."
         },
         {
           "p": [
@@ -3520,7 +3520,7 @@
             ]
           ],
           "py": "Zhège zhǔyi tīng qǐlái búcuò.",
-          "en": "That idea sounds good."
+          "en": "{w:This idea} {v:sounds} {o:good}."
         },
         {
           "p": [
@@ -3546,7 +3546,7 @@
             ]
           ],
           "py": "Tā kàn qǐlái zhǐ yǒu èrshí suì.",
-          "en": "He looks only twenty."
+          "en": "{w:He} {v:looks} {o:only twenty years old}."
         },
         {
           "p": [
@@ -3572,7 +3572,7 @@
             ]
           ],
           "py": "Zhège cài chī qǐlái yǒudiǎn tián.",
-          "en": "This dish tastes a little sweet."
+          "en": "{w:This dish} {v:tastes} {o:a little sweet}."
         },
         {
           "p": [
@@ -3598,7 +3598,7 @@
             ]
           ],
           "py": "Zhè duǒ huā wén qǐlái hěn xiāng.",
-          "en": "This flower smells lovely."
+          "en": "{w:This flower} {v:smells} {o:lovely}."
         }
       ],
       "watch": {
@@ -3690,7 +3690,7 @@
             ]
           ],
           "py": "Lián xiǎohái dōu zhīdào.",
-          "en": "Even kids know that."
+          "en": "{x:Even} {w:kids} {v:know} that."
         },
         {
           "p": [
@@ -3720,7 +3720,7 @@
             ]
           ],
           "py": "Zhè jiàn shì lián wǒ māma dōu zhīdào le.",
-          "en": "Even my mum knows about it now."
+          "en": "{x:Even} {w:my mum} {v:knows about it} now."
         },
         {
           "p": [
@@ -3746,7 +3746,7 @@
             ]
           ],
           "py": "Lián lǎoshī yě bú rènshi zhège zì.",
-          "en": "Even the teacher doesn't know this character."
+          "en": "{x:Even} {w:the teacher} {v:does not know this character}."
         },
         {
           "p": [
@@ -3776,7 +3776,7 @@
             ]
           ],
           "py": "Tā máng de lián fàn dōu méi shíjiān chī.",
-          "en": "He's so busy he doesn't even have time to eat."
+          "en": "He is so busy that he {v:does not} {x:even} {v:have time to eat} {w:a meal}."
         },
         {
           "p": [
@@ -3806,7 +3806,7 @@
             ]
           ],
           "py": "Wǒ lián yí ge zì yě méi tīng dǒng.",
-          "en": "I didn't understand a single word."
+          "en": "I {v:did not understand} {x:even} {w:a single word}."
         }
       ],
       "watch": {
