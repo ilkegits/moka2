@@ -232,6 +232,7 @@ window.SHI_NATIVE = {
   // started the app, before the app was ready to hear it. pinWidget: the home screen's own "add this widget?" question
   widget: ANDROID ? widget : null,
   streakWidget: ANDROID ? streakWidget : null,
+  streakArt,   // 3.45.334: the streak widgets' own picture, for the widget page of the welcome pages
   set onWidget(f) { wOpen = f; if (f && wTapped) { const what = wTapped; wTapped = false; f(what); } },   // f('word' | 'streak')
   // today's word scratched off the widget on the home screen ({ day, h, p, e, lv }, or null), and what to do when that is new
   get widgetSeen() { return wSeen; },
