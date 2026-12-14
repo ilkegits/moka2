@@ -434,7 +434,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .rd-sw.g .th{transform:translateX(100%)}
 .rd-in{animation:rdIn .3s ease both}
 @keyframes rdIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-/* Grammar notes (3.45.313): HSK 1-6 tiles, a level's list, a note page; notes to read, not practice */
+/* Grammar notes (3.45.313): HSK 1-6 tiles (3.45.354: and HSK 7-9), a level's list, a note page; notes to read, not practice */
 .gr-wait{min-height:60vh}
 .gr-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .gr-keep{margin-bottom:20px}
@@ -444,6 +444,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-pt::before{content:"";position:absolute;left:15px;top:44px;bottom:-12px;width:2px;border-radius:2px;background:rgba(120,95,60,.14)}
 .gr-pt:last-child::before{display:none}
 .gr-dot{position:relative;z-index:1;flex:none;width:32px;height:32px;margin-top:12px;border-radius:50%;display:grid;place-items:center;font:700 14px/1 var(--ui);background:var(--card);color:var(--ink-2);box-shadow:0 0 0 1.5px rgba(120,95,60,.2)}
+.gr-dot.wide{font-size:11px;letter-spacing:-.03em}   /* 3.45.354: HSK 7-9 */
 .gr-pc{flex:1;min-width:0;display:flex;flex-direction:column;padding:14px 16px;border-radius:16px;background:var(--card);box-shadow:0 0 0 1px rgba(120,95,60,.08),0 1px 2px rgba(70,45,20,.05)}
 .gr-pc small{font:700 12px/1 var(--ui);color:var(--seal)}
 .gr-pc b{margin-top:5px;font:700 19.5px/1.15 var(--display);letter-spacing:-.015em;color:var(--ink)}
@@ -10537,7 +10538,8 @@ const grEn = t => esc(t).replace(/\{([twvox]):([^{}]+)\}/g, (m, k, w) => `<span 
 const grDoneBtn = id => db.gram.read[id]
   ? `<button class="gr-learned" data-act="gr-done" data-id="${esc(id)}" aria-pressed="true">${GR_TICK}Learned<small>Tap to undo</small></button>`
   : `<button class="btn btn-jade gr-done" data-act="gr-done" data-id="${esc(id)}">Mark as learned</button>`;
-const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5, 6];
+const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5, 6, 7];   // 3.45.354: 7 is the HSK 7-9 band (grammar/hsk7.json)
+const grL = l => l === 7 ? '7-9' : l;   // how a level is named on screen
 function loadGram() {
   return GR.p ||= Promise.all(GR_LV.map(l => fetch(`grammar/hsk${l}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
     .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
@@ -10546,7 +10548,7 @@ function loadGram() {
 const grHas = () => GR_LV.some(l => GR.lv[l]);
 const grHtml = s => esc(s).replace(/&lt;(\/?)(b|u)&gt;/g, '<$1$2>');   // the notes may mark words with <b> and <u>, nothing else
 const grPlain = s => String(s || '').replace(/<\/?[bu]>/g, '');
-const grMe = () => Math.min(6, Math.max(1, db.prefs.level || 1));
+const grMe = () => Math.min(7, Math.max(1, db.prefs.level || 1));
 const grZh = s => /[\u3400-\u9fff]/.test(s);
 function grNote(id) { for (const l of GR_LV) { const d = GR.lv[l], i = d ? d.notes.findIndex(n => n.id === id) : -1; if (i >= 0) return { n: d.notes[i], lv: l, i, d }; } return null; }
 /* 3.45.316 (ilkem: "let me not see all the colors ... the title is the most important thing"): a level's list shows each
@@ -10574,8 +10576,8 @@ function GramHome() {
   let g = db.gram.last && grNote(db.gram.last), head = 'Keep reading';
   if (!g) { const d = GR.lv[me] || GR.lv[1], n = d?.notes.find(n => !db.gram.read[n.id]); if (n) { g = grNote(n.id); head = 'Start here'; } }
   const lv = GR_LV.filter(l => GR.lv[l]).map(l => { const d = GR.lv[l], c = d.notes.length, r = d.notes.filter(n => db.gram.read[n.id]).length;
-    return `<button class="gr-pt" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${l}, ${esc(d.name)}, ${r ? `${r} of ${c} learned` : plural(c, 'note')}"><span class="gr-dot" aria-hidden="true">${l}</span>
-      <span class="gr-pc"><small>HSK ${l}</small><b>${esc(d.name)}</b><span lang="zh">${esc(d.sample)}</span><i>${r ? `${r} of ${c} learned` : plural(c, 'note')}</i></span></button>`; }).join('');
+    return `<button class="gr-pt" data-act="gr-lv" data-lv="${l}" aria-label="HSK ${grL(l)}, ${esc(d.name)}, ${r ? `${r} of ${c} learned` : plural(c, 'note')}"><span class="gr-dot${l === 7 ? ' wide' : ''}" aria-hidden="true">${grL(l)}</span>
+      <span class="gr-pc"><small>HSK ${grL(l)}</small><b>${esc(d.name)}</b><span lang="zh">${esc(d.sample)}</span><i>${r ? `${r} of ${c} learned` : plural(c, 'note')}</i></span></button>`; }).join('');
   return `${g ? `<div class="group gr-keep"><button class="row gr-row" data-act="gr-note" data-id="${esc(g.n.id)}"><span class="row-main"><span class="row-s">${head}</span><span class="row-t">${esc(g.n.title)}</span>
       </span><span class="chev">${I.chev}</span></button></div>` : ''}<div class="gr-path">${lv}</div>`;
 }
@@ -10592,13 +10594,13 @@ function grSide(s) {
 }
 /* #/grammar/<level>: the list of a level's notes; #/grammar/<level>/<note>: one note */
 function GramView() {
-  const lv = S.gLv, d = GR.lv[lv], back = `<header class="bar"><button class="icon-btn" data-act="gr-back" aria-label="Back">${I.back}</button><div class="bar-title">${S.gId ? `HSK ${lv}` : ''}</div><div style="width:42px"></div></header>`;
+  const lv = S.gLv, d = GR.lv[lv], back = `<header class="bar"><button class="icon-btn" data-act="gr-back" aria-label="Back">${I.back}</button><div class="bar-title">${S.gId ? `HSK ${grL(lv)}` : ''}</div><div style="width:42px"></div></header>`;
   if (!d) return `<div class="screen">${back}<div class="gr-wait" aria-busy="true"></div></div>`;
   const g = S.gId && grNote(S.gId);
   if (!g || g.lv !== lv) {
     const r = d.notes.filter(n => db.gram.read[n.id]).length;
     return `<div class="screen fade-in">${back}
-      <section class="deck-hero"><div class="eyebrow">Grammar</div><h1 class="deck-title">HSK ${lv}</h1><div class="muted">${esc(d.name)} · ${plural(d.notes.length, 'note')}${r ? ` · ${r} learned` : ''}</div></section>
+      <section class="deck-hero"><div class="eyebrow">Grammar</div><h1 class="deck-title">HSK ${grL(lv)}</h1><div class="muted">${esc(d.name)} · ${plural(d.notes.length, 'note')}${r ? ` · ${r} learned` : ''}</div></section>
       <div class="group">${d.notes.map(n => `<button class="row gr-row" data-act="gr-note" data-id="${esc(n.id)}"><span class="row-main"><span class="row-t">${esc(n.title)}</span><span class="gr-sub">${esc(grFirst(n.rule))}</span></span>
         ${db.gram.read[n.id] ? `<span class="gr-ok" aria-label="Learned">${GR_TICK.replace('stroke-width="3.2"', 'stroke-width="2.4"')}</span>` : `<span class="chev">${I.chev}</span>`}</button>`).join('')}</div></div>`;
   }
@@ -17794,7 +17796,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.353';
+const APP_VERSION = '3.45.354';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -20073,9 +20075,9 @@ function plusPrices() {   // the shop's prices, or the buyer's country's list un
    Motion (ilkem: "make it look premium"): 好 writes itself, the word cards drift in and keep floating a little, the
    notification drops in like a real one, each tick draws itself, the "7 days free" tag pops. */
 /* 3.45.350 (ilkem: "say unlimited decks, bc u can make unlimited decks + ready made decks, unlimited reading too, and also grammar lessons"):
-   what Plus gives that Free doesn't (FREE: 1 deck of 15 cards, 1 story). Grammar says HSK 1 to 6 because grammar/ has notes for those six levels only */
+   what Plus gives that Free doesn't (FREE: 1 deck of 15 cards, 1 story). 3.45.354: grammar now reaches HSK 7-9 (grammar/hsk7.json), 110 notes in all */
 const PF_BENS = [['Unlimited decks', 'Make as many as you like, plus 77 ready-made topic decks'], ['Unlimited reading', 'A new story any time, made from your words'],
-  ['Grammar, HSK 1 to 6', '94 short lessons with examples you can hear'], ['No daily limits', 'Cards, writing and dictionary drawing, as much as you like']];
+  ['Grammar, HSK 1 to 9', '110 short lessons with examples you can hear'], ['No daily limits', 'Cards, writing and dictionary drawing, as much as you like']];
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();

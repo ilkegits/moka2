@@ -1,0 +1,2711 @@
+{
+  "level": 7,
+  "name": "Written Chinese",
+  "sample": "就…而言",
+  "notes": [
+    {
+      "id": "h7-conger",
+      "title": "从而: and in this way, thereby",
+      "tag": "Result",
+      "rule": "An action or cause first, then <b>从而</b> + the result it brings about: thereby, and in this way. It links two halves of one written sentence, and the subject is not said again.",
+      "chips": [
+        [
+          "v",
+          "Action"
+        ],
+        [
+          "x",
+          "从而"
+        ],
+        [
+          "o",
+          "Result"
+        ]
+      ],
+      "pattern": [
+        [
+          "v",
+          "Action",
+          "what was done"
+        ],
+        [
+          "x",
+          "Thereby",
+          "",
+          "从而",
+          "cóng'ér"
+        ],
+        [
+          "o",
+          "Result",
+          "what it brings about"
+        ]
+      ],
+      "extra": {
+        "title": "Compare 所以",
+        "text": "所以 is the everyday \"so\". 从而 is written and links an action to the result it produces, usually with one subject for both halves."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "他们",
+              ""
+            ],
+            [
+              "改进了方法",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "从而",
+              "x"
+            ],
+            [
+              "提高了效率",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tāmen gǎijìnle fāngfǎ, cóng'ér tígāole xiàolǜ.",
+          "en": "They {v:improved their methods} and {x:thereby} {o:raised their efficiency}."
+        },
+        {
+          "p": [
+            [
+              "她",
+              ""
+            ],
+            [
+              "坚持每天写字",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "从而",
+              "x"
+            ],
+            [
+              "记住了很多汉字",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā jiānchí měitiān xiě zì, cóng'ér jìzhùle hěn duō Hànzì.",
+          "en": "She {v:kept writing every day} and {x:in this way} {o:remembered a great many characters}."
+        },
+        {
+          "p": [
+            [
+              "公司",
+              ""
+            ],
+            [
+              "降低了价格",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "从而",
+              "x"
+            ],
+            [
+              "吸引了更多顾客",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Gōngsī jiàngdīle jiàgé, cóng'ér xīyǐnle gèng duō gùkè.",
+          "en": "The company {v:lowered its prices} and {x:so} {o:drew in more customers}."
+        },
+        {
+          "p": [
+            [
+              "通过阅读了解别人的生活",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "从而",
+              "x"
+            ],
+            [
+              "更好地理解世界",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tōngguò yuèdú liǎojiě biérén de shēnghuó, cóng'ér gèng hǎo de lǐjiě shìjiè.",
+          "en": "{v:Learning about other lives through reading} helps us {x:in turn} {o:understand the world better}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "因为下雨，从而比赛取消了。"
+        ],
+        "yes": [
+          "因为下雨，所以比赛取消了。"
+        ],
+        "why": "从而 follows an action that brings the result about. It does not pair with 因为; for a plain reason and result, use 所以."
+      },
+      "find": "，从而"
+    },
+    {
+      "id": "h7-jiner",
+      "title": "进而: and then, going further",
+      "tag": "Linking",
+      "rule": "A first step, then <b>进而</b> + a bigger step that builds on it: and then, going one step further. Common in writing about plans, studies and changes.",
+      "chips": [
+        [
+          "v",
+          "First step"
+        ],
+        [
+          "x",
+          "进而"
+        ],
+        [
+          "o",
+          "Next step"
+        ]
+      ],
+      "pattern": [
+        [
+          "v",
+          "First step",
+          "what happens first"
+        ],
+        [
+          "x",
+          "Going further",
+          "",
+          "进而",
+          "jìn'ér"
+        ],
+        [
+          "o",
+          "Next step",
+          "a bigger step on top"
+        ]
+      ],
+      "extra": {
+        "title": "进而 or 从而",
+        "text": "从而 gives the result of what came before. 进而 adds a further step: one thing is done, then something bigger is built on it."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "先",
+              ""
+            ],
+            [
+              "了解问题",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "进而",
+              "x"
+            ],
+            [
+              "找到解决的办法",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Xiān liǎojiě wèntí, jìn'ér zhǎodào jiějué de bànfǎ.",
+          "en": "First {v:understand the problem}, {x:then go on to} {o:find a way to solve it}."
+        },
+        {
+          "p": [
+            [
+              "他从",
+              ""
+            ],
+            [
+              "喜欢中国菜",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "进而",
+              "x"
+            ],
+            [
+              "对中国文化产生了兴趣",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā cóng xǐhuan Zhōngguó cài, jìn'ér duì Zhōngguó wénhuà chǎnshēngle xìngqù.",
+          "en": "He went from {v:liking Chinese food} {x:on to} {o:a real interest in Chinese culture}."
+        },
+        {
+          "p": [
+            [
+              "这个问题如果不解决，会",
+              ""
+            ],
+            [
+              "影响学生的成绩",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "进而",
+              "x"
+            ],
+            [
+              "影响他们的未来",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège wèntí rúguǒ bù jiějué, huì yǐngxiǎng xuésheng de chéngjì, jìn'ér yǐngxiǎng tāmen de wèilái.",
+          "en": "If this problem is not solved, it will {v:hurt the students' results} {x:and in turn} {o:their future}."
+        },
+        {
+          "p": [
+            [
+              "我们要先",
+              ""
+            ],
+            [
+              "提高质量",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "进而",
+              "x"
+            ],
+            [
+              "扩大市场",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen yào xiān tígāo zhìliàng, jìn'ér kuòdà shìchǎng.",
+          "en": "We must first {v:raise the quality}, {x:and then go on to} {o:grow the market}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "他学会了普通话，进而他很高兴。"
+        ],
+        "yes": [
+          "他学会了普通话，进而开始学习粤语。"
+        ],
+        "why": "进而 leads to a further step forward, not to a feeling. For \"so he was happy\", use 所以."
+      },
+      "find": "进而"
+    },
+    {
+      "id": "h7-yibian",
+      "title": "以便: so that it is easier to",
+      "tag": "Purpose",
+      "rule": "Do something, then <b>以便</b> + what it makes possible or easier: so that, in order to. It comes in the second half of the sentence, after the action.",
+      "chips": [
+        [
+          "v",
+          "Action"
+        ],
+        [
+          "x",
+          "以便"
+        ],
+        [
+          "o",
+          "What it allows"
+        ]
+      ],
+      "pattern": [
+        [
+          "v",
+          "Action",
+          "what you do"
+        ],
+        [
+          "x",
+          "So that",
+          "",
+          "以便",
+          "yǐbiàn"
+        ],
+        [
+          "o",
+          "What it allows",
+          "what gets easier"
+        ]
+      ],
+      "extra": {
+        "title": "以便 or 以免",
+        "text": "以便 (this level) + what you want to make easier. 以免 (HSK 5) + what you want to avoid. 带上地图，以便找路. 带上地图，以免迷路."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "请",
+              ""
+            ],
+            [
+              "留下电话号码",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以便",
+              "x"
+            ],
+            [
+              "我们联系你",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Qǐng liúxià diànhuà hàomǎ, yǐbiàn wǒmen liánxì nǐ.",
+          "en": "Please {v:leave your phone number} {x:so that} {o:we can contact you}."
+        },
+        {
+          "p": [
+            [
+              "他",
+              ""
+            ],
+            [
+              "把重要的词写在本子上",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以便",
+              "x"
+            ],
+            [
+              "复习",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bǎ zhòngyào de cí xiě zài běnzi shang, yǐbiàn fùxí.",
+          "en": "He {v:writes the important words in a notebook} {x:so that} {o:he can review them}."
+        },
+        {
+          "p": [
+            [
+              "我们",
+              ""
+            ],
+            [
+              "提前出发",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以便",
+              "x"
+            ],
+            [
+              "早点到机场",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒmen tíqián chūfā, yǐbiàn zǎodiǎn dào jīchǎng.",
+          "en": "We {v:set off ahead of time} {x:so as to} {o:reach the airport early}."
+        },
+        {
+          "p": [
+            [
+              "会议资料",
+              ""
+            ],
+            [
+              "已经发给大家",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "以便",
+              "x"
+            ],
+            [
+              "提前准备",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Huìyì zīliào yǐjīng fā gěi dàjiā, yǐbiàn tíqián zhǔnbèi.",
+          "en": "The meeting papers {v:have gone out to everyone} {x:so that} {o:they can prepare in advance}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "以便学好中文，我每天练习。"
+        ],
+        "yes": [
+          "为了学好中文，我每天练习。"
+        ],
+        "why": "以便 comes in the second half, after the action it explains. To put the goal first, use 为了."
+      },
+      "find": "，以便"
+    },
+    {
+      "id": "h7-naizhi",
+      "title": "乃至: and even, up to",
+      "tag": "Adding",
+      "rule": "Nearer items first, then <b>乃至</b> + the widest or most striking one: and even, and up to. It stretches a list or a range to its furthest point.",
+      "chips": [
+        [
+          "w",
+          "Nearer range"
+        ],
+        [
+          "x",
+          "乃至"
+        ],
+        [
+          "o",
+          "Widest range"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Nearer range",
+          "the closer items"
+        ],
+        [
+          "x",
+          "And even",
+          "",
+          "乃至",
+          "nǎizhì"
+        ],
+        [
+          "o",
+          "Widest range",
+          "the furthest one"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "这件事影响了",
+              ""
+            ],
+            [
+              "整个城市",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "乃至",
+              "x"
+            ],
+            [
+              "全国",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè jiàn shì yǐngxiǎngle zhěnggè chéngshì, nǎizhì quánguó.",
+          "en": "This affected {w:the whole city}, {x:and even} {o:the whole country}."
+        },
+        {
+          "p": [
+            [
+              "他的书在",
+              ""
+            ],
+            [
+              "中国",
+              "w"
+            ],
+            [
+              "乃至",
+              "x"
+            ],
+            [
+              "世界",
+              "o"
+            ],
+            [
+              "都很有名。",
+              ""
+            ]
+          ],
+          "py": "Tā de shū zài Zhōngguó nǎizhì shìjiè dōu hěn yǒumíng.",
+          "en": "His books are famous {w:in China} {x:and even} {o:around the world}."
+        },
+        {
+          "p": [
+            [
+              "学好一门语言要",
+              ""
+            ],
+            [
+              "几个月、几年",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "乃至",
+              "x"
+            ],
+            [
+              "一辈子",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Xuéhǎo yì mén yǔyán yào jǐ ge yuè, jǐ nián, nǎizhì yíbèizi.",
+          "en": "Mastering a language takes {w:months, years}, {x:or even} {o:a lifetime}."
+        },
+        {
+          "p": [
+            [
+              "这种做法对",
+              ""
+            ],
+            [
+              "个人、家庭",
+              "w"
+            ],
+            [
+              "乃至",
+              "x"
+            ],
+            [
+              "社会",
+              "o"
+            ],
+            [
+              "都有好处。",
+              ""
+            ]
+          ],
+          "py": "Zhè zhǒng zuòfǎ duì gèrén, jiātíng nǎizhì shèhuì dōu yǒu hǎochù.",
+          "en": "This approach is good for {w:individuals and families}, {x:and even} {o:society as a whole}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "这件事影响了全国，乃至我们的城市。"
+        ],
+        "yes": [
+          "这件事影响了我们的城市，乃至全国。"
+        ],
+        "why": "乃至 goes from small to big: the item after it is the widest or the most surprising one."
+      },
+      "find": "乃至"
+    },
+    {
+      "id": "h7-tangruo",
+      "title": "倘若: if (formal)",
+      "tag": "Condition",
+      "rule": "<b>倘若</b> + a condition, then the result, often with <b>就</b>: if, supposing that. It means the same as 如果, but belongs to writing and formal speech.",
+      "chips": [
+        [
+          "x",
+          "倘若"
+        ],
+        [
+          "t",
+          "Condition"
+        ],
+        [
+          "o",
+          "Result"
+        ]
+      ],
+      "pattern": [
+        [
+          "x",
+          "If",
+          "",
+          "倘若",
+          "tǎngruò"
+        ],
+        [
+          "t",
+          "Condition",
+          "what might happen"
+        ],
+        [
+          "o",
+          "Result",
+          "what follows then"
+        ]
+      ],
+      "extra": {
+        "title": "From everyday to formal",
+        "text": "Four ways to say \"if\", from the most spoken to the most written. All of them can take 就 in the second half.",
+        "ladder": [
+          "要是",
+          "如果",
+          "假如",
+          "倘若"
+        ]
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "倘若",
+              "x"
+            ],
+            [
+              "明天下雨",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "比赛就改到下周",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tǎngruò míngtiān xià yǔ, bǐsài jiù gǎi dào xià zhōu.",
+          "en": "{x:If} {t:it rains tomorrow}, {o:the match will move to next week}."
+        },
+        {
+          "p": [
+            [
+              "倘若",
+              "x"
+            ],
+            [
+              "你有什么问题",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "请随时告诉我",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tǎngruò nǐ yǒu shénme wèntí, qǐng suíshí gàosu wǒ.",
+          "en": "{x:Should} {t:you have any questions}, {o:please tell me at any time}."
+        },
+        {
+          "p": [
+            [
+              "倘若",
+              "x"
+            ],
+            [
+              "没有大家的帮助",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们不可能成功",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tǎngruò méiyǒu dàjiā de bāngzhù, wǒmen bù kěnéng chénggōng.",
+          "en": "{x:Had it not been for} {t:everyone's help}, {o:we could never have succeeded}."
+        },
+        {
+          "p": [
+            [
+              "倘若",
+              "x"
+            ],
+            [
+              "他知道真相",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "一定会很生气",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tǎngruò tā zhīdào zhēnxiàng, yídìng huì hěn shēngqì.",
+          "en": "{x:If} {t:he knew the truth}, {o:he would certainly be very angry}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "倘若你饿了，我们去吃饭吧！"
+        ],
+        "yes": [
+          "要是你饿了，我们去吃饭吧！"
+        ],
+        "why": "倘若 sounds bookish in a chat between friends. In everyday talk, say 要是 or 如果."
+      },
+      "find": "倘若"
+    },
+    {
+      "id": "h7-fanshi-dou",
+      "title": "凡是…都: every, any and all",
+      "tag": "Emphasis",
+      "rule": "<b>凡是</b> + a group, then <b>都</b> + what is true of every one of them: every, anyone who, anything that. It leaves no exceptions.",
+      "chips": [
+        [
+          "x",
+          "凡是"
+        ],
+        [
+          "w",
+          "Group"
+        ],
+        [
+          "x",
+          "都"
+        ],
+        [
+          "o",
+          "What holds"
+        ]
+      ],
+      "pattern": [
+        [
+          "x",
+          "Every",
+          "",
+          "凡是",
+          "fánshì"
+        ],
+        [
+          "w",
+          "Group",
+          "who or what it covers"
+        ],
+        [
+          "x",
+          "All",
+          "",
+          "都",
+          "dōu"
+        ],
+        [
+          "o",
+          "What holds",
+          "true for all of them"
+        ]
+      ],
+      "extra": {
+        "title": "凡是 or 所有",
+        "text": "所有 + a noun is the plain \"all the\". 凡是 + a whole description (anyone who…, anything that…) is stronger and a little formal."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "凡是",
+              "x"
+            ],
+            [
+              "来过这里的人",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "说好",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Fánshì láiguo zhèlǐ de rén dōu shuō hǎo.",
+          "en": "{w:Everyone who has been here} {o:says it is good}."
+        },
+        {
+          "p": [
+            [
+              "凡是",
+              "x"
+            ],
+            [
+              "他喜欢的书",
+              "w"
+            ],
+            [
+              "，他",
+              ""
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "会读好几遍",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Fánshì tā xǐhuan de shū, tā dōu huì dú hǎo jǐ biàn.",
+          "en": "{w:Any book he likes}, he {o:reads several times}."
+        },
+        {
+          "p": [
+            [
+              "凡是",
+              "x"
+            ],
+            [
+              "参加比赛的学生",
+              "w"
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "可以得到一份礼物",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Fánshì cānjiā bǐsài de xuésheng dōu kěyǐ dédào yí fèn lǐwù.",
+          "en": "{w:Every student who enters the contest} {o:gets a present}."
+        },
+        {
+          "p": [
+            [
+              "凡是",
+              "x"
+            ],
+            [
+              "重要的决定",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "都",
+              "x"
+            ],
+            [
+              "要大家一起讨论",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Fánshì zhòngyào de juédìng, dōu yào dàjiā yìqǐ tǎolùn.",
+          "en": "{w:Any important decision} {o:has to be discussed by everyone together}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "凡是来过的人说好。"
+        ],
+        "yes": [
+          "凡是来过的人都说好。"
+        ],
+        "why": "凡是 needs 都 (or 一律, 全) in the second half to close the \"all\". Without it, the sentence feels unfinished."
+      },
+      "find": "凡是[^。！？]{1,20}都"
+    },
+    {
+      "id": "h7-yilai-erlai",
+      "title": "一来…二来: for one thing… for another",
+      "tag": "Reason",
+      "rule": "<b>一来</b> + the first reason, <b>二来</b> + the second: for one thing… for another. It gives two reasons for one choice, in speech and in writing.",
+      "chips": [
+        [
+          "x",
+          "一来"
+        ],
+        [
+          "w",
+          "Reason one"
+        ],
+        [
+          "x",
+          "二来"
+        ],
+        [
+          "o",
+          "Reason two"
+        ]
+      ],
+      "pattern": [
+        [
+          "x",
+          "For one thing",
+          "",
+          "一来",
+          "yīlái"
+        ],
+        [
+          "w",
+          "Reason one",
+          "the first reason"
+        ],
+        [
+          "x",
+          "For another",
+          "",
+          "二来",
+          "èrlái"
+        ],
+        [
+          "o",
+          "Reason two",
+          "the second reason"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "我不想去，",
+              ""
+            ],
+            [
+              "一来",
+              "x"
+            ],
+            [
+              "太远",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "二来",
+              "x"
+            ],
+            [
+              "太贵",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ bù xiǎng qù, yīlái tài yuǎn, èrlái tài guì.",
+          "en": "I do not want to go: {x:for one thing} {w:it is too far}, {x:and for another} {o:it is too expensive}."
+        },
+        {
+          "p": [
+            [
+              "我每天走路上班，",
+              ""
+            ],
+            [
+              "一来",
+              "x"
+            ],
+            [
+              "锻炼身体",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "二来",
+              "x"
+            ],
+            [
+              "可以省钱",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ měitiān zǒulù shàngbān, yīlái duànliàn shēntǐ, èrlái kěyǐ shěng qián.",
+          "en": "I walk to work every day: {x:for one thing} {w:it keeps me fit}, {x:for another} {o:it saves money}."
+        },
+        {
+          "p": [
+            [
+              "这次去北京，",
+              ""
+            ],
+            [
+              "一来",
+              "x"
+            ],
+            [
+              "看看朋友",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "二来",
+              "x"
+            ],
+            [
+              "办点事",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè cì qù Běijīng, yīlái kànkan péngyou, èrlái bàn diǎn shì.",
+          "en": "This trip to Beijing is {x:partly} {w:to see friends} and {x:partly} {o:to get a few things done}."
+        },
+        {
+          "p": [
+            [
+              "他选这家公司，",
+              ""
+            ],
+            [
+              "一来",
+              "x"
+            ],
+            [
+              "离家近",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "二来",
+              "x"
+            ],
+            [
+              "工作有意思",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā xuǎn zhè jiā gōngsī, yīlái lí jiā jìn, èrlái gōngzuò yǒu yìsi.",
+          "en": "He chose this company {x:because} {w:it is close to home} {x:and because} {o:the work is interesting}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "我不想去，第一来太远，第二来太贵。"
+        ],
+        "yes": [
+          "我不想去，一来太远，二来太贵。"
+        ],
+        "why": "一来…二来 is a fixed pair, so 第 does not go in front. 第一…第二 is a separate way to count points."
+      },
+      "find": "一来[^。！？]{1,20}二来"
+    },
+    {
+      "id": "h7-jiu-eryan",
+      "title": "就…而言: as far as… is concerned",
+      "tag": "Viewpoint",
+      "rule": "<b>就</b> + a topic + <b>而言</b>, then your comment: as far as … is concerned, in terms of …. It limits what you say to one side of the matter.",
+      "chips": [
+        [
+          "x",
+          "就"
+        ],
+        [
+          "w",
+          "Topic"
+        ],
+        [
+          "x",
+          "而言"
+        ],
+        [
+          "o",
+          "Comment"
+        ]
+      ],
+      "pattern": [
+        [
+          "x",
+          "As for",
+          "",
+          "就",
+          "jiù"
+        ],
+        [
+          "w",
+          "Topic",
+          "the side you mean"
+        ],
+        [
+          "x",
+          "Is concerned",
+          "",
+          "而言",
+          "ér yán"
+        ],
+        [
+          "o",
+          "Comment",
+          "what you say about it"
+        ]
+      ],
+      "extra": {
+        "title": "Compare 对…来说",
+        "text": "对…来说 (HSK 5) gives a person's point of view: 对我来说. 就…而言 limits the talk to one side of things, such as price, transport or the situation. With a person, both work."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "就",
+              "x"
+            ],
+            [
+              "价格",
+              "w"
+            ],
+            [
+              "而言",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "这家店最便宜",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jiù jiàgé ér yán, zhè jiā diàn zuì piányi.",
+          "en": "{x:In terms of} {w:price}, {o:this shop is the cheapest}."
+        },
+        {
+          "p": [
+            [
+              "就",
+              "x"
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "而言",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "健康比钱重要",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jiù wǒ ér yán, jiànkāng bǐ qián zhòngyào.",
+          "en": "{x:As far as} {w:I} {x:am concerned}, {o:health matters more than money}."
+        },
+        {
+          "p": [
+            [
+              "就",
+              "x"
+            ],
+            [
+              "交通",
+              "w"
+            ],
+            [
+              "而言",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "住在市中心方便多了",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jiù jiāotōng ér yán, zhù zài shì zhōngxīn fāngbiàn duō le.",
+          "en": "{x:When it comes to} {w:getting around}, {o:living in the city centre is much easier}."
+        },
+        {
+          "p": [
+            [
+              "就",
+              "x"
+            ],
+            [
+              "目前的情况",
+              "w"
+            ],
+            [
+              "而言",
+              "x"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "我们还不能做决定",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jiù mùqián de qíngkuàng ér yán, wǒmen hái bù néng zuò juédìng.",
+          "en": "{x:Given} {w:the situation as it stands}, {o:we cannot make a decision yet}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "就价格而说，这家店最便宜。"
+        ],
+        "yes": [
+          "就价格而言，这家店最便宜。"
+        ],
+        "why": "而言 is a fixed written ending. It does not change into 而说 or 来说."
+      },
+      "find": "就[^。！？，]{1,12}而言"
+    },
+    {
+      "id": "h7-wei-suo",
+      "title": "为…所: is done by (written passive)",
+      "tag": "Formal",
+      "rule": "The receiver first, then <b>为</b> + the doer + <b>所</b> + a verb: is …ed by. A written passive, often with verbs like 熟悉, 喜爱, 接受 and 感动.",
+      "chips": [
+        [
+          "w",
+          "Receiver"
+        ],
+        [
+          "x",
+          "为"
+        ],
+        [
+          "t",
+          "Doer"
+        ],
+        [
+          "x",
+          "所"
+        ],
+        [
+          "v",
+          "Verb"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Receiver",
+          "what it happens to"
+        ],
+        [
+          "x",
+          "By",
+          "",
+          "为",
+          "wéi"
+        ],
+        [
+          "t",
+          "Doer",
+          "who does it"
+        ],
+        [
+          "x",
+          "Marker",
+          "",
+          "所",
+          "suǒ"
+        ],
+        [
+          "v",
+          "Verb",
+          "what is done"
+        ]
+      ],
+      "extra": {
+        "title": "为…所 or 被",
+        "text": "被 is the everyday passive and can leave out who did it. 为…所 is written, sounds weighty, and always says who did it."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "这个故事",
+              "w"
+            ],
+            [
+              "为",
+              "x"
+            ],
+            [
+              "很多人",
+              "t"
+            ],
+            [
+              "所",
+              "x"
+            ],
+            [
+              "熟悉",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège gùshi wéi hěn duō rén suǒ shúxī.",
+          "en": "{w:This story} {v:is familiar} {x:to} {t:many people}."
+        },
+        {
+          "p": [
+            [
+              "他的作品",
+              "w"
+            ],
+            [
+              "为",
+              "x"
+            ],
+            [
+              "大家",
+              "t"
+            ],
+            [
+              "所",
+              "x"
+            ],
+            [
+              "喜爱",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā de zuòpǐn wéi dàjiā suǒ xǐ'ài.",
+          "en": "{w:His work} {v:is loved} {x:by} {t:everyone}."
+        },
+        {
+          "p": [
+            [
+              "这种看法",
+              "w"
+            ],
+            [
+              "已经",
+              ""
+            ],
+            [
+              "为",
+              "x"
+            ],
+            [
+              "大多数人",
+              "t"
+            ],
+            [
+              "所",
+              "x"
+            ],
+            [
+              "接受",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhè zhǒng kànfǎ yǐjīng wéi dà duōshù rén suǒ jiēshòu.",
+          "en": "{w:This view} has {v:been accepted} {x:by} {t:most people}."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "不",
+              ""
+            ],
+            [
+              "为",
+              "x"
+            ],
+            [
+              "别人的话",
+              "t"
+            ],
+            [
+              "所",
+              "x"
+            ],
+            [
+              "影响",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bù wéi biérén de huà suǒ yǐngxiǎng.",
+          "en": "{w:She} is not {v:swayed} {x:by} {t:what other people say}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "这个故事为所熟悉。"
+        ],
+        "yes": [
+          "这个故事为很多人所熟悉。"
+        ],
+        "why": "Unlike 被, 为…所 always names the doer, between 为 and 所."
+      },
+      "find": "为[^。！？，]{1,10}所(?![以有在谓])"
+    },
+    {
+      "id": "h7-yousuo",
+      "title": "有所: somewhat, to some degree",
+      "tag": "Degree",
+      "rule": "<b>有所</b> + a two-syllable verb: somewhat, to some degree. It says a change happened, but not a big one. Common with 提高, 改善, 增加, 减少 and 了解.",
+      "chips": [
+        [
+          "w",
+          "What changes"
+        ],
+        [
+          "x",
+          "有所"
+        ],
+        [
+          "v",
+          "Change"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "What changes",
+          "the thing or person"
+        ],
+        [
+          "x",
+          "Somewhat",
+          "",
+          "有所",
+          "yǒusuǒ"
+        ],
+        [
+          "v",
+          "Change",
+          "a two-syllable verb"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "最近",
+              ""
+            ],
+            [
+              "天气",
+              "w"
+            ],
+            [
+              "有所",
+              "x"
+            ],
+            [
+              "好转",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zuìjìn tiānqì yǒusuǒ hǎozhuǎn.",
+          "en": "Lately {w:the weather} has {v:got better} {x:a little}."
+        },
+        {
+          "p": [
+            [
+              "他的中文水平",
+              "w"
+            ],
+            [
+              "有所",
+              "x"
+            ],
+            [
+              "提高",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā de Zhōngwén shuǐpíng yǒusuǒ tígāo.",
+          "en": "{w:His level of Chinese} has {v:improved} {x:somewhat}."
+        },
+        {
+          "p": [
+            [
+              "今年的价格",
+              "w"
+            ],
+            [
+              "比去年",
+              ""
+            ],
+            [
+              "有所",
+              "x"
+            ],
+            [
+              "增加",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Jīnnián de jiàgé bǐ qùnián yǒusuǒ zēngjiā.",
+          "en": "{w:Prices this year} have {v:gone up} {x:a little} on last year."
+        },
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "对这个城市的历史",
+              ""
+            ],
+            [
+              "有所",
+              "x"
+            ],
+            [
+              "了解",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wǒ duì zhège chéngshì de lìshǐ yǒusuǒ liǎojiě.",
+          "en": "{w:I} {v:know} {x:a little} about the history of this city."
+        }
+      ],
+      "watch": {
+        "no": [
+          "他的中文有所好。"
+        ],
+        "yes": [
+          "他的中文有所提高。"
+        ],
+        "why": "有所 is followed by a two-syllable verb such as 提高, 改善 or 了解, not by a one-syllable describing word like 好."
+      },
+      "find": "有所(?![以谓])"
+    },
+    {
+      "id": "h7-wufei",
+      "title": "无非: nothing more than",
+      "tag": "Attitude",
+      "rule": "<b>无非</b> + what something really is, often with <b>是</b> or <b>就是</b>: nothing more than, merely. It makes something sound smaller or simpler than it seems.",
+      "chips": [
+        [
+          "w",
+          "Topic"
+        ],
+        [
+          "x",
+          "无非"
+        ],
+        [
+          "o",
+          "What it is"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Topic",
+          "what you talk about"
+        ],
+        [
+          "x",
+          "Nothing but",
+          "",
+          "无非",
+          "wúfēi"
+        ],
+        [
+          "o",
+          "What it is",
+          "the simple truth"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "他",
+              ""
+            ],
+            [
+              "说了这么多",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "无非",
+              "x"
+            ],
+            [
+              "是想借钱",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā shuōle zhème duō, wúfēi shì xiǎng jiè qián.",
+          "en": "He {w:said so much}, but it was {x:only} {o:because he wanted to borrow money}."
+        },
+        {
+          "p": [
+            [
+              "周末",
+              "w"
+            ],
+            [
+              "我",
+              ""
+            ],
+            [
+              "无非",
+              "x"
+            ],
+            [
+              "就是看看书、散散步",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhōumò wǒ wúfēi jiùshì kànkan shū, sànsan bù.",
+          "en": "{w:At the weekend} I do {x:nothing more than} {o:read a little and go for walks}."
+        },
+        {
+          "p": [
+            [
+              "考试",
+              "w"
+            ],
+            [
+              "无非",
+              "x"
+            ],
+            [
+              "是检查你学了什么",
+              "o"
+            ],
+            [
+              "，别太紧张。",
+              ""
+            ]
+          ],
+          "py": "Kǎoshì wúfēi shì jiǎnchá nǐ xuéle shénme, bié tài jǐnzhāng.",
+          "en": "{w:An exam} is {x:just} {o:a check of what you have learned}, so do not be too nervous."
+        },
+        {
+          "p": [
+            [
+              "大家",
+              ""
+            ],
+            [
+              "吵来吵去",
+              "w"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "无非",
+              "x"
+            ],
+            [
+              "是为了一点小事",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Dàjiā chǎo lái chǎo qù, wúfēi shì wèile yìdiǎn xiǎoshì.",
+          "en": "{w:All that arguing} was {x:only} {o:over a small matter}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "这无非是一件大事。"
+        ],
+        "yes": [
+          "这无非是一件小事。"
+        ],
+        "why": "无非 makes things sound small: just, merely. It clashes with words that make them sound big or important."
+      },
+      "find": "无非"
+    },
+    {
+      "id": "h7-bufang",
+      "title": "不妨: might as well, why not",
+      "tag": "Suggesting",
+      "rule": "<b>不妨</b> + a verb: there is no harm in, you might as well. A soft, friendly suggestion to try something.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "不妨"
+        ],
+        [
+          "v",
+          "Try this"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Who",
+          "who could try it"
+        ],
+        [
+          "x",
+          "Might as well",
+          "",
+          "不妨",
+          "bùfáng"
+        ],
+        [
+          "v",
+          "Try this",
+          "the suggestion"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "你",
+              "w"
+            ],
+            [
+              "不妨",
+              "x"
+            ],
+            [
+              "试试这个方法",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Nǐ bùfáng shìshi zhège fāngfǎ.",
+          "en": "{w:You} {x:might as well} {v:give this method a try}."
+        },
+        {
+          "p": [
+            [
+              "有什么想法，",
+              ""
+            ],
+            [
+              "不妨",
+              "x"
+            ],
+            [
+              "说出来",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Yǒu shénme xiǎngfǎ, bùfáng shuō chūlái.",
+          "en": "If you have any ideas, {x:feel free to} {v:say them}."
+        },
+        {
+          "p": [
+            [
+              "时间还早，",
+              ""
+            ],
+            [
+              "我们",
+              "w"
+            ],
+            [
+              "不妨",
+              "x"
+            ],
+            [
+              "走路回去",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Shíjiān hái zǎo, wǒmen bùfáng zǒulù huíqù.",
+          "en": "It is still early, so {w:we} {x:may as well} {v:walk back}."
+        },
+        {
+          "p": [
+            [
+              "如果",
+              ""
+            ],
+            [
+              "你",
+              "w"
+            ],
+            [
+              "累了，",
+              ""
+            ],
+            [
+              "不妨",
+              "x"
+            ],
+            [
+              "休息一下",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Rúguǒ nǐ lèi le, bùfáng xiūxi yíxià.",
+          "en": "If {w:you} are tired, {x:why not} {v:rest for a while}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "你一定不妨去看看。"
+        ],
+        "yes": [
+          "你不妨去看看。"
+        ],
+        "why": "不妨 is gentle on purpose. Words like 一定 or 必须 turn it into an order and clash with it."
+      },
+      "find": "不妨"
+    },
+    {
+      "id": "h7-qi-bu-shi",
+      "title": "岂不是: would that not be…?",
+      "tag": "Rhetorical",
+      "rule": "A situation, then <b>岂不是</b> + a conclusion: would that not be…? It looks like a question but is a strong statement, and the speaker expects you to agree.",
+      "chips": [
+        [
+          "t",
+          "Situation"
+        ],
+        [
+          "x",
+          "岂不是"
+        ],
+        [
+          "o",
+          "Conclusion"
+        ]
+      ],
+      "pattern": [
+        [
+          "t",
+          "Situation",
+          "if this happens"
+        ],
+        [
+          "x",
+          "Would it not be",
+          "",
+          "岂不是",
+          "qǐ bú shì"
+        ],
+        [
+          "o",
+          "Conclusion",
+          "the obvious result"
+        ]
+      ],
+      "extra": {
+        "title": "Compare 难道",
+        "text": "难道 (HSK 4) questions something the speaker finds hard to believe. 岂不是 points to a conclusion that should be obvious. Both are rhetorical."
+      },
+      "examples": [
+        {
+          "p": [
+            [
+              "现在出发",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "岂不是",
+              "x"
+            ],
+            [
+              "太晚了",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Xiànzài chūfā, qǐ bú shì tài wǎn le?",
+          "en": "{t:If we leave now}, {x:will it not be} {o:too late}?"
+        },
+        {
+          "p": [
+            [
+              "你这么做",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "岂不是",
+              "x"
+            ],
+            [
+              "让大家失望",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Nǐ zhème zuò, qǐ bú shì ràng dàjiā shīwàng?",
+          "en": "{t:If you do that}, {x:will you not} {o:let everyone down}?"
+        },
+        {
+          "p": [
+            [
+              "他早就知道了，",
+              ""
+            ],
+            [
+              "我们再告诉他",
+              "t"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "岂不是",
+              "x"
+            ],
+            [
+              "多此一举",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Tā zǎo jiù zhīdào le, wǒmen zài gàosu tā, qǐ bú shì duō cǐ yì jǔ?",
+          "en": "He has known for ages, so {t:telling him again} {x:would just be} {o:wasted effort}."
+        },
+        {
+          "p": [
+            [
+              "东西这么便宜，",
+              ""
+            ],
+            [
+              "不买",
+              "t"
+            ],
+            [
+              "岂不是",
+              "x"
+            ],
+            [
+              "太可惜了",
+              "o"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Dōngxi zhème piányi, bù mǎi qǐ bú shì tài kěxī le?",
+          "en": "It is so cheap: {t:not buying it} {x:would be} {o:such a shame}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "你岂不是明天来？"
+        ],
+        "yes": [
+          "你明天来吗？"
+        ],
+        "why": "岂不是 is not a real question. It argues a point the listener should accept. To simply ask, use 吗."
+      },
+      "find": "岂不是"
+    },
+    {
+      "id": "h7-hechang",
+      "title": "何尝: when did… ever",
+      "tag": "Rhetorical",
+      "rule": "<b>何尝</b> + a verb: when did… ever? It firmly denies something. <b>何尝不</b> + a verb says the opposite: of course I do too. A written, rhetorical way of speaking.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "何尝"
+        ],
+        [
+          "v",
+          "Verb"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Who",
+          "the person"
+        ],
+        [
+          "x",
+          "When ever",
+          "",
+          "何尝",
+          "hécháng"
+        ],
+        [
+          "v",
+          "Verb",
+          "what is denied"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "我",
+              "w"
+            ],
+            [
+              "何尝",
+              "x"
+            ],
+            [
+              "不想去",
+              "v"
+            ],
+            [
+              "，只是没时间。",
+              ""
+            ]
+          ],
+          "py": "Wǒ hécháng bù xiǎng qù, zhǐshì méi shíjiān.",
+          "en": "{x:Of course} {w:I} {v:want to go}; I just do not have time."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "何尝",
+              "x"
+            ],
+            [
+              "说过这样的话",
+              "v"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Tā hécháng shuōguo zhèyàng de huà?",
+          "en": "{x:When did} {w:he} ever {v:say such a thing}?"
+        },
+        {
+          "p": [
+            [
+              "你以为我不累？",
+              ""
+            ],
+            [
+              "我",
+              "w"
+            ],
+            [
+              "何尝",
+              "x"
+            ],
+            [
+              "不累",
+              "v"
+            ],
+            [
+              "！",
+              ""
+            ]
+          ],
+          "py": "Nǐ yǐwéi wǒ bú lèi? Wǒ hécháng bú lèi!",
+          "en": "You think I am not tired? {x:Of course} {w:I} {v:am tired}!"
+        },
+        {
+          "p": [
+            [
+              "父母",
+              "w"
+            ],
+            [
+              "何尝",
+              "x"
+            ],
+            [
+              "不希望孩子过得好",
+              "v"
+            ],
+            [
+              "？",
+              ""
+            ]
+          ],
+          "py": "Fùmǔ hécháng bù xīwàng háizi guò de hǎo?",
+          "en": "{x:What} {w:parent} does {x:not} {v:want their child to have a good life}?"
+        }
+      ],
+      "watch": {
+        "no": [
+          "我何尝去过北京，去过三次。"
+        ],
+        "yes": [
+          "我何尝去过北京？一次也没去过。"
+        ],
+        "why": "何尝 without 不 denies: when did I ever? It cannot describe something that really happened."
+      },
+      "find": "何尝"
+    },
+    {
+      "id": "h7-buxi",
+      "title": "不惜: even at the cost of",
+      "tag": "Attitude",
+      "rule": "<b>不惜</b> + a high price, then the goal: not hesitate to, even at the cost of. Someone pays a real price on purpose to get what they want.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "不惜"
+        ],
+        [
+          "o",
+          "Price paid"
+        ],
+        [
+          "v",
+          "Goal"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Who",
+          "the person"
+        ],
+        [
+          "x",
+          "Not shy of",
+          "",
+          "不惜",
+          "bùxī"
+        ],
+        [
+          "o",
+          "Price paid",
+          "what it costs them"
+        ],
+        [
+          "v",
+          "Goal",
+          "what they want"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "为了",
+              ""
+            ],
+            [
+              "学好中文",
+              "v"
+            ],
+            [
+              "，",
+              ""
+            ],
+            [
+              "他",
+              "w"
+            ],
+            [
+              "不惜",
+              "x"
+            ],
+            [
+              "花很多钱",
+              "o"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Wèile xuéhǎo Zhōngwén, tā bùxī huā hěn duō qián.",
+          "en": "To {v:learn Chinese well}, {w:he} {x:did not mind} {o:spending a lot of money}."
+        },
+        {
+          "p": [
+            [
+              "她",
+              "w"
+            ],
+            [
+              "不惜",
+              "x"
+            ],
+            [
+              "一切代价",
+              "o"
+            ],
+            [
+              "保护孩子",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bùxī yíqiè dàijià bǎohù háizi.",
+          "en": "{w:She} would {v:protect her child} {x:at} {o:any cost}."
+        },
+        {
+          "p": [
+            [
+              "公司",
+              "w"
+            ],
+            [
+              "不惜",
+              "x"
+            ],
+            [
+              "降价",
+              "o"
+            ],
+            [
+              "，也要",
+              ""
+            ],
+            [
+              "留住老顾客",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Gōngsī bùxī jiàngjià, yě yào liúzhù lǎo gùkè.",
+          "en": "{w:The company} was {x:willing} {o:to cut prices} {v:to keep its regular customers}."
+        },
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "不惜",
+              "x"
+            ],
+            [
+              "熬夜",
+              "o"
+            ],
+            [
+              "，也要",
+              ""
+            ],
+            [
+              "把工作做完",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā bùxī áoyè, yě yào bǎ gōngzuò zuòwán.",
+          "en": "{w:He} would {x:even} {o:stay up all night} {v:to get the work done}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "为了省钱，他不惜坐公交车。"
+        ],
+        "yes": [
+          "为了省钱，他不惜走两个小时的路。"
+        ],
+        "why": "不惜 needs a real price: time, money, health or comfort. For an easy choice like taking the bus, it sounds odd."
+      },
+      "find": "不惜"
+    },
+    {
+      "id": "h7-dongbudong",
+      "title": "动不动就: at the slightest thing",
+      "tag": "Habit",
+      "rule": "<b>动不动就</b> + a verb: at the slightest thing, all too easily. It complains about something that happens far too often, usually something unwelcome.",
+      "chips": [
+        [
+          "w",
+          "Who"
+        ],
+        [
+          "x",
+          "动不动就"
+        ],
+        [
+          "v",
+          "What happens"
+        ]
+      ],
+      "pattern": [
+        [
+          "w",
+          "Who",
+          "who does it"
+        ],
+        [
+          "x",
+          "At every turn",
+          "",
+          "动不动就",
+          "dòngbudòng jiù"
+        ],
+        [
+          "v",
+          "What happens",
+          "the unwelcome habit"
+        ]
+      ],
+      "examples": [
+        {
+          "p": [
+            [
+              "他",
+              "w"
+            ],
+            [
+              "动不动就",
+              "x"
+            ],
+            [
+              "生气",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Tā dòngbudòng jiù shēngqì.",
+          "en": "{w:He} {v:gets angry} {x:at the slightest thing}."
+        },
+        {
+          "p": [
+            [
+              "这个孩子",
+              "w"
+            ],
+            [
+              "动不动就",
+              "x"
+            ],
+            [
+              "哭",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zhège háizi dòngbudòng jiù kū.",
+          "en": "{w:This child} {v:cries} {x:at the drop of a hat}."
+        },
+        {
+          "p": [
+            [
+              "最近",
+              ""
+            ],
+            [
+              "我的手机",
+              "w"
+            ],
+            [
+              "动不动就",
+              "x"
+            ],
+            [
+              "没电",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Zuìjìn wǒ de shǒujī dòngbudòng jiù méi diàn.",
+          "en": "Lately {w:my phone} {v:runs out of battery} {x:all the time}."
+        },
+        {
+          "p": [
+            [
+              "别",
+              ""
+            ],
+            [
+              "动不动就",
+              "x"
+            ],
+            [
+              "说放弃",
+              "v"
+            ],
+            [
+              "。",
+              ""
+            ]
+          ],
+          "py": "Bié dòngbudòng jiù shuō fàngqì.",
+          "en": "Do not {v:talk about giving up} {x:every time something goes wrong}."
+        }
+      ],
+      "watch": {
+        "no": [
+          "她动不动就帮助别人，真好。"
+        ],
+        "yes": [
+          "她总是帮助别人，真好。"
+        ],
+        "why": "动不动就 is a complaint. For a good habit, use 总是 or 经常."
+      },
+      "find": "动不动就"
+    }
+  ]
+}

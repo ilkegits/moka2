@@ -4,7 +4,7 @@ import fs from 'fs';
 const KINDS = ['t', 'w', 'v', 'o', 'x'];
 const ERHUA = /(哪儿|这儿|那儿|一点儿|一会儿|好玩儿|事儿|玩儿)/;
 const TONES = /[āáǎàēéěèīíǐìōóǒòūúǔùǖǘǚǜ]/;
-const levels = process.argv.slice(2).length ? process.argv.slice(2) : ['1', '2', '3', '4', '5', '6'];
+const levels = process.argv.slice(2).length ? process.argv.slice(2) : ['1', '2', '3', '4', '5', '6', '7'];
 let bad = 0; const ids = new Set();
 const err = (lv, id, m) => { bad++; console.log(`HSK ${lv} ${id}: ${m}`); };
 for (const lv of levels) {
