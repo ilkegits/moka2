@@ -4216,6 +4216,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-tile b{display:block;margin:7px 0 6px;font:700 21px/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
 .pf-tile b em{font-style:normal;font-size:14.5px;font-weight:600;letter-spacing:0}
 .pf-tile small{display:block;font-size:12.5px;color:var(--muted);white-space:nowrap}
+.pf-tile .pf-off{color:var(--pf);font-weight:700}
 .pf-tile .r{position:absolute;right:14px;top:50%;margin-top:-12px;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px #CFC3AF;transition:background .2s,box-shadow .2s}
 .pf-tile .r .pf-ck{width:14px;height:14px;margin:0;stroke:#fff;stroke-width:3;opacity:0}
 .pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
@@ -17807,7 +17808,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.355';
+const APP_VERSION = '3.45.356';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19949,15 +19950,15 @@ addEventListener('visibilitychange', () => { if (document.hidden) iconBadge(); }
 /* ---------- paywall layout (preview only: ShiHanzi sells nothing, no payment can happen) ----------
    The tested parts: what Plus gives as a ticked list (3.45.250, in place of the trial timeline), the yearly plan picked
    first with its monthly price, a headline about your own goal, a close button and "Not now" in plain sight. */
-/* Prices in the buyer's own money (3.45.184). $5.99 a month, $39.99 a year. Like the app stores, each currency has its own
+/* Prices in the buyer's own money (3.45.184). $5.99 a month, $49.99 a year (3.45.356: was $39.99; ilkem wanted 30% off twelve months, each yearly here floors to 30% off). Like the app stores, each currency has its own
    round price point, not a live conversion (₺249.99, not ₺251.37). The country comes from the phone's time zone (where you
    are), then the language's region; a currency missing here shows US dollars. Each row: currency, a month, a year. */
-const PRICE_CUR = { USD: [5.99, 39.99], EUR: [5.99, 39.99], GBP: [4.99, 32.99], CAD: [7.99, 54.99], AUD: [8.99, 59.99], NZD: [9.99, 64.99],
-  CHF: [5.90, 39.00], SEK: [69, 449], NOK: [69, 449], DKK: [45, 299], PLN: [24.99, 169.99], CZK: [149, 999], HUF: [2390, 15990],
-  RON: [29.99, 199.99], TRY: [249.99, 1699.99], ILS: [22.90, 149.90], AED: [22.99, 149.99], SAR: [22.99, 149.99], ZAR: [109.99, 749.99],
-  JPY: [900, 5900], KRW: [8900, 59000], CNY: [38, 258], HKD: [46, 318], TWD: [190, 1290], SGD: [7.98, 54.98], MYR: [27.90, 179.90],
-  THB: [209, 1390], IDR: [99000, 649000], PHP: [349, 2290], VND: [149000, 999000], INR: [499, 3299], BRL: [32.90, 219.90],
-  MXN: [109, 749], CLP: [5900, 39900], COP: [24900, 164900], PEN: [22.90, 149.90], ARS: [5999, 39999], EGP: [299, 1999] };
+const PRICE_CUR = { USD: [5.99, 49.99], EUR: [5.99, 49.99], GBP: [4.99, 41.49], CAD: [7.99, 66.99], AUD: [8.99, 74.99], NZD: [9.99, 82.99],
+  CHF: [5.90, 49.00], SEK: [69, 579], NOK: [69, 579], DKK: [45, 375], PLN: [24.99, 208.99], CZK: [149, 1249], HUF: [2390, 19990],
+  RON: [29.99, 249.99], TRY: [249.99, 2089.99], ILS: [22.90, 189.90], AED: [22.99, 191.99], SAR: [22.99, 191.99], ZAR: [109.99, 919.99],
+  JPY: [900, 7500], KRW: [8900, 74000], CNY: [38, 318], HKD: [46, 384], TWD: [190, 1590], SGD: [7.98, 66.98], MYR: [27.90, 232.90],
+  THB: [209, 1750], IDR: [99000, 829000], PHP: [349, 2890], VND: [149000, 1249000], INR: [499, 4149], BRL: [32.90, 274.90],
+  MXN: [109, 909], CLP: [5900, 48900], COP: [24900, 207900], PEN: [22.90, 189.90], ARS: [5999, 49999], EGP: [299, 2499] };
 const CC_CUR = { US: 'USD', GB: 'GBP', CA: 'CAD', AU: 'AUD', NZ: 'NZD', CH: 'CHF', LI: 'CHF', SE: 'SEK', NO: 'NOK', DK: 'DKK', PL: 'PLN', CZ: 'CZK',
   HU: 'HUF', RO: 'RON', TR: 'TRY', IL: 'ILS', AE: 'AED', SA: 'SAR', ZA: 'ZAR', JP: 'JPY', KR: 'KRW', CN: 'CNY', HK: 'HKD', TW: 'TWD',
   SG: 'SGD', MY: 'MYR', TH: 'THB', ID: 'IDR', PH: 'PHP', VN: 'VND', IN: 'INR', BR: 'BRL', MX: 'MXN', CL: 'CLP', CO: 'COP', PE: 'PEN',
@@ -20087,7 +20088,7 @@ function plusPrices() {   // the shop's prices, or the buyer's country's list un
    "Soft paper", after another app's free-week slides: paper, one flat seal-red button with a soft shadow, soft shadows under
    the cards. A new learner gets three pages: the offer ("Try for €0.00"), the reminder (the real notification, as it will
    look) and the plans. A daily limit opens the plans page alone, with the limit as its red top line.
-   ilkem asked for Yearly as its monthly number ("so it seems less"): the tile says €3.33/mo with the billed €39.99 a year
+   ilkem asked for Yearly as its monthly number ("so it seems less"): the tile says €3.33/mo with the billed €39.99 a year (3.45.356: €49.99, so Save 30% · €4.16/mo)
    under it, and the line under the button says the billed price again. (Apple asks for the billed amount to be the clearest
    price: if a review turns this down, swap the two numbers in pfTiles.)
    Motion (ilkem: "make it look premium"): 好 writes itself, the word cards drift in and keep floating a little, the
@@ -20117,8 +20118,10 @@ function pfRemind(PP, rest) {   // page 2: the reminder, shown as the notificati
     <div class="ob-dock pf-dock"><p class="pf-nopay ${pfIn(4)}">${PF_CK}No payment due now</p><button class="btn btn-seal wide pf-cta ${pfIn(5)}" data-ob="pf-next">Continue</button><p class="pf-under ${pfIn(6)}">${pfShort(PP)}</p></div>`;
 }
 // 3.45.302: each tile's big price is what Apple bills (Apple's rule 3.1.2: the billed amount is the most prominent price); the yearly per-month price is the small line
-const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''], ['year', 'Yearly', PP.year, '/yr', `Only ${PP.perMonth} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
-  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${esc(sub)}</small><i class="r">${PF_CK}</i></button>`).join('');
+// 3.45.356: yearly is 30% under twelve months (ilkem: "not only 7 days free, but also a 30% discount"): the tag keeps the free week, the line under the price says Save 30% in red
+const pfTiles = (plan, PP) => [['month', 'Monthly', PP.month, '/mo', 'Billed every month', ''],
+  ['year', 'Yearly', PP.year, '/yr', PP.save ? `<span class="pf-off">Save ${PP.save}%</span> · ${esc(PP.perMonth)}/mo` : `Only ${esc(PP.perMonth)} a month`, PP.trial ? `${PP.trial} days free` : PP.save ? `Save ${PP.save}%` : '']]
+  .map(([k, t, pr, per, sub, tag]) => `<button class="pf-tile" data-plan="${k}" aria-pressed="${plan === k}">${tag ? `<span class="pf-t7">${tag}</span>` : ''}<span class="t">${t}</span><b>${esc(pr)}<em>${per}</em></b><small>${sub}</small><i class="r">${PF_CK}</i></button>`).join('');
 const pfBuyWord = (plan, PP) => plan === 'year' && PP.trial ? `Try for ${PP.zero}` : `Subscribe for ${plan === 'year' ? PP.year : PP.month}`;
 const pfNoPay = (plan, PP) => plan === 'year' && PP.trial ? 'No payment due now' : 'No commitment, cancel any time';
 const pfFine = (plan, PP) => ['year', 'month'].map(k => `<span${k === plan ? ' class="on"' : ' aria-hidden="true"'}>${store() ? plusFine(k, PP) : obFine(k)}</span>`).join('');   // both plans' small print share one spot (the other hidden), so the page keeps its height when you switch
