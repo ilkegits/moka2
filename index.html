@@ -14363,17 +14363,21 @@ function setAngle(anim, tilt = 0) {
 }
 function mountStudy() {
   const st = S.study; st.angle = startAngle(); setAngle(false); st.flipped = false;
-  const stage = $('#stage');
+  const stage = $('#stage'), scr = stage.parentElement;
   let down = null;
-  stage.addEventListener('pointerdown', e => {
-    if (!e.target.closest('#wrap') || e.target.closest('button')) return;
+  /* 3.45.343 (ilkem: "the cards should also flip when u click beneath the card, and not only the card itself"): the whole page
+     from the card's top edge down turns it, a tap or a drag, so the empty room under the card works too. The bar at the top
+     and the answer buttons keep their own taps */
+  scr.addEventListener('pointerdown', e => {
+    const wrap = $('#wrap');
+    if (!wrap || e.target.closest('button, .bar, .grades') || !e.target.closest('#wrap') && e.clientY < wrap.getBoundingClientRect().top) return;
     stepLand();   // 3.45.104: the card was still sliding: turn the new one, not the old one
     down = { x: e.clientX, y: e.clientY, a: st.angle, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, moved: false, id: e.pointerId };
   });
-  stage.addEventListener('pointermove', e => {
+  scr.addEventListener('pointermove', e => {
     if (!down || e.pointerId !== down.id) return;
     const dx = e.clientX - down.x, dy = e.clientY - down.y;
-    if (!down.moved && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { down.moved = true; down.a = cardShownAngle() - dx * 0.6; try { stage.setPointerCapture(e.pointerId); } catch (_) {} }
+    if (!down.moved && Math.abs(dx) > 7 && Math.abs(dx) > Math.abs(dy)) { down.moved = true; down.a = cardShownAngle() - dx * 0.6; try { scr.setPointerCapture(e.pointerId); } catch (_) {} }
     if (!down.moved) return;
     const now = performance.now();
     down.v = (e.clientX - down.lx) / Math.max(1, now - down.lt); down.lx = e.clientX; down.lt = now;
@@ -14395,10 +14399,10 @@ function mountStudy() {
     down = null; setAngle(true); dismissHint(); flipSay(st, base);
     if (!st.flipped && st.angle !== base) showGrades(true);
   };
-  stage.addEventListener('pointerup', end);
-  stage.addEventListener('pointercancel', end);
+  scr.addEventListener('pointerup', end);
+  scr.addEventListener('pointercancel', end);
   // same as the page swipe: without this Chrome swallows the first tap after a card drag
-  stage.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
+  scr.addEventListener('touchmove', e => { if (down?.moved && e.cancelable) e.preventDefault(); }, { passive: false });
 }
 function dismissHint() { if (!S.study.hinted) { S.study.hinted = true; const h = $('#hint'); if (h) h.style.opacity = 0; } }
 /* 3.45.104 (ilkem: "the laptop web app bugs each time ur switching cards and clicking next"): the card flying out is
@@ -17765,7 +17769,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.342';
+const APP_VERSION = '3.45.343';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19270,7 +19274,11 @@ function tryGo(el, hit) {   // the next part of the lesson, in place (the page i
   LOG.add('onboarding-try', { step: TRY_STEPS[T.k] });
 }
 function tryClick(e, el) {
-  const b = e.target.closest('[data-tl]'); if (!b || !S.ob) return;
+  let b = e.target.closest('[data-tl]'); if (!S.ob) return;
+  // 3.45.343 (ilkem): a tap in the empty room under the card (or beside it) turns it too, as on the card itself
+  if (!b && /^meet/.test(TRY_STEPS[S.ob.les?.k]) && !e.target.closest('button, a, .tl-grades')) {
+    const w = el.querySelector('.tl-wrap'); if (w && e.clientY >= w.getBoundingClientRect().top) b = w; }
+  if (!b) return;
   const O = S.ob, T = O.les, a = b.dataset.tl, W = tryWords();
   if (a === 'flip') {
     if (e.target.closest('[data-act="say"]')) return;
