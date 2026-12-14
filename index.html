@@ -3981,6 +3981,7 @@ button.scene-tile:active svg{opacity:.92}
 @keyframes obOut{to{opacity:0;transform:translateY(10px)}}
 .ob-in{flex:1;display:flex;flex-direction:column;width:100%;max-width:480px;margin:0 auto;padding:0 20px}
 .ob-top{display:flex;align-items:center;gap:10px;height:60px;flex:none}
+.ob-top:has(.ob-prog){margin-top:14px}   /* 3.45.348: level with the first lesson's bar, which needs room above it for "N in a row" */
 .ob-top .icon-btn{color:var(--ink-2);flex:none}
 .ob-top .icon-btn[hidden]{display:grid;visibility:hidden}
 .ob-prog{flex:1;height:14px;border-radius:9px;background:var(--fill);overflow:hidden;box-shadow:inset 0 1.5px 2px rgba(80,50,20,.09)}
@@ -4150,7 +4151,7 @@ button.scene-tile:active svg{opacity:.92}
 #ob.obs-how1,#ob.obs-how2,#ob.obs-how3,#ob.obs-how4{--obbg:#F8E8E0;--jade:#B23A2C} #ob.obs-habit{--obbg:#E3EDF2}
 #ob.obs-pay{background:linear-gradient(170deg,#FF5C69,#E0283A 55%,#B8202F);color:#fff}
 /* 3.45.254: the ShiHanzi Plus pages, look A "Soft paper" (see pfOffer) */
-#ob.obs-plus{--pf:#B23A2C;--obbg:var(--paper)}
+#ob.obs-plus{--pf:var(--seal-btn);--obbg:var(--paper)}   /* 3.45.348 (ilkem): the red of the big button for the ticks, the tag, the picked plan and ShiHanzi Plus, not the darker seal red */
 .pf-top{display:flex;justify-content:space-between;align-items:center;height:56px;flex:none}
 .pf-top .icon-btn{margin-left:-10px}
 .pf-top .icon-btn svg.i{width:24px;height:24px}
@@ -4202,7 +4203,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-tile{flex:1;position:relative;text-align:left;border-radius:18px;padding:14px 44px 13px 16px;background:var(--card);color:var(--ink);
   box-shadow:0 0 0 1px rgba(120,95,60,.1),0 10px 18px -16px rgba(70,45,20,.45);transition:box-shadow .25s,background .25s,transform .15s}
 .pf-tile:active{transform:scale(.98)}
-.pf-tile[aria-pressed="true"]{background:#FCF3EE;box-shadow:inset 0 0 0 2px var(--pf),0 12px 20px -16px rgba(178,58,44,.5)}
+.pf-tile[aria-pressed="true"]{background:#FFF3F2;box-shadow:inset 0 0 0 2px var(--pf),0 12px 20px -16px rgba(255,48,64,.5)}
 .pf-tile .t{display:block;font-size:14.5px;font-weight:500;color:var(--ink-2)}
 .pf-tile b{display:block;margin:7px 0 6px;font:700 21px/1 var(--ui);letter-spacing:-.02em;white-space:nowrap}
 .pf-tile b em{font-style:normal;font-size:14.5px;font-weight:600;letter-spacing:0}
@@ -4484,7 +4485,7 @@ button.scene-tile:active svg{opacity:.92}
 .pw-wnote{margin:10px 0 0;padding:10px 14px;border-radius:12px;background:rgba(255,255,255,.14);font-size:14.5px;font-weight:600}
 .dr-plus{display:grid;place-items:center;width:24px;height:24px;border-radius:7px;background:var(--seal);color:#fff;font-family:var(--hanzi);font-size:14px;line-height:1}
 /* 3.45.249 the first lesson in the onboarding (tryHTML): the real lesson bar, card, writing box and grade buttons */
-.tl-top{display:flex;align-items:center;gap:10px;height:60px;flex:none}   /* 3.45.344: no margin-top, so the bar sits where the other onboarding pages have it */
+.tl-top{display:flex;align-items:center;gap:10px;height:60px;margin-top:14px;flex:none}   /* room above the bar for "N in a row" (3.45.348: the other onboarding pages' bar sits as low, .ob-top:has(.ob-prog)) */
 .tl-dock [hidden]{display:none!important}
 .tl-tzg.judged-ok .quiz svg path{fill:var(--jade)!important;stroke:var(--jade)!important;transition:fill .4s,stroke .4s}
 .tl-top .les-bar{height:14px;--c1:linear-gradient(var(--seal-btn-top),var(--seal-btn) 60%)}   /* the same red as the bar on the other onboarding pages */
@@ -17779,7 +17780,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.347';
+const APP_VERSION = '3.45.348';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18668,6 +18669,8 @@ function goalSheet() {
    below into your word bank as known, since stories and texts at your level use them all the time. */
 const OB_WHY = [['travel', '旅', 'Travel'], ['family', '家', 'Family and heritage'], ['work', '工', 'Work or school'],
   ['exam', '考', 'The HSK exam'], ['culture', '文', 'Films, books and culture'], ['fun', '趣', 'Just for fun']];
+/* 3.45.348 (ilkem: HSK 2 "200 words" under HSK 1's 297 tempts a beginner to pick HSK 2): the level list counts every word up to and including that level */
+const obLvTotal = v => [1, 2, 3, 4, 5, 6, 7].filter(l => l <= v).reduce((n, l) => n + (S.H?.levels[l]?.length || HSK_COUNT[l]), 0);
 const OB_LEVEL = [[1, '初', 'Beginner', 'New to Chinese · start at HSK 1'], [2, '中', 'Intermediate', 'Start at HSK 2'], [4, '高', 'Advanced', 'Start at HSK 4'], [5, '专', 'Pro', 'Start at HSK 5']];
 /* moka2 3.45.23: you pick your HSK level yourself, every level listed (the value is the level) */
 const OB_LVS = [[1, 'First words'], [2, 'Simple everyday talk'], [3, 'Daily life and travel'], [4, 'Work, news and opinions'], [5, 'Newspapers, films and TV'], [6, 'Books and fluent talk'], [7, 'Near native']];   // value: the HSK level the character check starts at
@@ -18859,7 +18862,7 @@ const MAIL_ICON = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" s
 function obTop(back = true) {   // the bar starts where the last page left it and fills to this page's share
   const st = OB_STEPS[S.ob.i], p = st === 'goal' && !obWidgetOk() ? 1 : OB_PROG[st] || 0, from = S.ob.prog || 0;
   return `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back"${back ? '' : ' hidden'}>${I.back}</button>
-    <div class="ob-prog" role="progressbar" aria-valuenow="${Math.round(p * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(from * 100)}%" data-to="${Math.round(p * 100)}"></i></div><span class="ob-goal${p >= .8 ? ' near' : ''}" aria-hidden="true">${shiFace(p >= .8 ? 'cheer' : 'happy')}</span></div>`;   // 3.45.339: Shi Shi at the finish
+    <div class="ob-prog" role="progressbar" aria-valuenow="${Math.round(p * 100)}" aria-valuemin="0" aria-valuemax="100"><i style="width:${Math.round(from * 100)}%" data-to="${Math.round(p * 100)}"></i></div><span class="les-xp" role="status" aria-label="${S.ob.les?.xp || 0} XP earned">${xpSvg()}<b>${S.ob.les?.xp || 0}</b></span></div>`;   // 3.45.348 (ilkem): the XP lightning from the first page with the bar, as in the first lesson; no Shi Shi at the finish ("redundant")
 }
 const obSay = (mood, txt, small = '') => `<div class="ob-say"><span class="ob-shi">${shiFace(mood)}</span><p class="ob-bub">${txt}${small ? `<small>${small}</small>` : ''}</p></div>`;
 const obOpt = (val, glyph, title, sub, on) => `<button class="ob-opt" data-v="${val}" aria-pressed="${!!on}">${glyph}<span class="ob-txt"><b>${title}</b>${sub ? `<small>${sub}</small>` : ''}</span></button>`;
@@ -18978,7 +18981,7 @@ function obShow() {
         link: PP.trial || store() ? '' : `<button class="ob-link" data-ob="done">Not now</button>` });
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
-    + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${(S.H?.levels[v]?.length || HSK_COUNT[v]).toLocaleString('en')} words`, O.level === v)).join('')}</div>
+    + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${obLvTotal(v).toLocaleString('en')} words`, O.level === v)).join('')}</div>
     <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
   else if (step === 'check') html = obCheckHTML();
   else if (step === 'words') {
