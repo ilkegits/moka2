@@ -4015,7 +4015,7 @@ button.scene-tile:active svg{opacity:.92}
 .ob-opt .ob-num{flex:none;font-family:var(--display);font-weight:600;font-size:30px;line-height:1;color:var(--ink-2);font-variant-numeric:lining-nums tabular-nums}
 .ob-dock{position:sticky;bottom:0;margin-top:auto;padding:16px 0 calc(16px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--obbg,var(--paper)) 26%);display:flex;flex-direction:column;gap:6px}
 .ob-dock .btn{width:100%;height:54px;font-size:17px}
-.ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted)}
+.ob-dock .btn:disabled{opacity:1;background:var(--fill);color:var(--muted);text-shadow:none}   /* 3.45.352 (ilkem picked A): every main onboarding button is the red one (btn-seal), not black; a waiting one stays grey */
 .ob-link{height:44px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .ob-legal{display:flex;justify-content:center;flex-wrap:wrap}   /* the small links under a page's buttons */
 .ob-legal button{height:44px;padding:0 10px;font-size:13.5px;font-weight:500;color:var(--ink-2)}
@@ -17787,7 +17787,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.351';
+const APP_VERSION = '3.45.352';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18920,7 +18920,7 @@ function obCheckHTML() {
   const R = C.rounds.at(-1), n = C.rounds.length;
   return obTop() + obSay('focus', 'Which of these can you read?', `Tap every one you know. Round ${n}${n < OB_ROUNDS ? ` of up to ${OB_ROUNDS}` : ''}.`)
     + `<div class="ob-grid" data-pick="chk">${R.chars.map((r, i) => `<button class="ob-ch-t" data-c="${i}" aria-pressed="${R.on.has(r.h)}" aria-label="${esc(r.h)}">${esc(r.h)}<i>${I.check}</i></button>`).join('')}</div>
-    <div class="ob-dock"><button class="btn btn-primary" data-ob="next">${R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'}</button></div>`;
+    <div class="ob-dock"><button class="btn btn-seal" data-ob="next">${R.on.size ? `Next · ${R.on.size} known` : 'I don’t know these'}</button></div>`;
 }
 
 function obShow() {
@@ -18936,13 +18936,13 @@ function obShow() {
     <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay ? '' : '<button class="ob-link" data-ob="skip">I’ve used ShiHanzi before</button>'}</div>`;
   else if (step === 'hello') html = `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button></div>
     <div class="ob2-stage"><div class="ob2-bub" id="ob2Bub"></div><div class="ob2-shi ob2-hello ob2-pop">${shiFace('happy')}</div></div>
-    <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+    <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   else if (step === 'sys') html = obTop() + `<h2 class="ob2-q ob2-in">Which Chinese are you learning?</h2><p class="ob2-sub ob2-in" style="--i:1">Characters, sounds and stories follow your pick. Change it any time with the flag at the top.</p>
     <div class="ob-opts" data-pick="sys" data-zh-keep>${SYS_KEYS.map((k, i) => `<span ${inn(2 + i)}>${obOpt(k, flagSvg(k), SYS[k].long, `${SYS[k].sound} · <span class="ob-zh">${SYS[k].zh}</span> · ${SYS[k].where}`, O.sys === k)}</span>`).join('')}</div>
-    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-primary" data-ob="next"${O.sys ? '' : ' disabled'}>Next</button></div>`;   // 3.45.32: from ShiHanzi2's v4.68
+    <div class="ob-dock ob2-in" style="--i:5"><button class="btn btn-seal" data-ob="next"${O.sys ? '' : ' disabled'}>Next</button></div>`;   // 3.45.32: from ShiHanzi2's v4.68
   else if (step === 'why') html = obTop() + `<h2 class="ob2-q ob2-in">Why are you learning Chinese?</h2><p class="ob2-sub ob2-in" style="--i:1">Pick as many as you like.</p>
     <div class="ob-opts" data-pick="why">${OB_WHY.map(([v, g, t], i) => `<span ${inn(2 + i)}>${obOpt(v, `<span class="ob-glyph">${g}</span>`, t, '', O.why.includes(v))}</span>`).join('')}</div>
-    <div class="ob-dock ob2-in" style="--i:8"><button class="btn btn-primary" data-ob="next"${O.why.length ? '' : ' disabled'}>Next</button></div>`;   // 3.45.23: the reasons from ShiHanzi2
+    <div class="ob-dock ob2-in" style="--i:8"><button class="btn btn-seal" data-ob="next"${O.why.length ? '' : ' disabled'}>Next</button></div>`;   // 3.45.23: the reasons from ShiHanzi2
   else if (step === 'plan') {   // moka2 3.45.24: "Your deck is ready", a real card of your level as the hero (option B of plan-screen-options)
     const lv = obLv(), c = obFirst(), n = (S.H?.levels[lv]?.length || HSK_COUNT[lv]).toLocaleString('en'), k = [...c.h].length;
     html = obTop() + `<h2 class="ob2-q ob2-c ob2-in">Your deck is ready</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">${HSK_NAME(lv)} · ${n} words, like this one</p>
@@ -18950,7 +18950,7 @@ function obShow() {
         <div class="f"><div class="ob2-ftz" style="width:${k * 120}px"><span lang="zh">${esc(c.h)}</span></div><div class="py">${esc(c.p)}</div><div class="en">${esc(c.e)}</div></div>
         <div class="f b" aria-hidden="true"><span class="ob2-seal">学</span></div></div></div>
       <p class="ob2-note ob2-c ob2-in" style="animation-delay:1.75s">Turn a card, say how well you knew it, and ShiHanzi picks the day it comes back.</p>
-      <div class="ob-dock ob2-in" style="animation-delay:1.9s"><button class="btn btn-primary" data-ob="next">Next</button></div>`;   // 3.45.25: dealt, then turned over
+      <div class="ob-dock ob2-in" style="animation-delay:1.9s"><button class="btn btn-seal" data-ob="next">Next</button></div>`;   // 3.45.25: dealt, then turned over
   }
   else if (step === 'try') html = tryHTML();
   else if (step === 'how1') {
@@ -18958,7 +18958,7 @@ function obShow() {
     html = obTop() + `<h2 class="ob2-q ob2-in">You don’t review every word</h2>
       <div class="ob2-wall" id="ob2Wall">${rows.map(r => `<div class="row">${r.map(h => `<span class="ob2-tile${[...h].length === 1 ? ' one' : ''}${W.hits.includes(h) ? ' hit' : ''}">${esc(h)}</span>`).join('')}</div>`).join('')}</div>
       <p class="ob2-sub ob2-c ob2-late" id="ob2Late" style="margin-top:18px">Only the ones you’re about to forget come back today.</p>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   }
   else if (step === 'how2' || step === 'how3') {
     const W = obTeach(), easy = step === 'how2', r = easy ? W.easy : W.hard;
@@ -18967,11 +18967,11 @@ function obShow() {
       <div class="ob2-tl ob2-in" style="--i:1"><div class="ln"></div><svg viewBox="0 0 295 84" aria-hidden="true"><path id="ob2Arc"/></svg>
         ${stops.map((l, k) => `<span class="st${k ? '' : ' on'}" style="left:${at(k)}%"><span>${l}</span>${k ? `<em>${easy ? 'Next review' : 'Review'}</em>` : ''}</span>`).join('')}</div>
       <div class="ob2-fc ob2-in" style="--i:2"><div class="c"><div class="en">${esc(meanOf(r))}</div><div class="zh">${esc(r.h)}</div><div class="py">${esc(r.p)}</div></div></div>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Next</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
   }
   else if (step === 'how4') html = obTop() + `<h2 class="ob2-q ob2-in">Writing it helps it stick</h2><p class="ob2-sub ob2-c ob2-in" style="--i:1">Draw a character once and you’ll spot it faster. Every word has writing practice.</p>
       <div class="ob2-wr ob2-in" style="--i:2"><div class="ob2-tzg jade">${obGrid('rgba(178,58,44,.45)')}<div class="ob2-hw"></div></div></div>
-      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-primary" data-ob="next">Sounds good</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Sounds good</button></div>`;
   else if (step === 'date') {
     const y0 = new Date().getFullYear();
     O.exam ||= obDay(56);
@@ -18980,7 +18980,7 @@ function obShow() {
         <div class="ob2-col" data-col="d" aria-label="Day">${Array.from({ length: 31 }, (_, k) => `<div>${k + 1}</div>`).join('')}</div>
         <div class="ob2-col" data-col="y" aria-label="Year">${[y0, y0 + 1, y0 + 2].map(y => `<div>${y}</div>`).join('')}</div></div>
       <div class="ob2-cd ob2-in" style="--i:3" id="ob2Cd"></div>
-      <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-primary" data-ob="next">Next</button><button class="ob-link" data-ob="nodate">No date yet</button></div>`;
+      <div class="ob-dock ob2-in" style="--i:4"><button class="btn btn-seal" data-ob="next">Next</button><button class="ob-link" data-ob="nodate">No date yet</button></div>`;
   }
   else if (step === 'save') html = (O.night ? obWall() : obStory())   // v3.45.191: everyone's sign-in page is design G (paper, red accents); the Developer's onboarding (black) shows it on the night
     + '<div class="ob-top"></div>' + `<div class="ob-hello">
@@ -18997,7 +18997,7 @@ function obShow() {
   }
   else if (step === 'level') html = obTop() + obSay('focus', 'Pick your level', 'Your new words start there.')
     + `<div class="ob-opts ob-lvs" data-pick="level">${OB_LVS.map(([v, t]) => obOpt(v, `<span class="ob-num">${v === 7 ? '7-9' : v}</span>`, HSK_NAME(v), `${t} · ${obLvTotal(v).toLocaleString('en')} words`, O.level === v)).join('')}</div>
-    <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
+    <div class="ob-dock"><button class="btn btn-seal" data-ob="next"${O.level ? '' : ' disabled'}>Continue</button></div>`;
   else if (step === 'check') html = obCheckHTML();
   else if (step === 'words') {
     if (!O.q) obQuizStart();
@@ -19034,14 +19034,14 @@ function obShow() {
       ${sigs.length > 1 ? `<div class="ob-sigs">${sigs.join('')}</div>` : ''}
       ${add}
       <p class="ob-next">${lv > 1 || chars ? 'Word of the day and your new words start here.' : 'Perfect, everyone starts here. Word of the day and your new words start with the basics.'}</p>
-      <div class="ob-dock"><button class="btn btn-primary" data-ob="next">Continue</button></div>`;
+      <div class="ob-dock"><button class="btn btn-seal" data-ob="next">Continue</button></div>`;
   }
   else if (step === 'goal') {
     const lv = obLv(), left = obLeft(lv);
     html = obTop() + obSay('up', 'How many minutes a day?', `More minutes means more new words each day, so you finish ${HSK_NAME(lv)} sooner.`)
       + `<div class="ob-opts" data-pick="goal">${GoalOpts(O.goal, lv, left, obExamWeeks())}</div>
       <p class="ob-note">Estimates. One round a day keeps your streak; the goal is extra.</p>
-      <div class="ob-dock"><button class="btn btn-primary" data-ob="next"${O.goal ? '' : ' disabled'}>Commit to my goal</button></div>`;
+      <div class="ob-dock"><button class="btn btn-seal" data-ob="next"${O.goal ? '' : ' disabled'}>Commit to my goal</button></div>`;
   }
   else if (step === 'widget') html = obTop() + obWidgetHTML();
   else if (step === 'habit') {
@@ -19152,7 +19152,7 @@ function tryPage(el) {
   if (!body) return;
   T.writer = null; T.ready = false;
   const say = (mood, txt) => `<div class="tl-say ob2-in">${obSay(mood, txt)}</div>`;
-  const next = (t = 'Continue', on = false) => `<button class="btn btn-primary tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
+  const next = (t = 'Continue', on = false) => `<button class="btn btn-seal tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
   const meet = i => { const w = W[i];
     body.innerHTML = say(i ? 'happy' : 'cheer', i === 0 ? 'Your first word. Tap the card to see what it means.' : i === 1 ? 'Word two. Tap to turn it.' : 'Last one. Tap it, then tell me if you knew it.') + tryCard(w)
       + `<p class="tl-hint" id="tlHint">Tap to flip</p>`;
@@ -19165,7 +19165,7 @@ function tryPage(el) {
         <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
         <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button><button class="tl-show" data-tl="show">${I.bulb}Show me</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
-      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
+      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
@@ -19395,7 +19395,7 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="zh">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
     <div class="tl-bank" id="tlBank"><span class="tl-bk-pile" aria-hidden="true"><i class="e" style="--k:3"></i><i class="e" style="--k:2"></i><i class="e" style="--k:1"></i><b class="f" lang="zh"></b></span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
     <div class="tl-xpl" id="tlXp"><span>${xpSvg()}<b>+${T.xp} XP</b></span><span class="tl-day on">${FLAME}<b>Day 1</b> of your streak</span></div></div>`;
-  dock.innerHTML = '<button class="btn btn-primary" data-tl="end" hidden>Continue</button>';
+  dock.innerHTML = '<button class="btn btn-seal" data-tl="end" hidden>Continue</button>';
   const cards = [...body.querySelectorAll('.tl-mini')], bank = body.querySelector('#tlBank'), btn = dock.querySelector('[data-tl="end"]');
   let got = 0;
   const before = Math.max(0, total - 3), pf = body.querySelector('.tl-bk-pile .f'), edges = [...body.querySelectorAll('.tl-bk-pile .e')].reverse();
