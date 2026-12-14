@@ -4213,7 +4213,7 @@ button.scene-tile:active svg{opacity:.92}
 .pf-tile[aria-pressed="true"] .r{background:var(--pf);box-shadow:none}
 .pf-tile[aria-pressed="true"] .r .pf-ck{opacity:1}
 .pf-tile .r .pf-ck path{animation-delay:.05s;animation-duration:.3s}
-.pf-t7{position:absolute;top:-11px;left:50%;height:22px;padding:0 10px;border-radius:7px;background:var(--pf);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;white-space:nowrap;
+.pf-t7{position:absolute;top:-11px;left:50%;height:22px;padding:0 10px 0 11px;border-radius:7px;background:var(--pf);color:#fff;font-size:11.5px;font-weight:800;text-transform:uppercase;letter-spacing:.07em;display:grid;place-items:center;white-space:nowrap;
   transform:translateX(-50%);animation:pfPop .5s cubic-bezier(.3,1.6,.5,1) .85s backwards}
 .pf-tiles.still .pf-t7{animation:none}
 @keyframes pfPop{from{opacity:0;transform:translateX(-50%) scale(.5)}}
@@ -17780,7 +17780,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.348';
+const APP_VERSION = '3.45.349';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
