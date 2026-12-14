@@ -712,6 +712,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .hdx-tr{font-size:14.5px;line-height:1.35;color:var(--ink-2)}
 .hdx-none{text-align:center;font-size:14.5px;opacity:.85;margin:8px 0}
 .hdx-src{font-size:12px;opacity:.7;margin:12px 0 0}
+.hdx-src a,.dc-sent-src a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.dc-sent-src{margin:8px 4px 0;font-size:12px;color:var(--muted)}
 .hdx-dock{position:sticky;bottom:-12px;margin:auto -20px -12px;align-self:stretch;padding:22px 20px 12px;background:linear-gradient(to bottom,transparent,var(--hd) 34%)}
 .hdx .hs-add,.hdx .hdx-next{height:58px;padding:0 14px;font-size:17px;font-weight:800;white-space:nowrap;color:var(--seal-ink);background:linear-gradient(var(--seal-btn-top),var(--seal-btn) 55%);text-shadow:0 1.5px 0 rgba(90,10,5,.45);
   --edge:rgba(60,10,5,.3);--drop:rgba(120,30,20,.7);padding-bottom:4px;box-shadow:inset 0 -4px 0 var(--edge),inset 0 2px 0 rgba(255,255,255,.22),0 12px 22px -12px var(--drop);
@@ -11569,7 +11571,11 @@ function mountHotd() {   // note today's stroke count for the pop-up once the st
    3. words and example sentences that use it, and Add to my word bank
    Pages 2 and 3 open only once the character is uncovered. */
 let sentP = null;
-function loadSentences() {   // dict/sentences.tsv: character, sentence, English (Tatoeba)
+/* 3.45.360 (ilkem: 做客 had no example sentences): dict/sentences.tsv is built from the full Tatoeba set (tools/tatoeba_pairs.py,
+   89,000 Mandarin sentences instead of the 32,000 in the manythings.org pack), so far more words have real sentences. Tatoeba's
+   text is CC BY 2.0 FR: fine in a paid app with credit, so the sentence pages name Tatoeba, link it and name the licence;
+   each line also keeps its Tatoeba id and its authors */
+function loadSentences() {   // dict/sentences.tsv: character, sentence, English, Tatoeba id, authors
   return sentP ||= fetch('dict/sentences.tsv').then(r => { if (!r.ok) throw new Error(r.status); return r.text(); }).then(t => {
     const m = new Map();
     for (const l of t.split('\n')) {
@@ -11635,7 +11641,7 @@ function HdxHTML(H, S2, S3) {
         <div class="hdx-words">${words.map(r => `<button class="hdx-word" data-act="say" data-h="${esc(r.h)}"><b>${two ? esc(zhChars(r.h).join('')) : mark(r.h)}</b><span><span class="hdx-wpy">${esc(PY(r.h, r.p))}</span><small>${esc(meanOf(r))}</small></span>${I.sound}</button>`).join('')}</div>` : ''}
         <div class="hdx-lbl">In a sentence</div>
         <div class="hdx-sents" id="hdxSents"><p class="hdx-none">Loading sentences…</p></div>
-        <p class="hdx-src">Sentences from Tatoeba (tatoeba.org)</p>
+        <p class="hdx-src">Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR</p>
         <div class="hdx-dock">${HdxAdd(mine)}</div>
       </section>
     </div>
@@ -16668,7 +16674,8 @@ function dcSentMount(sh, r) {
     const page = L.slice(at, at + 4); at += 4; if (at >= L.length && L.length > 4) at = 0;   // round again after the last ones
     box.innerHTML = `<div class="dc-sents-h">Everyday sentences <span class="cal-zh">例句</span></div>`
       + (page.length ? `<div class="hdx-sents">${page.map(one).join('')}</div>` : `<p class="hdx-none">No everyday sentences with ${esc(h)} yet.</p>`)
-      + (L.length > 4 ? `<button class="link-btn dc-sent-more" id="dcSentMore">${I.refresh}More sentences</button>` : '');
+      + (L.length > 4 ? `<button class="link-btn dc-sent-more" id="dcSentMore">${I.refresh}More sentences</button>` : '')
+      + (page.some(x => !x.made) ? `<p class="dc-sent-src">Sentences from <a href="https://tatoeba.org" target="_blank" rel="noopener">Tatoeba</a>, CC BY 2.0 FR</p>` : '');   // 3.45.360: Tatoeba's licence asks for this credit
     box.querySelector('#dcSentMore')?.addEventListener('click', () => { show(); haptic(); });
   };
   box.addEventListener('click', e => {
@@ -17937,7 +17944,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.359';
+const APP_VERSION = '3.45.360';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

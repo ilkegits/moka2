@@ -2,16 +2,19 @@
 and up to three for every HSK word of two or more characters that has whole-word sentences (名人 gets sentences
 with 名人 in them, never ones with only 名 or only 人). Shown on the Use page of Word of the day and on Dictionary cards.
 
-Source (not stored in the repo, download it first):
-  Tatoeba Mandarin-English pairs, packaged by manythings.org (CC-BY 2.0 France, tatoeba.org)
-  https://www.manythings.org/anki/cmn-eng.zip   (unzip it; the file is cmn.txt)
+Source (not stored in the repo, download it first): Tatoeba Mandarin-English pairs (CC-BY 2.0 France, tatoeba.org),
+  either the full set made by tools/tatoeba_pairs.py from Tatoeba's own exports (used since 3.45.360, about three times
+  as many sentences), or the smaller manythings.org pack, https://www.manythings.org/anki/cmn-eng.zip (cmn.txt)
 
-Usage:  python tools/build_sentences.py <cmn.txt> [hsk=dict/hsk.tsv] [out=dict/sentences.tsv]
+Usage:  python tools/build_sentences.py <pairs.txt> [hsk=dict/hsk.tsv] [out=dict/sentences.tsv]
+Then run tools/no_erhua.py (standard Mandarin, no Beijing r in the sentences).
 
 A sentence is kept only when every character in it appears in the HSK lists (this also drops the
 traditional-character ones), and it is 4 to 16 characters long. For each character the easiest
 sentences win: the lowest HSK level needed to read all of it, then the length closest to 9.
-Output: one line per sentence:  character <TAB> chinese <TAB> english <TAB> tatoeba id
+A word or character with no such sentence gets up to three from a gentler pass: up to 24 characters, and any
+character the dictionary (dict/zh-en.tsv, simplified) knows. (3.45.360, ilkem: 做客 had no sentences.)
+Output: one line per sentence:  character <TAB> chinese <TAB> english <TAB> tatoeba id <TAB> authors (chinese/english)
 """
 import io, re, sys
 
@@ -36,7 +39,13 @@ for line in io.open(hsk, encoding='utf-8'):
     elif len(h) > 1 and all(HAN.match(c) for c in h):
         multis.append((lv, h))
 
-seen, cands, pool = set(), {}, []
+# every character the (simplified) dictionary knows, for the gentler pass
+simp = set(lvl)
+for line in io.open(re.sub(r'hsk\.tsv$', 'zh-en.tsv', hsk), encoding='utf-8'):
+    if line[0] != '#':
+        simp.update(HAN.findall(line.split('\t')[0]))
+
+seen, cands, pool, loose = set(), {}, [], []
 for line in io.open(src, encoding='utf-8'):
     parts = line.rstrip('\n').split('\t')
     if len(parts) < 3:
@@ -46,20 +55,29 @@ for line in io.open(src, encoding='utf-8'):
         continue
     seen.add(zh)
     han = HAN.findall(zh)
+    ids = re.findall(r'#(\d+) \(([^)]*)\)', attr)
+    sid, by = (ids[0][0] if ids else ''), '/'.join(u for _, u in ids)
+    lat = bool(re.search(r'[A-Za-z]', zh))   # Tom, CD...: all-Chinese sentences go first
+    if 4 <= len(han) <= 24 and len(en) <= 90 and all(c in simp for c in han) and not re.search(r'[A-Za-z0-9]', zh):
+        loose.append((lat, max(lvl.get(c, 9) for c in han), abs(len(han) - 9), zh, en, sid, by))
     if not 4 <= len(han) <= 16 or any(c not in lvl for c in han) or len(en) > 70:
         continue
-    m = re.search(r'#(\d+)', attr)
     hard = max(lvl[c] for c in han)
     for c in set(han):
-        cands.setdefault(c, []).append((hard, abs(len(han) - 9), zh, en, m.group(1) if m else ''))
-    pool.append((hard, abs(len(han) - 9), zh, en, m.group(1) if m else ''))
+        cands.setdefault(c, []).append((lat, hard, abs(len(han) - 9), zh, en, sid, by))
+    pool.append((lat, hard, abs(len(han) - 9), zh, en, sid, by))
 
-n = 0
+loose1 = {}
+for x in loose:
+    for c in set(HAN.findall(x[3])):
+        loose1.setdefault(c, []).append(x)
+n = nl = 0
 with io.open(out, 'w', encoding='utf-8', newline='\n') as o:
-    o.write('# Example sentences from Tatoeba (tatoeba.org, CC-BY 2.0 FR) via manythings.org. Built by tools/build_sentences.py\n')
+    o.write('# Example sentences from Tatoeba (tatoeba.org, CC-BY 2.0 FR): character or word, sentence, English, Tatoeba id, authors. Built by tools/build_sentences.py\n')
     for c in sorted(set(singles), key=lambda c: (lvl[c], c)):
-        for hard, _, zh, en, sid in sorted(cands.get(c, []))[:PER_CHAR]:
-            o.write(f'{c}\t{zh}\t{en}\t{sid}\n')
+        got = sorted(cands.get(c, []))[:PER_CHAR] or sorted(loose1.get(c, []))[:PER_CHAR]
+        for _, hard, _, zh, en, sid, by in got:
+            o.write(f'{c}\t{zh}\t{en}\t{sid}\t{by}\n')
             n += 1
     # words: every sentence that holds the whole word, found through its first character's sentences. A sentence where
     # the word only stands inside a longer HSK word (朋友 in 女朋友, girlfriend) means something else and is left out
@@ -77,16 +95,19 @@ with io.open(out, 'w', encoding='utf-8', newline='\n') as o:
         return False
     by1 = {}
     for x in pool:
-        for c in set(HAN.findall(x[2])):
+        for c in set(HAN.findall(x[3])):
             by1.setdefault(c, []).append(x)
     done, nw = set(), 0
     for lv, h in sorted(multis):
         if h in done:
             continue
         done.add(h)
-        got = sorted(x for x in by1.get(h[0], []) if h in x[2] and alone(h, x[2]))[:PER_CHAR]
+        got = sorted(x for x in by1.get(h[0], []) if h in x[3] and alone(h, x[3]))[:PER_CHAR]
+        if not got:
+            got = sorted(x for x in loose1.get(h[0], []) if h in x[3] and alone(h, x[3]))[:PER_CHAR]
+            nl += bool(got)
         nw += bool(got)
-        for hard, _, zh, en, sid in got:
-            o.write(f'{h}\t{zh}\t{en}\t{sid}\n')
+        for _, hard, _, zh, en, sid, by in got:
+            o.write(f'{h}\t{zh}\t{en}\t{sid}\t{by}\n')
             n += 1
-print(f'{n} sentences for {len(set(singles))} characters and {nw} words -> {out}')
+print(f'{n} sentences for {len(set(singles))} characters and {nw} words ({nl} from the gentler pass) -> {out}')
