@@ -4515,6 +4515,16 @@ button.scene-tile:active svg{opacity:.92}
 #tlBox canvas.gone{opacity:0;pointer-events:none}
 #tlBox .tl-guide{color:#D9D0C0}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
+/* 3.45.346 (ilkem: the "show me" on the freehand page "is a bit hidden, make it better visible, and another color if the new user
+   hasnt remembered it"): a real button with a bulb, which turns warm gold when you seem stuck (tryNudge) */
+.tl-show{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-top:4px;padding:0 20px 0 16px;border-radius:12px;
+  background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line-2);font:700 15.5px/1 var(--ui);color:var(--ink);transition:background .35s,box-shadow .35s,color .35s;-webkit-tap-highlight-color:transparent}
+.tl-show svg.i{width:19px;height:19px;stroke-width:2.1;color:var(--ink-2);transition:color .35s}
+.tl-show:active{transform:scale(.97)}
+.tl-show.nudge{background:#FFF0C7;box-shadow:inset 0 0 0 1.5px #E2A62C;color:#764800;animation:tlNudge .55s cubic-bezier(.3,.9,.3,1)}
+.tl-show.nudge svg.i{color:#C9860B;fill:#FFD66B}
+@keyframes tlNudge{35%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
 /* 3.45.340: the red guide stroke on the trace page, where a stroke starts and which way it goes (tryGuide) */
 .tl-g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:opacity .25s}
 .tl-g1.hold,.tl-g1.off{opacity:0}
@@ -17769,7 +17779,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.345';
+const APP_VERSION = '3.45.346';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19137,7 +19147,7 @@ function tryPage(el) {
         <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
         <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
-      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div><button class="ob-link" data-tl="show">Show me</button>`;   // Check and Continue share one place
+      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div><button class="tl-show" data-tl="show">${I.bulb}Show me</button>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
@@ -19222,11 +19232,18 @@ function tryGuide(box, hz, s) {
   G.show(0);   // the first stroke shows from the start
   return G;
 }
+const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
+function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
+  const b = el.querySelector('[data-tl="show"]'); if (!b || b.style.visibility === 'hidden' || b.classList.contains('nudge')) return !!b;
+  b.classList.add('nudge'); haptic(18); return true;
+}
 function tryFree(el, hz, s) {   // a free pad, the same pen as Write (penW, inkPaint): your strokes as you draw them
   const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
   box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
   const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
+  setTimeout(() => { if (T.free === F && el.isConnected && !box._strokes.length && !F.shown && !T.ready && tryNudge(el)) {
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Can’t remember it? Tap Show me.'; } }, NUDGE_WAIT);
   F.tools = () => { const has = box._strokes.length > 0, c = el.querySelector('[data-tl="check"]');
     el.querySelectorAll('[data-tl="undo"],[data-tl="clear"]').forEach(b => { b.disabled = !has || F.busy; });
     if (c) c.disabled = !has || F.busy; };
@@ -19250,8 +19267,8 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
   LOG.add('onboarding-try-free', { hz: F.hz, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
   if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
-    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools();
-    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${F.tries >= 2 && !F.shown ? 'Tap “Show me” to see it.' : 'Fix it, or clear and try again.'}`;
+    F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
+    const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
     return;
   }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
