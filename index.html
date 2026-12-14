@@ -17780,7 +17780,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.349';
+const APP_VERSION = '3.45.350';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -20050,7 +20050,10 @@ function plusPrices() {   // the shop's prices, or the buyer's country's list un
    price: if a review turns this down, swap the two numbers in pfTiles.)
    Motion (ilkem: "make it look premium"): 好 writes itself, the word cards drift in and keep floating a little, the
    notification drops in like a real one, each tick draws itself, the "7 days free" tag pops. */
-const PF_BENS = [['No daily limits', 'Cards, writing and dictionary drawing, as much as you like'], ['Every deck', 'Your own decks and all 77 topic decks'], ['A new story every day', 'And streak freezes for the days you miss']];
+/* 3.45.350 (ilkem: "say unlimited decks, bc u can make unlimited decks + ready made decks, unlimited reading too, and also grammar lessons"):
+   what Plus gives that Free doesn't (FREE: 1 deck of 15 cards, 1 story). Grammar says HSK 1 to 6 because grammar/ has notes for those six levels only */
+const PF_BENS = [['Unlimited decks', 'Make as many as you like, plus 77 ready-made topic decks'], ['Unlimited reading', 'A new story any time, made from your words'],
+  ['Grammar, HSK 1 to 6', '94 short lessons with examples you can hear'], ['No daily limits', 'Cards, writing and dictionary drawing, as much as you like']];
 const PF_CK = '<svg class="pf-ck" viewBox="0 0 24 24" aria-hidden="true"><path pathLength="1" d="M4.5 12.5l5 5L19.5 7"/></svg>';
 const pfIn = i => `ob2-in" style="--i:${i}`;
 const pfTop = (left, rest) => { const st = store();
