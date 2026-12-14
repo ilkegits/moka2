@@ -4520,12 +4520,6 @@ button.scene-tile:active svg{opacity:.92}
 .tl-g1.hold,.tl-g1.off{opacity:0}
 .tl-g1 .g1-trail{fill:none;stroke:color-mix(in srgb,var(--seal) 50%,transparent);stroke-linecap:round;stroke-linejoin:round}
 .tl-g1 .g1-head{fill:none;stroke:var(--seal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
-.tl-g1 .g1-tip{fill:var(--seal);stroke:#fff;stroke-width:2.5}
-.tl-g1 .g1-dot{fill:var(--seal)}
-.tl-g1 .g1-dot+text{fill:#fff;font:800 13px/1 var(--ui)}
-.tl-g1 .g1-ring{fill:none;stroke:var(--seal);stroke-width:2;transform-box:fill-box;transform-origin:center;animation:g1ring 1.6s ease-out infinite}
-@keyframes g1ring{from{transform:scale(1);opacity:.6}to{transform:scale(2.3);opacity:0}}
-@media (prefers-reduced-motion:reduce){.tl-g1 .g1-ring{animation:none;opacity:0}}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -17770,7 +17764,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.340';
+const APP_VERSION = '3.45.341';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19143,7 +19137,7 @@ function tryPage(el) {
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
       <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
-      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Start at the red dot and follow the arrow.'}</p>`;
+      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the red stroke with your finger.'}</p>`;
     dock.innerHTML = next();
     tryWrite(el, hz, s, memory); };
   if (step === 'meet0') meet(0);
@@ -19176,8 +19170,9 @@ function tryWrite(el, hz, s, memory) {
     onComplete: () => { g1?.done(); LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
   });
 }
-/* 3.45.340 (ilkem: "the first stroke give an indicator, so the user knows what to do"): on the trace page a red 1 marks where the
-   first stroke starts and a fingertip runs along it to an arrowhead, over and over, until you have drawn it. It steps aside while
+/* 3.45.340 (ilkem: "the first stroke give an indicator, so the user knows what to do"): on the trace page the first stroke draws
+   itself in red, ending in an arrowhead, over and over, until you have drawn it. 3.45.341 (ilkem: "get rid of the 1, and instead just
+   have the stroke"): no numbered dot at its start and no fingertip riding along it. It steps aside while
    your finger is down. Placed the way HanziWriter places the character (writerOpts' padding, the 1024 box, y flipped at 900) */
 function tryFirst(box, hz, s) {
   const lift = () => G.el?.classList.remove('hold'), press = () => G.el?.classList.add('hold');
@@ -19191,15 +19186,12 @@ function tryFirst(box, hz, s) {
     const len = P.reduce((a, q, j) => j ? a + Math.hypot(q[0] - P[j - 1][0], q[1] - P[j - 1][1]) : 0, 0), d = 'M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L');
     const [ex, ey] = P[P.length - 1]; let j = P.length - 2; while (j > 0 && Math.hypot(ex - P[j][0], ey - P[j][1]) < 14) j--;
     const a = Math.atan2(ey - P[Math.max(0, j)][1], ex - P[Math.max(0, j)][0]), r = s * .06, hx = ex + s * .05 * Math.cos(a), hy = ey + s * .05 * Math.sin(a), at = t => `${(hx + r * Math.cos(a + t)).toFixed(1)} ${(hy + r * Math.sin(a + t)).toFixed(1)}`;
-    const [sx, sy] = P[0], still = stillMotion(), D = 'dur="2.6s" repeatCount="indefinite"', sp = 'calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1;0 0 1 1"', kt = 'keyTimes="0;.5;.82;1"';
+    const still = stillMotion(), D = 'dur="2.6s" repeatCount="indefinite"', sp = 'calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1;0 0 1 1"', kt = 'keyTimes="0;.5;.82;1"';
     const fade = `<animate attributeName="opacity" values="1;1;1;0" ${kt} ${D}/>`;
     const svg = document.createElement('div');
     svg.innerHTML = `<svg class="tl-g1" viewBox="0 0 ${s} ${s}" aria-hidden="true">
       <path class="g1-trail" d="${d}" stroke-width="${(s * .05).toFixed(1)}"${still ? '/>' : ` stroke-dasharray="${len + 1} ${len + 1}"><animate attributeName="stroke-dashoffset" values="${len + 1};0;0;0" ${kt} ${sp} ${D}/>${fade}</path>`}
       <path class="g1-head" d="M${at(Math.PI - .6)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${at(Math.PI + .6)}"${still ? '/>' : `><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.5;.82;1" ${D}/></path>`}
-      <circle class="g1-ring" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="11"/>
-      <circle class="g1-dot" cx="${sx.toFixed(1)}" cy="${sy.toFixed(1)}" r="11"/><text x="${sx.toFixed(1)}" y="${(sy + 4.6).toFixed(1)}" text-anchor="middle">1</text>
-      ${still ? '' : `<circle class="g1-tip" r="8"><animateMotion path="${d}" keyPoints="0;1;1;1" ${kt} ${sp} ${D}/><animate attributeName="opacity" values="1;1;0;0" keyTimes="0;.5;.56;1" ${D}/></circle>`}
     </svg>`;
     G.el = svg.firstElementChild; box.appendChild(G.el);
   }).catch(() => {});

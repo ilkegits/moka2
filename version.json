@@ -1,1 +1,1 @@
-{"version": "3.45.340", "notes": "The trace page in the first lesson shows where the first stroke starts and which way it goes."}
+{"version": "3.45.341", "notes": "The first-stroke hint on the trace page is just the stroke drawing itself, without the numbered dot."}
