@@ -4517,13 +4517,13 @@ button.scene-tile:active svg{opacity:.92}
 .tl-tzg{transition:box-shadow .5s cubic-bezier(.3,.9,.3,1)}
 /* 3.45.346 (ilkem: the "show me" on the freehand page "is a bit hidden, make it better visible, and another color if the new user
    hasnt remembered it"): a real button with a bulb, which turns warm gold when you seem stuck (tryNudge) */
-.tl-show{align-self:center;display:inline-flex;align-items:center;justify-content:center;gap:8px;height:44px;margin-top:4px;padding:0 20px 0 16px;border-radius:12px;
-  background:var(--card);box-shadow:inset 0 0 0 1.5px var(--line-2);font:700 15.5px/1 var(--ui);color:var(--ink);transition:background .35s,box-shadow .35s,color .35s;-webkit-tap-highlight-color:transparent}
-.tl-show svg.i{width:19px;height:19px;stroke-width:2.1;color:var(--ink-2);transition:color .35s}
-.tl-show:active{transform:scale(.97)}
-.tl-show.nudge{background:#FFF0C7;box-shadow:inset 0 0 0 1.5px #E2A62C;color:#764800;animation:tlNudge .55s cubic-bezier(.3,.9,.3,1)}
+.tl-show{display:inline-flex;align-items:center;gap:6px;height:36px;margin-left:8px;padding:0 6px;border-radius:10px;font:700 15px/1 var(--ui);color:var(--ink-2);
+  transition:color .35s;-webkit-tap-highlight-color:transparent}   /* 3.45.347 (ilkem: "dont put the show me button that low", "it should just be a text w a lightbulb"): plain words beside Undo and Clear */
+.tl-show svg.i{width:19px;height:19px;stroke-width:2.1;transition:color .35s,fill .35s}
+.tl-show:active{opacity:.6}
+.tl-show.nudge{color:#9A6412;animation:tlNudge .55s cubic-bezier(.3,.9,.3,1)}
 .tl-show.nudge svg.i{color:#C9860B;fill:#FFD66B}
-@keyframes tlNudge{35%{transform:scale(1.07)}}
+@keyframes tlNudge{35%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
 /* 3.45.340: the red guide stroke on the trace page, where a stroke starts and which way it goes (tryGuide) */
 .tl-g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:opacity .25s}
@@ -17779,7 +17779,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.346';
+const APP_VERSION = '3.45.347';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19145,9 +19145,9 @@ function tryPage(el) {
       body.innerHTML = say('focus', `Now write <b>${esc(w.en)}</b> from memory.`)
         + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
         <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
-        <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+        <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button><button class="tl-show" data-tl="show">${I.bulb}Show me</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
-      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div><button class="tl-show" data-tl="show">${I.bulb}Show me</button>`;   // Check and Continue share one place
+      dock.innerHTML = `<div class="tl-slot"><button class="btn btn-primary" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
     body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
