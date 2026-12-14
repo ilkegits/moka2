@@ -11863,7 +11863,10 @@ function mountHotdSheet(sh, H) {
     db.bank.unshift({ id: uid(), hanzi: H.h, pinyin: H.p, en: hotdMean(H), added: Date.now(), hsk: H.lv }); save();
     LOG.add('hotd-add', { hz: H.h }); bankBuzz();   // 3.45.276: felt
     b.outerHTML = HdxAdd(true, true);
-    say(`${H.h} is in your word bank now. It will come back in your daily cards.`, 'cheer');
+    /* ilkem (all three apps): once the word is in the bank the ticket closes, back to the home page, where the Word bank
+       card already shows it */
+    const pile = $('.wbp'); if (pile) { pile.outerHTML = BankPile(); inkFit($('.wbp').parentElement); }
+    setTimeout(() => { hdxClose(); toast(`${H.h} is in your word bank`); }, stillMotion() ? 0 : 380);
   };
   const cs = [...H.h], two = cs.length > 1;
   strokeFilm(sh, H, { log: 'hotd-play', auto: true, sound: true, onCount: total => {
@@ -17944,7 +17947,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.360';
+const APP_VERSION = '3.45.361';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
