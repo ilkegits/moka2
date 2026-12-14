@@ -1239,6 +1239,13 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .fc-ch{font-weight:400;letter-spacing:.08em;margin-right:-.08em}
 .fc-py{font-weight:500;font-size:calc(20px * var(--fcs,1));color:var(--ink-2);letter-spacing:.03em;margin-top:8px}
 .fc-py .icon-btn{width:34px;height:34px;color:var(--ink-2);background:rgba(30,26,21,.06)}
+/* 3.45.353 (ilkem picked B of HANZI/speaker-corner-options: "build B, and keep it consistent across the app"): the speaker
+   leaves the pinyin line, so the pinyin sits centred, and goes to the card's bottom-right corner as a small see-through round
+   button, level with the label at the foot. The same on every card that has it: decks, Word bank and Today, the first lesson
+   of the onboarding and the Dictionary. Its finger area stays 44px (.icon-btn::after) */
+.fc-py .icon-btn{position:absolute;z-index:1;right:12px;bottom:7px;width:30px;height:30px;opacity:.55}   /* z-index: above the full-width label at the foot */
+.fc-py .icon-btn svg.i{width:18px;height:18px}
+.fc-py .icon-btn:active{opacity:.3}
 .face .fc-en{font-family:var(--display);font-weight:500;letter-spacing:0;color:var(--muted);padding:0 8px}
 .fc-en{font-weight:800;letter-spacing:-.01em;line-height:1.2;color:var(--ink)}
 .fc-q{font-weight:500;letter-spacing:-.015em;line-height:1.15;color:var(--ink)}   /* 3.45.260 (ilkem: "I still like the current design on the English side of the card, it's just too bold"): medium, was bold (700). 500 also exists in Android's Roboto, so it shows lighter even where Satoshi is missing */
@@ -2463,7 +2470,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .dcc .fc-ch{margin-top:4px}
 .dcc .fc-py{margin-top:4px}
 .dcc-en{font:500 calc(18px * var(--fcs,1))/1.35 var(--display);letter-spacing:0;color:var(--muted);padding:0 8px}
-.dcc-foot{position:absolute;bottom:14px;left:16px;right:16px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
+.dcc-foot{position:absolute;bottom:14px;left:44px;right:44px;font-size:12.5px;color:var(--muted);font-family:var(--ui),var(--hanzi)}
 .dcc .hs-tabs{flex-wrap:wrap;margin:0 0 12px}
 .dcc .hs-tzg,.dcc .hs-tzg *{touch-action:pan-y}   /* a swipe on the box turns the card like anywhere else */
 .dcc .hs-tzg{cursor:pointer}
@@ -17787,7 +17794,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.352';
+const APP_VERSION = '3.45.353';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
