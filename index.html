@@ -6092,11 +6092,12 @@ function playPy(s, t) {
   pyBuf.get(k).then(buf => { try { pySrc?.stop(); } catch (_) {} pySrc = ctx.createBufferSource(); pySrc.buffer = buf; pySrc.connect(ctx.destination); pySrc.start(); },
     () => toast('The sounds need the internet the first time'));
 }
-/* the right-answer chime: two quick bell notes going up (A5 then E6), each with a little shimmer on top */
-function chime() {
+/* the right-answer chime: two quick bell notes going up (A5 then E6), each with a little shimmer on top.
+   up raises the whole chime: chime(1.5) is the same two notes a fifth higher (E6 then B6), the "done" ding */
+function chime(up = 1) {
   try { const c = acx(), t = c.currentTime + .01;
     for (const [f, d] of [[880, 0], [1318.5, .1]]) for (const [m, g] of [[1, .24], [2, .06], [3, .025]]) {
-      const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m;
+      const o = c.createOscillator(), v = c.createGain(); o.type = 'sine'; o.frequency.value = f * m * up;
       v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g, t + d + .008); v.gain.exponentialRampToValueAtTime(.0001, t + d + .5);
       o.connect(v).connect(c.destination); o.start(t + d); o.stop(t + d + .55);
     }
@@ -17764,7 +17765,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.341';
+const APP_VERSION = '3.45.342';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19342,7 +19343,7 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
     if (drop) { void pf.offsetWidth; pf.classList.add('drop'); } };
   pile(before, before ? old?.hanzi && tryHz(old.hanzi) : '');
   const land = () => { got++; pile(before + got, tryHz(W[got - 1].h), true); body.querySelector('#tlBkC').textContent = '+' + got; body.querySelector('#tlBkN').textContent = plural(Math.max(0, total - 3) + got, 'word');
-    bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
+    bank.classList.remove('bump'); void bank.offsetWidth; bank.classList.add('bump'); haptic(got === 3 ? [14, 40, 26] : 14); if (got === 3) { chime(1.5); body.querySelector('#tlXp').classList.add('on'); btn.hidden = false; } };
   if (stillMotion()) { cards.forEach(c => c.style.opacity = 0); for (let i = 0; i < 3; i++) land(); return; }
   cards.forEach((c, i) => obLater(el, 900 + i * 420, () => {
     whoosh(.45, .7);   // 3.45.335 (ilkem): a whoosh as each card is swept into the word bank, loudest mid-air and fading out as it lands on the pile (the flight is 620ms)
