@@ -4559,6 +4559,16 @@ button.scene-tile:active svg{opacity:.92}
 .qb-card b.en{display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden}
 .qb-card.no{animation:tlNo .4s}
 .qb-card:disabled:not(.yes):not(.bad),.qb-card.off{opacity:.4}
+/* 3.45.355 (ilkem): the onboarding quick check looks like Test's grid. A wrong pick greys out flat with a faint red edge; the
+   right card turns over in bright jade, pinyin above and the meaning below */
+.tl-pick{--jade-hi:#12A672}
+.tl-pick .qb-card.gone:disabled{opacity:.5;background:color-mix(in srgb,var(--card) 55%,#ECE4D6);transform:translateY(3px);box-shadow:0 0 0 2px color-mix(in srgb,var(--seal) 40%,#E8DFD0)}
+.tl-pick .qb-card.gone b{color:color-mix(in srgb,var(--seal) 75%,var(--muted))}
+.tl-pick .qb-card.gone.no{animation:tqNo .4s}
+.tl-pick .qb-card.yes{box-shadow:0 0 0 3px var(--jade-hi),0 4px 0 #E8DFD0,0 8px 0 #DCD1BF;animation:qbFlip .45s cubic-bezier(.2,.8,.3,1.15) both}
+.tl-pick .qb-card.yes b{color:var(--jade-hi)}
+.tl-pick .qb-card .qb-top{margin:0 0 8px;font:500 15px/1 var(--ui);color:var(--jade-hi)}
+.tl-pick .qb-card .qb-more{margin-top:10px;max-width:calc(100% - 20px);font:600 15px/1.15 var(--ui);color:var(--ink-2)}
 @keyframes tlNo{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
 .tl-dock .grades{padding:0}
 .tl-dock .grades[hidden]{display:grid!important;visibility:hidden;animation:none}.tl-dock .tl-next[hidden]{display:inline-flex!important;visibility:hidden}   /* 3.45.250: hidden buttons keep their room, so the card in the middle doesn't jump when they appear */
@@ -4567,6 +4577,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-end .tl-fly{margin-top:auto}
 .tl-end .tl-xpl{margin-bottom:auto}
 .tl-end .ob-say{width:100%}
+.tl-hero{width:100%;padding-top:14px}.tl-hero .done-shi{width:132px;height:132px}.tl-hero .done-burst{top:70px}
 .tl-fly{display:flex;justify-content:center;gap:12px;margin:14px 0 34px}
 .tl-mini{width:86px;height:104px;border-radius:14px;background:var(--card);box-shadow:var(--ring),0 4px 0 rgba(120,95,60,.13);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;
   animation:tlDeal .45s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--i) * 90ms + 150ms)}
@@ -17796,7 +17807,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.354';
+const APP_VERSION = '3.45.355';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19378,9 +19389,13 @@ function tryClick(e, el) {
   if (a === 'pick') {
     if (T.picked) return;
     const ok = b.dataset.w === W[2].h;
-    if (!ok) { b.classList.add('no'); haptic(55); buzz(); sbHit(T, false); tryBar(el); setTimeout(() => b.classList.remove('no'), 600); T.missed = true; return; }
-    T.picked = true; b.classList.add('yes'); el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) x.disabled = true; });
-    b.insertAdjacentHTML('beforeend', `<span class="py">${esc(W[2].p)}</span><span class="en">${esc(W[2].en)}</span>`);   // the right card shows its sound and meaning
+    /* 3.45.355 (ilkem: "the same settings" as Test's 2x2 grid): a wrong card shakes, then stays greyed out and can't be picked
+       again; the right card turns over like Test's, its pinyin over it in green and the meaning under it, and the rest fade */
+    if (!ok) { b.disabled = true; b.classList.add('gone', 'no'); haptic([45, 40, 45]); buzz(); if (!T.missed) { sbHit(T, false); tryBar(el); } T.missed = true; return; }
+    T.picked = true; el.querySelectorAll('.tl-pick button').forEach(x => { if (x !== b) { x.disabled = true; if (!x.classList.contains('gone')) x.classList.add('off'); } });
+    const hz = tryHz(W[2].h), sz = Math.round([74, 74, 54, 40, 31][Math.min(4, [...hz].length)] * .74);
+    b.innerHTML = `<span class="qb-top">${esc(PY(W[2].h, W[2].p))}</span><b lang="zh" style="font-size:${sz}px">${esc(hz)}</b><span class="qb-more">${esc(W[2].en)}</span>`;
+    b.classList.add('yes');
     tryRight(el, T.missed ? 'That’s the one.' : 'Right!'); return;
   }
   if (a === 'end') { haptic(24); obGo(OB_STEPS[O.i + 1]); }
@@ -19400,7 +19415,10 @@ function tryBank(el) {   // the payoff: the three cards go into your word bank, 
   if (!T.endXp) { T.endXp = true; T.xp += XP_ROUND; T.xpUp = true; }
   T.k = TRY_STEPS.length; tryBar(el); T.k = TRY_STEPS.length - 1;
   const total = db.bank.length;
-  body.innerHTML = `<div class="tl-end">${obSay('cheer', 'Lesson done! These are yours now.')}
+  /* 3.45.355 (ilkem: "Shi Shi being happy and 太…了 … what comes after completing a lesson, without the mahjong tiles"): the
+     top is the deck round's end, Shi Shi cheering with confetti and 太棒了, in place of the speech bubble */
+  body.innerHTML = `<div class="tl-end"><section class="done-hero tl-hero"><div class="done-burst" aria-hidden="true">${confetti()}</div>
+    <div class="done-shi">${shiFace('cheer')}</div><h2 lang="zh">太棒了！</h2><div class="done-py">tài bàng le · Great job!</div></section>
     <div class="tl-fly">${W.map((w, i) => `<div class="tl-mini" style="--i:${i}"><b lang="zh">${esc(tryHz(w.h))}</b><small>${esc(w.en)}</small></div>`).join('')}</div>
     <div class="tl-bank" id="tlBank"><span class="tl-bk-pile" aria-hidden="true"><i class="e" style="--k:3"></i><i class="e" style="--k:2"></i><i class="e" style="--k:1"></i><b class="f" lang="zh"></b></span><span class="tl-bk-t"><b>Word bank</b><small id="tlBkN">${Math.max(0, total - 3)} words</small></span><span class="tl-bk-n" id="tlBkC">+0</span></div>
     <div class="tl-xpl" id="tlXp"><span>${xpSvg()}<b>+${T.xp} XP</b></span><span class="tl-day on">${FLAME}<b>Day 1</b> of your streak</span></div></div>`;
