@@ -1,1 +1,1 @@
-{"version": "3.45.344", "notes": "The onboarding has one progress bar from start to finish: the first lesson fills its part of the same bar instead of starting a new one, and the sign-in page has no bar."}
+{"version": "3.45.345", "notes": "On the trace page the red guide stroke shows for any stroke after a wrong try or a short wait."}
