@@ -1,1 +1,1 @@
-{"version": "3.45.361", "notes": "Adding the Word of the day to your word bank closes the ticket and takes you back home, where the Word bank card already shows the word."}
+{"version": "3.45.362", "notes": "Shared deck links now start with shihanzi.vercel.app/deck/ instead of the long github.io address. Links sent before still open."}
