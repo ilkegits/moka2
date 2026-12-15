@@ -1327,9 +1327,34 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 /* 3.45.106 (ilkem: "get rid of the free & guided one, or make it very small"): a small quiet switch at the top right */
 .screen > .w-mode{justify-content:flex-end;margin:0;position:relative;z-index:2}
 .screen > #wprompt{padding:6px 0 14px}   /* 3.45.107: the squares above take the room the padding had */
-.screen > .w-mode .seg{padding:1px;border-radius:7px;background:transparent;box-shadow:inset 0 0 0 1px var(--line)}
-.screen > .w-mode .seg button{height:22px;padding:0 8px;border-radius:6px;font-size:11px;font-weight:500;color:var(--muted)}
-.screen > .w-mode .seg button.on{background:var(--fill);color:var(--ink-2);box-shadow:none;font-weight:600}
+/* 3.45.370 (ilkem picked G from HANZI-side mockups, "but ratio the check mark better"): one small button with the mode you are in;
+   tap it for a menu where each mode shows the character you are writing, drawn the way that mode shows it */
+.wm{position:relative}
+.wm-btn{display:flex;align-items:center;gap:7px;height:32px;padding:0 9px 0 8px;border-radius:11px;background:var(--card);font:600 13.5px var(--ui);letter-spacing:-.01em;color:var(--ink);
+  box-shadow:0 0 0 .5px rgba(80,55,25,.1),0 1px 2px rgba(80,55,25,.06),0 6px 16px -8px rgba(80,55,25,.22);transition:transform .15s}
+.wm-btn:active{transform:scale(.96);transition:none}
+.wm-btn .wm-i{width:18px;height:18px;color:var(--ink-2)}
+.wm-chev{width:12px;height:12px;color:var(--muted);transition:transform .2s}
+.wm.open .wm-chev{transform:rotate(180deg)}
+.wm-i .wm-red,.wm-pv .wm-red{stroke:var(--seal)}
+.wm-pop{position:absolute;right:0;top:40px;z-index:40;width:min(306px,calc(100vw - 32px));padding:6px;border-radius:20px;background:var(--card);transform-origin:top right;
+  box-shadow:0 0 0 .5px rgba(80,55,25,.12),0 24px 48px -18px rgba(60,40,15,.38),0 4px 12px -6px rgba(60,40,15,.12);animation:wmIn .18s cubic-bezier(.2,.8,.3,1)}
+.wm-pop[hidden]{display:none}
+@keyframes wmIn{from{opacity:0;transform:translateY(-4px) scale(.96)}}
+@media (prefers-reduced-motion:reduce){.wm-pop{animation:none}}
+.wm-row{display:flex;align-items:center;gap:13px;width:100%;padding:8px 10px 8px 8px;border-radius:14px;text-align:left;background:none;color:var(--ink)}
+.wm-row:active{background:var(--fill)}
+.wm-row.on{background:rgba(178,58,44,.07)}
+.wm-pv{flex:none;width:46px;height:46px}
+.wm-pv svg{display:block;width:100%;height:100%}
+.wm-row.on .wm-pv .fr{stroke:var(--seal);stroke-width:1.8}
+.wm-tx{display:block;min-width:0}
+.wm-tx b{display:block;font:700 16px/1.15 var(--ui);letter-spacing:-.015em}
+.wm-tx small{display:block;margin-top:2px;font:500 12.5px/1.3 var(--ui);color:var(--muted)}
+.wm-tick{flex:none;width:22px;height:22px;margin-left:auto}
+.wm-tick circle{fill:var(--seal)}
+.screen > .w-mode.wm-up{z-index:40}
+.lw-mode.wm-up{position:relative;z-index:40}
 /* 3.45.111 (ilkem: "click, it goes 1 tianzige per page ... click again, as many as needed onto 1 page"): the layout switch beside Free / Guided */
 .screen > .w-mode{gap:6px;align-items:center}
 .w-ctl{display:flex;flex-direction:column;align-items:center;margin:8px 0 -8px;touch-action:pan-y}   /* 3.45.113: only the dots; the zoom button went into the tool row, so the boxes keep their room */
@@ -14559,8 +14584,53 @@ function WriteView(d) {
    opaque Hanzi, but when you write on it ... it's gonna take the shape of your finger ... as it is in free"; picked "Check button, like Free"):
    Trace is Free with the character in light grey under your pen. Same pen, Hint, Undo, Clear and Check; no arrow. Everything that
    asks "is it Guided?" treats Trace as Free */
-const writeSeg = () => { const m = ['trace', 'guided'].includes(db.prefs.writeMode) ? db.prefs.writeMode : 'free';
-  return `<div class="seg">${[['free', 'Free'], ['trace', 'Trace'], ['guided', 'Guided']].map(([k, t]) => `<button data-act="wmode" data-m="${k}" class="${m === k ? 'on' : ''}">${t}</button>`).join('')}</div>`; };
+const WM = [['free', 'Free', 'From memory'], ['trace', 'Trace', 'Write over the light character'], ['guided', 'Guided', 'An arrow shows each stroke']];
+const wmNow = () => WM.find(m => m[0] === db.prefs.writeMode) || WM[0];
+const wmFrame = inner => `<svg class="wm-i" viewBox="0 0 20 20" aria-hidden="true"><rect x="2.6" y="2.6" width="14.8" height="14.8" rx="3.4" fill="none" stroke="currentColor" stroke-width="1.5"/>${inner}</svg>`;
+const wmRen = '<path d="M10.6 5.4 6.4 14.4M9.8 9.7 13.7 14.4" fill="none" stroke="currentColor" opacity=".3" stroke-width="2.6" stroke-linecap="round"/>';
+const WM_I = {
+  free: wmFrame('<circle cx="10" cy="10" r="1.1" fill="currentColor" opacity=".45"/>'),
+  trace: wmFrame(wmRen),
+  guided: wmFrame(wmRen + '<g class="wm-red" fill="none" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 5.8 7.6 12" stroke-dasharray="1.6 1.9"/><path d="M6.5 10.7 7.1 13.2 9.4 12.2"/></g>'),
+};
+const WM_CHEV = '<svg class="wm-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.6 6 7.6 9 4.6" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+// the tick: one stroke, 40% of the circle's width, its middle on the circle's middle (ilkem: "ratio the check mark better")
+const WM_TICK = '<svg class="wm-tick" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.6 11.3 9.6 14.2 15.4 8.2" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const writeSeg = () => { const [k, t] = wmNow();
+  return `<div class="wm"><button class="wm-btn" data-act="wmenu" aria-haspopup="menu" aria-expanded="false" aria-label="Writing mode: ${t}">${WM_I[k]}${t}${WM_CHEV}</button>
+    <div class="wm-pop" role="menu" hidden>${WM.map(([m, tt, d]) => `<button class="wm-row${m === k ? ' on' : ''}" role="menuitemradio" aria-checked="${m === k}" data-act="wmode" data-m="${m}"><i class="wm-pv" data-m="${m}"></i><span class="wm-tx"><b>${tt}</b><small>${d}</small></span>${m === k ? WM_TICK : ''}</button>`).join('')}</div></div>`; };
+const wmChar = () => { try { const W = S.write, c = W.les ? S.les.wd.cards[0] : cardById(curDeck(), W.order[W.i]), cs = wChars(c); return cs[Math.min(W.pg || 0, cs.length - 1)] || '字'; } catch (_) { return '字'; } };
+function wmPrev(m, ref, ch, s = 46) {   // the menu's little box: the character in that mode (Free empty; Trace light with your own line on it; Guided with the arrow)
+  const p = Math.round(s * .09), k = (s - 2 * p) / 1024, px = ([x, y]) => [+(p + x * k).toFixed(1), +(p + (900 - y) * k).toFixed(1)];
+  const out = `<rect class="fr" x=".75" y=".75" width="${s - 1.5}" height="${s - 1.5}" rx="${Math.round(s * .14)}" fill="#FFFDF9" stroke="rgba(178,58,44,.38)" stroke-width="1.2"/>`
+    + `<path d="M${s / 2} 0V${s}M0 ${s / 2}H${s}" stroke="rgba(178,58,44,.32)" stroke-width="1" stroke-dasharray="3 3"/>`;
+  let inner = '';
+  if (m !== 'free' && !ref) inner = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central" fill="#E6DCCB" style="font:400 ${Math.round(s * .74)}px var(--hanzi)">${esc(ch)}</text>`;
+  else if (m !== 'free') {
+    const n = ref.strokes.length, at = Math.min(2, n - 1), g = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">`;
+    if (m === 'trace') inner = g + ref.strokes.map(d => `<path d="${d}" fill="#E6DCCB"/>`).join('') + '</g>'
+      + ref.medians.slice(0, at).map(q => `<path d="M${q.map(px).map(v => v.join(' ')).join('L')}" fill="none" stroke="#1E1A15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>`).join('');
+    else {
+      const q = ref.medians[at].map(px), e = q[q.length - 1], b = q[Math.max(0, q.length - 2)], a = Math.atan2(e[1] - b[1], e[0] - b[0]), h = 3.6;
+      const w = t => `${(e[0] - h * Math.cos(a + t)).toFixed(1)} ${(e[1] - h * Math.sin(a + t)).toFixed(1)}`;
+      inner = g + ref.strokes.map((d, i) => `<path d="${d}" fill="${i < at ? '#1E1A15' : '#E6DCCB'}"/>`).join('') + '</g>'
+        + `<g class="wm-red" fill="none" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round"><path d="M${q.map(v => v.join(' ')).join('L')}" stroke-dasharray="2.6 2.4"/><path d="M${w(-.6)}L${e[0]} ${e[1]}L${w(.6)}"/></g>`;
+    }
+  }
+  return `<svg viewBox="0 0 ${s} ${s}" aria-hidden="true">${out}${inner}</svg>`;
+}
+function wmOpen(btn, open) {   // the mode menu opens under its button; a tap anywhere else or Escape closes it
+  const wm = btn.closest('.wm'), pop = wm.querySelector('.wm-pop'); open ??= pop.hidden;
+  removeEventListener('pointerdown', wmOpen.out, true); removeEventListener('keydown', wmOpen.key, true);
+  pop.hidden = !open; wm.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); wm.parentElement?.classList.toggle('wm-up', open);
+  if (!open) return;
+  const ch = wmChar(), fill = ref => pop.querySelectorAll('.wm-pv').forEach(i => { i.innerHTML = wmPrev(i.dataset.m, ref, ch); });
+  fill(null); if (window.HanziWriter) loadRef(ch).then(r => { if (!pop.hidden) fill(r); }, () => {});
+  wmOpen.out = e => { if (!wm.isConnected || !wm.contains(e.target)) wmOpen(btn, false); };
+  wmOpen.key = e => { if (e.key === 'Escape') { e.stopPropagation(); wmOpen(btn, false); btn.focus(); } };
+  addEventListener('pointerdown', wmOpen.out, true); addEventListener('keydown', wmOpen.key, true);
+  LOG.add('write-mode-menu', { now: db.prefs.writeMode });
+}
 function traceFaint(box, ch, s) {   // Trace: the character in light grey, placed the way HanziWriter places it, under the pen's canvas
   box.querySelector(':scope > .tr-faint')?.remove();
   box.querySelector('canvas').insertAdjacentHTML('beforebegin', `<svg class="tr-faint" viewBox="0 0 ${s} ${s}" aria-hidden="true"></svg>`);
@@ -17972,7 +18042,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.369';
+const APP_VERSION = '3.45.370';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -20589,11 +20659,13 @@ const A = {
     const st = S.study, d = curDeck();   // the card's sides depend on the mode, so draw it again, question side up
     $('#card3d').innerHTML = Faces(cardById(d, st.order[st.i]), d); st.angle = startAngle(); setAngle(false); showGrades(false);
   },
-  'wmode': t => { if (db.prefs.writeMode === t.dataset.m) return; db.prefs.writeMode = t.dataset.m; save(); resetCardState();
+  'wmenu': t => wmOpen(t),
+  'wmode': t => { const b = t.closest('.wm')?.querySelector('.wm-btn'); if (b) wmOpen(b, false);   // the menu closes either way
+    if (db.prefs.writeMode === t.dataset.m) return; db.prefs.writeMode = t.dataset.m; save(); resetCardState();
     const W = S.write, dock = $('#wdock');
     if (S.view !== 'write' || !dock || !W || W.done) return render();
     // 3.45.110 (ilkem: "there is reload lag when u switch between free and guided"): only the writing part is drawn again
-    $$('.w-mode .seg button').forEach(b => b.classList.toggle('on', b.dataset.m === t.dataset.m));
+    $$('.w-mode, .lw-mode').forEach(n => { n.innerHTML = writeSeg(); });   // the button now names the new mode
     $('.shi-side')?.remove(); $$('#wpg, #wprompt, #grid, #wctl, #note, #tools').forEach(n => n.remove());
     dock.insertAdjacentHTML('beforebegin', writeBody(cardById(curDeck(), W.order[W.i]))); dock.innerHTML = writeDock();
     mountWrite(); },
@@ -20665,7 +20737,7 @@ const PLUS_GATE = {
 /* 3.45.98: the flashcard buttons buzz (ms). In a flip round every button does; these also do outside one. */
 const TAP_BUZZ = { sgrade: 24, 'open-deck': 14, home: 14, study: 18, write: 18, 'learn-study': 18, 'learn-write': 18, 'today-start': 18, 'review-start': 18,
   'flip-front': 16, 'back-deck': 14, 'study-done': 18, 'study-again': 18, check: 18, grade: 24, undo: 14, clear: 14, skip: 14, giveup: 14,
-  whint: 14, 'py-hint': 14, outline: 14, wmode: 14, wlay: 14, wpg: 12, 'retry-missed': 18, 'write-again': 18, 'write-next': 18 };
+  whint: 14, 'py-hint': 14, outline: 14, wmenu: 12, wmode: 14, wlay: 14, wpg: 12, 'retry-missed': 18, 'write-again': 18, 'write-next': 18 };
 document.addEventListener('click', e => {
   const t = e.target.closest('[data-act]'); if (!t || t.disabled) return;
   const act = t.dataset.act, ms = TAP_BUZZ[act] || (S.view === 'study' && A[act] ? 16 : 0);
