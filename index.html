@@ -14781,7 +14781,7 @@ function mountWrite() {
   else gridAt(grid, s);
   if (db.prefs.writeMode === 'guided') initGuided(boxes, chars, s);
   else { boxes.forEach(b => initFreeBox(b, s)); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
-  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => traceFaint(b, chars[i], s));   // never in a lesson's from-memory writing
+  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => { b._trace = true; traceFaint(b, chars[i], s); });   // never in a lesson's from-memory writing
   pgDots();
 }
 /* All on one page: the number of columns that gives the biggest boxes; a wider row wins when its boxes are nearly as big,
@@ -14976,7 +14976,10 @@ function initFreeBox(box, s) {
    made strokes fall short (北's rising stroke stopped before the upright, 西's bottom line didn't close), so the ends stay as reported.
    Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same. */
 const penW = s => Math.max(2.5, Math.min(3.8, s / 30));   // 3.45.238: one width for the whole line, 2.5-3.8px by box size
-function redraw(box) { inkPaint(box, box._ctx, box._strokes, penW(box._s), css('--ink'), box._s); }
+/* 3.45.368 (ilkem: "the brush is too thin on the trace mode"): Trace writes with the lessons' tracing pen (LES_INK, about 9px on a
+   300px box), so your line fills the light character; Free keeps penW */
+const boxPenW = box => box._trace ? LES_INK * (box._s - 2 * Math.round(box._s * .09)) / 1024 : penW(box._s);
+function redraw(box) { inkPaint(box, box._ctx, box._strokes, boxPenW(box), css('--ink'), box._s); }
 /* 3.45.237: every move of the finger used to draw every stroke on the pad again, so the line fell further behind the finger the
    fuller a character got (16 strokes, CPU slowed 6x: 4.2ms a move). Now the finished strokes are kept as a picture (host._bk, a
    canvas of the same size), and while a stroke grows only the patch around that stroke is wiped, filled from the picture and
@@ -15566,7 +15569,7 @@ function morphToChar(box, ref) {
   const s = box._s, ctx = box._ctx, n = MORPH.n, p = Math.round(s * .09), k = (s - 2 * p) / 1024;   // same placement as HanziWriter
   const R = ref.medians.map(m => alongLine(m.map(([x, y]) => ({ x: p + x * k, y: p + (900 - y) * k })), n));
   const U = box._strokes.filter(st => st.length).map(st => alongLine(penLine(st, s), n));   // starts from the line you saw
-  const w0 = penW(s), w1 = 56 * k, ink = rgbOf(css('--ink'));
+  const w0 = boxPenW(box), w1 = 56 * k, ink = rgbOf(css('--ink'));
   const gap = (a, b) => a.reduce((t, q, i) => t + Math.hypot(q.x - b[i].x, q.y - b[i].y), 0) / n;
   const pairs = [];
   U.forEach((u, i) => R.forEach((r, j) => { const ur = [...u].reverse(), f = gap(u, r), b = gap(ur, r); pairs.push({ i, j, c: Math.min(f, b), u: b < f ? ur : u }); }));
@@ -17967,7 +17970,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.367';
+const APP_VERSION = '3.45.368';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
