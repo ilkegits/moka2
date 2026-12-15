@@ -4550,11 +4550,12 @@ button.scene-tile:active svg{opacity:.92}
 .tl-show.nudge svg.i{color:#C9860B;fill:#FFD66B}
 @keyframes tlNudge{35%{transform:scale(1.08)}}
 @media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
-/* 3.45.340: the red guide stroke on the trace page, where a stroke starts and which way it goes (tryGuide) */
-.tl-g1{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;transition:opacity .25s}
-.tl-g1.hold,.tl-g1.off{opacity:0}
-.tl-g1 .g1-trail{fill:none;stroke:color-mix(in srgb,var(--seal) 50%,transparent);stroke-linecap:round;stroke-linejoin:round}
-.tl-g1 .g1-head{fill:none;stroke:var(--seal);stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+/* 3.45.365: the thin dashed red arrow along the stroke you are on, wherever you trace (strokeArrow) */
+.sk-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
+.sk-arrow path{fill:none;stroke:var(--seal);stroke-linejoin:round}
+.sk-arrow .sk-line{stroke-width:1.8;stroke-dasharray:8 4.5}
+.sk-arrow .sk-head{stroke-width:1.8;stroke-linecap:round}
+.sk-arrow circle{fill:var(--seal)}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -8700,9 +8701,10 @@ function lesWriteMount() {   // start the stroke-by-stroke writing box (HanziWri
     highlightOnComplete: true, highlightCompleteColor: css('--jade'), strokeAnimationSpeed: 2.2, delayBetweenStrokes: 70,   // "Show me how" plays quickly
     charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
   E.writer = W;
+  const A = trace ? strokeArrow(box, zhIn(Q.ch, Q.w.h), s) : null;   // 3.45.365: the red arrow on the stroke to trace
   E.wq = () => W.quiz({ onMistake: () => { miss++; },
-    onCorrectStroke: d => { if (d.strokesRemaining) cap.textContent = `Stroke ${d.strokeNum + 1} of ${N || d.strokeNum + 1 + d.strokesRemaining} ✓`; },
-    onComplete: () => lesWriteDone(Q, miss) });
+    onCorrectStroke: d => { A?.show(d.strokeNum + 1); if (d.strokesRemaining) cap.textContent = `Stroke ${d.strokeNum + 1} of ${N || d.strokeNum + 1 + d.strokesRemaining} ✓`; },
+    onComplete: () => { A?.done(); lesWriteDone(Q, miss); } });
   loadRef(zhIn(Q.ch, Q.w.h)).then(ref => { N = ref.strokes.length; if (E.writer === W && E.ans == null && !trace) cap.textContent = `${plural(N, 'stroke')}. A hint shows after 3 slips.`; }, off);
   E.wq();
 }
@@ -11830,9 +11832,10 @@ function hdxTrace(el, H) {
   if (!window.HanziWriter) { cap.textContent = 'Writing needs the internet. Try again when you are online.'; again.hidden = true;
     q.innerHTML = `<span class="ans-fallback" style="--s:${S3}px">${esc(H.h)}</span>`; return; }
   const cs = [...H.h], two = cs.length > 1, of = i => two ? `${cs[i]} (${i + 1} of ${cs.length}): ` : '';
-  let writer = null, round = 0, miss = 0;
+  let writer = null, round = 0, miss = 0, arrow = null;
   const start = (ci = 0) => {
     writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
+    arrow?.done(); arrow = strokeArrow(box, zhT(cs[ci]), S3);   // 3.45.365: the red arrow on the stroke to trace
     const me = round; cap.textContent = two ? `${of(ci)}trace it stroke by stroke` : 'Trace the light character, stroke by stroke';
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
       showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: css('--line'), drawingColor: css('--ink'), highlightColor: css('--seal'),
@@ -11841,8 +11844,8 @@ function hdxTrace(el, H) {
     writer.quiz({
       leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) miss++; },
-      onCorrectStroke: d => { cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
-      onComplete: () => {
+      onCorrectStroke: d => { arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
+      onComplete: () => { arrow.done();
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
         LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round });
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
@@ -15680,18 +15683,20 @@ function initGuided(boxes, chars, s) {
     onLoadCharDataError: () => { box.querySelector('.quiz').innerHTML = `<span class="ans-fallback">${chars[i]}</span>`; },
   })));
   boxes.forEach((b, j) => b.classList.toggle('dim', j > 0));
+  W.gChars = chars; W.gS = s;
   startQuiz(0);
 }
 function startQuiz(i) {
   const W = S.write, boxes = $$('#grid .tzg');
   W.active = i; (W.gNext ||= [])[i] = 0; pgGo(i);
   boxes.forEach((b, j) => b.classList.toggle('dim', j !== i && !b.classList.contains('done-ok')));
+  W.arrow?.done(); W.arrow = W.gChars && strokeArrow(boxes[i], W.gChars[i], W.gS);   // 3.45.365: the red arrow on the stroke to trace
   W.writers[i].quiz({
     onMistake: () => { W.mistakes++; LOG.add('write-miss', { box: i + 1 }); $('#note').textContent = `${plural(W.mistakes, 'mistake')} so far`; },
-    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1;   // the stroke a Hint shows next; a hinted part you finished fades
+    onCorrectStroke: d => { W.gNext[i] = d.strokeNum + 1; if (W.active === i) W.arrow?.show(d.strokeNum + 1);   // the stroke a Hint shows next; a hinted part you finished fades
       const H = W.hg[i]; if (H) for (const q of H.shown) if (!H.done.has(q) && H.groups[q].ix.every(s => s <= d.strokeNum)) { H.done.add(q); hintGone(boxes[i], q); } },
     onComplete: () => {
-      boxes[i].classList.add('done-ok'); boxes[i].classList.remove('dim'); pgDots();
+      W.arrow?.done(); boxes[i].classList.add('done-ok'); boxes[i].classList.remove('dim'); pgDots();
       if (i + 1 < W.writers.length) setTimeout(() => S.write === W && startQuiz(i + 1), 380);
       else finishGuided();
     },
@@ -15699,7 +15704,7 @@ function startQuiz(i) {
 }
 function finishGuided(gaveUp) {
   const W = S.write, d = curDeck(), c = cardById(d, W.order[W.i]);
-  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots();
+  W.guidedDone = true; W.gaveUp = !!gaveUp; pgAll(); pgDots(); W.arrow?.done();
   if (!gaveUp) { W.sounded = true; chime(); }
   LOG.add('write-guided', { hz: c.hanzi, mistakes: W.mistakes, gave_up: gaveUp ? true : undefined, took: Math.round((Date.now() - W.shownAt) / 1000) + 's' });
   $$('#grid .tzg').forEach(b => b.classList.remove('dim'));
@@ -17947,7 +17952,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.364';
+const APP_VERSION = '3.45.365';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19371,64 +19376,59 @@ function tryWrite(el, hz, s, memory) {
   if (!window.HanziWriter) { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); return; }
   let misses = 0;
   const say = txt => { const h = el.querySelector('#tlHint'); if (h && !T.ready) h.textContent = txt; };
-  const g = memory ? null : tryGuide(boxEl, hz, s);
+  const g = memory ? null : strokeArrow(boxEl, hz, s);
   const w = T.writer = HanziWriter.create(host, hz, writerOpts(s, {
     showCharacter: false, showOutline: !memory, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : false, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // tracing: the red guide stroke (tryGuide) is the hint
+    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : false, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // tracing: the red arrow (strokeArrow) is the hint
     charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
     onLoadCharDataError: () => { g?.done(); host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
   }));
   w.quiz({
     onMistake: d => { misses++; haptic(40);
-      if (g) { g.show(d?.strokeNum ?? 0); say('Not quite. Follow the red stroke.'); }
+      if (g) say('Not quite. Follow the red arrow.');
       else if (memory && misses === 2) say('The red stroke shows where to go next.'); },
     onCorrectStroke: d => { haptic(10);
-      if (g && d?.strokesRemaining > 0) { g.later(d.strokeNum + 1); say('Now follow the grey strokes, in order.'); } },
+      if (g && d?.strokesRemaining > 0) { g.show(d.strokeNum + 1); say('Now follow the red arrow, stroke by stroke.'); } },
     onComplete: () => { g?.done(); LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
   });
 }
-/* The red guide stroke on the trace page: a stroke draws itself in red, ending in an arrowhead, over and over.
-   3.45.340 (ilkem: "the first stroke give an indicator, so the user knows what to do"): the first stroke shows from the start.
-   3.45.341 (ilkem: "get rid of the 1, and instead just have the stroke"): no numbered dot and no fingertip riding along it.
-   3.45.345 (ilkem: "there should always be a stroke indicator if the user takes a lil too long, or does a wrong stroke, to show which
-   would have been the correct one"): every stroke has one. It shows at once after a wrong stroke, and GUIDE_WAIT after the last right
-   stroke if you haven't started the next. It steps aside while your finger is down and goes as soon as a stroke is right.
-   Placed the way HanziWriter places the character (writerOpts' padding, the 1024 box, y flipped at 900) */
-const GUIDE_WAIT = 3000;
-function tryGuide(box, hz, s) {
-  let ref = null, want = -1, timer = 0;
-  const G = { on: true, el: null };
-  const off = () => { const e = G.el; G.el = null; if (e) { e.classList.add('off'); setTimeout(() => e.remove(), 300); } };
-  const press = () => { clearTimeout(timer); G.el?.classList.add('hold'); };
-  const lift = () => { if (!G.on) return; if (G.el) G.el.classList.remove('hold'); else if (want >= 0) G.later(want); };   // a touch too short to count: the wait starts again
-  const draw = k => {
-    const pp = Math.round(s * .09), kk = (s - 2 * pp) / 1024, P = ref.medians[k].map(([x, y]) => [pp + x * kk, pp + (900 - y) * kk]);
-    const len = P.reduce((a, q, j) => j ? a + Math.hypot(q[0] - P[j - 1][0], q[1] - P[j - 1][1]) : 0, 0), d = 'M' + P.map(q => q.map(v => v.toFixed(1)).join(' ')).join('L');
-    const [ex, ey] = P[P.length - 1]; let j = P.length - 2; while (j > 0 && Math.hypot(ex - P[j][0], ey - P[j][1]) < 14) j--;
-    const a = Math.atan2(ey - P[Math.max(0, j)][1], ex - P[Math.max(0, j)][0]), r = s * .06, hx = ex + s * .05 * Math.cos(a), hy = ey + s * .05 * Math.sin(a), at = t => `${(hx + r * Math.cos(a + t)).toFixed(1)} ${(hy + r * Math.sin(a + t)).toFixed(1)}`;
-    const still = stillMotion(), D = 'dur="2.6s" repeatCount="indefinite"', sp = 'calcMode="spline" keySplines=".45 0 .35 1;0 0 1 1;0 0 1 1"', kt = 'keyTimes="0;.5;.82;1"';
-    const fade = `<animate attributeName="opacity" values="1;1;1;0" ${kt} ${D}/>`;
-    const tmp = document.createElement('div');   // a new picture each time, so the stroke starts drawing from its beginning
-    tmp.innerHTML = `<svg class="tl-g1 off" viewBox="0 0 ${s} ${s}" aria-hidden="true">
-      <path class="g1-trail" d="${d}" stroke-width="${(s * .05).toFixed(1)}"${still ? '/>' : ` stroke-dasharray="${len + 1} ${len + 1}"><animate attributeName="stroke-dashoffset" values="${len + 1};0;0;0" ${kt} ${sp} ${D}/>${fade}</path>`}
-      <path class="g1-head" d="M${at(Math.PI - .6)}L${hx.toFixed(1)} ${hy.toFixed(1)}L${at(Math.PI + .6)}"${still ? '/>' : `><animate attributeName="opacity" values="0;0;1;1;0" keyTimes="0;.46;.5;.82;1" ${D}/></path>`}
-    </svg>`;
-    const e = tmp.firstElementChild; e.dataset.k = k; box.appendChild(e); e.getBoundingClientRect(); e.classList.remove('off'); return e;
+/* 3.45.365 (ilkem: "a lined arrow, very thin in red showing where to stroke ... always based on stroke order step by step ...
+   dotted arrow line go through the stroke"; from HANZI-side mockups ilkem picked the dashes, "slightly thicker and longer", with no
+   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from a small dot
+   where the pen starts to an open arrowhead where it lifts. A right stroke moves it to the next stroke. It replaces the onboarding's
+   red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
+   (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
+const skSmooth = P => {   // a smooth line through the stroke's centre points
+  if (P.length < 3) return 'M' + P.map(q => q.join(' ')).join('L');
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    d += `C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+};
+function strokeArrow(box, hz, s) {
+  box.querySelector(':scope > .sk-arrow')?.remove();
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'sk-arrow'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
+  box.appendChild(svg);
+  const A = { k: 0, on: true, ref: null };
+  const draw = () => {
+    svg.innerHTML = '';
+    const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
+    const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
+    const L = path.getTotalLength(), head = Math.max(7, s * .046), t0 = Math.min(L * .08, s * .02), pts = [];
+    for (let t = t0; t <= L - head * .55; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
+    const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
+    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`, s0 = path.getPointAtLength(t0);
+    svg.innerHTML = (pts.length > 1 ? `<path class="sk-line" d="M${pts.join('L')}"/>` : '')
+      + `<path class="sk-head" d="M${wing(-.5)}L${f(e.x)} ${f(e.y)}L${wing(.5)}"/><circle cx="${f(s0.x)}" cy="${f(s0.y)}" r="${f(Math.max(2.4, s * .01))}"/>`;
   };
-  G.show = k => {   // the guide for stroke k, now (once the character's strokes have loaded)
-    clearTimeout(timer); if (!G.on) return; if (!box.isConnected) return G.done();
-    want = k; if (!ref || !ref.medians[k]) return;
-    if (G.el && +G.el.dataset.k === k) { G.el.classList.remove('hold'); return; }
-    off(); G.el = draw(k);
-  };
-  G.later = (k, ms = GUIDE_WAIT) => { clearTimeout(timer); off(); want = k; if (G.on) timer = setTimeout(() => G.show(k), ms); };
-  G.done = () => { if (!G.on) return; G.on = false; clearTimeout(timer); off();
-    box.removeEventListener('pointerdown', press); removeEventListener('pointerup', lift); removeEventListener('pointercancel', lift); };
-  if (!window.HanziWriter) { G.on = false; return G; }
-  box.addEventListener('pointerdown', press); addEventListener('pointerup', lift); addEventListener('pointercancel', lift);
-  loadRef(hz).then(r => { ref = r; if (G.on && want >= 0 && !timer) G.show(want); }).catch(() => {});
-  G.show(0);   // the first stroke shows from the start
-  return G;
+  A.show = k => { A.k = k; draw(); };
+  A.done = () => { A.on = false; svg.remove(); };
+  if (window.HanziWriter) loadRef(hz).then(r => { A.ref = r; draw(); }).catch(() => {});
+  return A;
 }
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
