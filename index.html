@@ -18048,7 +18048,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.372';
+const APP_VERSION = '3.45.373';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19468,6 +19468,44 @@ function tryPage(el) {
       <div class="qb-grid tl-pick ob2-in" style="--i:2">${opts.map(w => `<button class="qb-card" data-tl="pick" data-w="${esc(w.h)}"><b lang="zh">${esc(tryHz(w.h))}</b></button>`).join('')}</div>`;
     dock.innerHTML = next(); }
   else if (step === 'bank') tryBank(el);
+}
+/* 3.45.365 (ilkem: "a lined arrow, very thin in red showing where to stroke ... always based on stroke order step by step ...
+   dotted arrow line go through the stroke"; from HANZI-side mockups ilkem picked the dashes, "slightly thicker and longer", with no
+   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from where the
+   pen starts to an open arrowhead where it lifts (3.45.366: no start dot, smaller head, round ends). A right stroke moves it to the next stroke. It replaces the onboarding's
+   red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
+   (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
+const skSmooth = P => {   // a smooth line through the stroke's centre points
+  if (P.length < 3) return 'M' + P.map(q => q.join(' ')).join('L');
+  let d = `M${P[0][0]} ${P[0][1]}`;
+  for (let i = 0; i < P.length - 1; i++) {
+    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
+    d += `C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
+  }
+  return d;
+};
+function strokeArrow(box, hz, s) {
+  box.querySelector(':scope > .sk-arrow')?.remove();
+  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+  svg.setAttribute('class', 'sk-arrow'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
+  box.appendChild(svg);
+  const A = { k: 0, on: true, ref: null };
+  const draw = () => {
+    svg.innerHTML = '';
+    const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
+    const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
+    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
+    const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
+    for (let t = t0; t <= L - head * .4; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
+    const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
+    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`;
+    svg.innerHTML = (pts.length > 1 ? `<path class="sk-line" d="M${pts.join('L')}"/>` : '')
+      + `<path class="sk-head" d="M${wing(-.6)}L${f(e.x)} ${f(e.y)}L${wing(.6)}"/>`;
+  };
+  A.show = k => { A.k = k; draw(); };
+  A.done = () => { A.on = false; svg.remove(); };
+  if (window.HanziWriter) loadRef(hz).then(r => { A.ref = r; draw(); }).catch(() => {});
+  return A;
 }
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
