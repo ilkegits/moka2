@@ -18,11 +18,12 @@ import { Webhook } from 'npm:standardwebhooks@1.0.0';
 import nodemailer from 'npm:nodemailer@6.9.16';
 
 const env = (k: string) => Deno.env.get(k) ?? '';
+const pw = (k: string) => env(k).replace(/\s+/g, '');   // Google shows app passwords in groups of four: spaces pasted with them are dropped
 type App = { name: string; user: string; pass: string; colour: string };
 const APPS: Record<string, App> = {
-  shihanzi:  { name: 'ShiHanzi',  user: env('GMAIL_SHIHANZI_USER') || 'shihanzi.app@gmail.com',  pass: env('GMAIL_SHIHANZI_PASS'),  colour: '#C8241E' },
-  shikanji:  { name: 'ShiKanji',  user: env('GMAIL_SHIKANJI_USER') || 'shikanji.app@gmail.com',  pass: env('GMAIL_SHIKANJI_PASS'),  colour: '#27408B' },
-  shihangul: { name: 'ShiHangul', user: env('GMAIL_SHIHANGUL_USER') || 'shihangul.app@gmail.com', pass: env('GMAIL_SHIHANGUL_PASS'), colour: '#7436DC' },
+  shihanzi:  { name: 'ShiHanzi',  user: env('GMAIL_SHIHANZI_USER') || 'shihanzi.app@gmail.com',  pass: pw('GMAIL_SHIHANZI_PASS'),  colour: '#C8241E' },
+  shikanji:  { name: 'ShiKanji',  user: env('GMAIL_SHIKANJI_USER') || 'shikanji.app@gmail.com',  pass: pw('GMAIL_SHIKANJI_PASS'),  colour: '#27408B' },
+  shihangul: { name: 'ShiHangul', user: env('GMAIL_SHIHANGUL_USER') || 'shihangul.app@gmail.com', pass: pw('GMAIL_SHIHANGUL_PASS'), colour: '#7436DC' },
 };
 export const pickApp = (redirect: string) => /shikanji/i.test(redirect) ? 'shikanji' : /shihangul/i.test(redirect) ? 'shihangul' : 'shihanzi';
 
