@@ -36,6 +36,7 @@ const GOOGLE = {
   'Cormorant Garamond': 'cormorantgaramond',
   'Noto Sans SC': 'notosanssc', 'Noto Sans TC': 'notosanstc', 'Noto Sans HK': 'notosanshk',   // 3.45.285: the Chinese characters (OFL 1.1)
   'Noto Serif JP': 'notoserifjp', 'Noto Serif KR': 'notoserifkr',   // the website's ShiKanji and ShiHangul sides: a few kanji and hangul in the small squares (OFL 1.1)
+  'Noto Sans JP': 'notosansjp', 'Noto Sans KR': 'notosanskr',   // the website's ShiKanji and ShiHangul deck pages (OFL 1.1)
 };
 /* Fontshare families we use: the official download, and the files in it (unchanged) */
 const FONTSHARE = {
