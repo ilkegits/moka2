@@ -1,1 +1,1 @@
-{"version": "3.45.365", "notes": "When you trace a character, a thin dashed red arrow runs through the stroke you are on, in stroke order."}
+{"version": "3.45.366", "notes": "The tracing arrow has no start dot, a smaller arrowhead and round, softer dashes."}

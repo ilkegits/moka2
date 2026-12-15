@@ -4552,10 +4552,10 @@ button.scene-tile:active svg{opacity:.92}
 @media (prefers-reduced-motion:reduce){.tl-show.nudge{animation:none}}
 /* 3.45.365: the thin dashed red arrow along the stroke you are on, wherever you trace (strokeArrow) */
 .sk-arrow{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2;overflow:visible}
-.sk-arrow path{fill:none;stroke:var(--seal);stroke-linejoin:round}
-.sk-arrow .sk-line{stroke-width:1.8;stroke-dasharray:8 4.5}
-.sk-arrow .sk-head{stroke-width:1.8;stroke-linecap:round}
-.sk-arrow circle{fill:var(--seal)}
+/* 3.45.366 (ilkem: "i dont like the dot ... make the pointy arrow smaller ... a bit rounder too, on the cutesy"): no start dot, a smaller
+   arrowhead, and round ends on every dash and on the arrowhead */
+.sk-arrow path{fill:none;stroke:var(--seal);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sk-arrow .sk-line{stroke-dasharray:6 5.5}
 /* 3.45.251: four little flashcards to pick from (the first lesson's quick check and a deck's Test) */
 .qb-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%;margin-top:6px}
 .qb-card{position:relative;height:min(196px,23dvh);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--ink);
@@ -17952,7 +17952,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.365';
+const APP_VERSION = '3.45.366';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19394,8 +19394,8 @@ function tryWrite(el, hz, s, memory) {
 }
 /* 3.45.365 (ilkem: "a lined arrow, very thin in red showing where to stroke ... always based on stroke order step by step ...
    dotted arrow line go through the stroke"; from HANZI-side mockups ilkem picked the dashes, "slightly thicker and longer", with no
-   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from a small dot
-   where the pen starts to an open arrowhead where it lifts. A right stroke moves it to the next stroke. It replaces the onboarding's
+   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from where the
+   pen starts to an open arrowhead where it lifts (3.45.366: no start dot, smaller head, round ends). A right stroke moves it to the next stroke. It replaces the onboarding's
    red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
    (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
 const skSmooth = P => {   // a smooth line through the stroke's centre points
@@ -19418,12 +19418,12 @@ function strokeArrow(box, hz, s) {
     const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
     const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
     const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
-    const L = path.getTotalLength(), head = Math.max(7, s * .046), t0 = Math.min(L * .08, s * .02), pts = [];
-    for (let t = t0; t <= L - head * .55; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
+    const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
+    for (let t = t0; t <= L - head * .4; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
     const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
-    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`, s0 = path.getPointAtLength(t0);
+    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`;
     svg.innerHTML = (pts.length > 1 ? `<path class="sk-line" d="M${pts.join('L')}"/>` : '')
-      + `<path class="sk-head" d="M${wing(-.5)}L${f(e.x)} ${f(e.y)}L${wing(.5)}"/><circle cx="${f(s0.x)}" cy="${f(s0.y)}" r="${f(Math.max(2.4, s * .01))}"/>`;
+      + `<path class="sk-head" d="M${wing(-.6)}L${f(e.x)} ${f(e.y)}L${wing(.6)}"/>`;
   };
   A.show = k => { A.k = k; draw(); };
   A.done = () => { A.on = false; svg.remove(); };
