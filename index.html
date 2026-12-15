@@ -14780,8 +14780,8 @@ function mountWrite() {
     grid.classList.add('pg'); gridAt(grid, s + 20); boxes.forEach(b => b._s = s); pgGo(S.write.pg || 0, false); }
   else gridAt(grid, s);
   if (db.prefs.writeMode === 'guided') initGuided(boxes, chars, s);
-  else { boxes.forEach(b => initFreeBox(b, s)); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
-  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => { b._trace = true; traceFaint(b, chars[i], s); });   // never in a lesson's from-memory writing
+  else { boxes.forEach(b => { b._thick = true; initFreeBox(b, s); }); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
+  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => traceFaint(b, chars[i], s));   // never in a lesson's from-memory writing
   pgDots();
 }
 /* All on one page: the number of columns that gives the biggest boxes; a wider row wins when its boxes are nearly as big,
@@ -14974,11 +14974,13 @@ function initFreeBox(box, s) {
    points, nothing shortened or added at the end; 3.45.177's calmer pen was taken out in 3.45.188), and it is 2.4-3.6px wide (s / 32)
    again (3.45.172-187 were 4.5px, then 4px). Fast ink is drawn thinner, as before. Phone logs: cutting the quick jump at the end
    made strokes fall short (北's rising stroke stopped before the upright, 西's bottom line didn't close), so the ends stay as reported.
-   Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same. */
+   Free, Guided (freeInkW) and the start of the after-Check morph all use penW, so they stay the same.
+   3.45.369: Free and Trace now draw with the thicker tracing pen instead (boxPenW); penW stays for the Dictionary pad and Guided. */
 const penW = s => Math.max(2.5, Math.min(3.8, s / 30));   // 3.45.238: one width for the whole line, 2.5-3.8px by box size
 /* 3.45.368 (ilkem: "the brush is too thin on the trace mode"): Trace writes with the lessons' tracing pen (LES_INK, about 9px on a
-   300px box), so your line fills the light character; Free keeps penW */
-const boxPenW = box => box._trace ? LES_INK * (box._s - 2 * Math.round(box._s * .09)) / 1024 : penW(box._s);
+   300px box), so your line fills the light character. 3.45.369 (ilkem: "can u also put the same brush ... on free mode"): Free and
+   the welcome lesson's write-from-memory pad (made to match Free) use it too. Other pads (the Dictionary's) keep penW */
+const boxPenW = box => box._thick ? LES_INK * (box._s - 2 * Math.round(box._s * .09)) / 1024 : penW(box._s);
 function redraw(box) { inkPaint(box, box._ctx, box._strokes, boxPenW(box), css('--ink'), box._s); }
 /* 3.45.237: every move of the finger used to draw every stroke on the pad again, so the line fell further behind the finger the
    fuller a character got (16 strokes, CPU slowed 6x: 4.2ms a move). Now the finished strokes are kept as a picture (host._bk, a
@@ -17970,7 +17972,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.368';
+const APP_VERSION = '3.45.369';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19453,10 +19455,10 @@ function tryNudge(el) {   // Show me turns gold (once a page), if it is still th
   const b = el.querySelector('[data-tl="show"]'); if (!b || b.style.visibility === 'hidden' || b.classList.contains('nudge')) return !!b;
   b.classList.add('nudge'); haptic(18); return true;
 }
-function tryFree(el, hz, s) {   // a free pad, the same pen as Write (penW, inkPaint): your strokes as you draw them
+function tryFree(el, hz, s) {   // a free pad, the same pen as Write (boxPenW, inkPaint): your strokes as you draw them
   const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
-  box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = [];
+  box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = []; box._thick = true;
   const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
   setTimeout(() => { if (T.free === F && el.isConnected && !box._strokes.length && !F.shown && !T.ready && tryNudge(el)) {
     const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Can’t remember it? Tap Show me.'; } }, NUDGE_WAIT);
