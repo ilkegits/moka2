@@ -11,7 +11,8 @@ class AppViewController: CAPBridgeViewController {
 }
 
 /// The two sign-ins that have to be native. JavaScript side: ios-app/native.js.
-/// - apple: the system's Sign in with Apple pop-up. Gives { token, nonce, name }.
+/// - apple: the system's Sign in with Apple pop-up. Gives { token, nonce, name, code }. code: Apple's one-time code, which the
+///   server function apple-token trades for a refresh token so Delete account can revoke it (App Review 5.1.1(v)).
 /// - web: opens a sign-in page (Google refuses to run inside an app's own web view) and gives { url } it came back with.
 /// Both reject with the code "CANCELLED" when the person closes them.
 class SignInPlugin: CAPInstancePlugin, CAPBridgedPlugin {
@@ -67,7 +68,8 @@ extension SignInPlugin: ASAuthorizationControllerDelegate {
         }
         // Apple gives the name only the very first time
         let name = credential.fullName.map { PersonNameComponentsFormatter().string(from: $0) } ?? ""
-        appleCall?.resolve(["token": token, "nonce": nonce, "name": name])
+        let code = credential.authorizationCode.flatMap { String(data: $0, encoding: .utf8) } ?? ""
+        appleCall?.resolve(["token": token, "nonce": nonce, "name": name, "code": code])
     }
 
     func authorizationController(controller: ASAuthorizationController, didCompleteWithError error: Error) {

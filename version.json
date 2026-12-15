@@ -1,1 +1,1 @@
-{"version": "3.45.362", "notes": "Shared deck links now start with shihanzi.vercel.app/deck/ instead of the long github.io address. Links sent before still open."}
+{"version": "3.45.363", "notes": "Sign in with Apple is ready for the iPhone app, and deleting an account that signed in with Apple also ends ShiHanzi's access at Apple."}
