@@ -4959,7 +4959,7 @@ function seed() {
   const now = Date.now();
   const mk = rows => rows.map(([en, hanzi, pinyin]) => ({ id: uid(), en, hanzi, pinyin, created: now, hist: [] }));
   return {
-    prefs: { englishFirst: true, writeMode: 'free', outline: true, outlineDefault: 1 },
+    prefs: { englishFirst: true, writeMode: 'trace', outline: true, outlineDefault: 1, wmTrace: 1 },
     decks: [{ id: uid(), name: 'First words', accent: ACCENTS[0], created: now, seed: true, cards: mk([
       ['hello', '你好', 'nǐ hǎo'], ['thank you', '谢谢', 'xiè xie'], ['friend', '朋友', 'péng you'],
       ['to study', '学习', 'xué xí'], ['cat', '猫', 'māo'], ['tea', '茶', 'chá'],
@@ -4972,7 +4972,10 @@ let cloudHook = null, cloudLock = false;   // v4.47: the account (CLOUD, near th
 function save() { if (cloudLock) return; let s; try { s = JSON.stringify(db); localStorage.setItem(KEY, s); } catch (e) {} if (s && cloudHook) cloudHook(s); }
 const FRESH = (() => { try { return !localStorage.getItem(KEY); } catch (e) { return false; } })();   // first time ShiHanzi opens on this phone: show the onboarding
 let db = load();
-db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs);
+db.prefs = Object.assign({ englishFirst: true, writeMode: 'trace', outline: true }, db.prefs);
+// 3.45.372 (ilkem: "it automatically should be on trace mode. but if the user switches, then last used"): once, everyone not on Guided
+// starts in Trace (Free was only the old default); from then on the mode you pick is kept, as before
+if (!db.prefs.wmTrace) { if (db.prefs.writeMode !== 'guided') db.prefs.writeMode = 'trace'; db.prefs.wmTrace = 1; }
 if (!db.prefs.outlineDefault) { db.prefs.outline = true; db.prefs.outlineDefault = 1; }   // 3.45.202 (ilkem: "when im on guided ... the hanzi should appear very lightly opaque alr so i trace em"): Guided starts with the faint character on, once for everyone; the Outline button still turns it off
 db.prefs.writeN ??= 10;   // word bank writing: how many at a time (0 = all)
 if (!db.prefs.enDefault) { db.prefs.englishFirst = true; db.prefs.enDefault = 1; }   // v1.86: Flip cards start on English for everyone, once; the switch still works after that
@@ -18045,7 +18048,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.371';
+const APP_VERSION = '3.45.372';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18867,7 +18870,7 @@ function bindSettings(sh, dr) {
   };
   if (sh.querySelector('#sImp')) sh.querySelector('#sImp').onchange = async e => {
     const f = e.target.files[0]; if (!f) return;
-    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'free', outline: true }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
+    try { const d = JSON.parse(await f.text()); if (!Array.isArray(d.decks)) throw 0; db = d; db.prefs = Object.assign({ englishFirst: true, writeMode: 'trace', outline: true, wmTrace: 1 }, db.prefs); db.bank = Array.isArray(db.bank) ? db.bank : []; db.readDone = Array.isArray(db.readDone) ? db.readDone : []; db.lessons = db.lessons && typeof db.lessons === 'object' ? db.lessons : {}; db.utests = db.utests && typeof db.utests === 'object' ? db.utests : {}; S.les = null; db.days = d.days && typeof d.days === 'object' ? d.days : {}; db.freeze = Object.assign({ have: 1, days: [], run: null, given: 0 }, db.freeze); save(); done(); history.replaceState({ d: 0 }, '', '#/'); route(); toast('Backup restored'); }
     catch (_) { toast('That file isn’t a ShiHanzi backup'); }
   };
 }
@@ -19446,12 +19449,15 @@ function tryPage(el) {
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, s); return;
     }
-    body.innerHTML = say(memory ? 'focus' : 'happy', memory ? `Now write <b>${esc(w.en)}</b> from memory.` : `Trace <b>${esc(hz)}</b>, stroke by stroke.`)
+    // 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
+    // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
+    body.innerHTML = say('happy', `Trace <b>${esc(hz)}</b>: write over the light character.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
-      <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div></div></div>
-      <p class="tl-hint" id="tlHint">${memory ? 'Shi Shi checks each stroke. Stuck? Tap “Show me”.' : 'Follow the red stroke with your finger.'}</p>`;
-    dock.innerHTML = next();
-    tryWrite(el, hz, s, memory); };
+      <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
+      <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+      <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
+    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
+    tryFree(el, hz, s, true); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -19463,76 +19469,17 @@ function tryPage(el) {
     dock.innerHTML = next(); }
   else if (step === 'bank') tryBank(el);
 }
-function tryWrite(el, hz, s, memory) {
-  const O = S.ob, T = O.les, boxEl = el.querySelector('#tlBox'), host = boxEl.querySelector('.quiz');
-  const done = () => { boxEl.classList.add('judged-ok'); T.ready = true; tryRight(el, memory ? 'Correct! From memory, too.' : 'Nice strokes.'); };
-  if (!window.HanziWriter) { host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); return; }
-  let misses = 0;
-  const say = txt => { const h = el.querySelector('#tlHint'); if (h && !T.ready) h.textContent = txt; };
-  const g = memory ? null : strokeArrow(boxEl, hz, s);
-  const w = T.writer = HanziWriter.create(host, hz, writerOpts(s, {
-    showCharacter: false, showOutline: !memory, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-    drawingWidth: freeInkW(s), showHintAfterMisses: memory ? 2 : false, highlightOnComplete: true, highlightCompleteColor: css('--jade'),   // tracing: the red arrow (strokeArrow) is the hint
-    charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
-    onLoadCharDataError: () => { g?.done(); host.innerHTML = `<span class="ans-fallback">${esc(hz)}</span>`; done(); },
-  }));
-  w.quiz({
-    onMistake: d => { misses++; haptic(40);
-      if (g) say('Not quite. Follow the red arrow.');
-      else if (memory && misses === 2) say('The red stroke shows where to go next.'); },
-    onCorrectStroke: d => { haptic(10);
-      if (g && d?.strokesRemaining > 0) { g.show(d.strokeNum + 1); say('Now follow the red arrow, stroke by stroke.'); } },
-    onComplete: () => { g?.done(); LOG.add('onboarding-try-write', { hz, memory, misses }); done(); },
-  });
-}
-/* 3.45.365 (ilkem: "a lined arrow, very thin in red showing where to stroke ... always based on stroke order step by step ...
-   dotted arrow line go through the stroke"; from HANZI-side mockups ilkem picked the dashes, "slightly thicker and longer", with no
-   white line behind): wherever you trace, the stroke you are on carries a thin dashed red line through its middle, from where the
-   pen starts to an open arrowhead where it lifts (3.45.366: no start dot, smaller head, round ends). A right stroke moves it to the next stroke. It replaces the onboarding's
-   red guide stroke (3.45.340-345), which only showed after a slip or a wait. Placed the way HanziWriter places the character
-   (writerOpts' padding, the 1024 box, y flipped at 900). show(k): the arrow on stroke k; done(): gone */
-const skSmooth = P => {   // a smooth line through the stroke's centre points
-  if (P.length < 3) return 'M' + P.map(q => q.join(' ')).join('L');
-  let d = `M${P[0][0]} ${P[0][1]}`;
-  for (let i = 0; i < P.length - 1; i++) {
-    const p0 = P[i - 1] || P[i], p1 = P[i], p2 = P[i + 1], p3 = P[i + 2] || p2;
-    d += `C${p1[0] + (p2[0] - p0[0]) / 6} ${p1[1] + (p2[1] - p0[1]) / 6} ${p2[0] - (p3[0] - p1[0]) / 6} ${p2[1] - (p3[1] - p1[1]) / 6} ${p2[0]} ${p2[1]}`;
-  }
-  return d;
-};
-function strokeArrow(box, hz, s) {
-  box.querySelector(':scope > .sk-arrow')?.remove();
-  const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
-  svg.setAttribute('class', 'sk-arrow'); svg.setAttribute('viewBox', `0 0 ${s} ${s}`); svg.setAttribute('aria-hidden', 'true');
-  box.appendChild(svg);
-  const A = { k: 0, on: true, ref: null };
-  const draw = () => {
-    svg.innerHTML = '';
-    const m = A.on && svg.isConnected && A.ref?.medians[A.k]; if (!m) return;
-    const p = Math.round(s * .09), sc = (s - 2 * p) / 1024, f = v => v.toFixed(1);
-    const path = document.createElementNS(NS, 'path'); path.setAttribute('d', skSmooth(m.map(([x, y]) => [p + x * sc, p + (900 - y) * sc]))); svg.appendChild(path);
-    const L = path.getTotalLength(), head = Math.max(5, s * .03), t0 = Math.min(L * .08, s * .02), pts = [];
-    for (let t = t0; t <= L - head * .4; t += 1.5) { const q = path.getPointAtLength(t); pts.push(`${f(q.x)} ${f(q.y)}`); }
-    const e = path.getPointAtLength(L), b = path.getPointAtLength(Math.max(0, L - head)), ang = Math.atan2(e.y - b.y, e.x - b.x);
-    const wing = w => `${f(e.x - head * Math.cos(ang + w))} ${f(e.y - head * Math.sin(ang + w))}`;
-    svg.innerHTML = (pts.length > 1 ? `<path class="sk-line" d="M${pts.join('L')}"/>` : '')
-      + `<path class="sk-head" d="M${wing(-.6)}L${f(e.x)} ${f(e.y)}L${wing(.6)}"/>`;
-  };
-  A.show = k => { A.k = k; draw(); };
-  A.done = () => { A.on = false; svg.remove(); };
-  if (window.HanziWriter) loadRef(hz).then(r => { A.ref = r; draw(); }).catch(() => {});
-  return A;
-}
 const NUDGE_WAIT = 6000;   // 3.45.346: nothing drawn this long after the page opens: Show me turns gold
 function tryNudge(el) {   // Show me turns gold (once a page), if it is still there to tap
   const b = el.querySelector('[data-tl="show"]'); if (!b || b.style.visibility === 'hidden' || b.classList.contains('nudge')) return !!b;
   b.classList.add('nudge'); haptic(18); return true;
 }
-function tryFree(el, hz, s) {   // a free pad, the same pen as Write (boxPenW, inkPaint): your strokes as you draw them
+function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Write (boxPenW, inkPaint): your strokes as you draw them; trace: the light character under it
   const T = S.ob.les, box = el.querySelector('#tlBox'), cv = box.querySelector('canvas'), dpr = Math.min(3, devicePixelRatio || 1);
   cv.width = cv.height = s * dpr; cv.style.width = cv.style.height = s + 'px';
   box._ctx = cv.getContext('2d'); box._ctx.setTransform(dpr, 0, 0, dpr, 0, 0); box._s = s; box._strokes = []; box._thick = true;
-  const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: false, busy: false };
+  const F = T.free = { box, cv, host: box.querySelector('.quiz'), hz, s, tries: 0, shown: trace, trace, busy: false };   // shown: no Show me nudges
+  if (trace) traceFaint(box, hz, s);
   setTimeout(() => { if (T.free === F && el.isConnected && !box._strokes.length && !F.shown && !T.ready && tryNudge(el)) {
     const h = el.querySelector('#tlHint'); if (h) h.textContent = 'Can’t remember it? Tap Show me.'; } }, NUDGE_WAIT);
   F.tools = () => { const has = box._strokes.length > 0, c = el.querySelector('[data-tl="check"]');
@@ -19556,7 +19503,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   let j = null; try { j = await judgeChar(F.hz, F.box._strokes, F.s, null, Date.now() + READ.wait); } catch (_) {}
   if (!el.isConnected || S.ob?.les !== T) return;
   F.busy = false; F.tries++; if (btn) btn.textContent = 'Check';
-  LOG.add('onboarding-try-free', { hz: F.hz, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
+  LOG.add('onboarding-try-free', { hz: F.hz, trace: F.trace || undefined, ok: j?.ok ?? null, strokes: F.box._strokes.length, tries: F.tries, shown: F.shown, rank: j?.rank, late: j?.late });
   if (j?.ok === false) {   // red ring, the reason, and your ink stays so you can fix it
     F.box.classList.add('judged-no'); haptic(55); buzz(); F.tools(); if (!F.shown) tryNudge(el);
     const h = el.querySelector('#tlHint'); if (h) h.textContent = `Not quite: ${tryWhy(j.shape)}. ${!F.shown ? 'Fix it, or tap Show me to see it.' : 'Fix it, or clear and try again.'}`;
@@ -19564,6 +19511,7 @@ async function tryCheck(el) {   // Write's own judge (strokes and Google's reade
   }
   // right (or nothing could check it, offline): your ink gives way to the real character in jade
   btn?.remove(); el.querySelector('.tl-tools')?.classList.add('gone');
+  F.box.querySelector(':scope > .tr-faint')?.remove();   // the trace page's light character gives way to the jade one
   F.host.innerHTML = '';
   if (window.HanziWriter) HanziWriter.create(F.host, F.hz, writerOpts(F.s, { showCharacter: true, showOutline: false, strokeColor: css('--jade'), charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err),
     onLoadCharDataError: () => { F.host.innerHTML = `<span class="ans-fallback">${esc(F.hz)}</span>`; } }));
