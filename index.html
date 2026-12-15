@@ -1389,6 +1389,8 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .w-gap.fill{border:0;width:auto;height:auto;color:var(--seal);font-style:normal}
 /* a hint: the next stroke drawn in faint red, in its writing direction, like a copybook */
 .tzg .hint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;transition:opacity .3s}
+.tzg .tr-faint{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;fill:#E8E1D4}   /* 3.45.367: Trace's light character, under your pen */
+.tzg .tr-faint text{font:400 calc(var(--s,150px) * .74)/1 var(--hanzi)}
 .tzg .hint .hs{fill:none;stroke:color-mix(in srgb,var(--seal) 48%,transparent);stroke-width:150;stroke-linecap:round;stroke-linejoin:round;animation:hintDraw .8s cubic-bezier(.4,0,.2,1) forwards}
 @keyframes hintDraw{to{stroke-dashoffset:0}}
 @media (prefers-reduced-motion:reduce){.tzg .hint .hs{animation-duration:.01s}}
@@ -14553,8 +14555,20 @@ function WriteView(d) {
     ${writeBody(c)}
     <div class="dock" id="wdock">${writeDock()}</div></div>`;
 }
-const writeSeg = () => { const guided = db.prefs.writeMode === 'guided';
-  return `<div class="seg"><button data-act="wmode" data-m="free" class="${guided ? '' : 'on'}">Free</button><button data-act="wmode" data-m="guided" class="${guided ? 'on' : ''}">Guided</button></div>`; };
+/* 3.45.367 (ilkem: "we're gonna have three natures. Free stays as free ... the second guided is gonna be as it was before ... just the
+   opaque Hanzi, but when you write on it ... it's gonna take the shape of your finger ... as it is in free"; picked "Check button, like Free"):
+   Trace is Free with the character in light grey under your pen. Same pen, Hint, Undo, Clear and Check; no arrow. Everything that
+   asks "is it Guided?" treats Trace as Free */
+const writeSeg = () => { const m = ['trace', 'guided'].includes(db.prefs.writeMode) ? db.prefs.writeMode : 'free';
+  return `<div class="seg">${[['free', 'Free'], ['trace', 'Trace'], ['guided', 'Guided']].map(([k, t]) => `<button data-act="wmode" data-m="${k}" class="${m === k ? 'on' : ''}">${t}</button>`).join('')}</div>`; };
+function traceFaint(box, ch, s) {   // Trace: the character in light grey, placed the way HanziWriter places it, under the pen's canvas
+  box.querySelector(':scope > .tr-faint')?.remove();
+  box.querySelector('canvas').insertAdjacentHTML('beforebegin', `<svg class="tr-faint" viewBox="0 0 ${s} ${s}" aria-hidden="true"></svg>`);
+  const svg = box.querySelector(':scope > .tr-faint'), p = Math.round(s * .09), k = (s - 2 * p) / 1024;
+  const glyph = () => { svg.innerHTML = `<text x="50%" y="50%" text-anchor="middle" dominant-baseline="central">${esc(ch)}</text>`; };   // offline: the font's own character
+  if (!window.HanziWriter) return glyph();
+  loadRef(ch).then(r => { if (svg.isConnected) svg.innerHTML = `<g transform="translate(${p} ${p + 900 * k}) scale(${k} ${-k})">${r.strokes.map(d => `<path d="${d}"/>`).join('')}</g>`; }, glyph);
+}
 const layAll = () => !!db.prefs.writeAll;   // 3.45.111: every box of the word on the screen at once, instead of one box per page
 const zoomBtn = (cls = 'w-zoom') => { const all = layAll();   // in one per page: zoom out (minus) to see them all; in all: zoom in (plus)
   return `<button class="${cls}" id="wlay" data-act="wlay" aria-label="${all ? 'Zoom in: one box at a time' : 'Zoom out: see every box'}">${ic(`<circle cx="10.5" cy="10.5" r="6.6"/><path d="M15.4 15.4L20.5 20.5"/><path d="M7.6 10.5h5.8"/>${all ? '<path d="M10.5 7.6v5.8"/>' : ''}`)}</button>`; };
@@ -14767,6 +14781,7 @@ function mountWrite() {
   else gridAt(grid, s);
   if (db.prefs.writeMode === 'guided') initGuided(boxes, chars, s);
   else { boxes.forEach(b => initFreeBox(b, s)); if (window.HanziWriter) chars.forEach(ch => loadRef(ch).catch(() => {})); }   // stroke data ready for pgAuto
+  if (db.prefs.writeMode === 'trace' && !S.write?.les) boxes.forEach((b, i) => traceFaint(b, chars[i], s));   // never in a lesson's from-memory writing
   pgDots();
 }
 /* All on one page: the number of columns that gives the biggest boxes; a wider row wins when its boxes are nearly as big,
@@ -17952,7 +17967,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.366';
+const APP_VERSION = '3.45.367';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
