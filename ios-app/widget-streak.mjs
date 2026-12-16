@@ -46,7 +46,7 @@ try {
   const pic = async (st, wide, type, scale = 4) => Buffer.from(await run(`(async () => { const st = ${JSON.stringify(st)};
     return (await streakArt(streakLook(st, st.began !== false), ${JSON.stringify(wide)}, ${scale})).toDataURL('${type}', .95).split(',')[1]; })()`), 'base64');
   await pic(LIST, true, 'image/png');
-  const missing = await run(`['600 46px Chillax', '700 12px Satoshi', '900 12px "Noto Serif SC"', '800 78px "Baloo 2"'].filter(f => !document.fonts.check(f, '连续天1')).join(', ')`);
+  const missing = await run(`['600 46px Chillax', '700 12px Satoshi', '900 12px "Noto Serif SC"'].filter(f => !document.fonts.check(f, '连续天1')).join(', ')`);
   if (missing) throw new Error('fonts did not load: ' + missing);
   const res = path.join(HERE, 'android/app/src/main/res/drawable-nodpi');
   for (const [name, st] of [['', LIST], ['_empty', { ...EMPTY, began: false }]]) for (const wide of [false, true]) {

@@ -45,6 +45,12 @@
   await check('loadedFromInternet', () => [...new Set(performance.getEntriesByType('resource').map(e => new URL(e.name)).filter(u => u.protocol.startsWith('http')).map(u => u.host))]);
 
   await shot('1-first-run');
+  // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
+  // button says how to add one, and its streak widget is drawn as the square it is there
+  await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const b = document.querySelector('#ob .ob-dock .btn-seal'), s = document.querySelector('#wgSs'), im = s?.querySelector('img');
+    for (let i = 0; i < 30 && !im?.naturalWidth; i++) await wait(500);   // the picture is drawn with the app's fonts: a slow emulator needs a moment
+    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
+      'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
   // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
   await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => AND
     ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.pf-tiles,.pf-chip'), 'the Plus page shows on Android')
@@ -210,7 +216,8 @@
     });
     const t = dayStart(), week = () => [0, 1, 2, 3, 4, 5, 6].map(add => streakLook(streakAhead(add)));
     await check('streakWidget', async () => {
-      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture before any was sent');
+      await wait(1500); await NAT.streakWidget([]);   // the app sent its own week when it opened (streakWidgetSync): none, as after signing out
+      let a = await draw('streak, nothing sent', 'streakSmall'); must(!a.own, 'a picture is left after none were sent');
       db.roundFrom = 1; for (const back of [0, 1, 2]) db.days[dayKey(dayStart(t, -back))] = { decks: {}, round: 1 };   // practised today and the two days before
       const days = week();
       must(days[0].n === 3 && days[0].mode === 'done' && days[1].mode === 'wait' && days.length === 7, 'the week ahead is wrong: ' + days.map(d => d.n + d.mode));
@@ -225,7 +232,7 @@
     document.getElementById('wTest')?.remove();
     await check('widgetTap', async () => {   // what a tap on Word of the day does: the app opens on today's word
       nav('#/read'); await wait(1200);
-      console.log('SIM openurl shihanzi-widget://word');
+      must((await W.tap({ url: 'shihanzi-widget://word' })).heard, 'the app does not know the widget’s link');   // WidgetPlugin.tap: as App.swift hears a tap
       for (let i = 0; i < 50 && !document.querySelector('.hdx'); i++) await wait(500);
       return must(document.querySelector('.hdx') && location.hash === '#/', 'today’s word did not open, on ' + location.hash);
     });
@@ -233,7 +240,7 @@
     hdxClose(true); await wait(700);
     await check('streakTap', async () => {
       nav('#/read'); await wait(1200);
-      console.log('SIM openurl shihanzi-widget://streak');
+      must((await W.tap({ url: 'shihanzi-widget://streak' })).heard, 'the app does not know the widget’s link');   // WidgetPlugin.tap: as App.swift hears a tap
       for (let i = 0; i < 50 && location.hash !== '#/streak'; i++) await wait(500);
       return must(location.hash === '#/streak' && document.querySelector('.st-page'), 'the Streak page did not open, on ' + location.hash);
     });
