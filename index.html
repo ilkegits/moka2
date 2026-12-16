@@ -2475,7 +2475,8 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 /* 3.45.380 (ilkem: Undo was "way too high up there"; "put those buttons over the done button"): Undo and Delete sit side by
    side right above Done, so all three are under the thumb; Delete keeps its place over Done's right edge when Undo is hidden */
 .dc-act{flex:none;display:flex;flex-direction:column;align-items:stretch;gap:8px}
-.dc-ed{display:flex;justify-content:flex-end;gap:8px}
+/* 3.45.381 (ilkem: "put the back button above the delete"): Undo stands on top of Delete, not beside it; Delete stays put */
+.dc-ed{display:flex;flex-direction:column;align-items:flex-end;gap:8px}
 .dc-foot>*{pointer-events:auto}
 .dc-cands{flex:1;min-width:0;display:flex;align-items:center;height:56px;padding-left:8px;overflow-x:auto;scrollbar-width:none;overscroll-behavior-x:contain}
 .dc-cands:empty{pointer-events:none}
@@ -18045,7 +18046,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.380';
+const APP_VERSION = '3.45.381';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
