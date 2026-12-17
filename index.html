@@ -17798,14 +17798,14 @@ function LibTopics() {   // 3.45.143: the topic list under the level tabs, on it
   return [...new Set(TOPICS.map(x => x.g))].map(g => { const ts = TOPICS.filter(x => x.g === g && (!db.prefs.libLv || x.b === db.prefs.libLv)); return !ts.length ? '' : `<div class="lib-sec">${g}</div><div class="group">${ts.map(x => {
     const k = topicKnown(x), n = x.w.length;
     return `<button class="row" data-act="lib-topic" data-k="${x.k}" style="--sep:68px;--c:${x.c}">${ring(x.hz, k / n)}
-      <span class="row-main"><span class="row-t">${x.en} <span class="lib-zh">${x.zh}</span></span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
+      <span class="row-main"><span class="row-t">${x.en}</span><span class="row-s">${LIB_BAND(x.b)} · ${k ? `${k} of ${n} added` : plural(n, 'word')}</span></span><span class="chev">${I.chev}</span></button>`;
   }).join('')}</div>`; }).join('');
 }
 function LibBar(t) {   // the top bar: the topic's name, or "3 selected" while picking several words
   const sel = S.libSel;
   return sel ? `<button class="icon-btn" data-act="lib-sel-x" aria-label="Stop picking">${I.close}</button><div class="bar-title lib-bt">${sel.size} selected</div>
     <button class="link-btn lib-all" data-act="lib-sel-all">${sel.size === t.w.length ? 'Deselect all' : 'Select all'}</button>`
-    : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en} <span class="lib-zh">${t.zh}</span></div>`;
+    : `<button class="icon-btn" data-act="lib-back" aria-label="Back">${I.back}</button><div class="bar-title lib-bt">${t.en}</div>`;
 }
 function LibDock(t) {
   if (S.libSel) return `<button class="btn btn-seal wide" data-act="lib-add-sel">Add to</button>`;
@@ -18094,7 +18094,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.394';
+const APP_VERSION = '3.45.395';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18771,7 +18771,8 @@ function resetSheet(email) {
 function deleteSheet() {
   openSheet(`<h3>Delete your account?</h3>
     <p class="muted" style="margin:-6px 0 12px">This deletes your account and your words, decks, streak and XP, online and on this device. It can’t be undone.</p>
-    <p class="muted" style="margin:0 0 22px">ShiHanzi2 uses the same account, so its online save is deleted too. To keep a copy of your words, use Export backup in the menu first.</p>
+    ${NAT?.restore ? '<p class="muted" style="margin:0 0 12px">Deleting your account doesn’t cancel ShiHanzi Plus. To stop paying, cancel it in Settings › your name › Subscriptions.</p>' : ''}
+    <p class="muted" style="margin:0 0 22px">${NAT ? '' : 'ShiHanzi2 uses the same account, so its online save is deleted too. '}To keep a copy of your words, use Export backup in the menu first.</p>
     <p class="acct-err" id="delErr" role="alert"></p>
     <div class="row-btns"><button class="btn btn-ghost" data-act="close-sheet">Cancel</button><button class="btn btn-seal" id="delYes">Delete account</button></div>`, sh => {
     const yes = sh.querySelector('#delYes'), err = sh.querySelector('#delErr');
@@ -19961,7 +19962,7 @@ function obWidgetHTML() {
 }
 function obWidgetRun(el) {   // the gold shines, a thumb rubs it off in three strokes, the word pops
   const w = el.querySelector('#wgW'); if (!w) return;
-  if (stillMotion()) { w.classList.add('done'); return; }
+  if (stillMotion()) { w.classList.add('done'); obStreakPics(el).then(ok => ok && el.querySelector('#wgSs')?.classList.add('in')); return; }   // Reduce Motion: no rub, but the streak widget still shows
   obLater(el, 450, () => w.classList.add('shine'));
   obLater(el, 1650, () => { w.classList.add('rub'); try { el.querySelector('#wgRubA')?.beginElement(); } catch (_) { w.classList.add('done'); } });
   [1750, 2030, 2310, 2590, 2870].forEach(t => obBuzz(el, t, 7));   // a light tick for each sweep of the thumb
