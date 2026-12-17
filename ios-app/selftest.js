@@ -50,8 +50,17 @@
   await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
     for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
-    return must(OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND,
-      'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight); }); });
+    const ok = OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND;
+    if (!ok) {   // where the streak picture stalls: each step of its drawing on its own, with a time limit
+      const T = (p, ms = 6000) => Promise.race([p.then(() => 'ok', e => 'err ' + (e?.message || e)), new Promise(r => setTimeout(() => r('hang'), ms))]), art = NAT?.streakArt, r = {};
+      r.chillax = await T(document.fonts.load('600 46px Chillax', '7')); r.satoshi = await T(document.fonts.load('700 12px Satoshi', 'day streak'));
+      r.serif = await T(document.fonts.load('900 12px "Noto Serif SC"', '连续天7')); r.serifDays = await T(document.fonts.load('600 10px "Noto Serif SC"', '一二三四五六日'));
+      r.artDone = art ? await T(art(streakLook({ n: 7, mode: 'done' }), 'square', 3), 15000) : 'no NAT.streakArt';
+      r.artNone = art ? await T(art(streakLook({ n: 0, mode: 'none', wk: [] }, false), 'square', 3), 15000) : '';
+      r.pages = document.querySelectorAll('#wgSs').length; r.still = stillMotion();
+      must(false, 'the widget page is wrong: button ' + b?.dataset.ob + ', streak picture ' + im?.naturalWidth + 'x' + im?.naturalHeight + ' ' + JSON.stringify(r));
+    }
+    return true; }); });
   // 3.45.254: three pages with a free week to give (the offer, the reminder, the plans); the plans alone without one
   await shot('2-plus', async () => { obGo('pay'); await wait(900); await check('plusPage', () => AND
     ? must(OB_STEPS[S.ob.i] === 'save' && !document.querySelector('.pf-tiles,.pf-chip'), 'the Plus page shows on Android')
