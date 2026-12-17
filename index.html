@@ -4593,6 +4593,7 @@ button.scene-tile:active svg{opacity:.92}
 .tl-prompt b{font-size:26px;font-weight:700;letter-spacing:-.01em}
 .tl-prompt span{font-size:16px;color:var(--ink-2)}
 .tl-wbox{display:grid;place-items:center}
+.tl-low>.tl-prompt{margin-top:auto}.tl-low>.tl-hint{margin-bottom:auto}   /* 3.45.396 (tryFit): the writing box and its word sit in the middle of the room under the bubble, a little lower than right under it */
 .tl-tools{display:flex;justify-content:center;gap:10px;margin-top:12px;transition:opacity .3s}   /* 3.45.258: Undo and Clear under the free pad */
 .tl-tools.gone{visibility:hidden}
 .tl-slot{display:grid}
@@ -6305,6 +6306,25 @@ function fanfare() {
     [[523.25, 0], [659.25, .11], [783.99, .22]].forEach(([f, d]) => note(f, d, .34, .2));
     [1046.5, 1318.5, 1568].forEach(f => note(f, .36, 1.4, .11));
     [2093, 2637, 3136, 4186].forEach((f, i) => note(f, .52 + i * .07, .45, .03, 'sine'));
+  } catch (_) {}
+}
+/* 3.45.396 (ilkem: "congratulations sound like a win when u complete the onboarding"): a game's "you win" jingle, bigger than
+   the lesson's fanfare. A quick pickup up to G5 (G4 C5 E5 G5), a short E5, then a long bright C major chord (C5 E5 G5 C6 E6) with
+   a little vibrato, a run of sparkles going up and a last high bell. About two seconds */
+function winSfx() {
+  try { const c = sfx(), t = c.currentTime + .03, out = c.createGain(); out.gain.value = .75; out.connect(c.destination);
+    const note = (f, d, len, g, type = 'triangle', vib = 0) => { for (const [m, k] of [[1, 1], [2, .3], [3, .12], [4, .05]]) {
+      const o = c.createOscillator(), v = c.createGain(); o.type = m === 1 ? type : 'sine'; o.frequency.value = f * m;
+      if (vib) { const l = c.createOscillator(), lg = c.createGain(); l.frequency.value = 5.5; lg.gain.setValueAtTime(0, t + d); lg.gain.linearRampToValueAtTime(f * m * vib, t + d + .5);
+        l.connect(lg).connect(o.frequency); l.start(t + d); l.stop(t + d + len + .05); }
+      v.gain.setValueAtTime(0, t + d); v.gain.linearRampToValueAtTime(g * k, t + d + .012); v.gain.setValueAtTime(g * k, t + d + Math.min(.06, len * .4)); v.gain.exponentialRampToValueAtTime(.0001, t + d + len);
+      o.connect(v).connect(out); o.start(t + d); o.stop(t + d + len + .05); } };
+    [[392, 0], [523.25, .1], [659.25, .2], [783.99, .3]].forEach(([f, d]) => note(f, d, .14, .17, 'square'));   // ta-da-da-da
+    note(659.25, .45, .12, .17, 'square');   // da
+    [523.25, 659.25, 783.99, 1046.5, 1318.5].forEach((f, i) => note(f, .58, 1.6, i < 3 ? .1 : .08, 'triangle', .006));   // DAAA
+    note(261.63, .58, 1.2, .14);   // a low C under it
+    [2093, 2349, 2637, 3136, 3520, 4186, 4699].forEach((f, i) => note(f, .7 + i * .06, .35, .025, 'sine'));   // sparkles
+    bell(c, t + 1.25, 2093, 1.1, .09); bell(c, t + 1.33, 3136, 1, .06);   // the last ding
   } catch (_) {}
 }
 /* the wrong-answer buzz: two low, dull notes going down (B♭3 then F♯3), each sagging a little in pitch, softened by a filter */
@@ -18094,7 +18114,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.395';
+const APP_VERSION = '3.45.396';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -19474,10 +19494,19 @@ function tryCard(w, flipped) {   // the real flashcard: the character and its so
     <div class="face back"><div class="face-in"><div class="fc-q" style="font-size:${enSize(w.en)}px">${esc(w.en)}</div><span class="tl-small">${esc(hz)} · ${esc(w.p)}</span></div></div>
   </div></div></div>`;
 }
+/* 3.45.396 (ilkem: "put the tianzige of the onboarding where ppl gotta write slightly more bottom, and make it bigger"): the writing
+   box grows into the empty room under it (up to 340px, 20px from each side of the page), keeping 48px of that room, which
+   .tl-low then splits above the word and below the hint, so the box sits a little lower. A short phone keeps the old size */
+function tryFit(el, body, s) {
+  const box = body.querySelector('#tlBox'), last = body.lastElementChild, wide = Math.min(340, Math.round((el.querySelector('.ob-in').clientWidth || 360) - 40));
+  const end = last.offsetTop + last.offsetHeight - (last.offsetParent === body ? 0 : body.offsetTop);   // offsetTop: the layout, not the slide-in animation
+  const s2 = Math.max(s, Math.min(wide, Math.round(s + body.clientHeight - end - 48)));
+  box.style.setProperty('--s', s2 + 'px'); body.classList.add('tl-low'); return s2;
+}
 function tryPage(el) {
   const O = S.ob, T = O.les, W = tryWords(), step = TRY_STEPS[T.k], body = el.querySelector('#tlBody'), dock = el.querySelector('#tlDock');
   if (!body) return;
-  T.writer = null; T.ready = false;
+  T.writer = null; T.ready = false; body.classList.remove('tl-low');
   const say = (mood, txt) => `<div class="tl-say ob2-in">${obSay(mood, txt)}</div>`;
   const next = (t = 'Continue', on = false) => `<button class="btn btn-seal tl-next" data-tl="next"${on ? '' : ' hidden'}>${t}</button>`;
   const meet = i => { const w = W[i];
@@ -19493,7 +19522,7 @@ function tryPage(el) {
         <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button><button class="tl-show" data-tl="show">${I.bulb}Show me</button></div>
         <p class="tl-hint" id="tlHint">Draw it with your finger, then tap Check.</p>`;
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
-      tryFree(el, hz, s); return;
+      tryFree(el, hz, tryFit(el, body, s)); return;
     }
     // 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
     // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
@@ -19503,7 +19532,7 @@ function tryPage(el) {
       <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
       <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
     dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
-    tryFree(el, hz, s, true); };
+    tryFree(el, hz, tryFit(el, body, s), true); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -19994,11 +20023,16 @@ function acctGate(end) {
 addEventListener('pageshow', e => { if (e.persisted && S.ob?.gate) obShow(); });   // the Back button from Google's page: the buttons work again
 const obSaveAsk = () => S.ob && (S.ob.replay || !CLOUD.user);
 const obHaveAcct = () => { if (!CLOUD.user) return false; toast('You’re already signed in as ' + (CLOUD.user.email || CLOUD.user.name)); return true; };
+/* 3.45.396 (ilkem): the win jingle (winSfx) plays the moment the onboarding is over and the app comes up. When the onboarding hands
+   over to the sign-in page or the paywall (keep), obWin waits for that page to close; a paywall that opens on its own later has no jingle */
+let obWin = false;
+const obWinNow = () => { obWin = false; setTimeout(() => { winSfx(); try { navigator.vibrate?.(24); } catch (_) {} }, 250); };
 function obFinish(how, keep) {   // keep: leave the last page on screen (another page is about to take over)
-  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
+  if (S.ob?.gate || S.ob?.wall) { S.ob = null; if (!keep) { if (obWin) obWinNow(); closeLayer(() => { S.instant = true; render(); }); } return; }   // the sign-in page and the paywall (plusGate) have no answers of their own
   if (S.ob?.demo) {   // the one-time look at the new pages: nothing about your words, level or goal changes
     db.prefs.ob2Seen = Date.now(); save();
     LOG.add('onboarding-done', { how, demo: true, for: S.ob.for, exam_days: obExamDays() || null, goal: S.ob.goal });
+    obWin = true; if (!keep) obWinNow();
     S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); }); return;
   }
   const O = S.ob, sig = O.chk ? obSignals() : {}, lv = O.chk ? obLevel() : how === 'skipped' ? null : O.level || null;
@@ -20028,6 +20062,7 @@ function obFinish(how, keep) {   // keep: leave the last page on screen (another
     if (db.hotd && !db.hotd.rev && (db.hotd.lv || 1) !== lv) { db.hotd.day = null; db.hotd.past = (db.hotd.past || []).slice(1); hotdPick(); }
     save(); }
   LOG.add('onboarding-done', { how, why: O.why, level: O.level, est: O.chk?.est, sig, goal: O.goal, replay: O.replay, set_level: lv || null });
+  obWin = how !== 'skipped'; if (obWin && !keep) obWinNow();   // skipped: you brought back the progress of an account you already had
   S.ob = null; if (!keep) closeLayer(() => { S.instant = true; render(); });
 }
 async function obClick(e) {
