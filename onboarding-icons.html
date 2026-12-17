@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Onboarding icons: pick a style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Serif+SC:wght@600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EFE6D6;--paper:#FAF7F1;--card:#FEFCF9;--ink:#1E1A15;--ink-2:#4A433A;--muted:#978C7C;--seal:#B23A2C;--seal-ink:#FFF8F2;--seal-soft:rgba(178,58,44,.09)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+main{max-width:1240px;margin:0 auto;padding:28px 16px 64px}
+h1{font-weight:700;font-size:30px;line-height:1.1;margin:0}
+.lede{margin:8px 0 0;color:var(--ink-2);font-size:15px;max-width:60ch;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:22px;margin-top:26px}
+.opt{display:flex;flex-direction:column}
+.cap{display:flex;gap:10px;align-items:baseline;margin:0 4px 10px}
+.cap b{flex:none;display:grid;place-items:center;width:28px;height:28px;border-radius:9px;background:var(--ink);color:#fff;font-size:15px}
+.cap h2{margin:0;font-size:16px;font-weight:650}
+.cap p{margin:2px 0 0;font-size:13px;color:var(--ink-2);line-height:1.4}
+.phone{background:var(--paper);border-radius:26px;padding:22px 16px 20px;box-shadow:0 1px 2px rgba(80,55,20,.08),0 14px 30px -20px rgba(80,55,20,.5);flex:1}
+.phone h3{margin:2px 4px 4px;font-size:21px;font-weight:700;line-height:1.2}
+.phone .sub{margin:0 4px 14px;font-size:14px;color:var(--muted)}
+.rows{display:flex;flex-direction:column;gap:9px}
+.row{display:flex;align-items:center;gap:13px;min-height:62px;padding:9px 14px;border-radius:16px;background:var(--card);
+  box-shadow:0 0 0 2px rgba(120,95,60,.12),0 3px 0 rgba(120,95,60,.12)}
+.row b{font-size:16px;font-weight:600;line-height:1.25}
+.row.on{background:color-mix(in srgb,var(--card) 88%,var(--seal));box-shadow:0 0 0 2.5px var(--seal),0 3px 0 var(--seal)}
+.ic{flex:none;width:44px;height:44px;display:grid;place-items:center}
+.ic svg{display:block}
+.zh{font-family:"Noto Serif SC",serif;font-weight:600}
+.btn{margin-top:14px;height:50px;border-radius:15px;background:#FF3040;color:#fff;font-weight:700;font-size:16px;display:grid;place-items:center;box-shadow:0 4px 0 #C81F2D}
+
+/* A: today */
+.A .ic{border-radius:12px;background:var(--seal-soft);color:var(--seal);font-size:23px}
+.A .on .ic{background:var(--seal);color:var(--seal-ink)}
+/* B: flat, bare */
+.B .ic svg{width:40px;height:40px}
+/* C: flat on a tint */
+.C .ic{width:46px;height:46px;border-radius:14px;background:var(--t)}
+.C .ic svg{width:31px;height:31px}
+/* D: line on a tint */
+.D .ic{width:46px;height:46px;border-radius:14px;background:var(--t);color:var(--c)}
+.D .ic svg{width:27px;height:27px}
+/* E: solid circle, white line */
+.E .ic{width:46px;height:46px;border-radius:50%;background:var(--c);color:#fff;box-shadow:inset 0 -3px 0 rgba(0,0,0,.16)}
+.E .ic svg{width:26px;height:26px}
+/* F: seal stamp */
+.F .ic{width:46px;height:46px;border-radius:9px;background:var(--seal);color:var(--seal-ink);font-size:25px;transform:rotate(var(--r));position:relative;
+  box-shadow:inset 0 0 0 2px var(--seal),inset 0 0 0 3.5px rgba(255,248,242,.55)}
+.F .row:nth-child(odd){--r:-4deg}.F .row:nth-child(even){--r:3deg}
+/* G: emoji */
+.G .ic{font-size:33px;line-height:1}
+/* H: hanzi tile with a flat badge */
+.H .ic{position:relative;width:46px;height:46px;border-radius:13px;background:var(--seal-soft);color:var(--seal);font-size:24px}
+.H .on .ic{background:var(--seal);color:var(--seal-ink)}
+.H .ic svg{position:absolute;right:-8px;bottom:-8px;width:30px;height:30px;filter:drop-shadow(0 0 0 #fff);background:var(--card);border-radius:50%;padding:2px;box-shadow:0 0 0 2px var(--card)}
+.H .on .ic svg{background:color-mix(in srgb,var(--card) 88%,var(--seal));box-shadow:0 0 0 2px color-mix(in srgb,var(--card) 88%,var(--seal))}
+.note{margin:26px 4px 0;font-size:14px;color:var(--ink-2);max-width:70ch;line-height:1.55}
+</style>
+</head>
+<body>
+<main>
+  <h1>Onboarding icons: pick a style</h1>
+  <p class="lede">The “Why are you learning Chinese?” page in eight icon styles, each with the same six reasons. “Just for fun” is ticked so you can see the picked state. Tell me a letter, or mix (for example, C’s pictures with F’s red).</p>
+  <div class="grid" id="grid"></div>
+  <p class="note">Everything here is a mock-up; the app is not changed yet. Whichever you pick, I’d use it on the other pages with a picture per option too (level, daily goal), so the whole onboarding matches.</p>
+</main>
+<script>
+const R = [
+  { k: 'travel',  t: 'Travel',                    h: '旅', e: '✈️', c: '#2B8FD6', tint: '#E1F0FC' },
+  { k: 'family',  t: 'Family and heritage',       h: '家', e: '🏡', c: '#E5546A', tint: '#FCE6EA' },
+  { k: 'work',    t: 'Work or school',            h: '工', e: '💼', c: '#B5703B', tint: '#F6E9DB' },
+  { k: 'exam',    t: 'The HSK exam',              h: '考', e: '📝', c: '#2FAE7A', tint: '#DDF4EA' },
+  { k: 'culture', t: 'Films, books and culture',  h: '文', e: '🎬', c: '#6C5CE7', tint: '#ECE9FD' },
+  { k: 'fun',     t: 'Just for fun',              h: '趣', e: '🎉', c: '#F09A12', tint: '#FFEFCF' },
+];
+const svg = (inner, cls = '') => `<svg viewBox="0 0 48 48" class="${cls}" aria-hidden="true">${inner}</svg>`;
+
+/* flat, multi-colour pictures (like Duolingo's) */
+const FLAT = {
+  travel: `<g transform="rotate(45 24 24)"><path d="M24 20 44 32v4L24 30 4 36v-4z" fill="#2B8FD6"/><path d="M24 36l9 6v2l-9-2-9 2v-2z" fill="#2B8FD6"/><rect x="20" y="4" width="8" height="40" rx="4" fill="#7CCBF7"/><path d="M20 12a4 4 0 0 1 8 0v4h-8z" fill="#fff" opacity=".45"/><circle cx="24" cy="15" r="2.2" fill="#1D5E94"/></g>`,
+  family: `<path d="M10 22h28v18a3 3 0 0 1-3 3H13a3 3 0 0 1-3-3z" fill="#FFE2A8"/><path d="M3.5 24.5 24 6l20.5 18.5" fill="none" stroke="#3FB6A8" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M24 39C14 32 15 25.5 20 25.5c2 0 3.5 1.2 4 2.6.5-1.4 2-2.6 4-2.6 5 0 6 6.500-4 13.500z" fill="#EF5B6B"/>`,
+  work: `<path d="M17 16v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3" fill="none" stroke="#8A5226" stroke-width="3.2" stroke-linecap="round"/><rect x="5" y="15" width="38" height="26" rx="5" fill="#C98046"/><path d="M5 27h38v-7a5 5 0 0 0-5-5H10a5 5 0 0 0-5 5z" fill="#D99358"/><rect x="5" y="26" width="38" height="3.200" fill="#8A5226"/><rect x="20" y="23.500" width="8" height="8" rx="2" fill="#FFD27A"/>`,
+  exam: `<rect x="9" y="4" width="28" height="38" rx="5" fill="#fff" stroke="#D5DCE5" stroke-width="2"/><rect x="15" y="12" width="16" height="3.500" rx="1.750" fill="#C9D1DB"/><rect x="15" y="19" width="12" height="3.500" rx="1.750" fill="#C9D1DB"/><rect x="15" y="26" width="9" height="3.500" rx="1.750" fill="#C9D1DB"/><circle cx="34" cy="35" r="10" fill="#3CC58C"/><path d="m29.500 35 3.200 3.200 6-6.500" fill="none" stroke="#fff" stroke-width="3.200" stroke-linecap="round" stroke-linejoin="round"/>`,
+  culture: `<rect x="6" y="20" width="36" height="22" rx="4" fill="#3D4163"/><path d="M21 26.500v9l8-4.500z" fill="#fff"/><g transform="rotate(-9 6 20)"><rect x="6" y="9" width="36" height="10" rx="3" fill="#F6C244"/><path d="M13 9h6l-4 10H9zM25 9h6l-4 10h-6zM37 9h5v10h-9z" fill="#3D4163"/></g>`,
+  fun: `<path d="M7 43 14 17l17 17z" fill="#F6B73C"/><path d="M10.500 33 22 25.500M8.500 39l15-9.500" stroke="#E08A12" stroke-width="2.600" stroke-linecap="round"/><path d="M14 17l17 17-3 2.500L12 20z" fill="#FFD27A" opacity=".6"/><path d="M26 14c1-5 6-5 7-10M34 24c5 0 7-4 11-4" fill="none" stroke="#EF5B8B" stroke-width="2.600" stroke-linecap="round"/><circle cx="30" cy="8" r="2.400" fill="#3CC58C"/><circle cx="41" cy="14" r="2.400" fill="#2B8FD6"/><rect x="36" y="27" width="5" height="5" rx="1.200" fill="#6C5CE7" transform="rotate(20 38 29)"/><rect x="20" y="6" width="4.500" height="4.500" rx="1.200" fill="#EF5B8B" transform="rotate(-15 22 8)"/>`,
+};
+
+/* one-colour line pictures (the colour comes from the style) */
+const L = d => `<g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">${d}</g>`;
+const LINE = {
+  travel: L(`<path d="M43 5 5 19l13 6 6 14z"/><path d="M18 25 43 5"/>`),
+  family: L(`<path d="M5 23 24 7l19 16"/><path d="M10 20v21h28V20"/><path d="M24 36c-6-4-6-8-3-8 1.500 0 2.500 1 3 2 .5-1 1.500-2 3-2 3 0 3 4-3 8z"/>`),
+  work: L(`<rect x="5" y="14" width="38" height="26" rx="5"/><path d="M17 14v-3a3 3 0 0 1 3-3h8a3 3 0 0 1 3 3v3M5 26h38M21 26v4h6v-4"/>`),
+  exam: L(`<path d="M12 5h17l9 9v28H12z"/><path d="M29 5v9h9M18 22h12M18 29h7"/><path d="m27 37 3 3 6-6"/>`),
+  culture: L(`<rect x="5" y="8" width="38" height="32" rx="5"/><path d="M5 17h38M5 31h38M15 8v9M25 8v9M35 8v9M15 31v9M25 31v9M35 31v9"/>`),
+  fun: L(`<path d="M7 42 14 16l18 18z"/><path d="M26 12c1-4 5-4 6-8M34 23c4 0 6-3 10-3M25 22l1-3"/><circle cx="41" cy="11" r="1.200" fill="currentColor"/><circle cx="21" cy="6" r="1.200" fill="currentColor"/>`),
+};
+
+const STYLES = [
+  { id: 'A', name: 'Today', note: 'One Chinese character on a red tile. What the app has now.',
+    ic: r => `<span class="zh">${r.h}</span>` },
+  { id: 'B', name: 'Flat pictures, no tile', note: 'Closest to Duolingo: bright little illustrations sitting straight on the row.',
+    ic: r => svg(FLAT[r.k]) },
+  { id: 'C', name: 'Flat pictures on a soft tint', note: 'The same pictures, each on a pastel square in its own colour. Tidier, a bit calmer.',
+    ic: r => svg(FLAT[r.k]), tile: true },
+  { id: 'D', name: 'Line icons on a tint', note: 'Thin outlines in one colour per reason. Quiet and modern.',
+    ic: r => svg(LINE[r.k]), tile: true },
+  { id: 'E', name: 'Solid colour circles', note: 'A white outline icon on a bold circle with a little 3D edge, like the app’s buttons.',
+    ic: r => svg(LINE[r.k]) },
+  { id: 'F', name: 'Red seal stamps', note: 'The character carved white on a red 印章 seal, each tilted a little. Most ShiHanzi.',
+    ic: r => `<span class="zh">${r.h}</span>` },
+  { id: 'G', name: 'Emoji', note: 'Your phone’s own emoji. Cheapest to build, but they look different on iPhone and Android.',
+    ic: r => r.e },
+  { id: 'H', name: 'Character with a picture badge', note: 'Keeps the Chinese character (it is a Chinese app) and adds a small flat picture in the corner.',
+    ic: r => `<span class="zh">${r.h}</span>${svg(FLAT[r.k])}` },
+];
+
+document.getElementById('grid').innerHTML = STYLES.map(s => `
+  <section class="opt ${s.id}">
+    <div class="cap"><b>${s.id}</b><div><h2>${s.name}</h2><p>${s.note}</p></div></div>
+    <div class="phone"><h3>Why are you learning Chinese?</h3><p class="sub">Pick as many as you like.</p>
+      <div class="rows">${R.map(r => `<div class="row${r.k === 'fun' ? ' on' : ''}" style="--c:${r.c};--t:${r.tint}"><span class="ic">${s.ic(r)}</span><b>${r.t}</b></div>`).join('')}</div>
+      <div class="btn">Next</div></div>
+  </section>`).join('');
+</script>
+</body>
+</html>
