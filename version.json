@@ -1,1 +1,1 @@
-{"version": "3.45.393", "notes": "The Dictionary splits a sentence the way a reader would: 你在说中文 now shows 说 and 中文, not 说中 and 文."}
+{"version": "3.45.394", "notes": "The sign-in page shows the current app icon, Shi Shi peeking, instead of the old seal."}
