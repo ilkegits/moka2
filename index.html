@@ -16598,6 +16598,7 @@ function mountDict() {
   setMode(st.mode === 'list' && st.text.trim() ? 'list' : 'pad');
   size(); paintRow();
   dcLibs(zh === 'cn' ? 'tw' : zh).then(() => { if (pad.isConnected && (zh !== 'cn' || st.mode === 'list')) paintRow(); }, () => {});   // the list shows the other script in brackets
+  if (!S.H) loadHsk().then(() => { if (pad.isConnected && st.mode === 'list') paintList(); }, () => {});   // the everyday reading first (dcReadingFirst)
   if (!DCV.D) loadDict().then(D => { DCV.D = D; if (pad.isConnected) paintRow(); }, () => { if (pad.isConnected && st.mode === 'list') list.innerHTML = '<p class="dc-lnote">The dictionary could not load. Check the internet and try again.</p>'; });
   if (!S.H) loadHsk().catch(() => {});
 }
@@ -16651,21 +16652,36 @@ function dictFind(D, q, k) {
   if (!HAN.test(q)) { const p = pinyinFind(D, q); return p.length ? p : searchEnglish(D, q); }
   const s = dcS(q, k), out = [], seen = new Set();
   const add = r => { const id = r.h + '|' + r.p; if (seen.has(id) || r.e.startsWith('erhua variant')) return; seen.add(id); out.push(r); };   // Standard Mandarin: no Beijing 儿 forms
-  (D.byHz.get(s) || []).forEach(add);
+  dcReadingFirst(D.byHz.get(s) || [], s).forEach(add);
   for (const r of D.rows) { if (out.length >= 40) break; if (r.h !== s && r.h.startsWith(s)) add(r); }
   for (const r of D.rows) { if (out.length >= 50) break; if (!r.h.startsWith(s) && r.h.includes(s)) add(r); }
-  if (!out.length && [...s].length > 1) for (const w of dcSegment(D, s)) (D.byHz.get(w) || []).slice(0, 1).forEach(add);   // not a word: the words in it (你知道: 你, 知道), not character by character
+  if (!out.length && [...s].length > 1) for (const w of dcSegment(D, s)) dcReadingFirst(D.byHz.get(w) || [], w).slice(0, 1).forEach(add);   // not a word: the words in it (你知道: 你, 知道), not character by character
   return out;
 }
-/* a phrase split into the dictionary's words, longest first from the left (你知道 -> 你, 知道; 我喜欢吃苹果 -> 我, 喜欢, 吃, 苹果) */
+/* a phrase split into the dictionary's words the way a reader would, like Pleco (你知道 -> 你, 知道; 你在说中文 -> 你, 在, 说, 中文).
+   3.45.393 (ilkem: 你在说中文 gave 说中 "to hit the nail on the head" and 文, not 说 and 中文): taking the longest word from the
+   left grabbed 说中. Now every way of cutting the phrase is weighed and the likeliest wins: the dictionary is sorted by how often
+   each word is used (jieba frequencies), so a word costs the log of its place in that list (Zipf: the 100th word is used about
+   ten times as often as the 1000th) plus 7 for being a word at all, which keeps common longer words like 中国人 whole */
 function dcSegment(D, s) {
-  const a = [...s], out = []; let i = 0;
-  while (i < a.length) {
-    let n = Math.min(8, a.length - i);
-    while (n > 1 && !D.byHz.has(a.slice(i, i + n).join(''))) n--;
-    out.push(a.slice(i, i + n).join('')); i += n;
+  const a = [...s], L = a.length, best = [0], from = [];
+  for (let j = 1; j <= L; j++) best[j] = Infinity;
+  for (let i = 0; i < L; i++) for (let n = 1; n <= Math.min(8, L - i) && best[i] < Infinity; n++) {
+    const rows = D.byHz.get(a.slice(i, i + n).join(''));
+    if (!rows && n > 1) continue;
+    const c = best[i] + (rows ? Math.log(rows[0].r + 2) + 7 : 30);   // a character the dictionary lacks (a comma, a letter) stands alone
+    if (c < best[i + n]) { best[i + n] = c; from[i + n] = i; }
   }
+  const out = [];
+  for (let j = L; j > 0; j = from[j]) out.unshift(a.slice(from[j], j).join(''));
   return out;
+}
+/* 3.45.393: a word's everyday reading first. Readings of one word share its frequency, so 说 listed shuì "to persuade" above
+   shuō "to speak"; the reading in the HSK lists goes to the top (说 shuō, 行 xíng), the rest keep their order */
+function dcReadingFirst(rows, h) {
+  const p = S.H?.byHz.get(h)?.p, key = x => x.replace(/\s+/g, '').toLowerCase();
+  const i = p ? rows.findIndex(r => key(r.p) === key(p)) : -1;
+  return i > 0 ? [rows[i], ...rows.slice(0, i), ...rows.slice(i + 1)] : rows;
 }
 /* the results list: one group, or for a phrase that is not a word (and starts no word) a group per word in it */
 function dictGroups(D, q, k) {
@@ -16673,7 +16689,7 @@ function dictGroups(D, q, k) {
   if (k === 'en' || !HAN.test(q)) return [{ rows: dictFind(D, q, k) }];
   const s = dcS(q, k);
   if ([...s].length === 1 || D.byHz.has(s) || D.rows.some(r => r.h !== s && r.h.startsWith(s))) return [{ rows: dictFind(D, q, k) }];
-  return dcSegment(D, s).filter(w => HAN.test(w)).map(w => ({ head: w, rows: (D.byHz.get(w) || []).filter(r => !r.e.startsWith('erhua variant')) }));
+  return dcSegment(D, s).filter(w => HAN.test(w)).map(w => ({ head: w, rows: dcReadingFirst(D.byHz.get(w) || [], w).filter(r => !r.e.startsWith('erhua variant')) }));
 }
 /* one word in the list, like Pleco: the characters in their tone colours, the other script in brackets, the reading, and the
    meanings numbered (three lines at most; the word's page has them all) */
@@ -18077,7 +18093,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.392';
+const APP_VERSION = '3.45.393';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });

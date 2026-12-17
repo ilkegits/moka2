@@ -1,1 +1,1 @@
-{"version": "3.45.392", "notes": "In a topic deck, the deck list now adds only when you tap Add. Tapping outside it or swiping it down adds nothing."}
+{"version": "3.45.393", "notes": "The Dictionary splits a sentence the way a reader would: 你在说中文 now shows 说 and 中文, not 说中 and 文."}
