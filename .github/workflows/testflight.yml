@@ -81,7 +81,7 @@ jobs:
           done
       - name: Sign the app and its widgets by hand with this run's profiles
         run: node sign-project.mjs
-      - name: Archive (version 1.0, build ${{ github.run_number }}.${{ github.run_attempt }})
+      - name: Archive (version from MARKETING_VERSION in the project, build ${{ github.run_number }}.${{ github.run_attempt }})
         run: |
           xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
             -destination 'generic/platform=iOS' -archivePath "$RUNNER_TEMP/ShiHanzi.xcarchive" \
