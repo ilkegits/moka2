@@ -2308,6 +2308,23 @@ svg.sil{filter:brightness(0);opacity:.28}
 .hsk-dock{display:flex;align-items:center;gap:14px;margin:0 -20px;padding:10px 20px calc(12px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--paper) 82%,transparent);-webkit-backdrop-filter:blur(20px) saturate(1.5);backdrop-filter:blur(20px) saturate(1.5);box-shadow:0 -.5px 0 var(--line-2)}
 .deck-title,.face .foot{font-variant-numeric:lining-nums}
 .hsk-dock .btn{flex:1}
+/* 3.45.398 (ilkem, like a kanji practice grid on TikTok): an HSK level is a grid of tiles, each with its own bar */
+.hk-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(100px,1fr));gap:10px}
+.hk-t{position:relative;display:flex;flex-direction:column;align-items:center;min-width:0;padding:14px 10px 10px;border-radius:14px;background:var(--card);box-shadow:var(--ring);transition:background .25s,box-shadow .2s}
+.hk-t:active{background:var(--paper-deep);transition:none}
+.hk-t .hz{font-size:36px;font-weight:500;line-height:1.15;color:var(--ink);white-space:nowrap;max-width:100%;overflow:hidden;letter-spacing:0;word-break:normal}
+.hk-t .hz.l3{font-size:27px;line-height:1.53}.hk-t .hz.l4{font-size:20px;line-height:2.07}
+.hk-py{font-size:12.5px;color:var(--muted);margin-top:1px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hk-bar{width:100%;height:5px;border-radius:3px;background:var(--line);margin-top:10px;overflow:hidden}
+.hk-bar i{display:block;height:100%;border-radius:3px;background:var(--jade)}
+.hk-pc{font-size:11.5px;font-weight:600;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+.hk-t.new .hk-pc{font-weight:500;opacity:.7}
+.hk-t.on{box-shadow:0 0 0 2px var(--seal)}
+.hk-t .hk-ok{position:absolute;top:7px;right:7px;width:20px;height:20px;border-radius:50%;background:var(--seal);color:#fff;display:none;place-items:center}
+.hk-t .hk-ok svg.i{width:13px;height:13px;stroke-width:3}
+.hk-t.on .hk-ok{display:grid}
+.hk-none{grid-column:1/-1;padding:18px 4px;color:var(--muted);font-size:15px}
+.hk-key{font-size:13px;color:var(--muted);margin:-2px 0 14px}
 .link-btn{font-size:15px;font-weight:500;color:var(--seal);padding:10px 2px;white-space:nowrap}
 .link-btn:active{opacity:.5}
 /* ready-made HSK decks on the Decks page: a sideways shelf of levels */
@@ -17788,7 +17805,8 @@ function HskView() {
     <section class="deck-hero"><div class="eyebrow">HSK 3.0 · 2026</div><h1 class="deck-title">${HSK_NAME(lv)}</h1>
       <div class="muted">${L.length.toLocaleString('en')} words · <span id="hskHave">${k}</span> in your word bank</div></section>
     ${searchField('hskQ', 'Search this level')}
-    <div class="group" id="hskList" style="margin-bottom:0"></div><div id="hskMore" style="height:1px"></div>
+    <p class="hk-key">Bars fill as you practise. 100% means mastered.</p>
+    <div class="hk-grid" id="hskList"></div><div id="hskMore" style="height:1px"></div>
     <div class="dock hsk-dock"><button class="link-btn" id="hskAll">Select all</button><button class="btn btn-primary" id="hskAdd" disabled>Add to word bank</button></div>
   </div>`;
 }
@@ -18080,10 +18098,14 @@ function mountHsk() {
   if (!H) { loadHsk().then(() => { if (S.view === 'hsk') render(); }, () => { const p = $('#hskLoad'); if (p) p.textContent = 'Could not load the HSK lists. Check your connection and open this page again.'; }); return; }
   if (!lv) return;
   const L = H.levels[lv] || [], sel = S.hskSel, list = $('#hskList'), addB = $('#hskAdd'), allB = $('#hskAll'), q = $('#hskQ');
-  const inBank = new Set(db.bank.map(w => w.hanzi));
+  const inBank = new Set(db.bank.map(w => w.hanzi)), byHz = new Map(db.bank.map(w => [w.hanzi, w]));
   let rows = L, shown = 0;
-  const row = r => `<button class="row word ${inBank.has(r.h) ? 'has' : sel.has(r.h) ? 'on' : ''}" style="--sep:52px" data-h="${esc(r.h)}"><span class="sel">${I.check}</span><span class="hz">${esc(r.h)}</span>
-    <span class="row-main"><span class="wp">${esc(PY(r.h, r.p))}</span><span class="we">${esc(meanOf(r))}</span></span></button>`;
+  /* 3.45.398: how far a word is: in the word bank 25%, right once 50%, proven (right on two days) 75%, mastered 100% */
+  const pct = w => !w ? 0 : w.pf?.m ? 100 : w.pf?.at ? 75 : w.pf?.d ? 50 : 25;
+  const row = r => { const w = byHz.get(r.h), p = pct(w), n = [...r.h].length;
+    return `<button class="hk-t${w ? '' : ' new'}${!w && sel.has(r.h) ? ' on' : ''}" data-h="${esc(r.h)}" aria-label="${esc(r.h)} ${esc(PY(r.h, r.p))}, ${w ? p + '%' : 'not in your word bank'}"><span class="hk-ok">${I.check}</span>
+      <span class="hz${n >= 4 ? ' l4' : n === 3 ? ' l3' : ''}">${esc(r.h)}</span><span class="hk-py">${esc(PY(r.h, r.p))}</span>
+      <span class="hk-bar"><i style="width:${p}%"></i></span><span class="hk-pc">${w ? p + '%' : 'New'}</span></button>`; };
   const more = () => { if (shown >= rows.length) return; list.insertAdjacentHTML('beforeend', rows.slice(shown, shown + 150).map(row).join('')); shown += 150; };
   const fresh = () => rows.filter(r => !inBank.has(r.h));
   const paint = () => {
@@ -18091,7 +18113,7 @@ function mountHsk() {
     const f = fresh(); allB.disabled = !f.length; allB.style.opacity = f.length ? '' : '.35';
     allB.textContent = f.length && f.every(r => sel.has(r.h)) ? 'Deselect all' : 'Select all';
   };
-  const reset = () => { list.innerHTML = rows.length ? '' : '<div class="row"><span class="row-s">No word in this level matches.</span></div>'; shown = 0; more(); paint(); };
+  const reset = () => { list.innerHTML = rows.length ? '' : '<div class="hk-none">No word in this level matches.</div>'; shown = 0; more(); paint(); };
   q.oninput = () => {
     const s = zhS(q.value.trim().toLowerCase()), sp = normPy(s);
     rows = !s ? L : L.filter(r => r.h.includes(s) || (sp && (r.np ??= normPy(r.p)).includes(sp)) || r.e.toLowerCase().includes(s));
@@ -18099,13 +18121,13 @@ function mountHsk() {
   };
   wireSearch(q, () => q.oninput());
   list.onclick = e => {
-    const b = e.target.closest('.row[data-h]'); if (!b) return; const h = b.dataset.h;
-    if (b.classList.contains('has')) { toast(`${h} is already in your word bank`); return; }
-    sel.has(h) ? sel.delete(h) : sel.add(h); list.querySelectorAll('.row[data-h]').forEach(x => x.dataset.h === h && x.classList.toggle('on', sel.has(h))); paint();
+    const b = e.target.closest('.hk-t[data-h]'); if (!b) return; const h = b.dataset.h;
+    if (inBank.has(h)) { const w = byHz.get(h); if (w) wordSheet(w.id); return; }   // a word you have: its card (meaning, decks)
+    sel.has(h) ? sel.delete(h) : sel.add(h); list.querySelectorAll('.hk-t[data-h]').forEach(x => x.dataset.h === h && x.classList.toggle('on', sel.has(h))); paint();
   };
   allB.onclick = () => {
     const f = fresh(), all = f.every(r => sel.has(r.h)); f.forEach(r => all ? sel.delete(r.h) : sel.add(r.h));
-    $$('.row[data-h]:not(.has)', list).forEach(b => b.classList.toggle('on', sel.has(b.dataset.h))); paint();
+    $$('.hk-t.new', list).forEach(b => b.classList.toggle('on', sel.has(b.dataset.h))); paint();
   };
   addB.onclick = () => {
     const now = Date.now();
@@ -18113,8 +18135,8 @@ function mountHsk() {
       .map((r, i) => ({ id: uid(), hanzi: r.h, pinyin: r.p, en: meanOf(r), added: now - i, hsk: r.lv }));
     if (!words.length) return;
     db.bank = [...words, ...db.bank]; save();
-    words.forEach(w => inBank.add(w.hanzi)); sel.clear();
-    $$('.row.on', list).forEach(b => { b.classList.remove('on'); b.classList.add('has'); });
+    words.forEach(w => { inBank.add(w.hanzi); byHz.set(w.hanzi, w); }); sel.clear();
+    $$('.hk-t.on', list).forEach(b => { b.outerHTML = row(L.find(r => r.h === b.dataset.h)); });
     $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length;
     LOG.add('hsk-add', { level: HSK_NAME(lv), words: words.length }); bankBuzz();
     cheer(words.length); paint();
@@ -18126,7 +18148,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.397';
+const APP_VERSION = '3.45.398';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
