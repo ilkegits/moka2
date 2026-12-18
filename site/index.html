@@ -6,9 +6,9 @@
 <meta name="theme-color" content="#FFFFFF">
 <meta name="color-scheme" content="only light">
 <title>ShiHanzi · Learn Chinese characters by writing them</title>
-<meta name="description" content="ShiHanzi is a flashcard app for Chinese. You write each word by hand, from memory, and the app checks what you wrote. Coming to iPhone and Android. Its sister apps: ShiKanji for Japanese and ShiHangul for Korean.">
+<meta name="description" content="ShiHanzi is a flashcard app for Chinese. You write each word by hand, from memory, and the app checks what you wrote. Now on the App Store for iPhone. Its sister apps: ShiKanji for Japanese and ShiHangul for Korean.">
 <meta property="og:title" content="ShiHanzi · Learn Chinese characters by writing them">
-<meta property="og:description" content="A flashcard app for Chinese where you write each word by hand. Coming to iPhone and Android.">
+<meta property="og:description" content="A flashcard app for Chinese where you write each word by hand. Now on the App Store.">
 <meta property="og:image" content="https://shihanzi.vercel.app/og.png">
 <meta property="og:type" content="website">
 <meta name="twitter:card" content="summary_large_image">
@@ -100,28 +100,16 @@
   .hero { display:grid; grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr); gap:72px; align-items:start; padding:32px 0 96px; }
   h1 { margin:0; font:600 clamp(40px, 5.3vw, 66px)/1.03 var(--display); letter-spacing:-.025em; text-wrap:balance; }
   .lede { margin:22px 0 0; max-width:30em; font-size:19px; line-height:1.55; color:var(--mute); }
-  .join { margin:30px 0 0; display:flex; gap:10px; max-width:470px; }
-  .field { flex:1; min-width:0; height:50px; padding:0 16px; border:1.5px solid var(--field); border-radius:10px; font:400 16px var(--ui); color:var(--ink); background:#fff; outline:none; transition:border-color .15s; }
-  .field::placeholder { color:#B3ADA8; }
-  .field:focus, .field[aria-invalid="true"] { border-color:var(--acc); }
-  .hp { position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
-  .msg { margin:10px 2px 0; font-size:14px; color:var(--acc); }
-  .msg:empty { display:none; }
   .note { margin:10px 2px 0; font-size:13.5px; color:var(--soft); }
-  .done { display:none; margin:30px 0 0; padding:16px 18px; border-radius:10px; background:var(--wash); max-width:470px; }
-  .done b { display:block; font:600 18px var(--display); }
-  .done span { display:block; margin-top:2px; font-size:15px; color:var(--mute); }
-  .joined .join, .joined .note, .joined .msg { display:none; }
-  .joined .done { display:block; }
 
   .cta { margin:30px 0 0; }
   .cta .btn { height:54px; padding:0 26px; font-size:16.5px; }
   .cta .note { margin-top:12px; font-size:14.5px; color:var(--mute); }
   .cta .note a { color:var(--acc); white-space:nowrap; }
-  .stores { margin:34px 0 0; }
-  .stores p { margin:0 0 10px; font-size:13.5px; font-weight:500; color:var(--mute); }
-  .badges { display:flex; flex-wrap:wrap; gap:12px; }
-  .badges img { display:block; height:46px; width:auto; }
+  .getapp { display:inline-block; border-radius:11px; }
+  .getapp img { display:block; height:54px; width:auto; }
+  .getapp:focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+  .soon { margin:0; font:600 18px var(--display); color:var(--acc); }
 
   /* the writing box: the one thing on this page you can do, as in the app */
   .try { justify-self:center; width:min(100%, 380px); text-align:center; }
@@ -214,17 +202,8 @@
   .last { background:var(--acc); color:#fff; padding:88px 0; --tint:color-mix(in srgb, var(--acc) 18%, #fff); }
   .last .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
   .last p.sub { margin:14px 0 0; font-size:18px; color:var(--tint); max-width:26em; }
-  .last .join { margin-top:0; }
-  .last .field { border-color:transparent; }
-  .last .field:focus, .last .field[aria-invalid="true"] { border-color:var(--ink); }
   .last .btn { background:var(--ink); }
   .last .btn:hover { background:#000; }
-  .last .msg { color:#fff; font-weight:500; }
-  .last .note { color:var(--tint); }
-  .last .done { margin-top:0; background:rgba(255,255,255,.14); }
-  .last .done span { color:var(--tint); }
-  .last .stores p { color:var(--tint); }
-  .last .stores a { color:#fff; }
   .last :focus-visible { outline-color:#fff; }
 
   footer { padding:44px 0 56px; }
@@ -260,11 +239,8 @@
     .wrap { padding:0 20px; }
     .top { padding:16px 0; }
     .lede { font-size:17.5px; }
-    .join { flex-direction:column; }
-    .field { flex:none; width:100%; }
-    .join .btn, .cta .btn { width:100%; }
+      .cta .btn { width:100%; }
     .more-grid, .more-grid.two { grid-template-columns:1fr; gap:32px; }
-    .badges img { height:42px; }
     /* the three squares share one row: square on top, name under it */
     .pick-row { flex-wrap:nowrap; gap:8px; }
     .pick-b { flex:1 1 0; min-width:0; flex-direction:column; align-items:flex-start; gap:8px; padding:8px 8px 9px; }
@@ -288,8 +264,6 @@
       <a href="privacy.html" data-keep>Privacy</a>
     </nav>
     <a class="btn btn-sm" href="account.html?have" data-for="hanzi">Sign in</a>
-    <a class="btn btn-sm" href="https://ilkegits.github.io/shikanji/" data-for="kanji">Open ShiKanji</a>
-    <a class="btn btn-sm" href="#join" data-for="hangul">Join the waiting list</a>
   </header>
 
   <main>
@@ -309,34 +283,14 @@
       <h1 data-for="hangul">Learn Korean words by typing them.</h1>
       <p class="lede" data-for="hanzi">ShiHanzi is a flashcard app for Chinese. You see a word, you write it by hand from memory, and the app checks what you wrote.</p>
       <p class="lede" data-for="kanji">ShiKanji is a flashcard app for Japanese. You see a word, you write its kanji by hand from memory, and the app checks what you wrote.</p>
-      <p class="lede" data-for="hangul">ShiHangul is being built now. It is ShiHanzi for Korean: you see a word, you type it in Hangul from memory, and the app checks what you typed.</p>
+      <p class="lede" data-for="hangul">ShiHangul is coming soon. It is ShiHanzi for Korean: you see a word, you type it in Hangul from memory, and the app checks what you typed.</p>
 
       <div class="cta" data-for="hanzi">
-        <a class="btn" href="#join">Join the waiting list</a>
-        <p class="note">The app is coming to the App Store. <a href="account.html?have">Already have an account? Sign in</a></p>
+        <a class="getapp" href="https://apps.apple.com/app/id6845752424"><img src="img/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>
+        <p class="note"><a href="account.html?have">Already have an account? Sign in</a></p>
       </div>
-      <div class="cta" data-for="kanji">
-        <a class="btn" href="https://ilkegits.github.io/shikanji/">Open ShiKanji</a>
-        <p class="note">It runs in your browser, on phone and computer. Your ShiHanzi account signs you in here too.</p>
-      </div>
-      <div class="signup" data-for="hangul">
-        <form class="join" novalidate>
-          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
-          <button class="btn" type="submit">Join the waiting list</button>
-        </form>
-        <p class="msg" role="alert"></p>
-        <p class="note">One email, on the day ShiHangul opens. Nothing else.</p>
-        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, when ShiHangul opens.</span></div>
-      </div>
-
-      <!-- When the app is in the stores: wrap each badge in <a href="store link"> and change "Coming soon to" to "Get it on". -->
-      <div class="stores" data-for="hanzi">
-        <p>Coming soon to iPhone and Android</p>
-        <div class="badges">
-          <img src="img/app-store-badge.svg" width="138" height="46" alt="Download on the App Store (coming soon)">
-          <img src="img/google-play-badge.png" width="154" height="46" alt="Get it on Google Play (coming soon)">
-        </div>
+      <div class="cta" data-for="kanji hangul">
+        <p class="soon">Coming soon.</p>
       </div>
     </div>
 
@@ -530,16 +484,16 @@
   <section class="faq" id="questions">
     <div class="sec-head"><h2>Questions</h2></div>
     <div data-for="hanzi">
-      <details open><summary>When can I get ShiHanzi?</summary><p>The iPhone and Android apps are being finished now. Leave your email at the bottom of this page and you get one email the day they open.</p></details>
+      <details open><summary>Where can I get ShiHanzi?</summary><p>On the App Store, for iPhone. Tap the Download on the App Store button at the top of this page.</p></details>
       <details><summary>Do I need to know any Chinese?</summary><p>No. The first deck starts with 你好 (hello) and 谢谢 (thank you). If you already know some Chinese, you tell the app your level and it starts there.</p></details>
       <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
       <details><summary>Simplified or Traditional?</summary><p>Either, and Cantonese too. You pick one when you start and can switch later.</p></details>
-      <details><summary>Japanese or Korean instead?</summary><p>ShiHanzi has two sister apps: <a href="./?app=kanji" data-pick="kanji">ShiKanji for Japanese</a>, which is open today, and <a href="./?app=hangul" data-pick="hangul">ShiHangul for Korean</a>, which is being built.</p></details>
+      <details><summary>Japanese or Korean instead?</summary><p>ShiHanzi has two sister apps: <a href="./?app=kanji" data-pick="kanji">ShiKanji for Japanese</a>, which is coming soon, and <a href="./?app=hangul" data-pick="hangul">ShiHangul for Korean</a>, which is coming soon too.</p></details>
       <details><summary>Do I need an account?</summary><p>Yes, a free one. It keeps your decks and progress safe if you change or lose your phone. You create it in the app.</p></details>
       <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html">privacy page</a> lists exactly what is stored and where.</p></details>
     </div>
     <div data-for="kanji">
-      <details open><summary>Where can I use ShiKanji?</summary><p>In your browser, today, on phone, tablet and computer: <a href="https://ilkegits.github.io/shikanji/">open ShiKanji</a>. Add it to your home screen and it opens like an app.</p></details>
+      <details open><summary>When can I get ShiKanji?</summary><p>It is coming soon.</p></details>
       <details><summary>Do I need to know any Japanese?</summary><p>It helps to know hiragana and katakana first, because readings are shown in kana. If you are still learning them, romaji can sit beside the kana. The words start at JLPT N5, the beginner level.</p></details>
       <details><summary>Do I write the kana too?</summary><p>No. The kana of a word are printed, and you write only its kanji. Words with no kanji are practised as flashcards.</p></details>
       <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
@@ -547,9 +501,9 @@
       <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html?app=kanji">privacy page</a> lists exactly what is stored and where.</p></details>
     </div>
     <div data-for="hangul">
-      <details open><summary>When can I get ShiHangul?</summary><p>It is being built now. Leave your email on this page and you get one email the day it opens.</p></details>
+      <details open><summary>When can I get ShiHangul?</summary><p>It is being built now and is coming soon.</p></details>
       <details><summary>Can I start with something today?</summary><p>If you also learn Chinese or Japanese, yes: <a href="./" data-pick="hanzi">ShiHanzi</a> and <a href="./?app=kanji" data-pick="kanji">ShiKanji</a> are the same idea and further along.</p></details>
-      <details><summary>What happens with my data?</summary><p>The waiting list keeps your email address for one email, and nothing else. The <a href="privacy.html?app=hangul">privacy page</a> lists exactly what is stored and where.</p></details>
+      <details><summary>What happens with my data?</summary><p>No ads, and nothing is sold or shared for tracking. The <a href="privacy.html?app=hangul">privacy page</a> lists exactly what is stored and where.</p></details>
     </div>
   </section>
 </div>
@@ -558,31 +512,12 @@
   <div class="wrap">
     <div>
       <h2>Good things are written slowly.</h2>
-      <p class="sub" data-for="hanzi">Leave your email and we’ll tell you the day ShiHanzi opens.</p>
-      <p class="sub" data-for="kanji">ShiKanji is open in your browser today. Leave your email and we’ll tell you the day it comes to iPhone and Android.</p>
-      <p class="sub" data-for="hangul">Leave your email and we’ll tell you the day ShiHangul opens.</p>
+      <p class="sub" data-for="hanzi">ShiHanzi is on the App Store.</p>
+      <p class="sub" data-for="kanji">ShiKanji is coming soon.</p>
+      <p class="sub" data-for="hangul">ShiHangul is coming soon.</p>
     </div>
-    <div>
-      <div class="signup">
-        <form class="join" novalidate>
-          <label class="hp" aria-hidden="true">Website <input name="website" tabindex="-1" autocomplete="off"></label>
-          <input class="field" name="email" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com" aria-label="Your email" required>
-          <button class="btn" type="submit">Join the waiting list</button>
-        </form>
-        <p class="msg" role="alert"></p>
-        <p class="note">One email, on that day. Nothing else.</p>
-        <div class="done" aria-live="polite"><b>You’re on the list.</b><span>We’ll write once, on that day.</span></div>
-      </div>
-      <div class="stores" data-for="hanzi">
-        <p>Coming soon to iPhone and Android</p>
-        <div class="badges">
-          <img src="img/app-store-badge.svg" width="138" height="46" loading="lazy" alt="Download on the App Store (coming soon)">
-          <img src="img/google-play-badge.png" width="154" height="46" loading="lazy" alt="Get it on Google Play (coming soon)">
-        </div>
-      </div>
-      <div class="stores" data-for="kanji">
-        <p>Don’t want to wait? <a href="https://ilkegits.github.io/shikanji/">Open ShiKanji in your browser</a></p>
-      </div>
+    <div data-for="hanzi">
+      <a class="getapp" href="https://apps.apple.com/app/id6845752424"><img src="img/app-store-badge.svg" width="162" height="54" loading="lazy" alt="Download on the App Store"></a>
     </div>
   </div>
 </section>
@@ -609,7 +544,7 @@
       <a href="./?app=kanji" data-pick="kanji" style="--c:var(--c-kanji)">ShiKanji · Japanese</a>
       <a href="./?app=hangul" data-pick="hangul" style="--c:var(--c-hangul)">ShiHangul · Korean</a>
     </p>
-    <p class="small">@shihanzi.app on Instagram and TikTok · © 2026 ShiHanzi. Apple and the App Store are trademarks of Apple Inc. Google Play and the Google Play logo are trademarks of Google LLC.</p>
+    <p class="small">@shihanzi.app on Instagram and TikTok · © 2026 ShiHanzi. Apple and the App Store are trademarks of Apple Inc.</p>
   </div>
 </footer>
 
@@ -747,31 +682,6 @@ document.addEventListener('click', e => {
 });
 document.addEventListener('keydown', e => { if (e.key === ' ' && e.target.matches('.pick-b')) { e.preventDefault(); e.target.click(); } });   // they are links that act as buttons
 paintApp();
-
-/* ---------- the waiting list (same list as the first waiting-list page; the source says which app) ---------- */
-const SB_URL = 'https://grzuyqtbfmaonzzmopny.supabase.co', SB_KEY = 'sb_publishable_25E6zhjRVNiv7-UvfmkjaA_ZR3Tvg77';
-const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-const joined = () => document.querySelectorAll('.signup').forEach(s => s.classList.add('joined'));
-document.querySelectorAll('.signup').forEach(s => {
-  const form = s.querySelector('form'), email = form.email, go = form.querySelector('button'), msg = s.querySelector('.msg');
-  email.addEventListener('input', () => { email.removeAttribute('aria-invalid'); msg.textContent = ''; });
-  form.addEventListener('submit', async e => {
-    e.preventDefault();
-    const v = email.value.trim();
-    if (form.website.value) { joined(); return; }              // a bot filled the hidden field
-    if (!OK.test(v) || v.length > 254) { email.setAttribute('aria-invalid', 'true'); msg.textContent = 'That email looks incomplete. Check it and try again.'; email.focus(); return; }
-    go.disabled = true; go.textContent = 'Joining…'; msg.textContent = '';
-    try {
-      const r = await fetch(SB_URL + '/rest/v1/rpc/join_waitlist', { method: 'POST', headers: { apikey: SB_KEY, 'Content-Type': 'application/json' },
-        body: JSON.stringify({ p_email: v, p_source: new URLSearchParams(location.search).get('ref') || (app === 'hanzi' ? 'site' : 'site-' + app) }) });
-      if (!r.ok) throw new Error(r.status);
-      joined();
-    } catch (err) {
-      msg.textContent = 'Could not reach the list just now. Try again in a moment.';
-      go.disabled = false; go.textContent = 'Join the waiting list';
-    }
-  });
-});
 </script>
 </body>
 </html>

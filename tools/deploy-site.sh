@@ -1,14 +1,12 @@
 #!/usr/bin/env bash
 # Puts the ShiHanzi website live at https://shihanzi.vercel.app (Vercel team shi-hanzi, project shihanzi):
-# the landing page (site/) as the front page, and the waiting-list page (waitlist/) at /waitlist/.
+# the landing page (site/) as the front page. The waiting-list page is gone (the app is on the App Store); /waitlist/ forwards to the front page.
 # Run from anywhere:  bash tools/deploy-site.sh          (add "preview" for a test address instead of the live one)
 # Needs a Vercel login on this computer (npx vercel whoami).
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mktemp -d)"
 cp -r "$ROOT/site/." "$OUT/"
-mkdir -p "$OUT/waitlist"
-cp "$ROOT/waitlist/index.html" "$ROOT/waitlist/strokes.js" "$ROOT/waitlist/seal.svg" "$ROOT/waitlist/favicon-64.png" "$ROOT/waitlist/og.png" "$OUT/waitlist/"
 node "$ROOT/tools/selfhost-fonts.mjs" "$OUT"                # fonts from the site itself, not Google/Fontshare (privacy, German courts)
 git -C "$ROOT" rev-parse HEAD > "$OUT/commit.txt"          # which commit is live: https://shihanzi.vercel.app/commit.txt
 cd "$OUT"
