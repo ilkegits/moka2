@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="only light">
 <title>Your ShiHanzi account</title>
-<meta name="description" content="Create your ShiHanzi account. The same account signs you in on the iPhone and Android apps.">
+<meta name="description" content="Sign in to your ShiHanzi account.">
 <link rel="icon" href="favicon-64.png">
 <link rel="canonical" href="https://shihanzi.vercel.app/account.html">
 <script>
@@ -66,21 +66,16 @@
 
   <!-- signed out: create an account, or sign in -->
   <section class="view" id="vForm" hidden>
-    <h1 id="fTitle">Create your account</h1>
-    <p class="lead" id="fLead">One free account for this website and the phone apps.</p>
-    <button class="btn plain" id="google" type="button">
-      <svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>
-      <span>Continue with Google</span></button>
-    <div class="or">or</div>
+    <h1 id="fTitle">Sign in</h1>
+    <p class="lead" id="fLead">With the account you use in ShiHanzi.</p>
     <form id="form" novalidate>
       <label>Email <input class="field" id="email" type="email" inputmode="email" autocomplete="email" required></label>
       <label>Password <input class="field" id="pass" type="password" autocomplete="new-password" minlength="6" required></label>
       <button class="link forgot" id="forgot" type="button" hidden>Forgot password?</button>
       <p class="msg" id="msg" role="alert"></p>
-      <button class="btn" id="go" type="submit">Create account</button>
+      <button class="btn" id="go" type="submit">Sign in</button>
     </form>
-    <p class="swap"><span id="swapQ">Already have an account?</span> <button class="link" id="swap" type="button">Sign in</button></p>
-    <p class="fine">Your email is used for your account only. <a href="privacy.html">Privacy</a></p>
+    <p class="fine">No account yet? New accounts are made in the ShiHanzi app once it opens. Your email is used for your account only. <a href="privacy.html">Privacy</a></p>
   </section>
 
   <!-- forgot password: a 6-digit code by email, then a new password (the same way as in the app) -->
@@ -139,18 +134,10 @@ const SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/+esm'
 const $ = id => document.getElementById(id);
 const views = ['vLoad', 'vForm', 'vReset', 'vCode', 'vName', 'vIn'], show = v => views.forEach(x => { $(x).hidden = x !== v; });
 const OK = /^[^@\s]+@[^@\s]+\.[^@\s]+$/;
-let sb, create = new URLSearchParams(location.search).get('have') == null;   // account.html?have opens on Sign in
+let sb;
+const create = false;   // new accounts are made in the app only, not on this website
 
-function paintForm() {
-  $('fTitle').textContent = create ? 'Create your account' : 'Sign in';
-  $('fLead').textContent = create ? 'One free account for this website and the phone apps.' : 'With the account you use in ShiHanzi.';
-  $('go').textContent = create ? 'Create account' : 'Sign in';
-  $('swapQ').textContent = create ? 'Already have an account?' : 'New to ShiHanzi?';
-  $('swap').textContent = create ? 'Sign in' : 'Create an account';
-  $('pass').autocomplete = create ? 'new-password' : 'current-password';
-  $('forgot').hidden = create;
-  document.title = create ? 'Create your ShiHanzi account' : 'Sign in to ShiHanzi';
-}
+function paintForm() { $('pass').autocomplete = 'current-password'; $('forgot').hidden = false; }
 const say = (el, t, ok) => { el.textContent = t; el.classList.toggle('ok', !!ok); };
 const why = x => { const m = String(x?.message || '');
   return /invalid login/i.test(m) ? 'That email and password don’t match'
@@ -169,7 +156,6 @@ async function signedIn(user) {
   try { const { data } = await sb.from('plus').select('status').maybeSingle(); $('plus').hidden = !(data && /^(active|trialing)$/.test(data.status)); } catch (_) {}
 }
 
-$('swap').onclick = () => { create = !create; say($('msg'), ''); paintForm(); $('email').focus(); };
 $('form').onsubmit = async e => {
   e.preventDefault();
   const email = $('email').value.trim(), pass = $('pass').value, msg = $('msg'), go = $('go');
@@ -178,7 +164,7 @@ $('form').onsubmit = async e => {
   if (pass.length < 6) { $('pass').setAttribute('aria-invalid', 'true'); say(msg, 'Use at least 6 characters for the password'); $('pass').focus(); return; }
   go.disabled = true; go.textContent = create ? 'Creating…' : 'Signing in…'; say(msg, '');
   try {
-    const r = create ? await sb.auth.signUp({ email, password: pass }) : await sb.auth.signInWithPassword({ email, password: pass });
+    const r = await sb.auth.signInWithPassword({ email, password: pass });
     // a new email account is made only once the 6-digit code from the email is typed back
     if (r.error && !create && /not confirmed/i.test(r.error.message)) { await sb.auth.resend({ type: 'signup', email }).catch(() => {}); return codeView(email); }
     if (r.error) throw r.error;
@@ -200,14 +186,6 @@ const gBack = (() => {   // read and taken off the address at once
   history.replaceState(null, '', location.pathname);
   return { token: h.get('id_token'), nonce: want?.nonce, ok: !!want && want.state === h.get('state') };
 })();
-$('google').onclick = async () => {
-  say($('msg'), '');
-  const nonce = rndHex(), state = rndHex();
-  sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
-  const q = new URLSearchParams({ client_id: G_WEB, redirect_uri: location.origin + location.pathname, response_type: 'id_token',
-    scope: 'openid email profile', nonce: await sha256Hex(nonce), state, prompt: 'select_account' });
-  location.assign('https://accounts.google.com/o/oauth2/v2/auth?' + q);
-};
 $('forgot').onclick = async () => {
   const email = $('email').value.trim(), msg = $('msg');
   if (!OK.test(email)) { $('email').setAttribute('aria-invalid', 'true'); say(msg, 'Type your email first, then tap Forgot password'); $('email').focus(); return; }
@@ -242,7 +220,7 @@ $('cAgain').onclick = async () => {
   try { const { error } = await sb.auth.resend({ type: 'signup', email: $('cEmail').textContent }); if (error) throw error; say($('cMsg'), 'A new code is on its way', true); wait(); }
   catch (x) { $('cAgain').disabled = false; say($('cMsg'), why(x)); }
 };
-$('cBack').onclick = () => { clearInterval(codeTick); create = true; paintForm(); show('vForm'); $('email').focus(); };
+$('cBack').onclick = () => { clearInterval(codeTick); paintForm(); show('vForm'); $('email').focus(); };
 let fresh;
 $('cForm').onsubmit = async e => {
   e.preventDefault();
