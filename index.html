@@ -2276,6 +2276,10 @@ svg.sil{filter:brightness(0);opacity:.28}
 .word .hz{font-size:24px;flex:none;min-width:48px}
 .word .wp{font-size:13px;color:var(--seal)}
 .word .we{font-size:14.5px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.word-row .row-main{flex-direction:row;align-items:baseline;gap:0}
+.word-row .wp{flex:none;white-space:nowrap;font-size:14.5px}
+.word-row .wp::after{content:"\00B7";margin:0 7px;color:var(--muted)}
+.word-row .we{flex:1}
 .word-list{margin-bottom:8px}
 /* search field: filled, with a magnifier and a clear button */
 .search{display:flex;align-items:center;gap:7px;height:38px;padding:0 8px 0 10px;border-radius:10px;background:rgba(120,95,60,.11);margin-bottom:16px}
@@ -2325,6 +2329,29 @@ svg.sil{filter:brightness(0);opacity:.28}
 .hk-t.on .hk-ok{display:grid}
 .hk-none{grid-column:1/-1;padding:18px 4px;color:var(--muted);font-size:15px}
 .hk-key{font-size:13px;color:var(--muted);margin:-2px 0 14px}
+/* 3.45.399: hold a tile to pick several (the dock shows only then); a word's own card; the bar grows after practice */
+.hk-t{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.hk-grid.picking .hk-t:not(.new){opacity:.4}
+.hsk-dock[hidden]{display:none}
+.hk-bar i{transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.hk-plus{color:var(--jade);margin-left:4px;animation:hkPlus 2.6s ease forwards}
+@keyframes hkPlus{0%,70%{opacity:1}100%{opacity:0}}
+.hsk-hero{padding-top:0}
+.hkw{text-align:center;padding:2px 0 20px}
+.hkw-hz{display:inline-block;padding:0 8px;border-radius:14px}
+.hkw-hz:active{background:var(--paper-deep)}
+.hkw-hz .hz{font-size:72px;font-weight:500;line-height:1.12;letter-spacing:0}
+.hkw-py{font-size:17px;color:var(--seal);margin-top:2px}
+.hkw-en{font-size:16px;line-height:1.4;color:var(--ink-2);margin:6px auto 0;max-width:30ch}
+.hkw-prog[hidden]{display:none}
+.hkw-prog[hidden]+.hkw-next{margin-top:18px}
+.hkw-prog{display:flex;align-items:center;gap:12px;margin:24px auto 0;max-width:270px}
+.hkw-prog .hk-bar{margin:0;flex:1;height:7px;border-radius:4px}
+.hkw-prog b{font-size:14px;font-weight:600;font-variant-numeric:tabular-nums;min-width:40px;text-align:right}
+.hkw-next{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.hkw-has{display:flex;justify-content:center;align-items:center;gap:6px;min-height:48px;margin:6px 0 0;font-size:15px;color:var(--muted)}
+.hkw-has svg.i{width:18px;height:18px;stroke-width:2.6;color:var(--jade)}
+.hkw .btn+.btn{margin-top:10px}
 .link-btn{font-size:15px;font-weight:500;color:var(--seal);padding:10px 2px;white-space:nowrap}
 .link-btn:active{opacity:.5}
 /* ready-made HSK decks on the Decks page: a sideways shelf of levels */
@@ -5309,7 +5336,7 @@ async function setSys(k, quiet) {
   return true;
 }
 
-const deckById = id => id === 'les' ? S.les?.wd : id === 'bank' ? bankDeck() : id === 'today' ? (S.today || todayDeck()) : db.decks.find(d => d.id === id);
+const deckById = id => id === 'les' ? S.les?.wd : id === 'word' ? S.wordDeck : id === 'bank' ? bankDeck() : id === 'today' ? (S.today || todayDeck()) : db.decks.find(d => d.id === id);
 const curDeck = () => deckById(S.deckId);
 const cardById = (d, id) => d.cards.find(c => c.id === id);
 
@@ -17802,12 +17829,12 @@ function HskView() {
   </div>`;
   const L = H.levels[lv] || [], k = L.filter(r => inBank.has(r.h)).length;
   return `<div class="screen fade-in">${head}
-    <section class="deck-hero"><div class="eyebrow">HSK 3.0 · 2026</div><h1 class="deck-title">${HSK_NAME(lv)}</h1>
+    <section class="deck-hero hsk-hero"><h1 class="deck-title">${HSK_NAME(lv)}</h1>
       <div class="muted">${L.length.toLocaleString('en')} words · <span id="hskHave">${k}</span> in your word bank</div></section>
-    ${searchField('hskQ', 'Search this level')}
-    <p class="hk-key">Bars fill as you practise. 100% means mastered.</p>
+    ${searchField('hskQ', `Search ${HSK_NAME(lv)}`)}
+    <p class="hk-key">Bars fill as you practise. Hold a word to pick several.</p>
     <div class="hk-grid" id="hskList"></div><div id="hskMore" style="height:1px"></div>
-    <div class="dock hsk-dock"><button class="link-btn" id="hskAll">Select all</button><button class="btn btn-primary" id="hskAdd" disabled>Add to word bank</button></div>
+    <div class="dock hsk-dock" id="hskDock" hidden><button class="link-btn" id="hskAll">Select all</button><button class="btn btn-primary" id="hskAdd" disabled>Add to word bank</button></div>
   </div>`;
 }
 /* ---------- ready-made decks (v3.45.130) ----------
@@ -18092,38 +18119,108 @@ function cheer(n, say) {   // say: { zh, py, en } to replace the words-added mes
       { duration: 1300 + Math.random() * 450, delay: 300 + Math.random() * 90, easing: 'cubic-bezier(.2,.65,.45,1)', fill: 'forwards' });
   }
 }
+/* 3.45.398: how far a word is: in the word bank 25%, right once 50%, proven (right on two days) 75%, mastered 100% */
+const hskPct = w => !w ? 0 : w.pf?.m ? 100 : w.pf?.at ? 75 : w.pf?.d ? 50 : 25;
+function hskNext(w) {   // 3.45.399: the next step on the word card, said as what it takes
+  if (!w) return 'Not in your word bank yet';
+  const p = hskPct(w);
+  if (p === 100) return 'Mastered';
+  if (p === 25) return 'Get it right once: 50%';
+  if (p === 50) return w.pf.d === dayKey(Date.now()) ? 'Right again tomorrow: 75%' : 'Right once more: 75%';
+  const n = Math.ceil((w.pf.at + MASTER_GAP - Date.now()) / DAY);
+  return n > 0 ? `Right again in ${plural(n, 'day')}: 100%` : 'Right once more: 100%';
+}
+function hskAddWord(r, at = Date.now()) {   // one HSK word into the word bank, as known
+  const w = { id: uid(), hanzi: r.h, pinyin: r.p, en: meanOf(r), added: at, hsk: r.lv };
+  db.bank = [w, ...db.bank]; return w;
+}
+/* 3.45.399 (ilkem): tapping a tile opens the word's own card: the word, its meaning, its bar and what the next step takes; Practise
+   writes just this word (a word not in the word bank goes in first), Add to word bank when it is not there yet */
+function hskWordSheet(r) {
+  const w0 = bankHas(r.h), p = hskPct(w0);
+  openSheet(`<div class="hkw">
+      <button class="hkw-hz" id="hkSay" aria-label="Hear ${esc(r.h)}"><span class="hz" lang="zh">${esc(r.h)}</span></button>
+      <div class="hkw-py">${esc(PY(r.h, r.p))}</div>
+      <div class="hkw-en">${esc(meanOf(r))}</div>
+      <div class="hkw-prog"${w0 ? '' : ' hidden'}><span class="hk-bar"><i style="width:${p}%"></i></span><b>${p}%</b></div>
+      <p class="hkw-next">${esc(hskNext(w0))}</p></div>
+    <div class="hkw"><button class="btn btn-seal wide" id="hkPrac">Practise</button>
+    ${w0 ? `<p class="hkw-has">${I.check}In your word bank</p>` : `<button class="btn btn-ghost wide" id="hkAdd1">Add to word bank</button>`}</div>`,
+  sh => {
+    sh.querySelector('#hkSay').onclick = () => sayZh(r.h, r.p);
+    const add = sh.querySelector('#hkAdd1');
+    if (add) add.onclick = () => {
+      if (bankHas(r.h)) return;
+      hskAddWord(r); save(); LOG.add('hsk-add', { level: HSK_NAME(r.lv), words: 1, from: 'card' }); bankBuzz();
+      const pr = sh.querySelector('.hkw-prog'), i = pr.querySelector('i');
+      i.style.width = '0%'; pr.hidden = false; pr.querySelector('b').textContent = '25%'; i.getBoundingClientRect(); i.style.width = '25%';
+      sh.querySelector('.hkw-next').textContent = hskNext(bankHas(r.h));
+      add.outerHTML = `<p class="hkw-has">${I.check}In your word bank</p>`;
+      S.hkRepaint?.(r.h);
+    };
+    sh.querySelector('#hkPrac').onclick = e => {
+      if (!freeOff() && !PLUS_GATE.write(e.currentTarget)) return;
+      let w = bankHas(r.h);
+      if (!w) { w = hskAddWord(r); save(); LOG.add('hsk-add', { level: HSK_NAME(r.lv), words: 1, from: 'practise' }); S.hkRepaint?.(r.h); }
+      S.hkLast = { h: r.h, p: hskPct(w), lv: S.hskLevel };   // back on the level page, this tile's bar grows from here
+      S.wordDeck = { id: 'word', name: w.hanzi, accent: ACCENTS[0], cards: [w] };
+      S.deckId = bankDeck().cards.includes(w) ? 'bank' : 'word';   // the word bank's filter can leave a level out
+      closeSheet(true); S.write = null; startWrite([w.id]); S.write.one = true; nav(`#/deck/${S.deckId}/write`);
+    };
+  });
+}
 function mountHsk() {
-  S.hskIO?.disconnect();
+  S.hskIO?.disconnect(); S.hkRepaint = null;
   const H = S.H, lv = S.hskLevel;
   if (!H) { loadHsk().then(() => { if (S.view === 'hsk') render(); }, () => { const p = $('#hskLoad'); if (p) p.textContent = 'Could not load the HSK lists. Check your connection and open this page again.'; }); return; }
   if (!lv) return;
-  const L = H.levels[lv] || [], sel = S.hskSel, list = $('#hskList'), addB = $('#hskAdd'), allB = $('#hskAll'), q = $('#hskQ');
+  const L = H.levels[lv] || [], sel = S.hskSel, list = $('#hskList'), addB = $('#hskAdd'), allB = $('#hskAll'), q = $('#hskQ'), dock = $('#hskDock');
   const inBank = new Set(db.bank.map(w => w.hanzi)), byHz = new Map(db.bank.map(w => [w.hanzi, w]));
   let rows = L, shown = 0;
-  /* 3.45.398: how far a word is: in the word bank 25%, right once 50%, proven (right on two days) 75%, mastered 100% */
-  const pct = w => !w ? 0 : w.pf?.m ? 100 : w.pf?.at ? 75 : w.pf?.d ? 50 : 25;
-  const row = r => { const w = byHz.get(r.h), p = pct(w), n = [...r.h].length;
+  const row = r => { const w = byHz.get(r.h), p = hskPct(w), n = [...r.h].length;
     return `<button class="hk-t${w ? '' : ' new'}${!w && sel.has(r.h) ? ' on' : ''}" data-h="${esc(r.h)}" aria-label="${esc(r.h)} ${esc(PY(r.h, r.p))}, ${w ? p + '%' : 'not in your word bank'}"><span class="hk-ok">${I.check}</span>
       <span class="hz${n >= 4 ? ' l4' : n === 3 ? ' l3' : ''}">${esc(r.h)}</span><span class="hk-py">${esc(PY(r.h, r.p))}</span>
       <span class="hk-bar"><i style="width:${p}%"></i></span><span class="hk-pc">${w ? p + '%' : 'New'}</span></button>`; };
   const more = () => { if (shown >= rows.length) return; list.insertAdjacentHTML('beforeend', rows.slice(shown, shown + 150).map(row).join('')); shown += 150; };
   const fresh = () => rows.filter(r => !inBank.has(r.h));
-  const paint = () => {
+  const paint = () => {   // 3.45.399: the dock (Select all, Add) shows only while you are picking words
+    dock.hidden = !sel.size; list.classList.toggle('picking', !!sel.size);
     addB.disabled = !sel.size; addB.textContent = sel.size ? `Add ${plural(sel.size, 'word')}` : 'Add to word bank';
     const f = fresh(); allB.disabled = !f.length; allB.style.opacity = f.length ? '' : '.35';
     allB.textContent = f.length && f.every(r => sel.has(r.h)) ? 'Deselect all' : 'Select all';
   };
+  const mark = h => list.querySelectorAll('.hk-t[data-h]').forEach(x => x.dataset.h === h && x.classList.toggle('on', sel.has(h)));
   const reset = () => { list.innerHTML = rows.length ? '' : '<div class="hk-none">No word in this level matches.</div>'; shown = 0; more(); paint(); };
+  S.hkRepaint = h => {   // a word added from its card: its tile and the count change here too
+    const w = bankHas(h); if (!w) return; inBank.add(h); byHz.set(h, w); sel.delete(h);
+    $$('.hk-t', list).forEach(b => { if (b.dataset.h === h) b.outerHTML = row(L.find(r => r.h === h)); });
+    $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length; paint();
+  };
   q.oninput = () => {
     const s = zhS(q.value.trim().toLowerCase()), sp = normPy(s);
     rows = !s ? L : L.filter(r => r.h.includes(s) || (sp && (r.np ??= normPy(r.p)).includes(sp)) || r.e.toLowerCase().includes(s));
     reset();
   };
   wireSearch(q, () => q.oninput());
+  /* 3.45.399 (ilkem): a tap opens the word's card; holding a new word starts picking several (then taps tick and untick) */
+  let lp = 0, lpXY = null, lpDone = false;
+  const hold = b => {
+    const h = b.dataset.h; lpDone = true; haptic(20);
+    if (inBank.has(h)) { toast(`${h} is already in your word bank`); return; }
+    if (!sel.has(h)) { sel.add(h); mark(h); paint(); }
+  };
+  list.onpointerdown = e => { const b = e.target.closest('.hk-t[data-h]'); lpDone = false; clearTimeout(lp); if (!b) return; lpXY = [e.clientX, e.clientY]; lp = setTimeout(() => hold(b), 450); };
+  list.onpointermove = e => { if (lpXY && Math.hypot(e.clientX - lpXY[0], e.clientY - lpXY[1]) > 10) { clearTimeout(lp); lpXY = null; } };
+  list.onpointerup = list.onpointercancel = () => { clearTimeout(lp); lpXY = null; };
+  list.oncontextmenu = e => { if (e.target.closest('.hk-t')) e.preventDefault(); };
   list.onclick = e => {
     const b = e.target.closest('.hk-t[data-h]'); if (!b) return; const h = b.dataset.h;
-    if (inBank.has(h)) { const w = byHz.get(h); if (w) wordSheet(w.id); return; }   // a word you have: its card (meaning, decks)
-    sel.has(h) ? sel.delete(h) : sel.add(h); list.querySelectorAll('.hk-t[data-h]').forEach(x => x.dataset.h === h && x.classList.toggle('on', sel.has(h))); paint();
+    if (lpDone) { lpDone = false; return; }   // the tap that ended a hold
+    if (sel.size) {
+      if (inBank.has(h)) { toast(`${h} is already in your word bank`); return; }
+      sel.has(h) ? sel.delete(h) : sel.add(h); mark(h); paint(); return;
+    }
+    const r = L.find(x => x.h === h); if (r) hskWordSheet(r);
   };
   allB.onclick = () => {
     const f = fresh(), all = f.every(r => sel.has(r.h)); f.forEach(r => all ? sel.delete(r.h) : sel.add(r.h));
@@ -18131,10 +18228,10 @@ function mountHsk() {
   };
   addB.onclick = () => {
     const now = Date.now();
-    const one = new Set(), words = L.filter(r => sel.has(r.h) && !inBank.has(r.h) && !one.has(r.h) && one.add(r.h))   // 空 kōng and 空 kòng: one card
-      .map((r, i) => ({ id: uid(), hanzi: r.h, pinyin: r.p, en: meanOf(r), added: now - i, hsk: r.lv }));
-    if (!words.length) return;
-    db.bank = [...words, ...db.bank]; save();
+    const one = new Set(), rs = L.filter(r => sel.has(r.h) && !inBank.has(r.h) && !one.has(r.h) && one.add(r.h));   // 空 kōng and 空 kòng: one card
+    if (!rs.length) return;
+    const words = rs.reverse().map((r, i) => hskAddWord(r, now - rs.length + i));   // the list's first word ends up on top, as before
+    save();
     words.forEach(w => { inBank.add(w.hanzi); byHz.set(w.hanzi, w); }); sel.clear();
     $$('.hk-t.on', list).forEach(b => { b.outerHTML = row(L.find(r => r.h === b.dataset.h)); });
     $('#hskHave').textContent = L.filter(r => inBank.has(r.h)).length;
@@ -18144,11 +18241,24 @@ function mountHsk() {
   S.hskIO = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) more(); }, { rootMargin: '800px' });
   S.hskIO.observe($('#hskMore'));
   reset();
+  // 3.45.399: back from practising one word: its tile comes into view and the bar grows to the new percent
+  const B = S.hkLast; S.hkLast = null;
+  if (B && B.lv === lv) {
+    const k = rows.findIndex(r => r.h === B.h); while (k >= shown && shown < rows.length) more();
+    const t = k < 0 ? null : list.querySelectorAll('.hk-t')[k], w = bankHas(B.h), now = hskPct(w);
+    if (t) {
+      const i = t.querySelector('.hk-bar i'), pc = t.querySelector('.hk-pc'), up = now > B.p;
+      if (up) { i.style.transition = 'none'; i.style.width = B.p + '%'; pc.textContent = B.p + '%'; i.getBoundingClientRect(); i.style.transition = ''; }
+      // after the browser has put back the old scroll place (Back restores it once this page is drawn)
+      setTimeout(() => { if (!t.isConnected) return; t.scrollIntoView({ block: 'center' });
+        if (up) setTimeout(() => { i.style.width = now + '%'; pc.innerHTML = `${now}%<span class="hk-plus">+${now - B.p}%</span>`; }, 300); }, 120);
+    }
+  }
 }
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.398';
+const APP_VERSION = '3.45.399';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
