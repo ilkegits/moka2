@@ -2344,9 +2344,12 @@ svg.sil{filter:brightness(0);opacity:.28}
 @keyframes hkPlus{0%,70%{opacity:1}100%{opacity:0}}
 .hsk-hero{padding-top:0}
 .hkw{text-align:center;padding:2px 0 20px}
-.hkw-hz{display:inline-block;padding:0 8px;border-radius:14px}
-.hkw-hz:active{background:var(--paper-deep)}
-.hkw-hz .hz{font-size:72px;font-weight:500;line-height:1.12;letter-spacing:0}
+/* 3.45.401 (ilkem): the word a bit smaller, a small speaker next to it (the word itself is not a button) */
+.hkw-hz{position:relative;display:inline-block}
+.hkw-hz .hz{font-size:58px;font-weight:500;line-height:1.15;letter-spacing:0}
+.hkw-hz .icon-btn{position:absolute;left:100%;top:50%;transform:translateY(-50%);margin-left:6px;width:30px;height:30px;opacity:.55}
+.hkw-hz .icon-btn svg.i{width:18px;height:18px}
+.hkw-hz .icon-btn:active{opacity:.3}
 .hkw-py{font-size:17px;color:var(--seal);margin-top:2px}
 .hkw-en{font-size:16px;line-height:1.4;color:var(--ink-2);margin:6px auto 0;max-width:30ch}
 .hkw-prog[hidden]{display:none}
@@ -18169,7 +18172,7 @@ const addedTo = (bank, decks) => { const names = [...(bank ? ['your word bank'] 
 function hskWordSheet(r) {
   const w0 = bankHas(r.h), p = hskPct(w0), mean = r.m ?? meanOf(r);
   openSheet(`<div class="hkw">
-      <button class="hkw-hz" id="hkSay" aria-label="Hear ${esc(r.h)}"><span class="hz" lang="zh">${esc(r.h)}</span></button>
+      <div class="hkw-hz"><span class="hz" lang="zh">${esc(r.h)}</span><button class="icon-btn" id="hkSay" aria-label="Play the sound">${I.sound}</button></div>
       <div class="hkw-py">${esc(PY(r.h, r.p))}</div>
       ${mean ? `<div class="hkw-en">${esc(mean)}</div>` : ''}
       <div class="hkw-prog"${w0 ? '' : ' hidden'}><span class="hk-bar"><i style="width:${p}%"></i></span><b>${p}%</b></div>
@@ -18180,7 +18183,7 @@ function hskWordSheet(r) {
     sh.querySelector('#hkSay').onclick = () => sayZh(r.h, r.p);
     const wrap = sh.querySelector('#hkAddWrap');
     const paintAdd = () => { wrap.innerHTML = bankHas(r.h) && decksWith(r.h).size === db.decks.length
-      ? `<p class="hkw-has">${I.check}In your word bank</p>` : '<button class="btn btn-ghost wide" id="hkAdd1">Add to</button>'; };
+      ? `<p class="hkw-has">${I.check}In your word bank</p>` : '<button class="btn btn-primary wide" id="hkAdd1">Add to</button>'; };
     paintAdd();
     wrap.onclick = e => {
       if (!e.target.closest('#hkAdd1')) return;
@@ -18286,7 +18289,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.400';
+const APP_VERSION = '3.45.401';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
