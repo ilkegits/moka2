@@ -204,6 +204,14 @@ MORE = [
   主角 zhǔjué = lead role | 喜剧 xǐjù = comedy | 悲剧 bēijù = tragedy | 动画片 dònghuàpiàn = cartoon | 纪录片 jìlùpiàn = documentary
   恐怖片 kǒngbùpiàn = horror film | 字幕 zìmù = subtitles | 频道 píndào = channel | 拍 pāi = to film | 上映 shàngyìng = to be on (in cinemas)
   票房 piàofáng = box office | 精彩 jīngcǎi = brilliant | 无聊 wúliáo = boring | 感人 gǎnrén = moving | 好笑 hǎoxiào = funny"""),
+ ('Free time', 'newyear', '春节', 'Chinese New Year', '福', R, """
+  春节 Chūnjié = Chinese New Year; Spring Festival | 过年 guònián = to celebrate New Year | 新年 xīnnián = New Year | 新年快乐 xīnnián kuàilè = Happy New Year
+  恭喜发财 gōngxǐ fācái = wishing you wealth | 除夕 chúxī = New Year's Eve | 年夜饭 niányèfàn = New Year's Eve dinner | 团圆 tuányuán = family reunion
+  饺子 jiǎozi = dumplings | 鱼 yú = fish | 年糕 niángāo = New Year rice cake | 汤圆 tāngyuán = sweet rice balls in soup | 糖 táng = sweets
+  红包 hóngbāo = red envelope | 压岁钱 yāsuìqián = New Year money for children | 拜年 bàinián = to pay a New Year visit | 春联 chūnlián = New Year couplets
+  福 fú = good fortune | 灯笼 dēnglóng = lantern | 鞭炮 biānpào = firecrackers | 烟花 yānhuā = fireworks | 舞狮 wǔshī = lion dance | 舞龙 wǔlóng = dragon dance
+  生肖 shēngxiào = zodiac animal | 打扫 dǎsǎo = to clean | 红色 hóngsè = red | 家人 jiārén = family members | 回家 huí jiā = to go home
+  祝 zhù = to wish | 元宵节 Yuánxiāojié = Lantern Festival"""),
  ('Free time', 'festivals', '节日', 'Festivals', '节', R, """
   节日 jiérì = festival | 春节 Chūnjié = Spring Festival | 新年 xīnnián = New Year | 过年 guònián = to celebrate New Year | 除夕 chúxī = New Year's Eve
   红包 hóngbāo = red envelope | 拜年 bàinián = to pay a New Year visit | 鞭炮 biānpào = firecrackers | 烟花 yānhuā = fireworks
