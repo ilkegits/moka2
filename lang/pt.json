@@ -7617,5 +7617,18 @@
  "{0} of {1} added": "{0} de {1} adicionadas",
  "Who": "Quem",
  "Correct": "Correto",
- "Subject": "Sujeito"
+ "Subject": "Sujeito",
+ "Checking with Google Play…": "Consultando o Google Play…",
+ "Couldn’t reach Google Play. Try again": "Não foi possível acessar o Google Play. Tente de novo",
+ "No purchases found for this Google account": "Nenhuma compra encontrada nesta Conta do Google",
+ "No Plus found for this Google account": "Nenhum Plus encontrado nesta Conta do Google",
+ "Get back what you bought with this Google account": "Recupere o que você comprou com esta Conta do Google",
+ "Opening Google Play…": "Abrindo o Google Play…",
+ "Plus isn’t in Google Play yet. Try again later": "O Plus ainda não está no Google Play. Tente mais tarde",
+ "Google Play didn’t answer. Try again": "O Google Play não respondeu. Tente de novo",
+ "{0} Renews by itself until you cancel. Cancel any time in Google Play, under Subscriptions.": "{0} Renova sozinho até você cancelar. Cancele quando quiser no Google Play, em Assinaturas.",
+ "Renews by itself until you cancel. Cancel any time in Google Play, under Subscriptions.": "Renova sozinho até você cancelar. Cancele quando quiser no Google Play, em Assinaturas.",
+ "Then ShiHanzi Plus is {0} a year. To cancel: Google Play › Subscriptions.": "Depois o ShiHanzi Plus custa {0} por ano. Para cancelar: Google Play › Assinaturas.",
+ "Deleting your account doesn’t cancel ShiHanzi Plus. To stop paying, cancel it in Google Play › Subscriptions.": "Excluir sua conta não cancela o ShiHanzi Plus. Para parar de pagar, cancele em Google Play › Assinaturas.",
+ "ShiHanzi Plus is in the phone app": "O ShiHanzi Plus está no app do celular"
 }
