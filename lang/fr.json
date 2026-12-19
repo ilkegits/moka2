@@ -7614,5 +7614,18 @@
  "Decks are stored only in this browser until you sign in.": "Les paquets restent dans ce navigateur jusqu’à votre connexion.",
  "Show pinyin": "Afficher le pinyin",
  "Hide pinyin": "Masquer le pinyin",
- "in {0} days": "dans {0} jours"
+ "in {0} days": "dans {0} jours",
+ "Checking with Google Play…": "Vérification auprès de Google Play…",
+ "Couldn’t reach Google Play. Try again": "Google Play est injoignable. Réessayez",
+ "No purchases found for this Google account": "Aucun achat trouvé pour ce compte Google",
+ "No Plus found for this Google account": "Aucun abonnement Plus pour ce compte Google",
+ "Get back what you bought with this Google account": "Récupérez vos achats faits avec ce compte Google",
+ "Opening Google Play…": "Ouverture de Google Play…",
+ "Plus isn’t in Google Play yet. Try again later": "Plus n’est pas encore sur Google Play. Réessayez plus tard",
+ "Google Play didn’t answer. Try again": "Google Play n’a pas répondu. Réessayez",
+ "{0} Renews by itself until you cancel. Cancel any time in Google Play, under Subscriptions.": "{0} Se renouvelle tout seul jusqu’à résiliation. Résiliez à tout moment dans Google Play, rubrique Abonnements.",
+ "Renews by itself until you cancel. Cancel any time in Google Play, under Subscriptions.": "Se renouvelle tout seul jusqu’à résiliation. Résiliez à tout moment dans Google Play, rubrique Abonnements.",
+ "Then ShiHanzi Plus is {0} a year. To cancel: Google Play › Subscriptions.": "Ensuite, ShiHanzi Plus coûte {0} par an. Pour résilier : Google Play › Abonnements.",
+ "Deleting your account doesn’t cancel ShiHanzi Plus. To stop paying, cancel it in Google Play › Subscriptions.": "Supprimer votre compte ne résilie pas ShiHanzi Plus. Pour ne plus payer, résiliez-le dans Google Play › Abonnements.",
+ "ShiHanzi Plus is in the phone app": "ShiHanzi Plus est dans l’application mobile"
 }
