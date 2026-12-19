@@ -47,7 +47,7 @@
     if (!t) return null;
     const out = look(t);
     if (out == null || out === t) return null;
-    ours.add(out);
+    ours.add(out.trim().replace(/\s+/g, ' '));
     return s.match(/^\s*/)[0] + out + s.match(/\s*$/)[0];
   }
 
@@ -63,8 +63,8 @@
   function attrs(el) {
     if (el.closest('[lang^="zh"],[lang^="yue"]')) return;
     for (const a of ATTRS) {
-      const v = el.getAttribute(a), out = v && translate(v);
-      if (out != null) el.setAttribute(a, out);
+      const v = el.getAttribute(a), out = v ? translate(v) : null;   // alt="" rewritten as itself looped for ever and froze the app
+      if (out != null && out !== v) el.setAttribute(a, out);
     }
   }
   // a line with bold or italic in it is one sentence, so it is looked up whole
