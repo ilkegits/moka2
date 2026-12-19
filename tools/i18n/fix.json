@@ -538,5 +538,113 @@
   "Des milliers de caractères, peu de temps ? | Je vous aide à tous les retenir.",
   "Tausende Zeichen, wenig Zeit? | Ich helfe dir, jedes zu behalten.",
   "Milhares de caracteres e pouco tempo? | Eu ajudo você a guardar cada um."
+ ],
+ "<b>Shi</b>Hanzi": [
+  "<b>Shi</b>Hanzi",
+  "<b>Shi</b>Hanzi",
+  "<b>Shi</b>Hanzi",
+  "<b>Shi</b>Hanzi"
+ ],
+ "Help & support": [
+  "Ayuda y soporte",
+  "Aide et assistance",
+  "Hilfe und Support",
+  "Ajuda e suporte"
+ ],
+ "What ShiHanzi stores and how to delete it": [
+  "Qué guarda ShiHanzi y cómo borrarlo",
+  "Ce que ShiHanzi conserve et comment le supprimer",
+  "Was ShiHanzi speichert und wie du es löschst",
+  "O que o ShiHanzi guarda e como apagar"
+ ],
+ "Colours": [
+  "Colores",
+  "Couleurs",
+  "Farben",
+  "Cores"
+ ],
+ "Practise": [
+  "Practicar",
+  "S’entraîner",
+  "Üben",
+  "Praticar"
+ ],
+ "Practise {0}": [
+  "Practicar {0}",
+  "Réviser {0}",
+  "{0} üben",
+  "Praticar {0}"
+ ],
+ "Practise{0}": [
+  "Practicar {0}",
+  "Réviser {0}",
+  "{0} üben",
+  "Praticar {0}"
+ ],
+ "starts your streak": [
+  "empieza tu racha",
+  "lance votre série",
+  "startet deine Serie",
+  "começa sua sequência"
+ ],
+ "pick how": [
+  "elige cómo",
+  "choisissez comment",
+  "wähle wie",
+  "escolha como"
+ ],
+ "tap to hear, hold to add": [
+  "toca para oír, mantén para añadir",
+  "touchez pour écouter, maintenez pour ajouter",
+  "tippen zum Hören, halten zum Hinzufügen",
+  "toque para ouvir, segure para adicionar"
+ ],
+ "See the English, write the character": [
+  "Mira el significado y escribe el carácter",
+  "Voyez le sens, écrivez le caractère",
+  "Bedeutung sehen, Zeichen schreiben",
+  "Veja o significado e escreva o caractere"
+ ],
+ "Decks are stored only in this browser until you sign in.": [
+  "Los mazos se guardan solo en este navegador hasta que inicies sesión.",
+  "Les paquets restent dans ce navigateur jusqu’à votre connexion.",
+  "Stapel bleiben nur in diesem Browser, bis du dich anmeldest.",
+  "Os baralhos ficam só neste navegador até você entrar."
+ ],
+ "Show pinyin": [
+  "Ver pinyin",
+  "Afficher le pinyin",
+  "Pinyin anzeigen",
+  "Mostrar pinyin"
+ ],
+ "Hide pinyin": [
+  "Ocultar pinyin",
+  "Masquer le pinyin",
+  "Pinyin ausblenden",
+  "Ocultar pinyin"
+ ],
+ "in {0} days": [
+  "en {0} días",
+  "dans {0} jours",
+  "in {0} Tagen",
+  "em {0} dias"
+ ],
+ "Trace": [
+  "Calcar",
+  "Repasser",
+  "Nachspuren",
+  "Contornar"
+ ],
+ "Free": [
+  "Libre",
+  "Libre",
+  "Frei",
+  "Livre"
+ ],
+ "Guided": [
+  "Guiado",
+  "Guidé",
+  "Geführt",
+  "Guiado"
  ]
 }

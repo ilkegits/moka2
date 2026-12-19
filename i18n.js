@@ -20,7 +20,7 @@
   document.documentElement.lang = code === 'pt' ? 'pt-BR' : code;
 
   const esc = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const patterns = Object.keys(dict).filter(k => /\{\d\}/.test(k) && /[A-Za-z]{3}/.test(k.replace(/<[^>]*>/g, '')) && !/\}(ing|ed|ly)\b/.test(k))   // never one that would match anything
+  const patterns = Object.keys(dict).filter(k => /\{\d\}/.test(k) && k.replace(/<[^>]*>|\{\d\}|[^A-Za-z]/g, '').length >= 3 && !/\}(ing|ed|ly)\b/.test(k))   // never one that would match anything
     .sort((a, b) => b.replace(/\{\d\}/g, '').length - a.replace(/\{\d\}/g, '').length)   // the most exact one first
     .map(k => {
       const order = [];
@@ -30,7 +30,7 @@
 
   const ours = new Set();   // what this file has written, so it is never looked up again
   const misses = window.SHI_MISSES = new Set();   // English still on screen: the list of what to translate next
-  const part = x => dict[x] ?? (x.includes(' · ') ? x.split(' · ').map(part).join(' · ') : x);
+  const part = x => x.includes(' · ') && !Object.hasOwn(dict, x) ? x.split(' · ').map(part).join(' · ') : look(x) ?? x;
   function look(s) {
     if (ours.has(s)) return null;
     if (Object.hasOwn(dict, s)) return dict[s];
@@ -53,7 +53,7 @@
 
   window.SHI_T = s => look(s) ?? s;   // for text the app types out letter by letter
   const ATTRS = ['aria-label', 'placeholder', 'title', 'alt'];
-  const SKIP = 'script,style,textarea,[lang^="zh"],[lang^="yue"],[translate="yes"],[contenteditable="true"]';
+  const SKIP = 'script,style,textarea,[lang^="zh"],[lang^="yue"],[translate="yes"],[contenteditable="true"],[role="textbox"]';
   const skipped = el => !el || !!el.closest(SKIP);
   function text(n) {
     if (skipped(n.parentElement)) return;

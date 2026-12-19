@@ -41,8 +41,9 @@ Both apps live on the same website (`ilkegits.github.io`), so they share the pho
 Same standing rule as the real app: when a change is finished and verified, commit it and push it live. Do not ask first, and never offer "commit?" or "push?" as a question or button.
 
 1. Bump `APP_VERSION` in `index.html`, `"version"` in `version.json` (same number, short notes), and `CACHE` in `sw.js` (`moka2-vNN`). Test versions add a third number to the real version they started from (3.45.1, 3.45.2, …), so they never look like a real release.
-2. Commit with explicit paths.
-3. Push: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main`
-4. The **Website** workflow (`.github/workflows/pages.yml`) publishes each push: it serves every font from the site itself (`tools/build-site.mjs`, `tools/fonts.mjs`; Fontshare's fonts may be self-hosted but never committed, this repo is public). Wait until that workflow's run for the pushed commit succeeds (`gh api repos/ilkegits/moka2/actions/runs?head_sha=<sha>`), then confirm the live `version.json` shows the new version.
+2. New or changed text on screen: run `node tools/i18n/translate.mjs` (needs `npm i --no-save acorn`) so Spanish, French, German and Portuguese get it, and commit `lang/`. Hand corrections go in `tools/i18n/fix.json`.
+3. Commit with explicit paths.
+4. Push: `git -c credential.helper= -c credential.helper='!gh auth git-credential' push origin main`
+5. The **Website** workflow (`.github/workflows/pages.yml`) publishes each push: it serves every font from the site itself (`tools/build-site.mjs`, `tools/fonts.mjs`; Fontshare's fonts may be self-hosted but never committed, this repo is public). Wait until that workflow's run for the pushed commit succeeds (`gh api repos/ilkegits/moka2/actions/runs?head_sha=<sha>`), then confirm the live `version.json` shows the new version.
 
 Still ask before force-pushes, rewriting history, or publishing anywhere other than this repo.
