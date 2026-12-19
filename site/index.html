@@ -14,6 +14,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-64.png">
 <link rel="canonical" href="https://shihanzi.vercel.app/">
+<link rel="alternate" type="application/rss+xml" title="ShiHanzi blog" href="https://shihanzi.vercel.app/blog/feed.xml">
+<meta name="apple-itunes-app" content="app-id=6845752424">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://shihanzi.vercel.app/#org","name":"ShiHanzi","url":"https://shihanzi.vercel.app/","logo":"https://shihanzi.vercel.app/img/icon-512.png","email":"shihanzi.app@gmail.com","sameAs":["https://www.instagram.com/shihanzi.app/","https://www.tiktok.com/@shihanzi.app","https://apps.apple.com/app/id6845752424"]},
+ {"@type":"MobileApplication","name":"ShiHanzi","alternateName":"狮汉字","operatingSystem":"iOS","applicationCategory":"EducationalApplication","url":"https://shihanzi.vercel.app/","downloadUrl":"https://apps.apple.com/app/id6845752424","image":"https://shihanzi.vercel.app/img/icon-512.png","description":"A flashcard app for learning Chinese characters by writing them by hand from memory. The app checks your handwriting, brings words back with spaced repetition, and has daily stories, a draw-to-search dictionary, HSK 1 to 9 decks, and Simplified, Traditional and Cantonese.","inLanguage":"en","publisher":{"@id":"https://shihanzi.vercel.app/#org"},"offers":[{"@type":"Offer","name":"ShiHanzi Plus, yearly (7 days free)","price":"49.99","priceCurrency":"USD"},{"@type":"Offer","name":"ShiHanzi Plus, monthly","price":"5.99","priceCurrency":"USD"}]},
+ {"@type":"WebSite","@id":"https://shihanzi.vercel.app/#site","name":"ShiHanzi","url":"https://shihanzi.vercel.app/","publisher":{"@id":"https://shihanzi.vercel.app/#org"}}
+]}
+</script>
 <script>
   // This site lives at shihanzi.vercel.app. A copy opened on the app's GitHub address forwards there (keeping ?ref=).
   if (location.hostname.endsWith('github.io')) location.replace('https://shihanzi.vercel.app/' + location.search);
@@ -223,8 +232,82 @@
   .family a:hover { text-decoration:underline; }
   .small { margin:18px 0 0; font-size:13px; color:var(--soft); }
 
+  /* ---------- 2026-12 redesign ---------- */
+  .hero { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:56px; align-items:center; padding:20px 0 88px; }
+  .pick { margin-bottom:30px; }
+  .facts { display:flex; flex-wrap:wrap; gap:10px 26px; margin:34px 0 0; padding:20px 0 0; border-top:1px solid var(--line); list-style:none; }
+  .facts li { display:flex; align-items:center; gap:9px; font-size:15px; font-weight:500; color:var(--ink); }
+  .facts li::before { content:''; flex:none; width:11px; height:6px; margin-top:-3px; border-left:2px solid var(--jade); border-bottom:2px solid var(--jade); transform:rotate(-45deg); }
+  .trial { margin:14px 2px 0; font-size:15px; color:var(--mute); }
+  .trial b { color:var(--ink); font-weight:700; }
+  .cta { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; }
+  .cta .note { margin:0; }
+  /* the signature: the app's screens stand on one big 田字格 square, the box every character in the app is written in */
+  .stage { position:relative; justify-self:center; width:min(100%, 540px); aspect-ratio:1; }
+  .stage .field { position:absolute; inset:0; border-radius:28px; background:color-mix(in srgb, var(--acc) 5%, #fff); box-shadow:inset 0 0 0 1.5px var(--grid); }
+  .stage .field::before, .stage .field::after { content:''; position:absolute; }
+  .stage .field::before { left:50%; top:22px; bottom:22px; border-left:1.5px dashed var(--grid); }
+  .stage .field::after { top:50%; left:22px; right:22px; border-top:1.5px dashed var(--grid); }
+  .fan { position:absolute; inset:0; }
+  .fan .phone { position:absolute; top:50%; left:50%; width:35%; padding:6px; border-radius:30px; }
+  .fan .phone img { border-radius:25px; }
+  .fan .ph-c { transform:translate(-50%,-50%); z-index:2; box-shadow:0 40px 70px -30px rgba(40,25,15,.55); }
+  .fan .ph-l { transform:translate(-128%,-46%) rotate(-6deg); }
+  .fan .ph-r { transform:translate(28%,-46%) rotate(6deg); }
+  .fan .ph-l, .fan .ph-r { box-shadow:0 24px 50px -26px rgba(40,25,15,.45); }
+  .stage .seal { position:absolute; right:4%; bottom:9%; z-index:3; display:flex; align-items:center; gap:8px; padding:9px 13px 9px 9px; border-radius:12px; background:#fff; box-shadow:0 12px 30px -14px rgba(40,25,15,.35), 0 0 0 1px var(--line); font-size:14px; font-weight:700; }
+  .stage .seal i { width:26px; height:26px; display:grid; place-items:center; border-radius:7px; background:var(--jade); color:#fff; font-style:normal; font-size:15px; }
+  .big-hz { position:absolute; inset:0; display:grid; place-items:center; font:600 min(56vw, 300px)/1 var(--hz-ko); color:var(--acc); }
+  /* try it: the writing box on a dark ink slab, like paper on an ink stone */
+  .ink { background:var(--ink); color:#fff; padding:96px 0; }
+  .ink .wrap { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:72px; align-items:center; }
+  .ink h2 { color:#fff; }
+  .ink .sec-head p { color:#BDB6B0; }
+  .ink .steps { margin:30px 0 0; padding:0; list-style:none; counter-reset:st; max-width:30em; }
+  .ink .steps li { position:relative; padding:14px 0 14px 46px; border-top:1px solid #3A3633; color:#DDD7D2; font-size:16px; counter-increment:st; }
+  .ink .steps li::before { content:counter(st); position:absolute; left:0; top:12px; width:30px; height:30px; display:grid; place-items:center; border-radius:8px; box-shadow:inset 0 0 0 1px #57504B; font:600 15px var(--display); color:#fff; }
+  .ink .steps b { color:#fff; }
+  .ink .try { width:min(100%, 400px); padding:26px 26px 22px; border-radius:22px; background:#fff; color:var(--ink); box-shadow:0 40px 80px -40px rgba(0,0,0,.7); }
+  .ink :focus-visible { outline-color:#fff; }
+  .ink .try :focus-visible { outline-color:var(--acc); }
+  /* pricing */
+  .price { padding:96px 0 40px; }
+  .plans { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:20px; max-width:760px; margin:44px 0 0; }
+  .plan { position:relative; padding:28px; border-radius:18px; box-shadow:0 0 0 1px var(--line); background:#fff; }
+  .plan.best { box-shadow:0 0 0 2px var(--acc); }
+  .plan .tag { position:absolute; top:-12px; left:24px; padding:3px 10px; border-radius:6px; background:var(--acc); color:#fff; font-size:13px; font-weight:700; }
+  .plan h3 { font-size:20px; }
+  .plan .amt { margin:12px 0 0; font:600 40px/1 var(--display); letter-spacing:-.02em; }
+  .plan .amt small { font:500 16px var(--ui); color:var(--mute); letter-spacing:0; }
+  .plan .per { margin:8px 0 0; font-size:15px; color:var(--mute); }
+  .plan .per b { color:var(--acc); }
+  .incl { display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:0 40px; max-width:760px; margin:34px 0 0; padding:0; list-style:none; }
+  .incl li { position:relative; padding:11px 0 11px 26px; border-top:1px solid var(--line); font-size:16px; }
+  .incl li::before { content:''; position:absolute; left:2px; top:19px; width:11px; height:6px; border-left:2px solid var(--jade); border-bottom:2px solid var(--jade); transform:rotate(-45deg); }
+  .price-cta { display:flex; flex-wrap:wrap; align-items:center; gap:14px 22px; margin:34px 0 0; }
+  .price-cta p { margin:0; font-size:14.5px; color:var(--soft); max-width:30em; }
+  /* from the blog */
+  .posts { padding:88px 0 8px; }
+  .posts .head { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:end; gap:16px; }
+  .posts .head a { font-weight:700; color:var(--acc); text-decoration:none; }
+  .posts .head a:hover { text-decoration:underline; }
+  .post-grid { display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:22px; margin:36px 0 0; }
+  .pcard { display:flex; flex-direction:column; padding:24px; border-radius:16px; box-shadow:0 0 0 1px var(--line); text-decoration:none; transition:box-shadow .2s, transform .2s; }
+  .pcard:hover { box-shadow:0 0 0 1.5px var(--acc), 0 18px 40px -24px color-mix(in srgb, var(--acc) 45%, transparent); transform:translateY(-2px); }
+  .pcard .cell { flex:none; display:grid; place-items:center; margin:0 0 18px; }
+  .pcard .cell b { position:relative; z-index:1; font:600 28px/1 var(--hz); color:var(--acc); }
+  .pcard h3 { font-size:20px; line-height:1.25; }
+  .pcard p { margin:10px 0 0; font-size:15px; color:var(--mute); }
+  .pcard span { margin-top:auto; padding-top:16px; font-size:14px; font-weight:700; color:var(--acc); }
+
   @media (max-width:900px) {
     .top nav { display:none; }
+    .stage { width:min(100%, 460px); }
+    .ink .wrap { grid-template-columns:1fr; gap:44px; }
+    .ink .try { justify-self:center; }
+    .ink, .price { padding:72px 0; }
+    .post-grid { grid-template-columns:1fr; }
+    .plans, .incl { grid-template-columns:1fr; }
     .hero { grid-template-columns:1fr; gap:56px; padding:16px 0 72px; }
     .feat { grid-template-columns:1fr; gap:36px; padding:52px 0; }
     .feat:nth-of-type(even) .shot { order:0; }
@@ -240,6 +323,10 @@
     .top { padding:16px 0; }
     .lede { font-size:17.5px; }
       .cta .btn { width:100%; }
+    .facts { gap:8px 18px; }
+    .fan .phone { padding:5px; border-radius:24px; }
+    .fan .phone img { border-radius:20px; }
+    .ink .try { padding:18px 16px 16px; }
     .more-grid, .more-grid.two { grid-template-columns:1fr; gap:32px; }
     /* the three squares share one row: square on top, name under it */
     .pick-row { flex-wrap:nowrap; gap:8px; }
@@ -259,9 +346,11 @@
       <span data-name>ShiHanzi</span>
     </a>
     <nav aria-label="On this page">
-      <a href="#inside">What’s inside</a>
+      <a href="#inside">Features</a>
+      <a href="#try-it">Try it</a>
+      <a href="#pricing" data-for="hanzi">Pricing</a>
+      <a href="blog/">Blog</a>
       <a href="#questions">Questions</a>
-      <a href="privacy.html" data-keep>Privacy</a>
     </nav>
     <a class="btn btn-sm" href="account.html?have" data-for="hanzi">Sign in</a>
   </header>
@@ -289,29 +378,40 @@
         <a class="getapp" href="https://apps.apple.com/app/id6845752424"><img src="img/app-store-badge.svg" width="162" height="54" alt="Download on the App Store"></a>
         <p class="note"><a href="account.html?have">Already have an account? Sign in</a></p>
       </div>
+      <p class="trial" data-for="hanzi"><b>Your first lesson is free.</b> Then try ShiHanzi Plus free for 7 days.</p>
       <div class="cta" data-for="kanji hangul">
         <p class="soon">Coming soon.</p>
       </div>
+      <ul class="facts" data-for="hanzi">
+        <li>HSK 1 to 9</li><li>Simplified, Traditional, Cantonese</li><li>Handwriting checked</li>
+      </ul>
+      <ul class="facts" data-for="kanji">
+        <li>JLPT N5 to N1</li><li>Japanese stroke order</li><li>Handwriting checked</li>
+      </ul>
+      <ul class="facts" data-for="hangul">
+        <li>Hangul from the first letter</li><li>Typed on a Korean keyboard</li><li>Spaced repetition</li>
+      </ul>
     </div>
 
-    <div class="try" id="try">
-      <p class="try-label"><span data-for="hanzi kanji">Try it here, with your finger or mouse</span><span data-for="hangul">Try it here: tap the letters</span></p>
-      <span class="p-en" id="pEn">person</span>
-      <span class="p-zh"><span class="hz" id="pHz" lang="zh">人</span><span class="py" id="pPy">rén</span></span>
-      <div class="tzg" id="box" role="img" aria-label="Writing box. Draw the character stroke by stroke.">
-        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-          <path d="M50 3V97M3 50H97" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
-        </svg>
-        <div class="hw" id="hw"></div>
-        <div class="type" data-for="hangul"><div class="typed hz" id="typed" lang="ko"></div><div class="keys" id="keys"></div></div>
+    <div class="stage" aria-hidden="true">
+      <div class="field"></div>
+      <div class="fan" data-for="hanzi">
+        <div class="phone ph-l"><img src="img/app-card.webp" width="390" height="844" alt=""></div>
+        <div class="phone ph-r"><img src="img/app-story.webp" width="390" height="844" alt=""></div>
+        <div class="phone ph-c"><img src="img/app-write.webp" width="390" height="844" alt=""></div>
       </div>
-      <p class="status" id="status" aria-live="polite">Draw over the grey strokes</p>
-      <div class="sheet" id="sheet" aria-hidden="true"></div>
-      <div class="try-acts"><button class="link" id="show" type="button">Show me the strokes</button></div>
+      <div class="fan" data-for="kanji">
+        <div class="phone ph-l"><img src="img/kanji-card.webp" width="390" height="844" alt=""></div>
+        <div class="phone ph-r"><img src="img/kanji-story.webp" width="390" height="844" alt=""></div>
+        <div class="phone ph-c"><img src="img/kanji-write.webp" width="390" height="844" alt=""></div>
+      </div>
+      <p class="seal" data-for="hanzi kanji"><i>✓</i>Written from memory</p>
+      <div class="big-hz" data-for="hangul" lang="ko">한</div>
     </div>
   </section>
   </main>
 </div>
+
 
 <div class="wrap">
   <section class="inside" id="inside">
@@ -458,6 +558,42 @@
   </section>
 </div>
 
+
+<section class="ink" id="try-it">
+  <div class="wrap">
+    <div>
+      <div class="sec-head">
+        <h2 data-for="hanzi">Write your first four Chinese characters. Right here.</h2>
+        <h2 data-for="kanji">Write your first four kanji. Right here.</h2>
+        <h2 data-for="hangul">Type your first four Korean words. Right here.</h2>
+        <p data-for="hanzi kanji">This is the same writing box as in the app. It follows your strokes, checks their order and direction, and shows the way when you miss one.</p>
+        <p data-for="hangul">This is how ShiHangul works: you see the meaning, you spell the word in Hangul, and the letters join into blocks as you type.</p>
+      </div>
+      <ol class="steps" data-for="hanzi kanji">
+        <li><b>See the meaning.</b> The box starts empty, so you have to remember.</li>
+        <li><b>Write it stroke by stroke.</b> A wrong stroke shows you the right one.</li>
+        <li><b>The app remembers how it went.</b> Hard characters come back sooner.</li>
+      </ol>
+    </div>
+
+    <div class="try" id="try">
+      <p class="try-label"><span data-for="hanzi kanji">Try it here, with your finger or mouse</span><span data-for="hangul">Try it here: tap the letters</span></p>
+      <span class="p-en" id="pEn">person</span>
+      <span class="p-zh"><span class="hz" id="pHz" lang="zh">人</span><span class="py" id="pPy">rén</span></span>
+      <div class="tzg" id="box" role="img" aria-label="Writing box. Draw the character stroke by stroke.">
+        <svg class="lines" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 3V97M3 50H97" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke"/>
+        </svg>
+        <div class="hw" id="hw"></div>
+        <div class="type" data-for="hangul"><div class="typed hz" id="typed" lang="ko"></div><div class="keys" id="keys"></div></div>
+      </div>
+      <p class="status" id="status" aria-live="polite">Draw over the grey strokes</p>
+      <div class="sheet" id="sheet" aria-hidden="true"></div>
+      <div class="try-acts"><button class="link" id="show" type="button">Show me the strokes</button></div>
+    </div>
+  </div>
+</section>
+
 <section class="more" data-for="hanzi kanji">
   <div class="wrap">
     <div class="sec-head"><h2>Also in the app</h2></div>
@@ -480,11 +616,67 @@
   </div>
 </section>
 
+<div class="wrap" data-for="hanzi">
+  <section class="price" id="pricing">
+    <div class="sec-head">
+      <h2>One plan. Everything in it.</h2>
+      <p>Your first lesson is free, no card needed. ShiHanzi Plus opens the whole app.</p>
+    </div>
+    <div class="plans">
+      <div class="plan best"><span class="tag">7 days free</span><h3>Yearly</h3><p class="amt">$49.99 <small>a year</small></p><p class="per"><b>Save 30%</b> · $4.16 a month</p></div>
+      <div class="plan"><h3>Monthly</h3><p class="amt">$5.99 <small>a month</small></p><p class="per">Cancel any time</p></div>
+    </div>
+    <ul class="incl">
+      <li>Write as many characters as you like</li>
+      <li>All 77 topic decks, HSK 1 to 9</li>
+      <li>A new short story every day</li>
+      <li>The draw-to-search dictionary</li>
+      <li>Simplified, Traditional and Cantonese</li>
+      <li>Your progress on every device</li>
+    </ul>
+    <div class="price-cta">
+      <a class="getapp" href="https://apps.apple.com/app/id6845752424"><img src="img/app-store-badge.svg" width="162" height="54" loading="lazy" alt="Download on the App Store"></a>
+      <p>Prices in US dollars. The App Store shows the price in your currency. Cancel in your iPhone settings at least a day before the free week ends and you pay nothing.</p>
+    </div>
+  </section>
+</div>
+
+<div class="wrap">
+  <section class="posts" id="blog">
+    <div class="head">
+      <div class="sec-head">
+        <h2 data-for="hanzi">Guides for learning Chinese</h2>
+        <h2 data-for="kanji">Guides for learning Japanese</h2>
+        <h2 data-for="hangul">Guides for learning Korean</h2>
+      </div>
+      <a href="blog/" data-blog>All guides</a>
+    </div>
+<!-- blog:cards (written by tools/build-blog.mjs) -->
+    <div class="post-grid" data-for="hanzi">
+      <a class="pcard" href="blog/chinese/how-to-learn-chinese-characters/"><span class="cell"><b lang="zh">写</b></span><h3>How to Learn Chinese Characters (and Actually Remember Them)</h3><p>A method that makes Chinese characters stick: write them from memory, review them right before you forget, and learn the parts they are built from.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/chinese/hsk-levels-explained/"><span class="cell"><b lang="zh">级</b></span><h3>HSK Levels Explained: The New HSK 3.0 Levels 1 to 9, Words and Characters</h3><p>What each HSK level asks of you under the new HSK 3.0 standard, how many words and characters each needs, what changed from the old six levels, and how long each takes.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/chinese/chinese-stroke-order-rules/"><span class="cell"><b lang="zh">笔</b></span><h3>Chinese Stroke Order Rules: The 8 Rules, With Animated Examples</h3><p>The eight rules of Chinese stroke order with animated examples, the basic strokes and their names, the exceptions that trip people up, and why stroke order matters.</p><span>Read the guide</span></a>
+    </div>
+    <div class="post-grid" data-for="kanji">
+      <a class="pcard" href="blog/japanese/how-to-learn-kanji/"><span class="cell"><b lang="ja">書</b></span><h3>How to Learn Kanji: A Beginner's Method That Sticks</h3><p>How to learn Japanese kanji so you remember them, in what order, how many a day, and how to handle the many readings, with a simple daily routine.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/japanese/kanji-per-jlpt-level/"><span class="cell"><b lang="ja">級</b></span><h3>How Many Kanji Do You Need for Each JLPT Level? (N5 to N1)</h3><p>How many kanji and words each JLPT level needs, from N5 to N1, why there is no official list, what each level means, and how long each takes to reach.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/japanese/kanji-stroke-order-rules/"><span class="cell"><b lang="ja">筆</b></span><h3>Kanji Stroke Order Rules: How to Write Kanji the Right Way</h3><p>The basic rules of Japanese kanji stroke order, with animated examples, the exceptions where Japanese differs from Chinese, and how to practise.</p><span>Read the guide</span></a>
+    </div>
+    <div class="post-grid" data-for="hangul">
+      <a class="pcard" href="blog/korean/how-to-learn-hangul/"><span class="cell"><b lang="ko">한</b></span><h3>How to Learn Hangul in One Day: The Korean Alphabet, Step by Step</h3><p>Learn to read the Korean alphabet in an afternoon. The 14 basic consonants and 10 basic vowels, how letters join into syllable blocks, and a plan to make them stick.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/korean/korean-alphabet-chart/"><span class="cell"><b lang="ko">글</b></span><h3>Korean Alphabet Chart: All 40 Hangul Letters With Pronunciation</h3><p>A complete Korean alphabet chart with all 19 consonants and 21 vowels, how each one sounds, its romanization, and how final consonants change sound.</p><span>Read the guide</span></a>
+      <a class="pcard" href="blog/korean/topik-levels-explained/"><span class="cell"><b lang="ko">급</b></span><h3>TOPIK Levels Explained: Levels 1 to 6, Scores and What They Mean</h3><p>What the six TOPIK levels mean, the score you need for each, how TOPIK I and TOPIK II differ, what universities and employers ask for, and how long each level takes.</p><span>Read the guide</span></a>
+    </div>
+<!-- /blog:cards -->
+  </section>
+</div>
+
 <div class="wrap">
   <section class="faq" id="questions">
     <div class="sec-head"><h2>Questions</h2></div>
     <div data-for="hanzi">
       <details open><summary>Where can I get ShiHanzi?</summary><p>On the App Store, for iPhone. Tap the Download on the App Store button at the top of this page.</p></details>
+      <details><summary>How much does ShiHanzi cost?</summary><p>Your first lesson is free. After that, ShiHanzi Plus is $49.99 a year, with the first 7 days free, or $5.99 a month. The App Store shows the price in your own currency.</p></details>
       <details><summary>Do I need to know any Chinese?</summary><p>No. The first deck starts with 你好 (hello) and 谢谢 (thank you). If you already know some Chinese, you tell the app your level and it starts there.</p></details>
       <details><summary>Is it only about handwriting?</summary><p>No. Writing is the heart of it, but you also learn with flashcards, short stories and a dictionary. You can use any of them alone.</p></details>
       <details><summary>Simplified or Traditional?</summary><p>Either, and Cantonese too. You pick one when you start and can switch later.</p></details>
@@ -530,6 +722,7 @@
         <span data-name>ShiHanzi</span> <span class="hz" lang="zh" data-for="hanzi">狮汉字</span><span class="hz" lang="ja" data-for="kanji">獅漢字</span>
       </a>
       <nav aria-label="More">
+        <a href="blog/">Blog</a>
         <a href="privacy.html" data-keep>Privacy</a>
         <a href="support.html" data-keep>Support</a>
         <a href="mailto:shihanzi.app@gmail.com">shihanzi.app@gmail.com</a>
@@ -663,6 +856,7 @@ function paintApp() {
   const q = app === 'hanzi' ? '' : '?app=' + app;
   document.querySelectorAll('[data-keep]').forEach(a => { a.href = a.getAttribute('href').split('?')[0] + q; });   // Privacy and Support keep the app you picked
   document.querySelectorAll('[data-home]').forEach(a => { a.href = './' + q; });
+  document.querySelectorAll('[data-blog]').forEach(a => { a.href = 'blog/' + ({ hanzi: 'chinese/', kanji: 'japanese/', hangul: 'korean/' })[app]; });
 }
 function setApp(next) {
   if (!APPS[next] || next === app) return;

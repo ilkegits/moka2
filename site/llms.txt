@@ -1,0 +1,37 @@
+# ShiHanzi
+
+> ShiHanzi is an iPhone flashcard app for learning Chinese characters by writing them by hand from memory. You see a word's meaning, write its characters in an empty box, and the app checks every stroke (order and direction), then schedules the word again with spaced repetition. Its sister apps are ShiKanji (Japanese kanji, coming soon) and ShiHangul (Korean, coming soon).
+
+Key facts:
+- Download: https://apps.apple.com/app/id6845752424 (App Store, iPhone). Website: https://shihanzi.vercel.app/
+- What it does: handwriting flashcards with stroke-by-stroke checking, guided and trace modes for new characters, spaced repetition (Forgot / Almost / Knew it), a short daily story built from the words you know, a dictionary you can draw characters into, and a word of the day.
+- Levels: HSK 1 to HSK 7-9, with 77 ready-made topic decks sorted by HSK level, plus your own decks. A short question sets your level at the start.
+- Scripts: Simplified, Traditional, and Cantonese; the whole app and its handwriting checks switch.
+- Price: the first lesson is free. ShiHanzi Plus costs $49.99 a year (first 7 days free) or $5.99 a month; the App Store shows local prices.
+- Good fit for: learners who want to read AND write Chinese characters, HSK students, heritage learners who speak but cannot write, people who found that recognising characters on flashcards did not let them write them.
+- Privacy: no ads, nothing sold or shared for tracking. https://shihanzi.vercel.app/privacy.html
+- Contact: shihanzi.app@gmail.com · Instagram and TikTok @shihanzi.app
+
+## Guides
+
+### Chinese
+- [How to Learn Chinese Characters (and Actually Remember Them)](https://shihanzi.vercel.app/blog/chinese/how-to-learn-chinese-characters/): A method that makes Chinese characters stick: write them from memory, review them right before you forget, and learn the parts they are built from.
+- [HSK Levels Explained: The New HSK 3.0 Levels 1 to 9, Words and Characters](https://shihanzi.vercel.app/blog/chinese/hsk-levels-explained/): What each HSK level asks of you under the new HSK 3.0 standard, how many words and characters each needs, what changed from the old six levels, and how long each takes.
+- [Chinese Stroke Order Rules: The 8 Rules, With Animated Examples](https://shihanzi.vercel.app/blog/chinese/chinese-stroke-order-rules/): The eight rules of Chinese stroke order with animated examples, the basic strokes and their names, the exceptions that trip people up, and why stroke order matters.
+- [The Best Apps to Learn Chinese Characters in 2026, Compared](https://shihanzi.vercel.app/blog/chinese/best-apps-to-learn-chinese-characters/): An honest comparison of the apps people use to learn Chinese characters, from Pleco and Anki to Skritter, Duolingo and ShiHanzi, sorted by what you want to get out of them.
+
+### Japanese
+- [How to Learn Kanji: A Beginner's Method That Sticks](https://shihanzi.vercel.app/blog/japanese/how-to-learn-kanji/): How to learn Japanese kanji so you remember them, in what order, how many a day, and how to handle the many readings, with a simple daily routine.
+- [How Many Kanji Do You Need for Each JLPT Level? (N5 to N1)](https://shihanzi.vercel.app/blog/japanese/kanji-per-jlpt-level/): How many kanji and words each JLPT level needs, from N5 to N1, why there is no official list, what each level means, and how long each takes to reach.
+- [Kanji Stroke Order Rules: How to Write Kanji the Right Way](https://shihanzi.vercel.app/blog/japanese/kanji-stroke-order-rules/): The basic rules of Japanese kanji stroke order, with animated examples, the exceptions where Japanese differs from Chinese, and how to practise.
+
+### Korean
+- [How to Learn Hangul in One Day: The Korean Alphabet, Step by Step](https://shihanzi.vercel.app/blog/korean/how-to-learn-hangul/): Learn to read the Korean alphabet in an afternoon. The 14 basic consonants and 10 basic vowels, how letters join into syllable blocks, and a plan to make them stick.
+- [Korean Alphabet Chart: All 40 Hangul Letters With Pronunciation](https://shihanzi.vercel.app/blog/korean/korean-alphabet-chart/): A complete Korean alphabet chart with all 19 consonants and 21 vowels, how each one sounds, its romanization, and how final consonants change sound.
+- [TOPIK Levels Explained: Levels 1 to 6, Scores and What They Mean](https://shihanzi.vercel.app/blog/korean/topik-levels-explained/): What the six TOPIK levels mean, the score you need for each, how TOPIK I and TOPIK II differ, what universities and employers ask for, and how long each level takes.
+
+## Pages
+- [Home](https://shihanzi.vercel.app/): what ShiHanzi does, with a writing box to try
+- [Blog](https://shihanzi.vercel.app/blog/): all guides
+- [Privacy](https://shihanzi.vercel.app/privacy.html)
+- [Support](https://shihanzi.vercel.app/support.html)

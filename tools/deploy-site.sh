@@ -6,6 +6,7 @@
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$(mktemp -d)"
+node "$ROOT/tools/build-blog.mjs"                          # blog/*.md -> site/blog/, sitemap.xml, robots.txt, llms.txt, front-page guide cards
 cp -r "$ROOT/site/." "$OUT/"
 node "$ROOT/tools/selfhost-fonts.mjs" "$OUT"                # fonts from the site itself, not Google/Fontshare (privacy, German courts)
 git -C "$ROOT" rev-parse HEAD > "$OUT/commit.txt"          # which commit is live: https://shihanzi.vercel.app/commit.txt
