@@ -2,7 +2,7 @@
 
 The website (`../index.html`) inside a real iPhone app and a real Android app, made with Capacitor 9. There is one app: the
 website's code checks `NAT` (`window.SHI_NATIVE`, null on the web) in the few places where a phone app differs, and
-`NAT.apple` / `NAT.restore` (iPhone only) for the two things Android leaves out. The folder is still called `ios-app`
+`NAT.apple` (iPhone only) for the one thing Android leaves out. The folder is still called `ios-app`
 because the iPhone came first: the Android project is `android/` inside it and shares everything else.
 
 | File | What it does |
@@ -33,7 +33,7 @@ After a website change that should reach the apps, run the workflows by hand: ch
 - The app runs on iPhone (upright only) and iPad (every way round). Upright iPads keep the tab bar with a wider column; wider iPads get the desktop's left menu.
 - Delete account (Menu), Support, Privacy and Report a problem must stay easy to find: Apple checks for them. Reports go by email to shihanzi.app@gmail.com.
 - The app ID is `app.shihanzi.ios` on iPhone (Xcode project, `asc.mjs`, `simulator.sh`, `testflight.yml`; registered 2026-12-10 because `com.shihanzi.app` was already taken by another Apple developer) and `com.shihanzi.app` on Android (`capacitor.config.json`, `android/app/build.gradle`). Neither can change once the app is on Apple's or Google's servers. The sign-in return address stays `com.shihanzi.app://auth` on both (`SCHEME` in `native.js`): it is a link name, not the app ID.
-- Android: no Sign in with Apple and no Restore purchases row (nothing is sold; Google Play brings purchases back by itself). Phones upright only, tablets every way round. The app never follows the phone's dark mode. It keeps no copy in the phone's Google backup (`allowBackup` off): progress is in the account.
+- Android: no Sign in with Apple. ShiHanzi Plus is sold through Google Play (`SystemPlugin.java`), the same hard paywall as on iPhone, only in copies Google Play installed: one put on a phone by hand stays open. Phones upright only, tablets every way round. The app never follows the phone's dark mode. It keeps no copy in the phone's Google backup (`allowBackup` off): progress is in the account.
 - Android runs on Android 8 and later. Its look depends on the phone's web view (Android System WebView, updated through Google Play), not on the Android version.
 
 ## Still needed before TestFlight
@@ -49,8 +49,9 @@ After a website change that should reach the apps, run the workflows by hand: ch
 ## Android: still needed before Google Play
 
 1. Continue with Google on a real phone, once (since 3.45.307 through the website's hand-over page; if the browser page stays open on "Signed in with Google", its Back to ShiHanzi button opens the app). Before that: `com.shihanzi.app://auth` is in Supabase's redirect addresses since 2026-12-05 and the way back into the app is checked in the emulator, but nobody has signed in with a real Google account inside the app yet.
-2. A Google Play developer account (ilkem signs up; 25 US dollars, once). New personal accounts had to run a closed test with 12 testers for 14 days before going public (the rule when this was written: check Play Console's current one).
-3. The upload key (see `APP-STORE.md`): ilkem makes it once; the build takes it from four environment variables (`SHI_KEYSTORE`, `SHI_KEYSTORE_PASSWORD`, `SHI_KEY_ALIAS`, `SHI_KEY_PASSWORD`, read in `android/app/build.gradle`), set from GitHub secrets. Without it the build is signed with a test key: fine on your own phone, refused by Google Play. `SHI_VERSION_CODE` must go up with every upload.
-4. The same open points as the iPhone app: the Google addresses for handwriting, pinyin and the backup voice (4), and the required account (5): Google Play asks for a working login for its review too.
-5. Play's Data safety form (answers in `APP-STORE.md`), store texts, screenshots and the 512px icon (`../icons/icon-512.png`).
-6. People who made their account with Apple on an iPhone can't get into it on Android (no Apple button). To fix: Apple's sign-in through the browser page, which needs the Apple developer account first.
+2. In Play Console: a payments profile, then two subscriptions with the IDs the app asks for, `app.shihanzi.ios.plus.yearly` (with a 7-day free trial offer) and `app.shihanzi.ios.plus.monthly`, one auto-renewing base plan each, priced as in the App Store. Add the testers under License testing so they are not charged.
+3. A Google Play developer account (ilkem signs up; 25 US dollars, once). New personal accounts had to run a closed test with 12 testers for 14 days before going public (the rule when this was written: check Play Console's current one).
+4. The upload key (see `APP-STORE.md`): ilkem makes it once; the build takes it from four environment variables (`SHI_KEYSTORE`, `SHI_KEYSTORE_PASSWORD`, `SHI_KEY_ALIAS`, `SHI_KEY_PASSWORD`, read in `android/app/build.gradle`), set from GitHub secrets. Without it the build is signed with a test key: fine on your own phone, refused by Google Play. `SHI_VERSION_CODE` must go up with every upload.
+5. The same open points as the iPhone app: the Google addresses for handwriting, pinyin and the backup voice (4), and the required account (5): Google Play asks for a working login for its review too.
+6. Play's Data safety form (answers in `APP-STORE.md`), store texts, screenshots and the 512px icon (`../icons/icon-512.png`).
+7. People who made their account with Apple on an iPhone can't get into it on Android (no Apple button). To fix: Apple's sign-in through the browser page, which needs the Apple developer account first.
