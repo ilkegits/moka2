@@ -31,4 +31,4 @@ Allow: /
 User-agent: Applebot-Extended
 Allow: /
 
-Sitemap: https://shihanzi.vercel.app/sitemap.xml
+Sitemap: https://shihanzi.app/sitemap.xml

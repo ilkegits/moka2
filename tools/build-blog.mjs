@@ -1,4 +1,4 @@
-/* Builds the blog of shihanzi.vercel.app from the posts in blog/<language>/<slug>.md.
+/* Builds the blog of shihanzi.app from the posts in blog/<language>/<slug>.md.
    Run: node tools/build-blog.mjs        (tools/deploy-site.sh runs it before every deploy)
    Writes, all inside site/:
      blog/index.html                       the blog's front page, all three languages
@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SRC = path.join(ROOT, 'blog'), SITE = path.join(ROOT, 'site'), OUT = path.join(SITE, 'blog');
-const BASE = 'https://shihanzi.vercel.app';
+const BASE = 'https://shihanzi.app';
 const STORE = 'https://apps.apple.com/app/id6845752424';
 
 const LANGS = {

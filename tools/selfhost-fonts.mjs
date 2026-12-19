@@ -1,6 +1,6 @@
 /* Serves a built folder's fonts from the folder itself instead of Google Fonts or Fontshare (see tools/fonts.mjs for
    why: German courts ruled that loading them from Google sends visitors' internet addresses out without consent).
-   tools/deploy-site.sh runs it on the website copy for shihanzi.vercel.app before it goes live.
+   tools/deploy-site.sh runs it on the website copy for shihanzi.app before it goes live.
    Run: node tools/selfhost-fonts.mjs <folder>     (needs the internet: Google Fonts, GitHub, Fontshare) */
 import { readdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';

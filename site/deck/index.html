@@ -10,14 +10,14 @@
 <title>A deck of Chinese words · ShiHanzi</title>
 <meta property="og:title" content="A deck of Chinese words for you">
 <meta property="og:description" content="Open it to see the words and add them to ShiHanzi.">
-<meta property="og:image" content="https://shihanzi.vercel.app/img/icon-512.png">
+<meta property="og:image" content="https://shihanzi.app/img/icon-512.png">
 <link rel="icon" href="/favicon-64.png">
 <link rel="apple-touch-icon" href="/img/apple-touch-icon.png">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet">
 <link href="https://api.fontshare.com/v2/css?f[]=chillax@500,600&display=swap" rel="stylesheet">
 <style>
-/* 3.45.362: lives on the website (https://shihanzi.vercel.app/deck/#<code>; ilkem disliked the github.io link). The app's old
+/* 3.45.362: lives on the website (https://shihanzi.app/deck/#<code>; ilkem disliked the github.io link). The app's old
    deck.html only forwards here. Add to ShiHanzi opens the web app.
    3.45.357 a deck someone shared, for anyone with the link, app or not. The deck is in the link after the #, so it never
    reaches a server; this page unpacks it the same way the app does (deckUnpack in index.html). Same paper, ink and red as the app */
@@ -93,7 +93,7 @@ h1{margin:0;text-align:center;font:600 30px/1.15 var(--display);letter-spacing:-
 </head>
 <body>
 <main id="page">
-  <a class="brand" href="https://shihanzi.vercel.app"><img src="/img/icon-192.png" alt=""><span class="wm"><span>Shi</span>Hanzi</span></a>
+  <a class="brand" href="https://shihanzi.app"><img src="/img/icon-192.png" alt=""><span class="wm"><span>Shi</span>Hanzi</span></a>
 </main>
 <script>
 const MAX = 200;
@@ -128,7 +128,7 @@ function say(btn, text) {
   if (!dk) {
     page.insertAdjacentHTML('beforeend', `<section class="none"><h1>This link has no deck in it</h1>
       <p>Part of the link may be missing. Ask for it again and open the whole link.</p></section>
-      <p class="foot"><a href="https://shihanzi.vercel.app">What is ShiHanzi?</a></p>`);
+      <p class="foot"><a href="https://shihanzi.app">What is ShiHanzi?</a></p>`);
     return;
   }
   document.title = `${dk.name} · ShiHanzi`;
@@ -143,7 +143,7 @@ function say(btn, text) {
     <section class="phone"><b>Have ShiHanzi on your phone?</b>
       <p>Copy this link, open the app, tap + on Decks, then Add a shared deck.</p>
       <button class="copy" id="copy">Copy link</button></section>
-    <p class="foot"><a href="https://shihanzi.vercel.app">What is ShiHanzi?</a></p>`);
+    <p class="foot"><a href="https://shihanzi.app">What is ShiHanzi?</a></p>`);
   page.querySelector('.list').onclick = e => { const b = e.target.closest('.w'); if (b) say(b, dk.cards[+b.dataset.i][0]); };
   const cp = document.getElementById('copy');
   cp.onclick = () => navigator.clipboard.writeText(location.href).then(() => { cp.textContent = 'Link copied'; setTimeout(() => { cp.textContent = 'Copy link'; }, 2200); },
