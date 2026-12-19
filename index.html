@@ -18289,7 +18289,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.401';
+const APP_VERSION = '3.45.402';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18627,7 +18627,25 @@ const CLOUD = (() => {
     LOG.add('cloud-swap', { online: !!c, back: !!mine, put_aside: Object.keys(aside).length }); location.reload();
     return true;
   }
+  /* 3.45.402: "I already use ShiHanzi" lets existing accounts in only. Google and Apple make an account the moment they are
+     tapped, so a sign-in that came from there is checked: an account with no online save was never set up (no level, goal,
+     notifications or paywall), so it is signed out again and the person goes through Get started. The flag lives in
+     sessionStorage so it survives Google's page. */
+  const JO = 'moka2.joinonly';
+  const joinOnly = on => { try { on ? sessionStorage.setItem(JO, '1') : sessionStorage.removeItem(JO); } catch (_) {} };
   async function signedIn(user, first) {
+    let only = false; try { only = first && !!sessionStorage.getItem(JO); } catch (_) {}
+    if (only) {
+      joinOnly(false);
+      let has = true;
+      try { const r = await sb.from('saves2').select('rev').eq('user_id', user.id).maybeSingle(); if (!r.error) has = !!r.data; } catch (_) {}   // can't tell (offline): let them in
+      if (!has) {
+        await sb.auth.signOut({ scope: 'local' }).catch(() => {}); st.user = null; keep();
+        LOG.add('join-no-account', { via: user.app_metadata?.provider });
+        setTimeout(() => toast('No ShiHanzi account here yet. Tap Get started to make one'), 400);
+        return false;
+      }
+    }
     if (first) {
       if (busy) await busy;   // a sync of the account before finishes first
       try { if (await swap(user)) return; }
@@ -18664,18 +18682,19 @@ const CLOUD = (() => {
         if (back) history.replaceState(history.state, '', location.pathname + (location.hash || '#/'));
         if (!session) { if (st.user) { st.user = null; keep(); } if (back) toast('Sign-in didn’t finish. Try again'); return; }
         const first = !st.user || st.user.id !== session.user.id;
-        await signedIn(session.user, first);
-        if (back && !cloudLock) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
+        const ok = await signedIn(session.user, first);
+        if (back && !cloudLock && ok !== false) toast(gErr ? 'Sign-in didn’t finish. Try again' : 'Signed in. Your progress now syncs');   // (cloudLock: the app is restarting on the cloud's save, which says so itself)
       } catch (e) { fail(e, 'start'); if (back && !st.user) { history.replaceState(history.state, '', location.pathname + (location.hash || '#/')); toast('Sign-in didn’t finish. Try again'); } }
     },
-    async google() {
+    async google(only) {
+      joinOnly(only);
       const nonce = rndHex(), state = 'w-' + rndHex();
       sessionStorage.setItem(G_KEY, JSON.stringify({ nonce, state }));
       location.assign(await googleAsk(nonce, state));
     },
     // the iPhone app: 'apple' or 'google' in a pop-up over the app. false: the person closed the pop-up
-    async native(how) {
-      await lib();
+    async native(how, only) {
+      joinOnly(only); await lib();
       let r, name = '';
       let a = null;
       if (how === 'apple') {
@@ -18692,7 +18711,7 @@ const CLOUD = (() => {
       if (r.error) throw r.error;
       let user = r.data.user;
       if (name) { const u = await sb.auth.updateUser({ data: { full_name: name } }); if (!u.error) user = u.data.user; }   // Apple tells the name only this once
-      await signedIn(user, true);
+      if ((await signedIn(user, true)) === false) return true;   // not an account yet: signed out again, the note is shown
       if (how === 'apple' && a?.code) appleKeep(a.code);
       return true;
     },
@@ -18769,8 +18788,8 @@ const CLOUD = (() => {
 const GOOGLE_G = '<svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9.1 3.6l6.8-6.8C35.8 2.4 30.3 0 24 0 14.6 0 6.6 5.4 2.6 13.2l7.9 6.2C12.4 13.6 17.7 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.6 3-2.3 5.5-4.8 7.2l7.7 6c4.5-4.2 6.9-10.3 6.9-17.7z"/><path fill="#FBBC05" d="M10.5 28.6c-.5-1.4-.8-3-.8-4.6s.3-3.2.8-4.6l-7.9-6.2C.9 16.5 0 20.1 0 24s.9 7.5 2.6 10.8l7.9-6.2z"/><path fill="#34A853" d="M24 48c6.5 0 11.9-2.1 15.9-5.8l-7.7-6c-2.2 1.5-5 2.3-8.2 2.3-6.3 0-11.6-4.1-13.5-9.9l-7.9 6.2C6.6 42.6 14.6 48 24 48z"/></svg>';
 // Sign in with Apple, only in the iPhone app (Apple asks for it next to Google's). The apple is a letter in Apple's own fonts
 const APPLE_BTN = attr => `<button class="btn acct-apple wide" ${attr}><i aria-hidden="true">\uF8FF</i><span>Continue with Apple</span></button>`;
-async function natSignIn(how) {
-  try { return await CLOUD.native(how); }
+async function natSignIn(how, only) {
+  try { return await CLOUD.native(how, only); }
   catch (e) { LOG.add('cloud-error', { what: how, msg: String(e?.message || e).slice(0, 120) }); toast(navigator.onLine ? 'Sign-in didn’t finish. Try again' : 'You’re offline. Connect and try again'); return false; }
 }
 /* The account pop-up. Signed out: Continue with Google (the one obvious button), email under it. Signed in: who you are,
@@ -18806,11 +18825,11 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
     let create = false;
     if (NAT) for (const [id, how] of [['#acA', 'apple'], ['#acG', 'google']].filter(([id]) => sh.querySelector(id))) sh.querySelector(id).onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      if (await natSignIn(how)) { closeSheet(); paintAcct(); if (!cloudLock) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
+      if (await natSignIn(how, welcome)) { closeSheet(); paintAcct(); if (!cloudLock && CLOUD.user) toast('Signed in. Your progress now syncs'); } else btn.disabled = false;
     };
     else sh.querySelector('#acG').onclick = async e => {
       const btn = e.currentTarget; btn.disabled = true; save();
-      try { await CLOUD.google(); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
+      try { await CLOUD.google(welcome); } catch (_) { btn.disabled = false; toast('Couldn’t reach Google. Are you online?'); }
     };
     sh.querySelector('#acMail').onclick = e => { e.currentTarget.hidden = true; f.hidden = false; setTimeout(() => sh.querySelector('#acEm').focus(), 50); };
     sh.querySelector('#acNew').onclick = e => {
@@ -18827,6 +18846,7 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       catch (x) { err.textContent = /rate|seconds|security/i.test(String(x?.message)) ? 'An email was just sent. Wait a minute, then try again' : navigator.onLine ? 'Couldn’t send the email. Try again' : 'You’re offline. Connect and try again'; }
       finally { btn.disabled = false; }
     };
+    if (welcome && !viaEmail) sh.querySelector('#acNew').hidden = true;   // 3.45.402: "I already use ShiHanzi" is for sign-in only; new people start with Get started
     if (viaEmail) { sh.querySelector('#acMail').click(); sh.querySelector('#acNew').click(); }
     f.onsubmit = async e => {
       e.preventDefault();
@@ -18836,11 +18856,12 @@ function acctSheet(welcome, viaEmail) {   // viaEmail: open on the email form, s
       err.textContent = ''; go.disabled = true; go.innerHTML = '<span class="spin"></span>';
       try {
         const r = await CLOUD.email(em, p, create);
+        if (r === 'code' && welcome && !create) { err.textContent = 'No finished account with this email. New here? Close this and tap Get started'; return; }   // 3.45.402: sign-in only
         if (r === 'code') { codeSheet(em); return; }
         closeSheet(); paintAcct(); toast(create ? 'Account made. Your progress now syncs' : 'Signed in. Your progress now syncs');
       } catch (x) {
         const m = String(x?.message || '');
-        err.textContent = /invalid login/i.test(m) ? 'That email and password don’t match' : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
+        err.textContent = /invalid login/i.test(m) ? (welcome && !create ? 'Wrong email or password, or no account yet. New here? Close this and tap Get started' : 'That email and password don’t match') : /already registered|exists/i.test(m) ? 'This email has an account. Sign in instead'
           : /rate limit|seconds|security/i.test(m) ? 'An email was just sent. Wait a minute, then try again'
           : /password/i.test(m) ? m : navigator.onLine ? 'Something went wrong. Try again' : 'You’re offline. Connect and try again';
       } finally { go.disabled = false; go.textContent = create ? 'Create account' : 'Sign in'; }
@@ -19456,7 +19477,7 @@ function obShow() {
       ${obTile()}
       <div class="ob2-wm ob2-in" style="--i:9">ShiHanzi</div><h1 class="ob2-h1 ob2-in" style="--i:10">Read Chinese in a few minutes a day</h1>
       <p class="ob2-lead ob2-in" style="--i:11">Shi Shi brings each character back just before you forget it.</p></div>
-    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay ? '' : '<button class="ob-link" data-ob="skip">I’ve used ShiHanzi before</button>'}</div>`;
+    <div class="ob-dock ob2-in" style="--i:13"><button class="btn btn-seal" data-ob="next">Get started</button>${O.replay ? '' : '<button class="ob-link" data-ob="skip">I already use ShiHanzi</button>'}</div>`;
   else if (step === 'hello') html = `<div class="ob-top"><button class="icon-btn" data-ob="back" aria-label="Back">${I.back}</button></div>
     <div class="ob2-stage"><div class="ob2-bub" id="ob2Bub"></div><div class="ob2-shi ob2-hello ob2-pop">${shiFace('happy')}</div></div>
     <div class="ob-dock ob2-in" style="--i:3"><button class="btn btn-seal" data-ob="next">Next</button></div>`;
@@ -20310,7 +20331,7 @@ async function obClick(e) {
   if (a === 'google') { LOG.add('onboarding-save', { pick: 'google' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; }
     // 3.45.23: the page stays put (no home page in between) until Google's own page takes over
     b.disabled = true; b.classList.add('busy'); b.querySelector('span').textContent = 'Opening Google…';
-    try { await CLOUD.google(); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
+    try { await CLOUD.google(false); } catch (_) { toast('Couldn’t reach Google. Are you online?'); if (S.ob === O) obShow(); } return; }   // Google takes over the page and comes back signed in
   if (a === 'email') { LOG.add('onboarding-save', { pick: 'email' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(false, true)); return; }   // 3.45.152: the page stays behind the pop-up, so closing it leads back here
   if (a === 'signin') { LOG.add('onboarding-save', { pick: 'sign-in' }); if (CLOUD.user) { obFinish(O.how || 'done'); obHaveAcct(); return; } obUnder(() => acctSheet(true)); return; }
   if (a === 'nodate') { O.exam = null; obGo(obNext()); return; }
