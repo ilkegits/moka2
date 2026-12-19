@@ -3,7 +3,7 @@
    - Fonts, libraries, icons, stroke data: use the saved copy, fetch once if missing.
    - Pinyin lookups are never cached here (the app caches them itself). */
 const CACHE = 'moka2-v648';   // moka2 test copy: its own caches
-const CORE = ['./', './index.html', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/widget-gold.png', './icons/logo.svg', './icons/seal.svg', './mascots/shi-shi.svg',
+const CORE = ['./', './index.html', './i18n.js', './manifest.webmanifest', './icons/icon-192.png', './icons/icon-512.png', './icons/widget-gold.png', './icons/logo.svg', './icons/seal.svg', './mascots/shi-shi.svg',
   'https://cdn.jsdelivr.net/npm/hanzi-writer@3.7.2/dist/hanzi-writer.min.js',
   'https://cdn.jsdelivr.net/npm/pinyin-pro@3.26.0/dist/index.js'];
 

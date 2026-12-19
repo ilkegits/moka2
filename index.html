@@ -10763,7 +10763,7 @@ const grDoneBtn = id => db.gram.read[id]
 const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5, 6, 7];   // 3.45.354: 7 is the HSK 7-9 band (grammar/hsk7.json)
 const grL = l => l === 7 ? '7-9' : l;   // how a level is named on screen
 function loadGram() {
-  return GR.p ||= Promise.all(GR_LV.map(l => fetch(`grammar/hsk${l}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
+  return GR.p ||= Promise.all(GR_LV.map(l => fetch(`${window.SHI_DIR || ''}grammar/hsk${l}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
     .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
     .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
 }
@@ -20120,7 +20120,7 @@ function obArc(el, path, done, fast) {   // the dashed arc draws from one review
 function obAnim(el, step) {
   const O = S.ob;
   if (step === 'hi') obTileGo(el);   // 3.45.254: the mahjong tile drops, turns over, 学 writes itself, Shi Shi peeks out
-  if (step === 'hello') { obBuzz(el, 260, 18); obType(el, el.querySelector('#ob2Bub'), 'Thousands of characters, not much time? | I’ll help you keep every one.'); }
+  if (step === 'hello') { obBuzz(el, 260, 18); el.querySelector('#ob2Bub').setAttribute('translate', 'yes'); obType(el, el.querySelector('#ob2Bub'), (window.SHI_T || String)('Thousands of characters, not much time? | I’ll help you keep every one.')); }
   if (step === 'pay') pfAnim(el, O.pp || 0);
   if (step === 'save' && !O.night) obStoryRun(el);   // 3.45.204
   if (step === 'plan') { obBuzz(el, 520, 10); obBuzz(el, 640, 12); obBuzz(el, 1650, OB_THUD, true); }   // 3.45.25: the card lands face up; 3.45.94: the two cards under it land first, and the landing is stronger

@@ -1,0 +1,542 @@
+{
+ "Aa": [
+  "Aa",
+  "Aa",
+  "Aa",
+  "Aa"
+ ],
+ "Read": [
+  "Leer",
+  "Lire",
+  "Lesen",
+  "Ler"
+ ],
+ "Your cards": [
+  "Tus tarjetas",
+  "Vos cartes",
+  "Deine Karten",
+  "Seus cartões"
+ ],
+ "Escape": [
+  "Huida",
+  "Évasion",
+  "Flucht",
+  "Fuga"
+ ],
+ "Clear": [
+  "Borrar",
+  "Effacer",
+  "Löschen",
+  "Limpar"
+ ],
+ "Your account": [
+  "Tu cuenta",
+  "Votre compte",
+  "Dein Konto",
+  "Sua conta"
+ ],
+ "Traditional": [
+  "Tradicional",
+  "Traditionnel",
+  "Traditionell",
+  "Tradicional"
+ ],
+ "Save note": [
+  "Guardar nota",
+  "Enregistrer la note",
+  "Notiz speichern",
+  "Salvar nota"
+ ],
+ "Back": [
+  "Atrás",
+  "Retour",
+  "Zurück",
+  "Voltar"
+ ],
+ "Turn": [
+  "Giro",
+  "Virage",
+  "Knick",
+  "Virada"
+ ],
+ "Done": [
+  "Listo",
+  "Terminé",
+  "Fertig",
+  "Pronto"
+ ],
+ "Next": [
+  "Siguiente",
+  "Suivant",
+  "Weiter",
+  "Próximo"
+ ],
+ "Continue": [
+  "Continuar",
+  "Continuer",
+  "Weiter",
+  "Continuar"
+ ],
+ "Start": [
+  "Empezar",
+  "Commencer",
+  "Start",
+  "Começar"
+ ],
+ "Got it": [
+  "Entendido",
+  "Compris",
+  "Verstanden",
+  "Entendi"
+ ],
+ "Trace it": [
+  "Calcar",
+  "Repasser",
+  "Nachspuren",
+  "Contornar"
+ ],
+ "Close": [
+  "Cerrar",
+  "Fermer",
+  "Schließen",
+  "Fechar"
+ ],
+ "Knew it": [
+  "La sabía",
+  "Je savais",
+  "Gewusst",
+  "Eu sabia"
+ ],
+ "Forgot": [
+  "La olvidé",
+  "Oublié",
+  "Vergessen",
+  "Esqueci"
+ ],
+ "Almost": [
+  "Casi",
+  "Presque",
+  "Fast",
+  "Quase"
+ ],
+ "Right!": [
+  "¡Correcto!",
+  "Juste !",
+  "Richtig!",
+  "Certo!"
+ ],
+ "Quit": [
+  "Salir",
+  "Quitter",
+  "Beenden",
+  "Sair"
+ ],
+ "Great ears!": [
+  "¡Qué buen oído!",
+  "Belle oreille !",
+  "Gutes Gehör!",
+  "Que ouvido!"
+ ],
+ "Wed": [
+  "Mié",
+  "Mer",
+  "Mi",
+  "Qua"
+ ],
+ "Sat": [
+  "Sáb",
+  "Sam",
+  "Sa",
+  "Sáb"
+ ],
+ "Sun": [
+  "Dom",
+  "Dim",
+  "So",
+  "Dom"
+ ],
+ "Mon": [
+  "Lun",
+  "Lun",
+  "Mo",
+  "Seg"
+ ],
+ "Tue": [
+  "Mar",
+  "Mar",
+  "Di",
+  "Ter"
+ ],
+ "Thu": [
+  "Jue",
+  "Jeu",
+  "Do",
+  "Qui"
+ ],
+ "Fri": [
+  "Vie",
+  "Ven",
+  "Fr",
+  "Sex"
+ ],
+ "May": [
+  "Mayo",
+  "Mai",
+  "Mai",
+  "Maio"
+ ],
+ "Post": [
+  "Publicar",
+  "Publier",
+  "Posten",
+  "Postar"
+ ],
+ "Save": [
+  "Guardar",
+  "Enregistrer",
+  "Speichern",
+  "Salvar"
+ ],
+ "Travel": [
+  "Viajes",
+  "Voyage",
+  "Reisen",
+  "Viagem"
+ ],
+ "XP": [
+  "XP",
+  "XP",
+  "XP",
+  "XP"
+ ],
+ "ShiHanzi": [
+  "ShiHanzi",
+  "ShiHanzi",
+  "ShiHanzi",
+  "ShiHanzi"
+ ],
+ "ShiHanzi Wrapped": [
+  "ShiHanzi Wrapped",
+  "ShiHanzi Wrapped",
+  "ShiHanzi Wrapped",
+  "ShiHanzi Wrapped"
+ ],
+ "Wrapped": [
+  "Wrapped",
+  "Wrapped",
+  "Wrapped",
+  "Wrapped"
+ ],
+ "China! Chinese!": [
+  "¡China! ¡Chino!",
+  "La Chine ! Le chinois !",
+  "China! Chinesisch!",
+  "China! Chinês!"
+ ],
+ "Meet": [
+  "Conocer",
+  "Découvrir",
+  "Kennenlernen",
+  "Conhecer"
+ ],
+ "Use it": [
+  "Úsala",
+  "Utilisez-le",
+  "Benutze es",
+  "Use"
+ ],
+ "Write it": [
+  "Escríbela",
+  "Écrivez-le",
+  "Schreib es",
+  "Escreva"
+ ],
+ "Scratch me": [
+  "Ráscame",
+  "Grattez-moi",
+  "Rubbel mich frei",
+  "Raspe aqui"
+ ],
+ "Not this": [
+  "Así no",
+  "Pas ça",
+  "Nicht so",
+  "Assim não"
+ ],
+ "Underlined": [
+  "Subrayado",
+  "Souligné",
+  "Unterstrichen",
+  "Sublinhado"
+ ],
+ "Listen": [
+  "Escuchar",
+  "Écouter",
+  "Anhören",
+  "Ouvir"
+ ],
+ "Nice!": [
+  "¡Muy bien!",
+  "Bravo !",
+  "Super!",
+  "Muito bem!"
+ ],
+ "How": [
+  "Cómo",
+  "Comment",
+  "Wie",
+  "Como"
+ ],
+ "Deck": [
+  "Mazo",
+  "Paquet",
+  "Stapel",
+  "Baralho"
+ ],
+ "New deck": [
+  "Nuevo mazo",
+  "Nouveau paquet",
+  "Neuer Stapel",
+  "Novo baralho"
+ ],
+ "No. {0}": [
+  "N.º {0}",
+  "N° {0}",
+  "Nr. {0}",
+  "N.º {0}"
+ ],
+ "Today’s story": [
+  "Historia de hoy",
+  "L’histoire du jour",
+  "Geschichte des Tages",
+  "História de hoje"
+ ],
+ "Learn now": [
+  "Aprender ya",
+  "Apprendre",
+  "Jetzt lernen",
+  "Aprender agora"
+ ],
+ "Start reading": [
+  "Empezar a leer",
+  "Commencer à lire",
+  "Jetzt lesen",
+  "Começar a ler"
+ ],
+ "{0}Start reading": [
+  "{0}Empezar a leer",
+  "{0}Commencer à lire",
+  "{0}Jetzt lesen",
+  "{0}Começar a ler"
+ ],
+ "{0} sentence": [
+  "{0} frase",
+  "{0} phrase",
+  "{0} Satz",
+  "{0} frase"
+ ],
+ "{0} sentences": [
+  "{0} frases",
+  "{0} phrases",
+  "{0} Sätze",
+  "{0} frases"
+ ],
+ "{0} note": [
+  "{0} nota",
+  "{0} note",
+  "{0} Notiz",
+  "{0} nota"
+ ],
+ "{0} notes": [
+  "{0} notas",
+  "{0} notes",
+  "{0} Notizen",
+  "{0} notas"
+ ],
+ "{0} card": [
+  "{0} tarjeta",
+  "{0} carte",
+  "{0} Karte",
+  "{0} cartão"
+ ],
+ "{0} cards": [
+  "{0} tarjetas",
+  "{0} cartes",
+  "{0} Karten",
+  "{0} cartões"
+ ],
+ "{0} day": [
+  "{0} día",
+  "{0} jour",
+  "{0} Tag",
+  "{0} dia"
+ ],
+ "{0} days": [
+  "{0} días",
+  "{0} jours",
+  "{0} Tage",
+  "{0} dias"
+ ],
+ "{0} word": [
+  "{0} palabra",
+  "{0} mot",
+  "{0} Wort",
+  "{0} palavra"
+ ],
+ "{0} words": [
+  "{0} palabras",
+  "{0} mots",
+  "{0} Wörter",
+  "{0} palavras"
+ ],
+ "Jan": [
+  "Ene",
+  "Janv.",
+  "Jan.",
+  "Jan"
+ ],
+ "Feb": [
+  "Feb",
+  "Févr.",
+  "Feb.",
+  "Fev"
+ ],
+ "Mar": [
+  "Mar",
+  "Mars",
+  "März",
+  "Mar"
+ ],
+ "Apr": [
+  "Abr",
+  "Avr.",
+  "Apr.",
+  "Abr"
+ ],
+ "Jun": [
+  "Jun",
+  "Juin",
+  "Juni",
+  "Jun"
+ ],
+ "Jul": [
+  "Jul",
+  "Juil.",
+  "Juli",
+  "Jul"
+ ],
+ "Aug": [
+  "Ago",
+  "Août",
+  "Aug.",
+  "Ago"
+ ],
+ "Sep": [
+  "Sep",
+  "Sept.",
+  "Sep.",
+  "Set"
+ ],
+ "Sept": [
+  "Sep",
+  "Sept.",
+  "Sep.",
+  "Set"
+ ],
+ "Oct": [
+  "Oct",
+  "Oct.",
+  "Okt.",
+  "Out"
+ ],
+ "Nov": [
+  "Nov",
+  "Nov.",
+  "Nov.",
+  "Nov"
+ ],
+ "Dec": [
+  "Dic",
+  "Déc.",
+  "Dez.",
+  "Dez"
+ ],
+ "since {0}": [
+  "desde {0}",
+  "depuis {0}",
+  "seit {0}",
+  "desde {0}"
+ ],
+ "Add your name": [
+  "Tu nombre",
+  "Votre nom",
+  "Dein Name",
+  "Seu nome"
+ ],
+ "since January 1970": [
+  "desde enero de 1970",
+  "depuis janvier 1970",
+  "seit Januar 1970",
+  "desde janeiro de 1970"
+ ],
+ "{0} words to HSK {1}": [
+  "{0} palabras para HSK {1}",
+  "{0} mots avant HSK {1}",
+  "{0} Wörter bis HSK {1}",
+  "{0} palavras para HSK {1}"
+ ],
+ "{0} to go": [
+  "Faltan {0}",
+  "Plus que {0}",
+  "Noch {0}",
+  "Faltam {0}"
+ ],
+ "Check": [
+  "Comprobar",
+  "Vérifier",
+  "Prüfen",
+  "Verificar"
+ ],
+ "Hanzi": [
+  "Hanzi",
+  "Hanzi",
+  "Hanzi",
+  "Hanzi"
+ ],
+ "Shi": [
+  "Shi",
+  "Shi",
+  "Shi",
+  "Shi"
+ ],
+ "{0} in a row": [
+  "{0} seguidas",
+  "{0} d’affilée",
+  "{0} in Folge",
+  "{0} seguidas"
+ ],
+ "Trace {0}: write over the light character.": [
+  "Calca {0}: escribe sobre el carácter claro.",
+  "Repassez {0} : écrivez sur le caractère clair.",
+  "Spur {0} nach: Schreib über das helle Zeichen.",
+  "Contorne {0}: escreva sobre o caractere claro."
+ ],
+ "Mandarin": [
+  "mandarín",
+  "mandarin",
+  "Mandarin",
+  "mandarim"
+ ],
+ "Just for fun": [
+  "Solo por diversión",
+  "Juste pour le plaisir",
+  "Nur zum Spaß",
+  "Só por diversão"
+ ],
+ "Thousands of characters, not much time? | I’ll help you keep every one.": [
+  "¿Miles de caracteres y poco tiempo? | Te ayudo a recordar cada uno.",
+  "Des milliers de caractères, peu de temps ? | Je vous aide à tous les retenir.",
+  "Tausende Zeichen, wenig Zeit? | Ich helfe dir, jedes zu behalten.",
+  "Milhares de caracteres e pouco tempo? | Eu ajudo você a guardar cada um."
+ ]
+}
