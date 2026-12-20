@@ -646,5 +646,35 @@
   "Guidé",
   "Geführt",
   "Guiado"
+ ],
+ "day streak": [
+  "días de racha",
+  "jours de série",
+  "Tage in Folge",
+  "dias seguidos"
+ ],
+ "{0} of {1} added": [
+  "{0} de {1} añadidas",
+  "{0} sur {1} ajoutés",
+  "{0} von {1} hinzugefügt",
+  "{0} de {1} adicionadas"
+ ],
+ "China": [
+  "China",
+  "Chine",
+  "China",
+  "China"
+ ],
+ "who": [
+  "quién",
+  "qui",
+  "wer",
+  "quem"
+ ],
+ "Who": [
+  "Quién",
+  "Qui",
+  "Wer",
+  "Quem"
  ]
 }

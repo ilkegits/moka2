@@ -34,6 +34,7 @@
   function look(s) {
     if (ours.has(s)) return null;
     if (Object.hasOwn(dict, s)) return dict[s];
+    if (/[āáǎàēěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s)) return null;   // pinyin: "péng you" is not English "you"
     for (const p of patterns) {
       const m = p.re.exec(s);
       if (m) return p.to.replace(/\{(\d)\}/g, (_, n) => part(m[p.order.indexOf(n) + 1]));

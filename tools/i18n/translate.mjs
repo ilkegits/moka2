@@ -119,6 +119,7 @@ for (const [li, lang] of LANGS.entries()) {
     await new Promise(ok => setTimeout(ok, 250));
   }
   for (const k in dict) dict[k] = tidy(k, dict[k]);
+  for (const k in dict) if (/^[A-Z]/.test(k)) dict[k] = dict[k].replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase());   // a heading keeps its capital
   for (const [k, v] of Object.entries(fix)) dict[k] = v[li];
   writeFileSync(file, JSON.stringify(dict, null, 1));
   console.log(lang, 'added', missing.length - bad, 'skipped', bad, 'total', Object.keys(dict).length);
@@ -149,6 +150,6 @@ for (const lang of LANGS) {
     writeFileSync(memoFile, JSON.stringify(memo, null, 1));
     await new Promise(ok => setTimeout(ok, 250));
   }
-  files.forEach(([f, j]) => writeFileSync(`lang/${lang}/grammar/${f}`, JSON.stringify(each(j, '', s => spaced(memo[plain(s)] ?? s)))));
+  files.forEach(([f, j]) => writeFileSync(`lang/${lang}/grammar/${f}`, JSON.stringify(each(j, '', s => { const out = fix[s]?.[LANGS.indexOf(lang)] ?? spaced(memo[plain(s)] ?? s); return /^[A-Z]/.test(s) ? out.replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase()) : out; }))));
   console.log(lang, 'grammar lines', missing.length);
 }

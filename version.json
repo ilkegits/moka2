@@ -1,1 +1,1 @@
-{"version": "3.45.406", "notes": "Fixed: ShiHanzi could freeze in Spanish, French, German or Portuguese, mostly on iPad and computers"}
+{"version": "3.45.407", "notes": "Better Spanish, French, German and Portuguese: pinyin stays pinyin, and a few wrong words fixed"}
