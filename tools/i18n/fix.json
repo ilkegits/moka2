@@ -700,5 +700,17 @@
   "Tu le savais ?",
   "Hast du es gewusst?",
   "Você sabia?"
+ ],
+ "Correct ✓": [
+  "Correcto ✓",
+  "Correct ✓",
+  "Richtig ✓",
+  "Correto ✓"
+ ],
+ "Correct!": [
+  "¡Correcto!",
+  "Correct !",
+  "Richtig!",
+  "Correto!"
  ]
 }
