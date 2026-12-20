@@ -4,7 +4,7 @@
    address, or taps the page there; and "ADB widget-add", "ADB home name", "ADB home-record name seconds", "ADB widget-scratch" and "ADB widget-tap" (with a widget's name,
    for one that is not Word of the day) for the home-screen widgets. */
 (async () => {
-  const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android', SELLS = !!window.SHI_NATIVE?.buy;   // android.sh installs as Google Play would, so Plus is sold there too
+  const wait = ms => new Promise(ok => setTimeout(ok, ms)), res = {}, AND = window.SHI_NATIVE?.os === 'android', SELLS = !!window.SHI_NATIVE?.buy;   // the Android test build sells it too (build.gradle)
   const within = (p, ms, why) => Promise.race([p, wait(ms).then(() => { throw new Error(why); })]);
   const check = async (k, f) => { try { res[k] = await f(); } catch (e) { res[k] = 'FAILED ' + (e?.message || e); } console.log('SELFTEST ' + JSON.stringify({ [k]: res[k] })); };
   const shot = async (name, go) => { try { await go?.(); } catch (e) { console.log('SELFTEST ' + JSON.stringify({ ['page ' + name]: 'FAILED ' + (e?.message || e) })); } await wait(3500); console.log('SHOT ' + name); await wait(AND ? 6000 : 25000); };   // a screenshot can take 15 seconds on GitHub's Macs
