@@ -24,12 +24,12 @@
   <a id="back" href="#" hidden>Back to ShiHanzi</a>
 </main>
 <script>
-/* Google's sign-in comes back here, so Google's page says "Continue to shihanzi.vercel.app" for every ShiHanzi sign-in:
+/* Google's sign-in comes back here, so Google's page says "Continue to shihanzi.app" for every ShiHanzi sign-in:
    the web app and the iPhone and Android apps (moka2 3.45.307). Google's answer (id_token or error, with state) is after
    the #, which never reaches a server. This page only passes it on, unread, to the app that asked. The state says which
    one, and only the places listed here can receive it, so no other site can collect a token through this page. The app
-   checks the state and the nonce itself before it signs in. When ShiHanzi gets its own domain, Google's redirect address
-   (G_BACK in the app's index.html, and Google Cloud's list) moves with this page */
+   checks the state and the nonce itself before it signs in. The page also stays at the
+   old Vercel address until no released app uses it (ShiHanzi 1.0.1 on the App Store does) */
 const TO = { w: 'https://ilkegits.github.io/moka2/', a: 'com.shihanzi.app://auth', j: 'com.shikanji.app://auth',
   k: 'https://ilkegits.github.io/shikanji/', h: 'https://ilkegits.github.io/shihangul/' };   // k ShiKanji (0.3.6), h ShiHangul: the sister apps share this page and ShiHanzi's accounts
 if (location.hostname === 'localhost') { TO.w = 'http://localhost:8765/'; TO.k = 'http://localhost:5188/'; TO.h = 'http://localhost:5199/'; }   // tests on this computer

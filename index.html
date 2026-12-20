@@ -18325,7 +18325,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.409';
+const APP_VERSION = '3.45.410';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -18480,11 +18480,11 @@ const MAIL_APP = 'https://ilkegits.github.io/moka2/';
    own Google sign-in that was grzuyqtbfmaonzzmopny.supabase.co. Now the app asks Google itself (Google Cloud project shicards,
    web client), Google's answer comes back to this page, and Supabase is handed Google's signed token (signInWithIdToken).
    Google now names this site. The nonce ties the token to this one sign-in: Google signs its hash, Supabase checks it.
-   3.45.307 (ilkem: Google should show shihanzi.vercel.app, never the GitHub address, "and when I buy the domain, shihanzi.app"):
+   3.45.307 (ilkem: Google should show shihanzi.app, never the GitHub address, "and when I buy the domain, shihanzi.app"):
    every Google sign-in, web and phone apps, comes back to the website's hand-over page (site/auth/), which passes Google's
    answer on to the app that asked. The state's first letter says which: w the web app, a the phone apps */
 const G_WEB = '447481743306-pgod6265loi08075v159mu3oe9kmm3o5.apps.googleusercontent.com', G_KEY = 'shicards2.google';
-const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.vercel.app/auth/';   // (the phone apps' own pages are on localhost too)
+const G_BACK = !NAT && location.hostname === 'localhost' ? 'http://localhost:8766/auth/' : 'https://shihanzi.app/auth/';   // (the phone apps' own pages are on localhost too)
 const hex = b => [...new Uint8Array(b)].map(x => x.toString(16).padStart(2, '0')).join('');
 const rndHex = () => hex(crypto.getRandomValues(new Uint8Array(32)));
 const sha256Hex = async t => hex(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(t)));
