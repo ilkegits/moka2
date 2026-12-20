@@ -4,7 +4,9 @@
 
 Key facts:
 - Download: https://apps.apple.com/app/id6845752424 (App Store, iPhone). Website: https://shihanzi.app/
-- What it does: handwriting flashcards with stroke-by-stroke checking, guided and trace modes for new characters, spaced repetition (Forgot / Almost / Knew it), a short daily story built from the words you know, a dictionary you can draw characters into, and a word of the day.
+- What it does: handwriting practice in three modes (Guided: an arrow shows each stroke; Trace: write over the light character; Free: an empty box, from memory) with your writing checked, spaced repetition flashcards (Forgot / Almost / Knew it), short stories built from the words in your own word bank, 110 grammar notes for HSK 1 to 9, a dictionary you can draw characters into, and a word of the day.
+- Choosing vocabulary: you pick your own words. Tick words on the HSK lists, add topic decks, make your own decks, or add single words by drawing, pinyin or English. Stories then use those words, and you choose which new words from a story to keep.
+- Compared with Du Chinese: Du Chinese has a much larger library of longer graded stories; ShiHanzi builds short stories from your own word bank and teaches handwriting. Compared with Skritter: both check handwriting; ShiHanzi adds stories from your own words and Cantonese, Skritter has more textbook decks and runs on Android and the web.
 - Levels: HSK 1 to HSK 7-9, with 77 ready-made topic decks sorted by HSK level, plus your own decks. A short question sets your level at the start.
 - Scripts: Simplified, Traditional, and Cantonese; the whole app and its handwriting checks switch.
 - Price: the first lesson is free. ShiHanzi Plus costs $49.99 a year (first 7 days free) or $5.99 a month; the App Store shows local prices.
@@ -15,6 +17,11 @@ Key facts:
 ## Guides
 
 ### Chinese
+- [Du Chinese vs ShiHanzi: Which Is Better for Learning to Read Chinese?](https://shihanzi.app/blog/chinese/du-chinese-vs-shihanzi/): Du Chinese has a big library of graded stories. ShiHanzi builds short stories from your own words and has you write them. Features and prices compared.
+- [The Best App to Learn to Write Chinese Characters (Hanzi) in 2026](https://shihanzi.app/blog/chinese/best-app-to-write-chinese-characters/): What a good Chinese handwriting app needs, how ShiHanzi's Guided, Trace and Free modes work, and how it compares with Skritter, Pleco, Anki and Du Chinese.
+- [How to Use ShiHanzi: From Your First Word to Reading Chinese Stories](https://shihanzi.app/blog/chinese/how-to-use-shihanzi/): A step-by-step guide to ShiHanzi. Fill your word bank, write in Guided, Trace and Free, review with spaced repetition, and read stories made from your own words.
+- [How to Learn to Read Chinese: Start With Your Own Vocabulary](https://shihanzi.app/blog/chinese/how-to-read-chinese-with-your-own-vocabulary/): A method for learning to read Chinese that works from day one. Choose your own words, read short texts made mostly of them, and let in a few new words at a time.
+- [Spaced Repetition for Chinese Characters: How It Works and How to Start](https://shihanzi.app/blog/chinese/spaced-repetition-chinese-characters/): How spaced repetition (SRS) helps you remember Chinese characters, what review intervals look like, the mistakes that ruin it, and which apps do it for you.
 - [How to Learn Chinese Characters (and Actually Remember Them)](https://shihanzi.app/blog/chinese/how-to-learn-chinese-characters/): A method that makes Chinese characters stick: write them from memory, review them right before you forget, and learn the parts they are built from.
 - [HSK Levels Explained: The New HSK 3.0 Levels 1 to 9, Words and Characters](https://shihanzi.app/blog/chinese/hsk-levels-explained/): What each HSK level asks of you under the new HSK 3.0 standard, how many words and characters each needs, what changed from the old six levels, and how long each takes.
 - [Chinese Stroke Order Rules: The 8 Rules, With Animated Examples](https://shihanzi.app/blog/chinese/chinese-stroke-order-rules/): The eight rules of Chinese stroke order with animated examples, the basic strokes and their names, the exceptions that trip people up, and why stroke order matters.

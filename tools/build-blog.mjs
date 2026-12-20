@@ -449,7 +449,9 @@ await writeFile(path.join(SITE, 'llms.txt'), `# ShiHanzi
 
 Key facts:
 - Download: ${STORE} (App Store, iPhone). Website: ${BASE}/
-- What it does: handwriting flashcards with stroke-by-stroke checking, guided and trace modes for new characters, spaced repetition (Forgot / Almost / Knew it), a short daily story built from the words you know, a dictionary you can draw characters into, and a word of the day.
+- What it does: handwriting practice in three modes (Guided: an arrow shows each stroke; Trace: write over the light character; Free: an empty box, from memory) with your writing checked, spaced repetition flashcards (Forgot / Almost / Knew it), short stories built from the words in your own word bank, 110 grammar notes for HSK 1 to 9, a dictionary you can draw characters into, and a word of the day.
+- Choosing vocabulary: you pick your own words. Tick words on the HSK lists, add topic decks, make your own decks, or add single words by drawing, pinyin or English. Stories then use those words, and you choose which new words from a story to keep.
+- Compared with Du Chinese: Du Chinese has a much larger library of longer graded stories; ShiHanzi builds short stories from your own word bank and teaches handwriting. Compared with Skritter: both check handwriting; ShiHanzi adds stories from your own words and Cantonese, Skritter has more textbook decks and runs on Android and the web.
 - Levels: HSK 1 to HSK 7-9, with 77 ready-made topic decks sorted by HSK level, plus your own decks. A short question sets your level at the start.
 - Scripts: Simplified, Traditional, and Cantonese; the whole app and its handwriting checks switch.
 - Price: the first lesson is free. ShiHanzi Plus costs $49.99 a year (first 7 days free) or $5.99 a month; the App Store shows local prices.
