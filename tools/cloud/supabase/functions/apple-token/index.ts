@@ -32,7 +32,7 @@ async function clientSecret(client: string) {
   return `${head}.${body}.${b64u(sig)}`;
 }
 // the iPhone apps that share these accounts. Apple's tokens belong to one app ID, so each is kept with its own
-const APPS = [env('APPLE_CLIENT_ID'), 'app.shikanji.ios'];
+const APPS = [env('APPLE_CLIENT_ID'), 'app.shikanji.ios', 'app.shihangul.ios'];
 const apple = async (path: string, client: string, form: Record<string, string>) => fetch(`https://appleid.apple.com/auth/${path}`, {
   method: 'POST', headers: { 'content-type': 'application/x-www-form-urlencoded' },
   body: new URLSearchParams({ client_id: client, client_secret: await clientSecret(client), ...form }) });
