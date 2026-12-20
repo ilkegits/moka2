@@ -20,7 +20,7 @@ const cancelled = e => { if (e?.code === 'CANCELLED') return null; throw e; };  
 /* ---------- vibration: iPhone web pages have none, so navigator.vibrate plays the phone's own taps. Android's web view
    vibrates by itself, exactly as in Chrome ---------- */
 let buzz = [];
-if (SELLS) navigator.vibrate = pat => {
+if (!ANDROID) navigator.vibrate = pat => {
   buzz.forEach(clearTimeout); buzz = [];
   let at = 0;
   [].concat(pat).forEach((ms, i) => {
