@@ -15,6 +15,7 @@ def uploadKey = System.getenv('SHI_KEYSTORE')
 android {
     namespace = "com.shihanzi.app"
     compileSdk = rootProject.ext.compileSdkVersion
+    buildFeatures { resValues = true }   // for sells_anyway below
     defaultConfig {
         applicationId "com.shihanzi.app"
         minSdkVersion rootProject.ext.minSdkVersion
