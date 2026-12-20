@@ -45,7 +45,7 @@ ShiHanzi is a flashcard app built around handwriting. You see a word's meaning a
 - A dictionary you can draw characters into.
 - Simplified, Traditional and Cantonese. The whole app, handwriting checks included, switches.
 
-**Keep in mind:** ShiHanzi is iPhone only for now. It is a study tool, not a full course: it does not teach grammar step by step or practise speaking. The first lesson is free; after that it needs ShiHanzi Plus ($49.99 a year with 7 days free, or $5.99 a month).
+**Keep in mind:** ShiHanzi is iPhone only for now. It is a study tool, not a full course: it has 110 short grammar notes but no step-by-step grammar course, and no speaking practice. The first lesson is free; after that it needs ShiHanzi Plus ($49.99 a year with 7 days free, or $5.99 a month).
 
 ## Skritter: the long-standing handwriting app
 
@@ -54,6 +54,8 @@ ShiHanzi is a flashcard app built around handwriting. You see a word's meaning a
 Skritter has been the go-to handwriting app for Chinese and Japanese for years. You write characters on screen and it grades your strokes, with spaced repetition behind it and decks that follow popular textbooks and HSK lists.
 
 **Keep in mind:** it is subscription-based, and it focuses on characters and vocabulary, so pair it with something for reading and speaking.
+
+More detail: [how the writing modes compare](/blog/chinese/best-app-to-write-chinese-characters/) and [Du Chinese vs ShiHanzi](/blog/chinese/du-chinese-vs-shihanzi/) for reading.
 
 ## Pleco: the dictionary everyone uses
 
