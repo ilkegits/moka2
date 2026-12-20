@@ -4,6 +4,16 @@
 <dict>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
+	<!-- 1.0.5: the languages the app speaks (lang/, i18n.js). Without this list the web view reports English as the phone's
+	     language whatever the phone is set to, so the translations never showed, and the App Store listed English only -->
+	<key>CFBundleLocalizations</key>
+	<array>
+		<string>en</string>
+		<string>es</string>
+		<string>fr</string>
+		<string>de</string>
+		<string>pt-BR</string>
+	</array>
 	<key>CFBundleDisplayName</key>
         <string>ShiHanzi</string>
 	<key>CFBundleExecutable</key>
