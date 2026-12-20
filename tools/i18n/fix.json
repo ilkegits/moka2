@@ -676,5 +676,29 @@
   "Qui",
   "Wer",
   "Quem"
+ ],
+ "Correct": [
+  "Correcto",
+  "Correct",
+  "Richtig",
+  "Correto"
+ ],
+ "Subject": [
+  "Sujeto",
+  "Sujet",
+  "Subjekt",
+  "Sujeito"
+ ],
+ "Add to my words": [
+  "Añadir a mis palabras",
+  "Ajouter à mes mots",
+  "Zu meinen Wörtern",
+  "Adicionar às minhas palavras"
+ ],
+ "Did you know it?": [
+  "¿Lo sabías?",
+  "Tu le savais ?",
+  "Hast du es gewusst?",
+  "Você sabia?"
  ]
 }

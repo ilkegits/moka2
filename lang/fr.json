@@ -30,7 +30,6 @@
  "hello": "Bonjour",
  "thank you": "merci",
  "friend": "ami",
- "péng you": "péng toi",
  "to study": "étudier",
  "cat": "chat",
  "tea": "thé",
@@ -559,7 +558,7 @@
  "Next card": "Carte suivante",
  "Turn the cards": "Retournez les cartes",
  "Tap to turn": "Appuyez pour tourner",
- "Did you know it?": "Le saviez-vous?",
+ "Did you know it?": "Tu le savais ?",
  "What does it mean?": "Qu’est-ce que ça veut dire?",
  "Once more": "Une fois de plus",
  "Not yet": "Pas encore",
@@ -7616,5 +7615,7 @@
  "Hide pinyin": "Masquer le pinyin",
  "in {0} days": "dans {0} jours",
  "{0} of {1} added": "{0} sur {1} ajoutés",
- "Who": "Qui"
+ "Who": "Qui",
+ "Correct": "Correct",
+ "Subject": "Sujet"
 }

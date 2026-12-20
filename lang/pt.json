@@ -30,7 +30,6 @@
  "hello": "olá",
  "thank you": "obrigado",
  "friend": "amigo",
- "péng you": "peng você",
  "to study": "estudar",
  "cat": "gato",
  "tea": "chá",
@@ -559,7 +558,7 @@
  "Next card": "Próximo cartão",
  "Turn the cards": "Vire as cartas",
  "Tap to turn": "Toque para virar",
- "Did you know it?": "Você sabia disso?",
+ "Did you know it?": "Você sabia?",
  "What does it mean?": "O que isso significa?",
  "Once more": "Mais uma vez",
  "Not yet": "Ainda não",
@@ -6590,7 +6589,7 @@
  "still to find for your shelf.": "ainda para encontrar para sua estante.",
  "turned gold.": "virou ouro.",
  "is back on your shelf.": "está de volta à sua estante.",
- "Add to my words": "Adicione às minhas palavras",
+ "Add to my words": "Adicionar às minhas palavras",
  "Start your first": "Comece o seu primeiro",
  "Word bank:": "Banco de palavras:",
  "Learn now": "Aprender agora",
@@ -7616,5 +7615,7 @@
  "Hide pinyin": "Ocultar pinyin",
  "in {0} days": "em {0} dias",
  "{0} of {1} added": "{0} de {1} adicionadas",
- "Who": "Quem"
+ "Who": "Quem",
+ "Correct": "Correto",
+ "Subject": "Sujeito"
 }

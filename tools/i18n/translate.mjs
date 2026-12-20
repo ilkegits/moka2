@@ -118,6 +118,7 @@ for (const [li, lang] of LANGS.entries()) {
     writeFileSync(file, JSON.stringify(dict, null, 1));
     await new Promise(ok => setTimeout(ok, 250));
   }
+  delete dict['péng you'];   // pinyin from the sample words, not English: translating it wrote "Péng dich" on cards
   for (const k in dict) dict[k] = tidy(k, dict[k]);
   for (const k in dict) if (/^[A-Z]/.test(k)) dict[k] = dict[k].replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase());   // a heading keeps its capital
   for (const [k, v] of Object.entries(fix)) dict[k] = v[li];
