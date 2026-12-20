@@ -2,6 +2,16 @@
   "trailingSlash": true,
   "redirects": [
     {
+      "source": "/Download/",
+      "destination": "https://apps.apple.com/app/id6845752424",
+      "permanent": false
+    },
+    {
+      "source": "/DOWNLOAD/",
+      "destination": "https://apps.apple.com/app/id6845752424",
+      "permanent": false
+    },
+    {
       "source": "/download/",
       "destination": "https://apps.apple.com/app/id6845752424",
       "permanent": false
