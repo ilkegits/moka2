@@ -1,1 +1,1 @@
-{"version": "3.45.412", "notes": "New people get a short feature tour after the welcome pages: today's word, the + button, done; tips the first time Read and the Dictionary open; a widget card on day 2"}
+{"version": "3.45.413", "notes": "A pop-up that opens while the feature tour shows now closes the tour, so the tour card no longer covers it (the sign-in email box was hidden on Android)"}
