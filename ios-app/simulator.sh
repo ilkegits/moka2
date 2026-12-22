@@ -9,8 +9,12 @@ read -r TYPE RUNTIME < <(xcrun simctl list runtimes -j | KIND=$KIND python3 -c "
 import json, os, re, sys
 name = r'iPad Pro 11-inch \(M(\d+)\).*' if os.environ['KIND'] == 'ipad' else r'iPhone (\d+) Pro'
 rs = [r for r in json.load(sys.stdin)['runtimes'] if r['isAvailable'] and '.iOS-' in r['identifier']]
-r = max(rs, key=lambda r: [int(n) for n in r['version'].split('.')])
-ps = [(int(m[1]), d['identifier']) for d in r['supportedDeviceTypes'] if (m := re.fullmatch(name, d['name']))]
+rs.sort(key=lambda r: [int(n) for n in r['version'].split('.')], reverse=True)
+for r in rs:   # the newest iOS that has such a device (the Xcode 27 Mac may carry runtimes without one)
+  ps = [(int(m[1]), d['identifier']) for d in r['supportedDeviceTypes'] if (m := re.fullmatch(name, d['name']))]
+  if ps: break
+else:
+  sys.exit('no simulator device matches %s; runtimes: %s' % (name, [(r['version'], [d['name'] for d in r['supportedDeviceTypes']]) for r in rs]))
 print(max(ps)[1], r['identifier'])")
 echo "$TYPE on $RUNTIME"
 SIM=$(xcrun simctl create "shihanzi-$KIND" "$TYPE" "$RUNTIME")
