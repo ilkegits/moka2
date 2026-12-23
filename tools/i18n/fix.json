@@ -712,5 +712,461 @@
   "Correct !",
   "Richtig!",
   "Correto!"
+ ],
+ "Your hanzi and streak,<br>on your home screen": [
+  "Tu hanzi y tu racha,<br>en tu pantalla de inicio",
+  "Votre hanzi et votre série,<br>sur l’écran d’accueil",
+  "Dein Hanzi und deine Serie<br>auf dem Startbildschirm",
+  "Seu hanzi e sua sequência<br>na tela inicial"
+ ],
+ "A new word under gold every morning, and your streak where you see it all day.": [
+  "Cada mañana, una palabra nueva bajo el dorado, y tu racha siempre a la vista.",
+  "Chaque matin, un nouveau mot sous la dorure, et votre série toujours sous les yeux.",
+  "Jeden Morgen ein neues Wort unter dem Gold, und deine Serie immer im Blick.",
+  "Toda manhã, uma palavra nova sob o dourado, e sua sequência sempre à vista."
+ ],
+ "Get my widgets": [
+  "Añadir mis widgets",
+  "Ajouter mes widgets",
+  "Widgets hinzufügen",
+  "Adicionar meus widgets"
+ ],
+ "Add the streak widget too": [
+  "Añadir también el de racha",
+  "Ajouter aussi celui de la série",
+  "Auch das Serien-Widget",
+  "Adicionar também o da sequência"
+ ],
+ "Comes with ShiHanzi Plus": [
+  "Incluido en ShiHanzi Plus",
+  "Inclus dans ShiHanzi Plus",
+  "In ShiHanzi Plus enthalten",
+  "Incluído no ShiHanzi Plus"
+ ],
+ "We want you to try<br><em>ShiHanzi Plus</em> for free.": [
+  "Prueba <em>ShiHanzi Plus</em><br>gratis.",
+  "Essayez <em>ShiHanzi Plus</em><br>gratuitement.",
+  "Teste <em>ShiHanzi Plus</em><br>kostenlos.",
+  "Experimente o <em>ShiHanzi Plus</em><br>de graça."
+ ],
+ "Start your free week<br>of <em>ShiHanzi Plus</em>.": [
+  "Empieza tu semana gratis<br>de <em>ShiHanzi Plus</em>.",
+  "Commencez votre semaine gratuite<br>de <em>ShiHanzi Plus</em>.",
+  "Starte deine Gratiswoche<br>mit <em>ShiHanzi Plus</em>.",
+  "Comece sua semana grátis<br>do <em>ShiHanzi Plus</em>."
+ ],
+ "Learn without limits<br>with <em>ShiHanzi Plus</em>.": [
+  "Aprende sin límites<br>con <em>ShiHanzi Plus</em>.",
+  "Apprenez sans limites<br>avec <em>ShiHanzi Plus</em>.",
+  "Lerne ohne Limits<br>mit <em>ShiHanzi Plus</em>.",
+  "Aprenda sem limites<br>com o <em>ShiHanzi Plus</em>."
+ ],
+ "We’ll remind you before<br>your free week ends.": [
+  "Te avisamos antes de que<br>acabe tu semana gratis.",
+  "Nous vous prévenons avant la fin<br>de la semaine gratuite.",
+  "Wir erinnern dich, bevor<br>die Gratiswoche endet.",
+  "Avisamos você antes de<br>a semana grátis acabar."
+ ],
+ "Your free week ends in 2 days": [
+  "Tu semana gratis acaba en 2 días",
+  "Votre semaine gratuite se termine dans 2 jours",
+  "Deine Gratiswoche endet in 2 Tagen",
+  "Sua semana grátis acaba em 2 dias"
+ ],
+ "Then ShiHanzi Plus is {0} a year. To cancel: {1}.": [
+  "Después, ShiHanzi Plus cuesta {0} al año. Para cancelar: {1}.",
+  "Ensuite, ShiHanzi Plus coûte {0} par an. Pour résilier : {1}.",
+  "Danach kostet ShiHanzi Plus {0} pro Jahr. Kündigen: {1}.",
+  "Depois, o ShiHanzi Plus custa {0} por ano. Para cancelar: {1}."
+ ],
+ "One notification, 2 days before.<br>Cancel any time until then.": [
+  "Un aviso, 2 días antes.<br>Hasta entonces puedes cancelar cuando quieras.",
+  "Une notification, 2 jours avant.<br>Résiliable à tout moment d’ici là.",
+  "Eine Mitteilung, 2 Tage vorher.<br>Bis dahin jederzeit kündbar.",
+  "Um aviso, 2 dias antes.<br>Até lá, cancele quando quiser."
+ ],
+ "No payment due now": [
+  "Hoy no pagas nada",
+  "Rien à payer aujourd’hui",
+  "Heute nichts zu zahlen",
+  "Nada a pagar hoje"
+ ],
+ "No commitment, cancel any time": [
+  "Sin compromiso, cancela cuando quieras",
+  "Sans engagement, résiliable à tout moment",
+  "Jederzeit kündbar",
+  "Sem compromisso, cancele quando quiser"
+ ],
+ "Try for {0}": [
+  "Probar por {0}",
+  "Essayer pour {0}",
+  "Für {0} testen",
+  "Testar por {0}"
+ ],
+ "Subscribe for {0}": [
+  "Suscribirme por {0}",
+  "S’abonner pour {0}",
+  "Für {0} abonnieren",
+  "Assinar por {0}"
+ ],
+ "{0} days free, then {1} a year ({2} a month)": [
+  "{0} días gratis, luego {1} al año ({2} al mes)",
+  "{0} jours gratuits, puis {1} par an ({2} par mois)",
+  "{0} Tage gratis, dann {1} pro Jahr ({2} pro Monat)",
+  "{0} dias grátis, depois {1} por ano ({2} por mês)"
+ ],
+ "Free for {0} days, then {1} a year.": [
+  "Gratis {0} días, luego {1} al año.",
+  "Gratuit {0} jours, puis {1} par an.",
+  "{0} Tage gratis, dann {1} pro Jahr.",
+  "Grátis por {0} dias, depois {1} por ano."
+ ],
+ "{0} a year.": [
+  "{0} al año.",
+  "{0} par an.",
+  "{0} pro Jahr.",
+  "{0} por ano."
+ ],
+ "{0} a month.": [
+  "{0} al mes.",
+  "{0} par mois.",
+  "{0} pro Monat.",
+  "{0} por mês."
+ ],
+ "Only {0} a month": [
+  "Solo {0} al mes",
+  "Seulement {0} par mois",
+  "Nur {0} pro Monat",
+  "Só {0} por mês"
+ ],
+ "Billed every month": [
+  "Se cobra cada mes",
+  "Facturé chaque mois",
+  "Monatliche Zahlung",
+  "Cobrado todo mês"
+ ],
+ "Save {0}%": [
+  "Ahorra un {0} %",
+  "−{0} %",
+  "{0} % sparen",
+  "Economize {0}%"
+ ],
+ "{0} days free": [
+  "{0} días gratis",
+  "{0} jours gratuits",
+  "{0} Tage gratis",
+  "{0} dias grátis"
+ ],
+ "/mo": [
+  "/mes",
+  "/mois",
+  "/Monat",
+  "/mês"
+ ],
+ "/yr": [
+  "/año",
+  "/an",
+  "/Jahr",
+  "/ano"
+ ],
+ "Renews by itself until you cancel.": [
+  "Se renueva sola hasta que canceles.",
+  "Renouvellement automatique jusqu’à résiliation.",
+  "Verlängert sich automatisch, bis du kündigst.",
+  "Renova sozinha até você cancelar."
+ ],
+ "Make as many as you like, plus 77 ready-made topic decks": [
+  "Crea los que quieras, y además 77 mazos temáticos listos",
+  "Créez-en autant que vous voulez, plus 77 paquets par thème",
+  "Erstelle so viele, wie du willst, plus 77 fertige Themenstapel",
+  "Crie quantos quiser, e mais 77 baralhos por tema"
+ ],
+ "Unlimited decks": [
+  "Mazos ilimitados",
+  "Paquets illimités",
+  "Unbegrenzte Stapel",
+  "Baralhos ilimitados"
+ ],
+ "A new story any time, made from your words": [
+  "Una historia nueva cuando quieras, con tus palabras",
+  "Une nouvelle histoire à tout moment, avec vos mots",
+  "Jederzeit eine neue Geschichte aus deinen Wörtern",
+  "Uma história nova quando quiser, com suas palavras"
+ ],
+ "110 short lessons with examples you can hear": [
+  "110 lecciones cortas con ejemplos que puedes oír",
+  "110 courtes leçons avec des exemples à écouter",
+  "110 kurze Lektionen mit Beispielen zum Anhören",
+  "110 lições curtas com exemplos para ouvir"
+ ],
+ "Cards, writing and dictionary drawing, as much as you like": [
+  "Tarjetas, escritura y dibujo en el diccionario, sin tope",
+  "Cartes, écriture et dessin dans le dictionnaire, à volonté",
+  "Karten, Schreiben und Zeichnen im Wörterbuch, so viel du willst",
+  "Cartões, escrita e desenho no dicionário, à vontade"
+ ],
+ "Restore": [
+  "Restaurar",
+  "Restaurer",
+  "Wiederherstellen",
+  "Restaurar"
+ ],
+ "Welcome to ShiHanzi Plus": [
+  "Te damos la bienvenida a ShiHanzi Plus",
+  "Bienvenue dans ShiHanzi Plus",
+  "Willkommen bei ShiHanzi Plus",
+  "Boas-vindas ao ShiHanzi Plus"
+ ],
+ "Your free week ends on {0}. We remind you 2 days before.": [
+  "Tu semana gratis acaba el {0}. Te avisamos 2 días antes.",
+  "Votre semaine gratuite se termine le {0}. Nous vous prévenons 2 jours avant.",
+  "Deine Gratiswoche endet am {0}. Wir erinnern dich 2 Tage vorher.",
+  "Sua semana grátis acaba em {0}. Avisamos você 2 dias antes."
+ ],
+ "Plus is back on": [
+  "Plus vuelve a estar activo",
+  "Plus est de nouveau actif",
+  "Plus ist wieder aktiv",
+  "O Plus está ativo de novo"
+ ],
+ "Settings › your name › Subscriptions": [
+  "Ajustes › tu nombre › Suscripciones",
+  "Réglages › votre nom › Abonnements",
+  "Einstellungen › dein Name › Abonnements",
+  "Ajustes › seu nome › Assinaturas"
+ ],
+ "the App Store": [
+  "el App Store",
+  "l’App Store",
+  "den App Store",
+  "a App Store"
+ ],
+ "Commit to my goal": [
+  "Este es mi objetivo",
+  "C’est mon objectif",
+  "Das ist mein Ziel",
+  "Essa é minha meta"
+ ],
+ "Estimates. One round a day keeps your streak; the goal is extra.": [
+  "Estimaciones. Una ronda al día mantiene tu racha; el objetivo es un extra.",
+  "Estimations. Une partie par jour garde votre série ; l’objectif est un plus.",
+  "Geschätzt. Eine Runde am Tag hält deine Serie, das Ziel ist ein Extra.",
+  "Estimativas. Uma rodada por dia mantém sua sequência; a meta é um extra."
+ ],
+ "Your deck is ready": [
+  "Tu mazo está listo",
+  "Votre paquet est prêt",
+  "Dein Stapel ist fertig",
+  "Seu baralho está pronto"
+ ],
+ "Turn a card, say how well you knew it, and ShiHanzi picks the day it comes back.": [
+  "Gira una tarjeta, di qué tal la sabías y ShiHanzi elige qué día vuelve.",
+  "Retournez une carte, dites si vous la saviez, et ShiHanzi choisit le jour où elle revient.",
+  "Dreh eine Karte um, sag, wie gut du sie konntest, und ShiHanzi wählt den Tag, an dem sie wiederkommt.",
+  "Vire um cartão, diga se você sabia, e o ShiHanzi escolhe o dia em que ele volta."
+ ],
+ "day streak!": [
+  "días de racha",
+  "jours de série",
+  "Tage in Folge!",
+  "dias seguidos!"
+ ],
+ "strokes": [
+  "trazos",
+  "traits",
+  "Striche",
+  "traços"
+ ],
+ "Stroke": [
+  "Trazo",
+  "Trait",
+  "Strich",
+  "Traço"
+ ],
+ "Stroke {0}": [
+  "Trazo {0}",
+  "Trait {0}",
+  "Strich {0}",
+  "Traço {0}"
+ ],
+ "{0} stroke": [
+  "{0} trazo",
+  "{0} trait",
+  "{0} Strich",
+  "{0} traço"
+ ],
+ "{0} strokes": [
+  "{0} trazos",
+  "{0} traits",
+  "{0} Striche",
+  "{0} traços"
+ ],
+ "Which stroke comes first": [
+  "Qué trazo va primero",
+  "Quel trait vient en premier",
+  "Welcher Strich zuerst kommt",
+  "Qual traço vem primeiro"
+ ],
+ "a stroke is": [
+  "un trazo está",
+  "un trait est",
+  "ein Strich ist",
+  "um traço está"
+ ],
+ "strokes are": [
+  "trazos están",
+  "traits sont",
+  "Striche sind",
+  "traços estão"
+ ],
+ "there’s one stroke too many": [
+  "sobra un trazo",
+  "il y a un trait de trop",
+  "ein Strich ist zu viel",
+  "há um traço a mais"
+ ],
+ "there’s an extra stroke": [
+  "sobra un trazo",
+  "il y a un trait en trop",
+  "ein Strich ist zu viel",
+  "há um traço a mais"
+ ],
+ "strokes too many": [
+  "trazos de más",
+  "traits de trop",
+  "Striche zu viel",
+  "traços a mais"
+ ],
+ "extra strokes": [
+  "trazos de más",
+  "traits en trop",
+  "Striche zu viel",
+  "traços a mais"
+ ],
+ ", a few strokes": [
+  ", unos trazos",
+  ", quelques traits",
+  ", ein paar Striche",
+  ", alguns traços"
+ ],
+ "Next stroke": [
+  "Siguiente trazo",
+  "Trait suivant",
+  "Nächster Strich",
+  "Próximo traço"
+ ],
+ "Play the strokes": [
+  "Ver los trazos",
+  "Voir les traits",
+  "Striche abspielen",
+  "Ver os traços"
+ ],
+ "Every stroke right!": [
+  "¡Todos los trazos bien!",
+  "Tous les traits sont bons !",
+  "Jeder Strich richtig!",
+  "Todos os traços certos!"
+ ],
+ "Every stroke right ✓": [
+  "Todos los trazos bien ✓",
+  "Tous les traits sont bons ✓",
+  "Jeder Strich richtig ✓",
+  "Todos os traços certos ✓"
+ ],
+ "太棒了! Every stroke of {0} right.": [
+  "太棒了! Todos los trazos de {0} bien.",
+  "太棒了! Tous les traits de {0} sont bons.",
+  "太棒了! Jeder Strich von {0} richtig.",
+  "太棒了! Todos os traços de {0} certos."
+ ],
+ "Stroke by stroke. You learn with your hand.": [
+  "Trazo a trazo. Aprendes con la mano.",
+  "Trait par trait. Vous apprenez avec la main.",
+  "Strich für Strich. Du lernst mit der Hand.",
+  "Traço a traço. Você aprende com a mão."
+ ],
+ "The basic strokes": [
+  "Los trazos básicos",
+  "Les traits de base",
+  "Die Grundstriche",
+  "Os traços básicos"
+ ],
+ "Watch the strokes, then grade yourself.": [
+  "Mira los trazos y luego califícate.",
+  "Regardez les traits, puis notez-vous.",
+  "Sieh dir die Striche an und bewerte dich dann selbst.",
+  "Veja os traços e depois se avalie."
+ ],
+ "Guided mode needs internet for stroke data.": [
+  "El modo guiado necesita internet para cargar los trazos.",
+  "Le mode guidé a besoin d’internet pour charger les traits.",
+  "Der geführte Modus braucht Internet für die Striche.",
+  "O modo guiado precisa de internet para carregar os traços."
+ ],
+ "{0} lessons": [
+  "{0} lecciones",
+  "{0} leçons",
+  "{0} Lektionen",
+  "{0} lições"
+ ],
+ "{0} deck": [
+  "{0} mazo",
+  "{0} paquet",
+  "{0} Stapel",
+  "{0} baralho"
+ ],
+ "{0} decks": [
+  "{0} mazos",
+  "{0} paquets",
+  "{0} Stapel",
+  "{0} baralhos"
+ ],
+ "{0} character": [
+  "{0} carácter",
+  "{0} caractère",
+  "{0} Zeichen",
+  "{0} caractere"
+ ],
+ "{0} characters": [
+  "{0} caracteres",
+  "{0} caractères",
+  "{0} Zeichen",
+  "{0} caracteres"
+ ],
+ "Character": [
+  "Carácter",
+  "Caractère",
+  "Zeichen",
+  "Caractere"
+ ],
+ "{0}No payment due now": [
+  "{0}Hoy no pagas nada",
+  "{0}Rien à payer aujourd’hui",
+  "{0}Heute nichts zu zahlen",
+  "{0}Nada a pagar hoje"
+ ],
+ "{0}Comes with ShiHanzi Plus": [
+  "{0}Incluido en ShiHanzi Plus",
+  "{0}Inclus dans ShiHanzi Plus",
+  "{0}In ShiHanzi Plus enthalten",
+  "{0}Incluído no ShiHanzi Plus"
+ ],
+ "Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.": [
+  "Se renueva sola hasta que canceles. Cancela cuando quieras en los ajustes de tu cuenta de Apple, al menos un día antes de la renovación.",
+  "Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans les réglages de votre compte Apple, au moins un jour avant le renouvellement.",
+  "Verlängert sich automatisch, bis du kündigst. Jederzeit kündbar in den Einstellungen deines Apple-Accounts, spätestens einen Tag vor der Verlängerung.",
+  "Renova sozinha até você cancelar. Cancele quando quiser nos ajustes da sua conta Apple, pelo menos um dia antes da renovação."
+ ],
+ "{0} Renews by itself until you cancel. Cancel any time in your Apple Account settings, at least a day before it renews.": [
+  "{0} Se renueva sola hasta que canceles. Cancela cuando quieras en los ajustes de tu cuenta de Apple, al menos un día antes de la renovación.",
+  "{0} Renouvellement automatique jusqu’à résiliation. Résiliez à tout moment dans les réglages de votre compte Apple, au moins un jour avant le renouvellement.",
+  "{0} Verlängert sich automatisch, bis du kündigst. Jederzeit kündbar in den Einstellungen deines Apple-Accounts, spätestens einen Tag vor der Verlängerung.",
+  "{0} Renova sozinha até você cancelar. Cancele quando quiser nos ajustes da sua conta Apple, pelo menos um dia antes da renovação."
+ ],
+ "Then ShiHanzi Plus is {0} a year. To cancel: Settings › your name › Subscriptions.": [
+  "Después, ShiHanzi Plus cuesta {0} al año. Para cancelar: Ajustes › tu nombre › Suscripciones.",
+  "Ensuite, ShiHanzi Plus coûte {0} par an. Pour résilier : Réglages › votre nom › Abonnements.",
+  "Danach kostet ShiHanzi Plus {0} pro Jahr. Kündigen: Einstellungen › dein Name › Abonnements.",
+  "Depois, o ShiHanzi Plus custa {0} por ano. Para cancelar: Ajustes › seu nome › Assinaturas."
  ]
 }
