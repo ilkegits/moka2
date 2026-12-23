@@ -15,7 +15,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   upload:
-    runs-on: macos-15-intel   # same Mac as ios.yml: the Apple-chip ones were full on 2026-12-01
+    runs-on: xcode-27   # Xcode 27 Mac (Apple chip). Apple takes uploads only from Xcode 27 builds from April 2027
     timeout-minutes: 90
     defaults:
       run:
@@ -33,12 +33,12 @@ jobs:
           node-version: 24
       - name: Apple account ready (app ID, Sign in with Apple, app in App Store Connect; registers the widgets' ID once)
         run: node asc.mjs check
-      - name: Newest Xcode (Apple takes uploads only from Xcode 26 or later)
+      - name: Newest Xcode (Apple takes uploads only from Xcode 27 or later from April 2027)
         run: |
           X=$(ls -d /Applications/Xcode_[0-9]*.app | sort -V | tail -1)
           sudo xcode-select -s "$X"
           xcodebuild -version
-          [ "$(xcodebuild -version | awk 'NR==1 {print int($2)}')" -ge 26 ]
+          [ "$(xcodebuild -version | awk 'NR==1 {print int($2)}')" -ge 27 ]
       - run: npm ci
       - name: App files (no self-test inside)
         run: |

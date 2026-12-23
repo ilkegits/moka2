@@ -1,1 +1,1 @@
-{"version": "3.45.413", "notes": "A pop-up that opens while the feature tour shows now closes the tour, so the tour card no longer covers it (the sign-in email box was hidden on Android)"}
+{"version": "3.45.414", "notes": "The welcome and Plus pages fit every phone: long languages and big phone fonts no longer push the page wider than the screen or cover text, and wrong German, Spanish, French and Portuguese lines are corrected"}
