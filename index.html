@@ -2700,19 +2700,22 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rd-keep{display:flex;align-items:center;gap:5px;margin:0 2px 14px;font-size:13.5px;font-weight:700;color:#C2591B}
 .rd-keep .flame{flex:none;width:18px;height:18px}
 .rd-other{display:block;margin:4px auto 0}
-.story-brk{display:flex;align-items:center;gap:12px;margin:6px 8px 14px;color:var(--muted)}
-.story-brk i{flex:1;height:1px;background:var(--line-2)}
-.story-brk b{font-size:13px;font-weight:400;opacity:.7}
-/* 3.45.129 Listen: a quiet button at the head of each paragraph. While it reads it is the same yellow as the word being said */
-.rd-say{position:relative;display:flex;align-items:center;gap:6px;width:fit-content;height:32px;margin:0 0 9px -1px;padding:0 12px 0 9px;border-radius:9px;box-shadow:inset 0 0 0 1.5px var(--line-2);font-size:13.5px;font-weight:600;color:var(--ink)}
-.rd-say::after{content:"";position:absolute;inset:-6px -4px}   /* 44px to tap */
-.rd-say svg.i{width:17px;height:17px;color:var(--seal)}
-.rd-say b{display:none;width:10px;height:10px;margin:0 4px 0 3px;border-radius:2.5px;background:var(--ink)}
-.rd-say.on{background:var(--ink);color:var(--paper);box-shadow:none}
-.rd-say.on svg.i{display:none}
-.rd-say.on b{display:block;background:var(--paper)}
+/* 3.45.129 Listen; 3.45.416: it stands in the two-character indent that starts each paragraph, as in a printed story */
+.rd-say{position:relative;flex:none;display:grid;place-items:center;width:calc(var(--rd-fs,28px)*2);height:calc(var(--rd-fs,28px)*1.6);color:var(--ink)}
+.rd-say::after{content:"";position:absolute;inset:0;margin:auto;width:44px;height:44px}   /* 44px to tap */
+.rd-say svg.i,.rd-say b{grid-area:1/1}
+.rd-say svg.i{width:18px;height:18px;color:var(--seal);padding:7px;box-sizing:content-box;border-radius:50%;box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.rd-say b{display:none;width:10px;height:10px;border-radius:2.5px;background:var(--paper)}
+.rd-say>span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.rd-say.on svg.i{background:var(--ink);color:transparent;box-shadow:none}
+.rd-say.on b{display:block;z-index:1}
 .rd-say:active{opacity:.6}
-.rd-say:focus-visible{outline:2px solid var(--seal);outline-offset:2px}
+.rd-say:focus-visible{outline:2px solid var(--seal);outline-offset:-4px;border-radius:12px}
+.story-num{margin:22px 0 0;text-align:center;font-size:12.5px;color:var(--muted)}
+.story-num+.rd-foot{margin-top:12px!important}
+.rd-dock{display:flex;gap:10px}
+.rd-dock .wide{flex:1}
+.rd-prev{flex:none;width:54px;border-radius:16px;display:grid;place-items:center;background:var(--card);box-shadow:var(--ring),var(--shadow-sm);color:var(--ink)}
 .rd-shelf{display:grid;grid-template-columns:repeat(4,1fr);gap:16px 0;margin:0 0 26px}
 .bk{display:flex;flex-direction:column;align-items:center;padding:0;text-align:center;color:inherit}
 .bk:disabled{opacity:1}
@@ -2806,7 +2809,7 @@ html.kb-up #tabbar,html.kb-up #tab-guard,html.kb-soon #tabbar,html.kb-soon #tab-
 .rd-hero.flip .rd-body{animation:fadeIn .35s .2s both}
 @media (prefers-reduced-motion:reduce){.pg-fly,.pg-old,.pg-ride{display:none}.pg-new,.pg-new.pg-l{opacity:1;animation:none}.rd-pop,.rd-hero.flip .rd-body,.rd-light,.rd-lamp.on .rd-light{animation:none}}
 @media (prefers-reduced-motion:reduce){.mo-book{animation:none}.bk-art{transition:none}}
-.story-line{margin:0 0 calc(var(--rd-fs,28px)*.36);display:flex;flex-wrap:wrap;align-items:flex-start;font-family:var(--hanzi);font-size:var(--rd-fs,28px);line-height:1.6;color:var(--ink)}
+.story-line{margin:0 0 calc(var(--rd-fs,28px)*.6);display:flex;flex-wrap:wrap;align-items:flex-start;font-family:var(--hanzi);font-size:var(--rd-fs,28px);line-height:1.6;color:var(--ink)}
 .rw,.rp{display:inline-flex;flex-direction:column;align-items:center}
 .rw{border-radius:6px;padding:0 1px;font:inherit;line-height:inherit;transition:background .2s}
 .rg{display:inline-flex;align-items:flex-start}
@@ -10392,7 +10395,6 @@ const NY_T = ['狮狮过年', "Shi Shi's New Year"];
 const NY_YEARS = [[2027, 2, 6, '羊年'], [2028, 1, 26, '猴年'], [2029, 2, 13, '鸡年'], [2030, 2, 3, '狗年']];
 const nyNow = () => { const d = dayStart(); return NY_YEARS.find(([y, m, n]) => { const t = new Date(y, m - 1, n).getTime(); return d >= dayStart(t, -14) && d <= dayStart(t, 14); }) || null; };
 const nyDue = () => { const N = nyNow(); return !!N && db.nyDone !== N[0]; };   // not read or passed over yet this year
-const NY_LEN = { 2: [4, 5], 5: [2, 3, 4, 5, 6], 10: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9] };
 const RL = (() => {
   const L = {
     food: '米饭 rice|面条 noodles|饺子 dumplings|包子 steamed buns|面包 bread|鸡蛋 eggs|苹果 apples|香蕉 bananas|西瓜 watermelon|水果 fruit|蛋糕 cake|鱼 fish|肉 meat|牛肉 beef|羊肉 lamb|鸡肉 chicken|菜 vegetables; dishes|葡萄 grapes|草莓 strawberries|橙子 oranges|西红柿 tomatoes|土豆 potatoes|豆腐 tofu|饼干 biscuits|巧克力 chocolate|冰淇淋 ice cream|馒头 steamed bread|火锅 hotpot|烤鸭 roast duck|糖 sweets|米 rice|梨 pears|桃 peaches',
@@ -10410,51 +10412,223 @@ const RL = (() => {
     taste: '好吃 tasty; delicious|香 fragrant; nice-smelling|甜 sweet|新鲜 fresh|辣 spicy|咸 salty|酸 sour|好喝 nice to drink',
     look: '漂亮 pretty|好看 good-looking|可爱 cute|大 big|小 small|聪明 clever|胖 fat; chubby|安静 quiet',
     cond: '贵 expensive|便宜 cheap|新 new|漂亮 pretty|好看 good-looking|干净 clean|大 big|小 small|可爱 cute|有意思 interesting',
+    dish: '饺子 dumplings|面条 noodles|包子 steamed buns|米饭 rice|鱼 fish|鸡肉 chicken|牛肉 beef|蛋糕 cake|豆腐 tofu|面包 bread|鸡蛋 eggs|菜 vegetables; dishes',
+    fruit: '苹果 apples|香蕉 bananas|西瓜 watermelon|葡萄 grapes|草莓 strawberries|橙子 oranges|水果 fruit',
+    gift: '书 book|手机 mobile phone|帽子 hat|鞋 shoes|包 bag|伞 umbrella|花 flowers|手表 watch|词典 dictionary|杯子 cup|衣服 clothes|衬衫 shirt|大衣 coat|本子 notebook|自行车 bicycle|电脑 computer',
+    carry: '手机 mobile phone|帽子 hat|书 book|伞 umbrella|本子 notebook|手表 watch|眼镜 glasses|地图 map|词典 dictionary|包 bag',
+    town: '商店 shop|公园 park|超市 supermarket|书店 bookshop|咖啡馆 café|电影院 cinema|图书馆 library|市场 market|博物馆 museum|动物园 zoo',
+    pet: '小猫 kitten|小狗 puppy|兔子 rabbit|鸭子 duck',
+    hobby: '游泳 to swim|唱歌 to sing|跳舞 to dance|做饭 to cook|画画 to draw|打篮球 to play basketball|踢足球 to play football|弹钢琴 to play the piano|骑自行车 to ride a bike|拍照 to take photos|打乒乓球 to play table tennis|包饺子 to make dumplings',
   };
   const cat = {}, gloss = {}, home = {};
   for (const [k, v] of Object.entries(L)) cat[k] = v.split('|').map(x => { const i = x.indexOf(' '), h = x.slice(0, i); gloss[h] ||= x.slice(i + 1); return h; });
+  cat.happy = cat.happy.filter(h => h !== '放心' && h !== '舒服');   // not said of seeing a cake
+  cat.drink = cat.drink.filter(h => !['汤', '粥', '酒', '啤酒'].includes(h));   // the stories pour it into cups
   cat.taste = cat.taste.filter(h => h !== '好喝');   // only said of drinks; frames use taste for food
   // the fixed words in the frames, with what they mean there
   const G = '狮狮 Shi Shi (the lion)|很 very|也 also|想 to want to|吃 to eat|喝 to drink|去 to go|买 to buy|和 and; with|一起 together|他们 they|他 he|在 at; in|了 (done; changed)|的 \'s; of|有 to have|家 home; family|每天 every day|天气 weather|今天 today|不 not|一点 a little|周末 weekend|上班 to go to work|早上 morning|下午 afternoon|晚上 evening|说 to say|我 I; me|你 you|真 really|明天 tomorrow|是 to be|生日 birthday|送 to give (as a present)|看了看 to have a look|但是 but|还是 still; anyway|等 to wait for|还 still; also|没 not (yet)|来 to come|有点 a bit|饭店 restaurant|服务员 waiter|问 to ask|什么 what|要 to want; would like|里 inside|没有 not have; there is no|所以 so|超市 supermarket|七点 seven o\'clock|起床 to get up|先 first|然后 then|八点 eight o\'clock|很早 very early|就 already; then|睡觉 to sleep|做 to make; to do|一边 while|聊天 to chat|教 to teach|学 to learn|开始 at first; to start|难 hard|后来 later|容易 easy|现在 now|都 all|下雨 to rain|伞 umbrella|给 to give|一把 one (umbrella)|一个 one; a|本子 notebook|上 on|写着 written|这些 these|认识 to know (a word)|词 word|看一看 to take a look|星期六 Saturday|动物园 zoo|看到 to see|觉得 to think; to feel|学习 to study|汉语 Chinese (language)|很多 a lot of|汉字 Chinese characters|比如 for example|好 good|公园 park|带 to bring|告诉 to tell|喜欢 to like|因为 because|今年 this year|第一次 the first time|太 too; so|啊 ah!|可以 can|一 one|下次 next time|再 again|一定 surely|东西 things|回家 to go home|已经 already|快 quickly; almost|做好 to finish making|朋友 friend|自己 oneself|叫 to be called|只 (for animals)|一只 one (animal)|小 little|每个 every|带着 carrying|还有 and also|在家 at home|休息 to rest|准备 to get ready|出门 to go out'.split('|');
   for (const x of G) { const i = x.indexOf(' '); home[x.slice(0, i)] = x.slice(i + 1); }
-  // {slot} gaps; a trailing digit makes a second, different word of the same kind. Tokens are separated by spaces.
+  /* 3.45.416 (ilkem: "more intent ... get rid of the 4-sentence column ... a proper story, 2 friends and an evening at the
+     grocery store"): twelve whole stories in place of the four-line scenes strung together with 后来. Each is one plot with
+     a beginning, a problem and an ending. A paragraph starts with the shortest length it belongs to: 2 is in every length,
+     5 in the 5 and 10 minute ones, 10 only in the longest, so every length reads as a whole story. [title, English,
+     level of its Chinese (1-3), paragraphs]. {gaps} take your words; Tokens are separated by spaces */
   const T = [
-    ['狮狮的一天', "Shi Shi's day", ['{time} ， 狮狮 很 {happy} 。', '他 想 吃 {food} ， 也 想 喝 {drink} 。', '他 去 {place} 买 {food} 。', '{food} 很 {taste} ！']],
-    ['一起出去', 'Going out together', ['{time} ， 狮狮 和 {person} 一起 去 {place} 。', '他们 在 {place} {act} 。', '{person} 很 {happy} ， 狮狮 也 很 {happy} 。']],
-    ['新东西', 'Something new', ['狮狮 想 买 {thing} 。', '他 去 了 {place} 。', '{place} 的 {thing} 很 {cond} 。', '狮狮 买 了 {thing} ， 他 很 {happy} 。']],
-    ['狮狮的小动物', "Shi Shi's pet", ['狮狮 家 有 {animal} 。', '{animal} 很 {look} 。', '狮狮 每天 和 {animal} 一起 {act} 。', '{animal} 喜欢 吃 {food} 。']],
-    ['在家', 'At home', ['今天 天气 很 {weather} 。', '狮狮 不 想 {act} 。', '他 想 在家 {act2} 。', '他 喝 了 一点 {drink} 。']],
-    ['周末', 'The weekend', ['周末 ， 狮狮 不 上班 。', '他 早上 {act} ， 下午 {act2} 。', '晚上 ， 他 和 {person} 去 {place} 吃 {food} 。', '狮狮 说 ： “ 今天 我 很 {happy} ！ ”']],
-    ['生日礼物', 'A birthday present', ['明天 是 {person} 的 生日 。', '狮狮 想 送 {person} {thing} 。', '他 去 {place} 看了看 。', '{thing} 很 {cond} ， 狮狮 买 了 。', '{person} 很 {happy} 。']],
-    ['等朋友', 'Waiting', ['狮狮 在 {place} 等 {person} 。', '{person} 还 没 来 ， 狮狮 有点 {low} 。', '他 喝 了 一点 {drink} 。', '{person} 来 了 ， 狮狮 很 {happy} 。']],
-    ['学汉语', 'Learning Chinese', ['狮狮 每天 学习 汉语 。', '他 认识 很多 汉字 ， 比如 “ {any} ” 和 “ {any2} ” 。', '{person} 说 狮狮 的 汉语 很 好 。', '狮狮 很 {happy} 。']],
-    ['去公园', 'To the park', ['{time} 天气 很 {weather} 。', '狮狮 和 {person} 去 公园 。', '他们 带 了 {food} 和 {drink} 。', '{food} 真 {taste} ！']],
-    ['在饭店', 'At the restaurant', ['狮狮 {low} 了 。', '他 去 饭店 。', '服务员 问 ： “ 你 想 吃 什么 ？ ”', '狮狮 说 ： “ 我 要 {food} 和 {drink} 。 ”']],
-    ['去超市', 'To the supermarket', ['狮狮 家 里 没有 {food} 了 。', '他 也 没有 {drink} 了 。', '所以 他 去 超市 。', '他 还 买 了 {thing} 。']],
-    ['早上', 'Morning', ['狮狮 早上 七点 起床 。', '他 先 {act} ， 然后 吃 {food} 。', '八点 他 去 {place} 。', '晚上 他 很 {low} ， 很早 就 睡觉 了 。']],
-    ['朋友来了', 'A visitor', ['{person} 来 狮狮 家 。', '狮狮 做 了 {food} 。', '他们 一边 吃 ， 一边 聊天 。', '{person} 说 ： “ 你 做 的 {food} 很 {taste} ！ ”']],
-    ['学新东西', 'Learning something new', ['狮狮 想 学 {skill} 。', '{person} 教 他 。', '开始 很 难 ， 后来 很 容易 。', '现在 狮狮 每天 都 {skill} 。']],
-    ['下雨了', 'Rain', ['今天 下雨 了 。', '狮狮 没有 伞 ， 他 很 {low} 。', '{person} 给 了 他 一把 伞 。', '他们 一起 去 {place} 。']],
-    ['狮狮的本子', "Shi Shi's notebook", ['狮狮 有 一个 本子 。', '本子 上 写着 “ {any} ” 、 “ {any2} ” 和 “ {any3} ” 。', '这些 都 是 他 认识 的 词 。', '他 每天 都 看一看 。']],
-    ['动物园', 'At the zoo', ['星期六 ， 狮狮 去 动物园 。', '他 看到 了 {animal} 和 {animal2} 。', '{animal} 在 吃 {food} 。', '狮狮 觉得 {animal2} 很 {look} 。']],
-    ['第一次', 'The first time', ['今年 狮狮 第一次 去 {place} 。', '他 在 那里 {act} 。', '他 觉得 很 {happy} 。', '下次 他 一定 再 去 。']],
-    ['准备出门', 'Getting ready', ['狮狮 准备 出门 。', '他 带着 {thing} ， 还有 {thing2} 。', '他 要 去 {place} 找 {person} 。', '{person} 喜欢 {act} ， 狮狮 也 喜欢 。']],
+    ['逛超市', 'An evening at the supermarket', 1, [
+      [2, '星期五 晚上 ， 狮狮 和 虎虎 一起 去 超市 。', '他们 想 在家 做 晚饭 。', '狮狮 看了看 手机 ， 上面 写着 ： {dish} 、 {fruit} 和 {drink} 。'],
+      [5, '超市 离 狮狮 家 不 远 ， 走路 只 要 十 分钟 。', '路 上 ， 虎虎 说 他 今天 上班 很 累 ， 中午 没有 时间 吃饭 。', '“ 那 我们 快 一点 。 ” 狮狮 说 。'],
+      [10, '超市 里 人 很 多 。', '虎虎 走 得 很 快 ， 他 什么 都 想 买 。', '“ 这个 好 ！ 那个 也 好 ！ ” 虎虎 说 。', '狮狮 笑 了 ： “ 我们 的 钱 不 多 ， 只 买 要 买 的 东西 。 ”'],
+      [10, '在 卖 {fruit} 的 地方 ， 一 位 阿姨 请 他们 尝尝 。', '虎虎 尝 了 一 个 ， 又 尝 了 一 个 。', '阿姨 一直 看着 他 ， 他 不好意思 地 买 了 两 斤 。'],
+      [5, '{fruit} 很 新鲜 ， 他们 很 快 就 找到 了 。', '{drink} 也 不 贵 。', '可是 找 {dish} 的 时候 ， 问题 来 了 。'],
+      [2, '那里 只有 最后 一 份 {dish} 了 。', '一 位 老奶奶 也 看着 它 。', '狮狮 想了想 ， 把 {dish} 给 了 老奶奶 。'],
+      [10, '虎虎 有点 不 高兴 。', '“ 那 我们 晚上 吃 什么 ？ ” 虎虎 问 。', '“ 我们 可以 做 别 的 ， ” 狮狮 说 ， “ 有 你 在 ， 吃 什么 都 好 。 ”'],
+      [5, '老奶奶 很 高兴 。', '她 说 ： “ 我 孙子 今天 回家 ， 他 最 喜欢 吃 {dish} 。 谢谢 你们 ！ ”', '她 从 包 里 拿出 一 块 糖 ， 送给 狮狮 。'],
+      [10, '他们 去 给 钱 的 时候 ， 外面 开始 下雨 了 。', '两 个 人 都 没有 带 伞 。', '“ 跑 吧 ！ ” 虎虎 说 。', '他们 跑 得 很 快 ， 可是 雨 更 快 。', '到家 的 时候 ， 他们 的 衣服 上 都 是 水 。'],
+      [2, '回家 以后 ， 他们 一起 做饭 。', '虽然 没有 {dish} ， 但是 晚饭 很 好吃 。'],
+      [10, '吃完 晚饭 ， 他们 坐 在 沙发 上 喝 {drink} 。', '“ 那 位 老奶奶 很 像 我 的 奶奶 。 ” 虎虎 说 。', '“ 你 想 她 了 吗 ？ ” 狮狮 问 。', '虎虎 点点头 ， 拿出 手机 ， 给 奶奶 打 电话 。'],
+      [10, '奶奶 住 在 很 远 的 地方 ， 虎虎 已经 一 年 没有 回去 看 她 了 。', '电话 里 ， 奶奶 问 他 ： “ 你 吃饭 了 没有 ？ ”', '“ 吃 了 ， ” 虎虎 看着 狮狮 说 ， “ 和 朋友 一起 吃 的 ， 很 好吃 。 ”', '他 说 了 很 久 ， 脸上 一直 带着 笑 。'],
+      [2, '虎虎 说 ： “ 下个 星期五 ， 我们 再 去 超市 吧 ！ ”'],
+    ]],
+    ['生日蛋糕', "Hu Hu's birthday cake", 1, [
+      [2, '明天 是 虎虎 的 生日 。', '狮狮 想 送 他 {gift} 。', '可是 狮狮 看了看 钱包 ， 里面 只有 十 块 钱 。'],
+      [5, '他 去 商店 看了看 。', '商店 里 的 {gift} 很 漂亮 ， 可是 太 贵 了 。', '“ 怎么办 呢 ？ ” 他 想 。'],
+      [10, '他 又 去 了 市场 。', '市场 里 的 东西 便宜 一点 ， 可是 也 要 五十 块 。', '卖 东西 的 阿姨 问 ： “ 你 想 送给 谁 ？ ”', '“ 我 最 好 的 朋友 。 ” 狮狮 说 。', '阿姨 笑 了 ： “ 那 就 送 他 只有 你 能 送 的 东西 。 ”'],
+      [10, '他 给 妈妈 打 电话 。', '妈妈 说 ： “ 礼物 不 一定 要 很 贵 。 朋友 最 想要 的 ， 是 你 的 心 。 ”', '狮狮 想 了 很 久 。'],
+      [2, '他 决定 自己 做 一个 蛋糕 。'],
+      [5, '他 买 了 鸡蛋 、 牛奶 和 糖 。', '第一 个 蛋糕 太 难看 了 。', '第二 个 蛋糕 太 甜 了 。', '第三 个 蛋糕 终于 好 了 。'],
+      [10, '厨房 里 到处 都 是 鸡蛋 和 牛奶 ， 狮狮 的 脸上 也 是 。', '妈妈 回来 看了看 ， 笑 得 说不出 话 来 。', '“ 要 我 帮忙 吗 ？ ” 她 问 。', '“ 不 用 ， ” 狮狮 说 ， “ 这 个 蛋糕 我 要 自己 做 。 ”'],
+      [10, '他 在 蛋糕 上 写 了 两 个 字 ： 快乐 。', '他 还 画 了 一 只 小 老虎 。', '可是 他 画 得 不 太 好 ， 老虎 有点 像 一 只 猫 。', '那 天 晚上 ， 他 很 晚 才 睡觉 。'],
+      [2, '第二天 ， 虎虎 看到 蛋糕 ， 很 {happy} 。'],
+      [10, '“ 这 是 猫 吗 ？ ” 虎虎 问 。', '“ 这 是 你 ！ ” 狮狮 说 。', '大家 都 笑 了 。', '虎虎 给 每个 人 一 块 蛋糕 。', '最 大 的 那 一 块 ， 他 给 了 狮狮 。'],
+      [10, '吃完 蛋糕 ， 虎虎 拿出 一 张 很 旧 的 照片 。', '照片 里 ， 很 小 的 虎虎 和 很 小 的 狮狮 坐 在 一起 ， 脸上 都 是 蛋糕 。', '“ 这 是 我们 第一次 一起 过生日 。 ” 虎虎 说 。', '“ 那 时候 也 是 你 吃 得 最 多 。 ” 狮狮 说 。'],
+      [5, '虎虎 说 ： “ 很多 人 送 我 东西 ， 可是 只有 你 给 我 做 蛋糕 。 ”'],
+      [2, '虎虎 说 ， 那 是 他 最 喜欢 的 一个 生日 。'],
+    ]],
+    ['不见了', 'Gone missing', 1, [
+      [2, '早上 ， 狮狮 发现 他 的 {carry} 不见了 。', '那 是 奶奶 送给 他 的 {carry} ， 他 很 喜欢 。', '他 找 了 桌子 上面 ， 又 找 了 床 下面 ， 都 没有 。'],
+      [5, '他 又 看了看 门 后面 和 椅子 下面 ， 只 找到 一 只 很 久 没 见 的 袜子 。'],
+      [10, '狮狮 坐下 ， 想 昨天 的 事 。', '昨天 上午 他 去 了 {town} ， 中午 在 饭店 吃饭 ， 下午 和 小美 一起 喝 {drink} 。', '{carry} 会 在 哪里 呢 ？'],
+      [5, '他 先 去 {town} 问 。', '那里 的 人 说 ： “ 对不起 ， 我们 没 看见 。 ”', '他 又 去 饭店 问 。', '服务员 给 他 看 了 很多 东西 ， 有 钥匙 ， 有 钱包 ， 可是 没有 他 的 {carry} 。'],
+      [10, '最后 ， 他 去 了 公共汽车 站 。', '一 位 阿姨 说 ： “ 昨天 我 看见 一 只 小狗 拿着 一个 东西 跑 了 。 ”', '狮狮 找 了 很 久 ， 终于 找到 了 那 只 小狗 。', '小狗 嘴 里 是 一 只 很 旧 的 鞋 。'],
+      [10, '天 很 晚 了 ， 狮狮 又 累 又 难过 。', '他 走 在 路 上 ， 不 想 说话 。', '他 想 ： “ 奶奶 知道 了 ， 一定 很 难过 。 ”'],
+      [2, '这 时候 ， 小美 打 电话 来 了 。', '她 说 ： “ 你 的 {carry} 在 我 这里 ！ 你 昨天 忘 了 拿 。 ”', '狮狮 马上 跑 去 小美 家 。'],
+      [5, '小美 笑着 说 ： “ 昨天 你 一直 在 说话 ， 说完 就 走 了 。 ”', '狮狮 很 不好意思 。'],
+      [10, '为了 谢谢 小美 ， 狮狮 请 她 吃 {dish} 。', '他们 一边 吃 ， 一边 笑 。', '小美 说 ： “ 那 你 明天 再 忘 一个 东西 吧 ！ ”'],
+      [10, '吃饭 的 时候 ， 小美 问 ： “ 这个 {carry} 为什么 这么 重要 ？ ”', '狮狮 想 了 一会儿 ， 说 ： “ 我 小时候 住 在 奶奶 家 。 ”', '“ 我 走 的 那 天 ， 她 把 它 送给 我 ， 说 看到 它 就 像 看到 她 。 ”', '小美 听 了 ， 很 久 没有 说话 。', '然后 她 说 ： “ 那 你 今天 晚上 给 奶奶 打 电话 吧 。 ”'],
+      [2, '晚上 ， 狮狮 把 {carry} 放 在 桌子 上 ， 看了看 ， 才 去 睡觉 。'],
+    ]],
+    ['雨天书店', 'The bookshop in the rain', 2, [
+      [2, '下午 ， 天气 突然 变 了 ， 下起 大雨 来 。', '狮狮 没 带 伞 ， 就 跑进 了 一 家 小 书店 。', '书店 里 很 安静 。'],
+      [5, '老板 是 一 位 老爷爷 ， 他 在 看 报纸 。', '“ 慢慢 看 吧 ， ” 老爷爷 说 ， “ 雨 一会儿 不 会 停 。 ”'],
+      [10, '书店 不 大 ， 书 从 地上 一直 放 到 很 高 的 地方 。', '一 只 白色 的 猫 在 书 上面 睡觉 。', '狮狮 一边 走 一边 看 ， 不 小心 把 几 本 书 碰到 了 地上 。', '猫 醒 了 ， 很 不 高兴 地 看着 他 。', '老爷爷 说 ： “ 没事 ， 它 每天 都 这样 看 我 。 ”'],
+      [2, '狮狮 看到 一 本 很 旧 的 书 。', '他 刚 要 拿 ， 另 一 只 手 也 拿住 了 那 本 书 。', '是 一个 女孩子 ， 她 叫 小美 。'],
+      [10, '“ 是 我 先 看到 的 ， ” 狮狮 说 。', '“ 不 对 ， 是 我 先 看到 的 ， ” 小美 说 。', '老爷爷 笑 了 ： “ 书 只有 一 本 ， 椅子 有 两 把 。 一起 看 吧 。 ”'],
+      [2, '他们 坐下 ， 一起 看 那 本 书 。'],
+      [5, '书 里 有 一个 故事 ， 说 的 是 一 只 想 学 {skill} 的 小狗 。', '小美 看 得 很 快 ， 狮狮 看 得 很 慢 。', '有 的 字 狮狮 不 认识 ， 小美 就 告诉 他 。'],
+      [10, '故事 里 的 小狗 住 在 一个 很 小 的 地方 ， 那里 没有 人 会 {skill} 。', '大家 都 说 他 学不会 ， 可是 他 每天 早上 都 练习 。', '看到 这里 ， 狮狮 说 ： “ 他 和 我 很 像 。 ”', '小美 问 ： “ 你 也 想 学 吗 ？ ”', '狮狮 想了想 ， 点点头 。'],
+      [10, '看到 “ {any} ” 的 时候 ， 狮狮 说 ： “ 这个 词 我 认识 ！ ”', '小美 看着 他 ， 笑 了 。', '老爷爷 给 他们 拿来 两 杯 {drink} 。', '“ 我 年轻 的 时候 ， 也 是 在 这里 认识 我 太太 的 ， ” 老爷爷 说 ， “ 那 天 也 下雨 。 ”'],
+      [2, '雨 停 了 ， 可是 书 还 没 看完 。', '小美 说 ： “ 明天 这个 时候 ， 我们 再 来 ， 好 吗 ？ ”', '狮狮 点点头 。'],
+      [5, '老爷爷 把 那 本 书 放 在 桌子 上 ， 说 ： “ 我 给 你们 留着 。 ”'],
+      [10, '回家 的 路 上 ， 天上 又 有 太阳 了 。', '狮狮 一边 走 一边 唱歌 。'],
+      [2, '那 天 晚上 ， 狮狮 觉得 下雨天 真 好 。'],
+    ]],
+    ['学做饭', 'Cooking for the first time', 1, [
+      [2, '今天 妈妈 工作 很 忙 ， 晚上 很 晚 才 回家 。', '狮狮 想 给 妈妈 做 晚饭 。', '他 要 做 妈妈 最 喜欢 的 {dish} 。'],
+      [5, '妈妈 每天 很 早 就 起床 给 他 做 早饭 ， 狮狮 觉得 今天 应该 他 来 做 。'],
+      [5, '他 没 做过 {dish} ， 就 上网 看 。', '网上 的 人 说 ： “ 很 简单 ， 二十 分钟 就 好 。 ”', '“ 太 好 了 ！ ” 狮狮 想 。'],
+      [10, '家里 没有 菜 了 ， 他 先 去 超市 。', '超市 很 远 ， 他 买 了 很多 东西 ， 还 买 了 妈妈 喜欢 的 {fruit} 。', '回到 家 ， 已经 六 点 了 。'],
+      [10, '在 超市 ， 他 看见 了 小美 。', '“ 你 会 做饭 吗 ？ ” 小美 问 。', '“ 当然 会 ！ ” 狮狮 大声 说 。', '小美 看了看 他 买 的 东西 ： 三 包 糖 ， 两 包 盐 。', '她 笑了笑 ， 什么 也 没 说 。'],
+      [2, '做饭 比 他 想 的 难 多 了 。', '一个 小时 以后 ， 厨房 里 到处 都 是 水 和 盐 。'],
+      [5, '{dish} 看起来 很 奇怪 。', '狮狮 吃 了 一 口 ， 太 咸 了 ！', '他 又 放 了 很多 糖 ， 现在 又 咸 又 甜 。'],
+      [10, '他 坐 在 地上 ， 很 难过 。', '小猫 走过来 ， 闻了闻 {dish} ， 马上 跑 了 。'],
+      [2, '这 时候 ， 妈妈 回来 了 。', '狮狮 小声 说 ： “ 妈妈 ， 对不起 ， 我 做 得 不 好 。 ”', '妈妈 吃 了 一 口 ， 慢慢 地 笑 了 。'],
+      [5, '“ 有点 咸 ， 有点 甜 ， ” 妈妈 说 ， “ 可是 这 是 我 今天 吃过 的 最 好 的 东西 。 ”'],
+      [10, '然后 妈妈 教 他 ： 先 洗 菜 ， 再 切 菜 ， 盐 要 一点 一点 地 放 。', '第二 次 做 的 {dish} ， 连 小猫 都 想 吃 。'],
+      [10, '妈妈 一边 做 一边 说 ， 她 小时候 第一次 做饭 ， 放 了 很多 盐 ， 因为 她 以为 那 是 糖 。', '“ 真 的 吗 ？ ” 狮狮 问 。', '“ 真 的 。 我 妈妈 到 现在 还 笑 我 。 ”', '两 个 人 笑 了 很 久 。', '狮狮 觉得 ， 他 第一次 认识 了 小时候 的 妈妈 。'],
+      [2, '那 天 晚上 ， 他们 很 晚 才 吃完 饭 ， 可是 两 个 人 都 很 开心 。'],
+    ]],
+    ['小客人', 'The little visitor', 2, [
+      [2, '晚上 ， 狮狮 听见 门口 有 声音 。', '他 打开 门 ， 看见 一 只 {pet} 。', '{pet} 很 小 ， 身上 都 湿 了 ， 一直 看着 他 。'],
+      [5, '狮狮 用 衣服 把 它 抱起来 。', '他 给 它 一点 水 和 吃 的 。', '{pet} 吃 得 很 快 ， 一定 很 饿 。'],
+      [10, '吃完 以后 ， {pet} 不 想 一个 人 待着 。', '狮狮 去 哪里 ， 它 就 跟 到 哪里 。', '他 洗澡 的 时候 ， 它 在 门口 叫 。', '他 看书 的 时候 ， 它 坐 在 书 上面 。', '狮狮 一点 也 不 生气 ， 还 给 它 拍 了 很多 照片 。'],
+      [2, '狮狮 很 想 留下 它 ， 可是 他 想 ： “ 它 的 家人 一定 在 找 它 。 ”'],
+      [10, '那 天 夜里 ， {pet} 睡 在 狮狮 的 床 旁边 。', '狮狮 给 它 起 了 一个 名字 ， 叫 “ 小雨 ” 。', '他 知道 不 应该 起 名字 ， 因为 有 了 名字 ， 就 更 难 说 再见 了 。'],
+      [5, '第二天 ， 他 和 虎虎 一起 画 了 很多 张 画 ， 贴 在 公园 和 超市 门口 。'],
+      [10, '画 上面 写着 ： “ 你 的 {pet} 在 我 家 。 ” 下面 是 狮狮 的 电话 。', '一 天 过去 了 ， 两 天 过去 了 ， 没有 人 打电话 。', '狮狮 心里 有点 高兴 ， 又 觉得 这样 想 不 好 。'],
+      [2, '第三天 ， 电话 响 了 。', '一个 小 女孩 和 她 的 爸爸 来 了 。', '{pet} 一 看见 小 女孩 ， 就 跑 了 过去 。'],
+      [5, '小 女孩 哭 了 ， 也 笑 了 。', '她 问 狮狮 ： “ 你 喜欢 它 吗 ？ ”', '狮狮 点点头 ， 说不出 话 来 。'],
+      [10, '爸爸 说 ： “ 每个 星期六 ， 你 都 可以 来 看 它 。 ”', '狮狮 听 了 ， 心里 舒服 多 了 。'],
+      [2, '门 关上 了 ， 家里 很 安静 。', '可是 狮狮 知道 ， 是 他 帮 它 回家 的 。'],
+      [10, '星期六 到 了 ， 狮狮 很 早 就 起床 。', '他 带着 一 张 画 去 小 女孩 家 。', '门 一 开 ， {pet} 就 跑出来 ， 在 他 脚 边 又 跳 又 叫 。', '它 没有 忘记 他 。'],
+    ]],
+    ['坐过站了', 'The wrong station', 2, [
+      [2, '星期六 是 奶奶 的 生日 。', '狮狮 和 虎虎 坐 火车 去 奶奶 家 。', '狮狮 给 奶奶 带 了 {gift} 。'],
+      [10, '火车 要 坐 三 个 小时 。', '虎虎 一 上车 就 开始 吃 东西 。', '他 吃 了 {fruit} ， 喝 了 {drink} ， 然后 就 睡着 了 。'],
+      [10, '狮狮 拿出 一 张 纸 ， 想 给 奶奶 写 几 句 话 。', '他 想 了 很 久 ， 只 写 了 一 句 ： “ 奶奶 ， 我 很 想 你 。 ”'],
+      [5, '狮狮 看着 外面 的 山 和 河 ， 也 慢慢 地 睡着 了 。'],
+      [2, '他们 醒 的 时候 ， 车上 的 人 很 少 了 。', '狮狮 看了看 外面 ： “ 不好 ！ 我们 坐过站 了 ！ ”'],
+      [5, '他们 马上 下车 。', '这 是 一个 很 小 的 车站 ， 天 已经 很 晚 了 。', '下 一 班 火车 明天 早上 才 来 。'],
+      [10, '虎虎 很 害怕 ： “ 我们 怎么办 ？ 我 又 饿 了 。 ”', '“ 别 怕 ， 有 我 呢 。 ” 狮狮 说 。', '其实 他 也 有点 怕 。'],
+      [10, '车站 里 只有 一个 小 灯 。', '他们 坐 在 灯 下面 ， 只有 一 块 饼干 了 。', '虎虎 看了看 饼干 ， 又 看了看 狮狮 ， 然后 把 大 的 那 一半 给 了 他 。', '狮狮 很 吃惊 。', '这 是 他 第一次 看见 虎虎 这样 做 。'],
+      [2, '一 位 开车 的 叔叔 看见 了 他们 。', '叔叔 问 他们 要 去 哪里 ， 然后 开车 送 他们 去 。'],
+      [5, '在 车上 ， 叔叔 说 他 小时候 也 坐过站 ， 那 天 他 走 了 很 久 很 久 的 路 。'],
+      [10, '“ 那 天 我 很 怕 ， ” 叔叔 说 ， “ 可是 现在 想起来 ， 那 是 我 小时候 最 有意思 的 一 天 。 ”', '虎虎 问 ： “ 那 我们 的 今天 也 很 有意思 吗 ？ ”', '大家 都 笑 了 。'],
+      [2, '到 奶奶 家 的 时候 ， 已经 十 点 了 。', '奶奶 一直 在 门口 等 他们 。'],
+      [10, '桌子 上 的 {dish} 还是 热 的 。', '奶奶 说 ： “ 我 热 了 三 次 。 ”'],
+      [2, '奶奶 看见 {gift} ， 很 {happy} 。'],
+      [5, '她 说 ： “ 你们 来 了 ， 就 是 最 好 的 礼物 。 ”'],
+      [2, '虎虎 呢 ？ 虎虎 又 开始 吃 了 。'],
+    ]],
+    ['新同学', 'The new classmate', 1, [
+      [2, '今天 班 里 来 了 一个 新 同学 。', '她 叫 小美 ， 是 从 北京 来 的 。', '小美 不 说话 ， 一个 人 坐 在 后面 。'],
+      [10, '老师 请 大家 欢迎 她 。', '小美 站起来 ， 声音 很 小 ： “ 大家 好 。 ”', '有 人 没 听见 ， 笑 了 。', '小美 的 脸 红 了 。'],
+      [5, '下课 以后 ， 同学们 都 出去 玩 了 。', '小美 还 坐 在 那里 ， 看着 外面 。', '狮狮 想起来 ， 他 第一 天 上学 也 是 这样 。'],
+      [10, '第二 节 课 ， 老师 让 大家 两 个 人 一起 做 练习 。', '别的 同学 很 快 就 找到 了 朋友 ， 只有 小美 一个 人 。', '狮狮 看了看 旁边 的 虎虎 ， 又 看了看 小美 。', '他 想 过去 ， 可是 又 怕 别人 笑 他 。', '最后 ， 他 还是 没有 站起来 。'],
+      [2, '中午 ， 狮狮 拿着 他 的 午饭 走过去 。', '“ 我 有 {dish} ， 你 想 吃 吗 ？ ” 他 问 。'],
+      [5, '小美 看了看 他 ， 又 看了看 {dish} 。', '“ 我 有 {fruit} ， ” 她 说 ， “ 我们 换 吧 。 ”'],
+      [2, '他们 一边 吃 一边 聊天 。', '原来 小美 也 喜欢 {hobby} 。'],
+      [10, '“ 可是 我 {hobby} 不 太 好 。 ” 狮狮 说 。', '小美 笑 了 ： “ 没关系 ， 我 可以 教 你 。 ”', '这 是 她 今天 第一次 笑 。'],
+      [5, '下午 ， 他们 一起 {hobby} 。', '虎虎 看见 了 ， 也 跑过来 一起 玩 。'],
+      [10, '玩 了 一 个 下午 ， 小美 的 话 越来越 多 。', '她 说 她 在 北京 有 一个 很 好 的 朋友 ， 走 的 那 天 两 个 人 都 哭 了 。', '“ 现在 她 有 别的 朋友 了 吗 ？ ” 虎虎 问 。', '小美 想了想 ， 说 ： “ 我 希望 她 有 ， 因为 我 也 有 了 。 ”'],
+      [10, '放学 的 时候 ， 小美 在 狮狮 的 本子 上 写 了 一个 词 ： “ {any} ” 。', '“ 这 是 什么 意思 ？ ” 狮狮 问 。', '“ 明天 告诉 你 ！ ” 小美 说完 就 跑 了 。', '那 天 晚上 ， 狮狮 把 这个 词 看 了 很多 次 。'],
+      [2, '第二天 早上 ， 小美 没有 坐 在 后面 。', '她 坐 在 狮狮 旁边 。'],
+    ]],
+    ['爬山', 'Up the mountain', 2, [
+      [2, '星期天 天气 很 好 ， 狮狮 和 虎虎 去 爬山 。', '虎虎 说 ： “ 我 一定 第一 个 到 山上 ！ ”'],
+      [10, '狮狮 的 包 里 有 {fruit} 、 {dish} 和 两 瓶 水 。', '虎虎 的 包 很 小 。', '“ 你 带 水 了 吗 ？ ” 狮狮 问 。', '“ 带 那么 多 东西 ， 走 得 太 慢 了 。 ” 虎虎 说 。'],
+      [2, '虎虎 跑 得 很 快 ， 很 快 就 看不见 了 。', '狮狮 慢慢 地 走 。'],
+      [5, '路边 有 花 ， 有 鸟 ， 还有 一 只 小 猴子 。', '狮狮 停下来 拍 了 很多 照片 。'],
+      [10, '他 看 得 太 认真 ， 小 猴子 一下子 拿走 了 他 的 帽子 。', '“ 喂 ！ 那 是 我 的 ！ ” 狮狮 大声 叫 。', '猴子 戴着 帽子 ， 坐 在 树 上 看着 他 。', '狮狮 拿出 一 个 {fruit} ， 猴子 想了想 ， 把 帽子 还给 了 他 。'],
+      [2, '走 到 一半 的 时候 ， 他 看见 虎虎 坐 在 一 块 大 石头 上 。', '虎虎 又 累 又 渴 ， 一 步 也 走不动 了 。'],
+      [5, '狮狮 什么 也 没 说 ， 把 水 给 了 他 。', '虎虎 喝 了 很多 水 ， 又 吃 了 {dish} 。'],
+      [10, '“ 对不起 ， ” 虎虎 小声 说 ， “ 你 说 得 对 。 ”', '“ 你 不 是 想 第一 个 到 吗 ？ 快 走 吧 。 ” 狮狮 笑着 说 。', '虎虎 想了想 ， 摇摇头 。'],
+      [10, '虎虎 说 ， 他 什么 都 想 得 第一 ， 是 因为 怕 别人 觉得 他 不行 。', '狮狮 听 了 ， 很 久 没 说话 。', '“ 在 我 这里 ， 你 不 用 得 第一 。 ” 他 说 。'],
+      [2, '“ 我们 一起 走 吧 。 ” 虎虎 说 。', '下午 四 点 ， 他们 一起 到 了 山上 。', '太阳 慢慢 下山 ， 天 是 红色 的 ， 非常 漂亮 。'],
+      [10, '虎虎 看 了 很 久 ， 说 ： “ 如果 我 一个 人 跑上来 ， 就 没有 人 和 我 一起 看 了 。 ”'],
+      [5, '狮狮 拿出 手机 ， 给 两 个 人 照 了 一 张 相 。'],
+      [2, '那 张 照片 现在 还 在 狮狮 的 桌子 上 。'],
+    ]],
+    ['忘了带钱', 'Dinner without money', 2, [
+      [2, '晚上 ， 狮狮 请 小美 去 饭店 吃饭 。', '小美 帮过 他 很多 次 ， 他 想 谢谢 她 。'],
+      [5, '他 选 了 一 家 很 好 的 饭店 ， 出门 以前 看 了 很 久 镜子 ， 还 换 了 两 次 衣服 。'],
+      [5, '狮狮 说 ： “ 今天 你 想 吃 什么 ， 就 吃 什么 ！ ”'],
+      [2, '他们 点 了 {dish} 、 {dish2} 和 {drink} 。'],
+      [10, '{dish} 很 香 ， {dish2} 也 很 好吃 。', '小美 说起 她 小时候 的 事 ， 狮狮 听 得 很 认真 。', '他 希望 这 顿 饭 吃 得 很 慢 很 慢 。'],
+      [10, '“ 你 今天 很 不 一样 。 ” 小美 说 。', '“ 哪里 不 一样 ？ ”', '“ 你 一直 在 笑 。 ”', '狮狮 不 知道 说 什么 ， 只好 又 笑了笑 。'],
+      [2, '吃完 以后 ， 服务员 过来 说 ： “ 一共 三百 块 。 ”', '狮狮 找 他 的 钱包 ， 找不到 ！', '钱包 在 家里 的 桌子 上 。'],
+      [5, '他 的 脸 一下子 热 了 。', '手机 呢 ？ 手机 也 没电 了 。', '“ 怎么办 ？ ” 他 想 ， “ 小美 会 怎么 看 我 ？ ”'],
+      [10, '他 对 小美 说 ： “ 你 等 一下 。 ” 然后 去 找 老板 。', '“ 老板 ， 我 忘 了 带 钱 。 我 可以 帮 你 洗 盘子 吗 ？ ”', '老板 看 了 他 很 久 ， 说 ： “ 盘子 很 多 啊 。 ”'],
+      [10, '老板 带 他 到 后面 ， 那里 的 盘子 像 山 一样 高 。', '狮狮 穿上 一 件 很 大 的 衣服 ， 开始 洗 。', '水 很 热 ， 盘子 很多 ， 不 到 十 分钟 ， 一个 盘子 就 掉 在 地上 ， 坏 了 。', '老板 看了看 地上 ， 又 看了看 他 ， 说 ： “ 现在 你 要 洗 两 个 小时 了 。 ”'],
+      [2, '小美 看见 他 的 样子 ， 笑 得 停不下来 。', '她 给 了 钱 ， 说 ： “ 下次 还是 你 请 。 ”'],
+      [5, '回家 的 路 上 ， 狮狮 一直 说 对不起 。', '“ 没事 ， ” 小美 说 ， “ 我 今天 很 开心 。 ”'],
+      [10, '“ 我 看见 盘子 掉 在 地上 了 。 ” 小美 又 说 。', '“ 那 时候 我 想 ， 这个 人 为了 请 我 吃饭 ， 什么 都 愿意 做 。 ”', '狮狮 不 知道 说 什么 ， 脸 又 热 了 。'],
+      [2, '狮狮 想 ： 下次 出门 以前 ， 第一 件 事 就 是 看看 钱包 。'],
+    ]],
+    ['大比赛', 'The big contest', 3, [
+      [2, '学校 下个 月 有 一个 比赛 。', '狮狮 决定 参加 ， 可是 他 还 不 会 {hobby} 。', '虎虎 听 了 ， 笑着 说 ： “ 你 ？ 不 可能 吧 ！ ”'],
+      [5, '狮狮 很 生气 ， 但是 什么 也 没 说 。', '他 请 小美 教 他 。', '小美 说 ： “ 可以 ， 不过 你 每天 都 要 练习 。 ”'],
+      [10, '开始 练习 以前 ， 小美 问 他 ： “ 你 为什么 想 参加 ？ 因为 虎虎 笑 你 吗 ？ ”', '狮狮 想了想 ： “ 开始 是 。 可是 现在 我 想 知道 ， 我 到底 行不行 。 ”', '小美 点点头 ： “ 好 ， 那 我们 开始 。 ”'],
+      [2, '第一 天 ， 他 做 得 很 不 好 。', '第二 天 ， 还是 很 不 好 。'],
+      [10, '第七 天 ， 他 不 想 练习 了 。', '“ 也许 虎虎 说 得 对 ， ” 他 说 ， “ 我 学不会 。 ”', '小美 没有 回答 。', '她 拿出 手机 ， 给 他 看 第一 天 的 样子 。', '狮狮 看着 看着 就 笑 了 ： 原来 他 已经 进步 了 那么 多 。'],
+      [10, '小美 还 告诉 他 一 件 事 。', '她 以前 学 东西 的 时候 ， 也 哭 过 很多 次 。', '“ 觉得 难 的 时候 ， 不 是 你 不行 ， ” 她 说 ， “ 是 你 正在 变 好 。 ”'],
+      [2, '他 每天 早上 练习 ， 晚上 也 练习 。'],
+      [5, '有时候 他 很 累 ， 有时候 他 想 放弃 ， 但是 第二天 他 还是 去 了 。'],
+      [10, '比赛 前 一 天 晚上 ， 他 紧张 得 睡不着 。', '虎虎 发来 一 条 短信 ： “ 明天 我 去 看 你 。 别 紧张 啊 。 ”'],
+      [2, '比赛 那 天 ， 狮狮 很 紧张 ， 心 跳 得 很 快 。', '他 没有 得 第一名 ， 只 得 了 第三名 。'],
+      [5, '可是 他 比 任何 时候 都 高兴 。'],
+      [10, '他 抬头 一 看 ， 妈妈 、 爸爸 和 小美 都 站 在 那里 ， 大声 叫 他 的 名字 。', '那 一个 月 的 早上 和 晚上 ， 一下子 都 很 值得 。'],
+      [2, '虎虎 走过来 ， 不好意思 地 问 ： “ 你 能 不 能 教 我 ？ ”', '狮狮 想了想 ， 说 ： “ 可以 ， 不过 你 每天 都 要 练习 。 ”'],
+    ]],
+    ['感冒了', 'Shi Shi has a cold', 3, [
+      [2, '星期六 本来 要 和 朋友们 去 看 电影 ， 可是 狮狮 感冒 了 。', '他 头 疼 ， 发烧 ， 什么 都 不 想 吃 。'],
+      [10, '他 给 虎虎 发 短信 ： “ 对不起 ， 我 今天 去不了 。 你们 好好 玩 。 ”', '然后 他 一个 人 躺 在 床上 ， 觉得 很 无聊 ， 也 有点 难过 。', '外面 天气 那么 好 ， 大家 一定 很 开心 。'],
+      [2, '中午 ， 门 响 了 。', '虎虎 和 小美 站 在 门口 。'],
+      [5, '“ 你们 不 是 去 看 电影 吗 ？ ” 狮狮 问 。', '“ 电影 什么时候 都 可以 看 ， ” 小美 说 ， “ 朋友 生病 了 ， 不能 等 。 ”'],
+      [10, '小美 带来 了 药 ， 虎虎 带来 了 {fruit} 。', '虎虎 说 他 会 照顾 病人 ， 然后 自己 把 {fruit} 吃 了 一半 。'],
+      [10, '小美 看了看 他 的 房间 ， 打开 窗户 ， 又 把 地上 的 衣服 拿走 。', '“ 你 平时 也 这样 吗 ？ ” 她 问 。', '“ 平时 更 乱 。 ” 虎虎 说 。', '“ 你 不要 说话 ！ ”'],
+      [2, '虎虎 说 ： “ 我 给 你 做 汤 ！ ”'],
+      [5, '厨房 里 很 快 传来 很 大 的 声音 。', '“ 没事 没事 ！ ” 虎虎 大声 说 。', '半 个 小时 以后 ， 他 拿出 一 碗 很 奇怪 的 汤 。'],
+      [10, '汤 里 有 面条 ， 有 鸡蛋 ， 好像 还有 {fruit} 。', '狮狮 闭着 眼睛 喝 了 一 口 ， 没想到 还 不错 。'],
+      [10, '喝完 汤 ， 虎虎 说 ： “ 上次 我 生病 ， 你 也 来 看 我 ， 还 记得 吗 ？ ”', '狮狮 早就 忘 了 。', '“ 我 没 忘 。 ” 虎虎 说 ， “ 那 天 你 在 我 家 坐 了 一 个 下午 。 ”'],
+      [2, '下午 ， 他们 在家 看 电影 。', '看 到 一半 ， 狮狮 就 睡着 了 。', '他 醒 的 时候 ， 身上 多 了 一 件 衣服 ， 桌子 上 有 一 杯 热水 。'],
+      [5, '旁边 还有 一 张 纸 ： “ 快 点 好起来 ， 下个 星期 我们 一起 去 {town} 。 ”'],
+      [2, '狮狮 觉得 ， 这 场 病 也 不 是 那么 坏 。'],
+    ]],
   ];
-  Object.assign(home, { 那里: 'there', 找: 'to look for; to visit', 新: 'new', '，': '', '。': '' });
-  /* Chinese New Year: one story told in order, ten scenes. NY_LEN: the scenes a 2, 5 and 10 minute story takes.
+  /* Chinese New Year: one story told in order, ten paragraphs, cut to length the same way.
      Only the food and Shi Shi's mood change with your words; {zodiac} is the year's animal (NY_YEARS) */
-  const NY = [
-    ['春节 快 到 了 。', '今年 是 {zodiac} 。', '狮狮 和 妈妈 一起 打扫 房间 。', '房间 很 干净 ， 妈妈 很 高兴 。'],
-    ['早上 ， 狮狮 和 爸爸 去 超市 。', '超市 里 人 很 多 。', '他们 买 了 {food} 、 {food2} 和 灯笼 。', '灯笼 是 红色 的 ， 很 漂亮 。'],
-    ['下午 ， 狮狮 和 爷爷 一起 贴 春联 。', '春联 是 红色 的 ， 上面 有 汉字 。', '门 上 还有 一个 “ 福 ” 字 。', '爷爷 说 ： “ 福 是 幸福 的 意思 。 ”'],
-    ['奶奶 教 狮狮 包 饺子 。', '开始 很 难 ， 狮狮 的 饺子 不 好看 。', '奶奶 笑 了 ， 她 说 ： “ 没关系 ， 很 好吃 ！ ”', '后来 ， 狮狮 包 了 很多 饺子 。'],
-    ['除夕 晚上 ， 全家 一起 吃 年夜饭 。', '桌子 上 有 饺子 、 鱼 和 {feast} 。', '妈妈 说 ： “ 过年 要 吃 鱼 ， 年年有余 ！ ”', '年夜饭 很 好吃 ， 大家 都 很 开心 。'],
-    ['吃饭 以后 ， 大家 一起 看 电视 。', '狮狮 有点 困 ， 但是 他 不 想 睡觉 。', '十二点 ， 外面 有 很多 烟花 。', '大家 一起 说 ： “ 新年 快乐 ！ ”'],
-    ['第二天 早上 ， 狮狮 穿 上 了 新 衣服 。', '他 对 爷爷 奶奶 说 ： “ 恭喜发财 ！ ”', '爷爷 奶奶 给 了 他 一个 红包 。', '狮狮 说 ： “ 谢谢 爷爷 ， 谢谢 奶奶 ！ ”'],
-    ['后来 ， 狮狮 去 朋友 家 拜年 。', '他 带 了 一些 水果 。', '朋友 说 ： “ 过年 好 ！ 请 进 ！ ”', '他们 一起 喝 茶 ， 吃 糖 ， 聊天 。'],
-    ['下午 ， 街 上 有 舞狮 。', '两 只 大 狮子 在 跳舞 。', '狮狮 也 跟 他们 一起 跳舞 。', '大家 都 说 ： “ 小 狮子 跳 得 真 好 ！ ”'],
-    ['春节 的 最后 一天 是 元宵节 。', '晚上 ， 街 上 有 很多 灯笼 ， 真 漂亮 。', '狮狮 吃 了 一碗 汤圆 ， 汤圆 很 甜 。', '他 说 ： “ 我 喜欢 过年 ！ 明年 再见 ！ ”'],
-  ].map(l => [NY_T[0], NY_T[1], l]);
+  const NY = [NY_T[0], NY_T[1], 1, [
+    [10, '春节 快 到 了 。', '今年 是 {zodiac} 。', '狮狮 和 妈妈 一起 打扫 房间 。', '房间 很 干净 ， 妈妈 很 高兴 。'],
+    [10, '早上 ， 狮狮 和 爸爸 去 超市 。', '超市 里 人 很 多 。', '他们 买 了 {food} 、 {food2} 和 灯笼 。', '灯笼 是 红色 的 ， 很 漂亮 。'],
+    [5, '下午 ， 狮狮 和 爷爷 一起 贴 春联 。', '春联 是 红色 的 ， 上面 有 汉字 。', '门 上 还有 一个 “ 福 ” 字 。', '爷爷 说 ： “ 福 是 幸福 的 意思 。 ”'],
+    [5, '奶奶 教 狮狮 包 饺子 。', '开始 很 难 ， 狮狮 的 饺子 不 好看 。', '奶奶 笑 了 ， 她 说 ： “ 没关系 ， 很 好吃 ！ ”', '后来 ， 狮狮 包 了 很多 饺子 。'],
+    [2, '除夕 晚上 ， 全家 一起 吃 年夜饭 。', '桌子 上 有 饺子 、 鱼 和 {feast} 。', '妈妈 说 ： “ 过年 要 吃 鱼 ， 年年有余 ！ ”', '年夜饭 很 好吃 ， 大家 都 很 开心 。'],
+    [2, '吃饭 以后 ， 大家 一起 看 电视 。', '狮狮 有点 困 ， 但是 他 不 想 睡觉 。', '十二点 ， 外面 有 很多 烟花 。', '大家 一起 说 ： “ 新年 快乐 ！ ”'],
+    [5, '第二天 早上 ， 狮狮 穿上 了 新 衣服 。', '他 对 爷爷 奶奶 说 ： “ 恭喜发财 ！ ”', '爷爷 奶奶 给 了 他 一个 红包 。', '狮狮 说 ： “ 谢谢 爷爷 ， 谢谢 奶奶 ！ ”'],
+    [10, '后来 ， 狮狮 去 朋友 家 拜年 。', '他 带 了 一些 水果 。', '朋友 说 ： “ 过年 好 ！ 请 进 ！ ”', '他们 一起 喝 茶 ， 吃 糖 ， 聊天 。'],
+    [10, '下午 ， 街上 有 舞狮 。', '两 只 大 狮子 在 跳舞 。', '狮狮 也 跟 他们 一起 跳舞 。', '大家 都 说 ： “ 小 狮子 跳 得 真 好 ！ ”'],
+    [10, '春节 的 最后 一天 是 元宵节 。', '晚上 ， 街上 有 很多 灯笼 ， 真 漂亮 。', '狮狮 吃 了 一碗 汤圆 ， 汤圆 很 甜 。', '他 说 ： “ 我 喜欢 过年 ！ 明年 再见 ！ ”'],
+  ]];
   cat.feast = ['菜', '牛肉', '羊肉', '鸡肉', '豆腐', '烤鸭', '火锅'];   // what goes on the New Year's Eve table
   Object.assign(gloss, { 春节: 'Chinese New Year; Spring Festival', 春联: 'New Year couplets', 福: 'good fortune', 年夜饭: "New Year's Eve dinner",
     年年有余: 'plenty every year (余 sounds like 鱼, fish)', 恭喜发财: 'wishing you wealth', 舞狮: 'lion dance', 汤圆: 'sweet rice balls in soup', 元宵节: 'Lantern Festival', 狮子: 'lion',
@@ -10463,6 +10637,10 @@ const RL = (() => {
   Object.assign(home, { 贴: 'to put up; to stick', 包: 'to wrap; to make (dumplings)', 到: 'to arrive', 字: 'character', 全家: 'the whole family', 上面: 'on it', 第二天: 'the next day', 十二点: "twelve o'clock",
     一天: 'day', 一碗: 'one bowl of', 一些: 'some', 进: 'to come in', 得: '(how it is done)', 对: 'to; towards', 跟: 'with', 穿: 'to wear', 两: 'two', 她: 'she', 跳: 'to dance; to jump', 门: 'door',
     除夕: "New Year's Eve", 过年: 'to celebrate New Year', 红包: 'red envelope', 拜年: 'to pay a New Year visit', 困: 'sleepy', 糖: 'sweets', 没关系: "it's OK", 意思: 'meaning', 吃饭: 'to eat (a meal)', 烟花: 'fireworks' });
+  Object.assign(home, { 虎虎: 'Hu Hu (the tiger)', 小美: 'Xiao Mei (a friend)', 小雨: 'Little Rain (a name)' });
+  Object.assign(gloss, Object.fromEntries(('星期五 Friday|找到 to find|老奶奶 old lady|拿出 to take out|送给 to give to|下个 next|钱包 wallet|想要 to want|大雨 heavy rain|老爷爷 old man|慢慢 slowly|一会儿 a while|女孩子 girl|拿来 to bring|杯 cup of|下雨天 rainy day|二十 twenty|话 words|关上 to close|站起来 to stand up|同学们 the classmates|瓶 bottle of|下山 to go down; to set|相 photo|一下子 all at once|没电 out of battery|第七 seventh|有时候 sometimes|第一名 first place|第三名 third place|朋友们 friends|什么时候 when; any time|不能 cannot|带来 to bring|大声 loudly|没想到 did not expect|过生日 to have a birthday|袜子 socks|小时候 as a child|碰到 to knock into|留着 to keep for someone|外婆 grandma (mum\'s mum)|待着 to stay|忘记 to forget|卡片 card|分成 to split into|吃惊 surprised|别的 other|还给 to give back|喂 hey|不行 not good enough|行不行 can do it or not|打破 to break|只好 can only|愿意 willing|到底 after all|抬头 to look up|值得 worth it|拿走 to take away|早就 long ago|上次 last time|热水 hot water|五十 fifty|三百 three hundred|公共汽车 bus|越来越 more and more').split('|').map(x => { const i = x.indexOf(' '); return [x.slice(0, i), x.slice(i + 1)]; })));
+  // forms of a word already in the story (看了看, 走过来): a meaning on tap, never a new word to learn
+  Object.assign(home, Object.fromEntries(('看着 looking at|想了想 thought about it|到家 to get home|吃完 to finish eating|点点头 to nod|脸上 on the face|第一 first|第二 second|第三 third|不见了 gone missing|坐下 to sit down|笑着 smiling|说完 to finish saying|下起 to start falling|跑进 to run into|拿住 to take hold of|看完 to finish reading|做过 have made|家里 at home|回到 to get back to|看起来 it looks|地上 on the floor|走过来 to walk over|闻了闻 had a sniff|小声 in a small voice|吃过 have eaten|身上 on its body|抱起来 to pick up in your arms|夜里 in the night|第三天 the third day|说不出 unable to say|上车 to get on|睡着 to fall asleep|车上 on board|不好 oh no; not good|坐过站 to ride past your stop|下车 to get off|想起来 to remember|拿着 holding|走过去 to walk over|跑过来 to run over|山上 on the mountain|看不见 out of sight|停下来 to stop|走不动 too tired to walk|摇摇头 to shake your head|跑上来 to run up|帮过 has helped|说起 to start talking about|找不到 cannot find|停不下来 cannot stop|看看 to have a look|学不会 cannot learn it|睡不着 cannot sleep|发来 to send over|去不了 cannot go|床上 in bed|传来 to be heard|闭着 keeping closed|好起来 to get better|穿上 to put on|街上 in the street|尝尝 to have a taste|笑了笑 gave a smile|跑出来 to run out|写给 to write to|戴着 wearing|喝完 to finish drinking').split('|').map(x => { const i = x.indexOf(' '); return [x.slice(0, i), x.slice(i + 1)]; })));
   return { cat, gloss, home, T, NY };
 })();
 
@@ -10470,16 +10648,12 @@ const READ_PUNCT = /^[，。！？：、“”"'…（）]+$/;
 /* One story at a time. The story you are reading stays (db.readCur) until you finish it. Finishing offers the
    story's new words for your word bank, then files the story under its HSK level in db.readDone (newest first).
    Stories keep only their words; pinyin is worked out when they are shown. */
-/* 3.45.127: the length is asked as time. One scene (about four short sentences) is about a minute of reading for a
-   learner, so a 2-minute story strings 2 scenes together, a 5-minute one 5 and a 10-minute one 10 */
+/* 3.45.127: the length is asked as time. 3.45.416: a length is how much of one story you get (see RL.T), 10 minutes on
+   two pages */
 const READ_MINS = [2, 5, 10];
-const readLen = () => !isPlus() ? READ_MINS[0] : READ_MINS.includes(db.prefs.readMin) ? db.prefs.readMin : READ_MINS[0];   // 3.45.249: Free reads 2 minutes   // scenes in a story = its minutes
-const READ_WHEN = new Set(['今天', '周末', '星期六', '早上', '明天', '今年', '晚上', '下午', '后来']);
-/* len: how many scenes the story strings together, one after the other, with the same people and pets in each (the
-   friend who comes to the park is the one at the restaurant later), and 后来 (later) leading into each new scene that
-   does not start with a time of its own. The story keeps the len it was made for (it can come out a scene or two
-   short when no words are left to fill a scene). first: the scene to start with (the cover's length picker keeps the
-   story you were looking at and makes it longer or shorter). br: where each later scene starts, by sentence */
+const readLen = () => !isPlus() ? READ_MINS[0] : READ_MINS.includes(db.prefs.readMin) ? db.prefs.readMin : READ_MINS[0];   // 3.45.249: Free reads 2 minutes
+/* skip: a title not to pick. o.first: the story to make (the cover's length picker keeps the story you were looking at and
+   makes it longer or shorter). br: the sentence each later paragraph starts at; pg: the sentence page two starts at */
 function makeStory(skip, o = {}) {
   const len = o.len || readLen();
   /* the New Year story: first in its season, until you finish it or ask for a different one; later only now and then */
@@ -10487,104 +10661,88 @@ function makeStory(skip, o = {}) {
   const ny = !!N && skip !== NY_T[0] && (o.first ? o.first === NY_T[0] : db.nyDone !== N[0] || (!db.readDone.some(s => s.zh === NY_T[0] && s.done > Date.now() - 60 * 864e5) && Math.random() < .2));
   const bank = db.bank, inBank = new Set(bank.map(w => w.hanzi)), done = {}, my = Math.min(7, db.prefs.level || 1);
   for (const s of db.readDone) done[s.zh] = (done[s.zh] || 0) + 1;
+  const proven = new Set(bank.filter(w => w.pf?.at).map(w => w.hanzi)), lately = new Set(db.readDone.slice(0, 4).flatMap(s => s.lines.flat()));
+  const far = h => { const l = S.H?.byHz.get(h)?.lv; return !S.H ? 0 : !l ? 1 : Math.max(0, l - my - 1); };
   const pick = (kind, taken) => {
-    const pool = kind === 'any' ? shuffle(bank.map(w => w.hanzi)) : shuffle(RL.cat[kind] || []);
-    const h = pool.find(h => (kind === 'any' || inBank.has(h)) && !taken.has(h));
-    if (h) return { h, mine: true };
+    const pool = kind === 'any' ? bank.map(w => w.hanzi) : RL.cat[kind] || [];
+    // your words first: the ones you have proven, and not the ones the last stories used
+    const mine = pool.filter(h => (kind === 'any' || inBank.has(h)) && !taken.has(h))
+      .map(h => [(lately.has(h) ? 1 : 0) + (proven.has(h) ? 0 : .5) + Math.random() * .8, h]).sort((a, b) => a[0] - b[0]);
+    if (mine.length) return { h: mine[0][1], mine: true };
     // none of your words fits: a new word near your own level (an HSK 1 learner is not handed an HSK 4 word)
-    const far = h => { const l = S.H?.byHz.get(h)?.lv; return !S.H ? 0 : !l ? 1 : Math.max(0, l - my - 1); };
-    const fb = pool.filter(h => !taken.has(h)).sort((a, b) => far(a) - far(b))[0];
+    const fb = shuffle(kind === 'any' ? [...RL.cat.thing] : [...pool]).filter(h => !taken.has(h)).sort((a, b) => far(a) - far(b))[0];
     return fb ? { h: fb, mine: false } : null;
   };
-  const fillTpl = (tpl, taken, keep = {}) => {   // keep: the people and pets already in the story, who stay the same
-    const slots = new Set(), fill = {};
-    for (const line of tpl[2]) for (const m of line.matchAll(/\{(\w+)\}/g)) slots.add(m[1]);
-    let mine = 0;
-    for (const s of slots) {
+  const cut = tpl => tpl[3].filter(p => p[0] <= len).map(p => p.slice(1).map(l => l.split(' ')));   // the paragraphs of this length
+  const gap = /^\{(\w+)\}$/;
+  const fillTpl = (pars, keep = {}) => {
+    const all = pars.flat(2), taken = new Set(all.filter(t => !gap.test(t))), fill = {};   // a gap never repeats a word the story already says
+    let mine = 0, n = 0;
+    for (const t of all) {
+      const s = gap.exec(t)?.[1]; if (!s || fill[s]) continue; n++;
       if (keep[s]) { fill[s] = keep[s]; mine++; continue; }
       const r = pick(s.replace(/\d+$/, ''), taken); if (!r) return null;
       fill[s] = r.h; taken.add(r.h); if (r.mine) mine++;
     }
-    return { fill, mine, n: slots.size };
+    return { fill, mine, n, taken };
   };
-  const ranked = ny ? (NY_LEN[len] || NY_LEN[2]).map(i => ({ tpl: RL.NY[i] })) : RL.T.filter(t => t[0] !== skip || t[0] === o.first).map(tpl => {
-    const f = fillTpl(tpl, new Set()); if (!f) return null;
+  let tpl = ny ? RL.NY : null;
+  if (!tpl) {
     // stories you have not finished yet come first (they are new books for your shelf), then the ones you can read best:
-    // your own words in the gaps, and how many of the story's fixed words you know
-    const fixed = [...new Set(tpl[2].join(' ').split(' ').filter(t => t[0] !== '{' && !READ_PUNCT.test(t) && t !== '狮狮'))];
-    const cover = fixed.filter(h => knowsTok(inBank, h)).length / Math.max(1, fixed.length);
-    return { tpl, score: (tpl[0] === o.first ? 99 : 0) + f.mine / Math.max(1, f.n) + cover * .6 + Math.random() * 0.35 - 2 * (done[tpl[0]] || 0) };
-  }).filter(Boolean).sort((a, b) => b.score - a.score);
-  if (!ranked.length) return null;
-  const taken = new Set(ny ? ranked.flatMap(r => r.tpl[2].join(' ').split(' ')) : []), keep = ny ? { zodiac: N[3] } : {}, parts = [];   // New Year: no gap repeats a food the story already names
-  for (const { tpl } of ranked) {
-    if (parts.length >= len) break;
-    const f = fillTpl(tpl, taken, keep); if (!f) continue;
-    for (const [k, h] of Object.entries(f.fill)) if (/^(person|animal)/.test(k)) keep[k] = h;
-    parts.push({ tpl, fill: f.fill });
+    // how many of the story's own words you know, a level near yours, and your words in its gaps
+    const ranked = RL.T.filter(t => t[0] !== skip || t[0] === o.first).map(t => {
+      const fixed = [...new Set(cut(t).flat(2).filter(x => !gap.test(x) && !READ_PUNCT.test(x) && x !== '狮狮'))];
+      const cover = fixed.filter(h => knowsTok(inBank, h)).length / Math.max(1, fixed.length);
+      return { t, score: (t[0] === o.first ? 99 : 0) + cover * 1.2 - Math.abs(t[2] - Math.min(3, my)) * .25 + Math.random() * .4 - 2 * (done[t[0]] || 0) };
+    }).sort((a, b) => b.score - a.score);
+    tpl = ranked[0]?.t;
   }
+  const pars = tpl && cut(tpl), f = pars && fillTpl(pars, ny ? { zodiac: N[3] } : {}); if (!f) return null;
+  const { fill, taken } = f, learn = [];
   const build = () => {
     const lines = [], br = [];
-    for (const P of parts) {
-      const { tpl, fill } = P, ls = tpl[2].map(line => line.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => fill[s])));
-      if (lines.length) { br.push(lines.length); if (!ny && !tpl[2][0].startsWith('{time}') && !READ_WHEN.has(ls[0][0])) ls[0] = ['后来', '，', ...ls[0]]; }
-      if (P.learn) ls.push(['狮狮', '还', '学', '了', '一个', '新', '词', '：', '“', P.learn, '”', '。']);
-      lines.push(...ls);
-    }
+    for (const p of pars) { if (lines.length) br.push(lines.length); lines.push(...p.map(l => l.map(t => t.replace(gap, (_, s) => fill[s])))); }
+    if (learn.length) { br.push(lines.length); lines.push(['后来', '，', '狮狮', '在', '本子', '上', '写', '了', '新', '词', '：', ...learn.flatMap((w, i) => [...(i ? ['、'] : []), '“', w, '”']), '。']); }
     return { lines, br };
   };
-  /* 3.45.199 (ilkem: "I read 7 stories without a single new word"): with a big word bank every gap found a word you
-     know, so a story could teach nothing. Now every story has at least one new word (a word not in your word bank),
-     a 5-minute story two and a 10-minute story three. When the story falls short, a gap in a scene that has none
-     yet gets a new word near your level instead of one of yours, spread over the story. The people and pets keep
-     their words (they are the same in every scene), and {any} stays yours (狮狮's notebook lists words he knows) */
+  /* 3.45.199 (ilkem: "I read 7 stories without a single new word"): every story has at least one new word (a word not in
+     your word bank), a 5-minute story two and a 10-minute story three. When a story falls short, a gap gets a new word near
+     your level instead of one of yours; {any} stays yours */
   const want = len >= 10 ? 3 : len >= 5 ? 2 : 1;
   const isNew = h => !READ_PUNCT.test(h) && !inBank.has(h) && !!(S.H?.byHz.get(h) || RL.gloss[h]);
-  const newIn = ls => new Set(ls.flat().filter(isNew));
-  let got = newIn(build().lines).size;
-  if (got < want && bank.length) {
-    const far = h => { const l = S.H?.byHz.get(h)?.lv; return !S.H ? 0 : !l ? 1 : Math.max(0, l - my - 1); };
-    const n = parts.length, order = [...new Set([...Array(want)].map((_, k) => Math.floor((k * n) / want)).concat([...Array(n).keys()]))];   // spread: scene 1, then halfway, ...
-    for (const i of order) {
-      if (got >= want) break;
-      const P = parts[i], sceneLines = P.tpl[2].map(line => line.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => P.fill[s])));
-      if (newIn(sceneLines).size) continue;   // this scene already teaches a word: put the next one in another scene
-      let best = null;
-      for (const [slot, h] of shuffle(Object.entries(P.fill))) {
-        if (/^(person|animal|any|zodiac)/.test(slot) || isNew(h)) continue;
-        const c = shuffle(RL.cat[slot.replace(/\d+$/, '')] || []).filter(w => isNew(w) && !taken.has(w)).sort((a, b) => far(a) - far(b))[0];
-        if (c && (!best || far(c) < far(best.c))) best = { slot, c };
-      }
-      if (!best) continue;
-      taken.add(best.c); P.fill = { ...P.fill, [best.slot]: best.c };
-      got = newIn(build().lines).size;
+  const newCount = () => new Set(build().lines.flat().filter(isNew)).size;
+  if (bank.length) {
+    for (const [slot, h] of shuffle(Object.entries(fill))) {
+      if (newCount() >= want) break;
+      if (/^(any|zodiac)/.test(slot) || isNew(h)) continue;
+      const c = shuffle([...(RL.cat[slot.replace(/\d+$/, '')] || [])]).filter(w => isNew(w) && !taken.has(w)).sort((a, b) => far(a) - far(b))[0];
+      if (c) { fill[slot] = c; taken.add(c); }
     }
-    /* you already know every word that fits the gaps: 狮狮 learns a word of his own, a word from the HSK list at your
-       level (or the next one up) that is not in your word bank yet, one line at the end of a scene */
-    for (const k of order) {
-      if (got >= want || !S.H) break;
-      const P = parts[k];
-      if (P.learn || newIn(P.tpl[2].map(l => l.split(' ').map(t => t.replace(/^\{(\w+)\}$/, (_, s) => P.fill[s])))).size) continue;   // one new word a scene
-      let w = null;
-      for (const l of [my, my + 1, my + 2, my - 1, my + 3, my + 4, my + 5].filter(l => l >= 1 && l <= 7)) {
-        const c = (S.H.levels[l] || []).filter(r => !inBank.has(r.h) && !taken.has(r.h) && !READ_PUNCT.test(r.h));
-        if (c.length) { w = c[Math.floor(Math.random() * c.length)].h; break; }
+    // you already know every word that fits the gaps: 狮狮 writes down words from the HSK list at your level (or the next one up)
+    for (const l of [my, my + 1, my + 2, my - 1, my + 3, my + 4, my + 5].filter(l => l >= 1 && l <= 7)) {
+      if (!S.H || newCount() >= want) break;
+      for (const r of shuffle([...(S.H.levels[l] || [])])) {
+        if (newCount() >= want) break;
+        if (!inBank.has(r.h) && !taken.has(r.h) && !READ_PUNCT.test(r.h)) { taken.add(r.h); learn.push(r.h); }
       }
-      if (!w) break;
-      taken.add(w); P.learn = w; got = newIn(build().lines).size;
     }
   }
-  const { lines, br } = build(), first = parts[0].tpl;
-  return { id: uid(), zh: first[0], en: first[1], started: Date.now(), len, nw: S.H ? 1 : 0, lines, ...(br.length ? { br, parts: parts.map(p => p.tpl[0]) } : {}) };
+  const { lines, br } = build();
+  // the longest length is two pages: page two starts with the paragraph nearest the middle
+  let pg = 0;
+  if (len >= 10) { const at = i => lines.slice(0, i).join('').length, mid = at(lines.length) / 2; pg = br.reduce((a, b) => Math.abs(at(b) - mid) < Math.abs(at(a) - mid) ? b : a, br[0]); }
+  return { id: uid(), v: 2, zh: tpl[0], en: tpl[1], started: Date.now(), len, nw: S.H ? 1 : 0, lines, br, ...(pg ? { pg } : {}) };
 }
-/* per word: pinyin read in its sentence (so 一, 不 and other many-sound characters come out right) and its meaning */
+/* per word: pinyin read in its sentence (so 一, 不 and other many-sound characters come out right) and its meaning.
+   PY_STORY: the words pinyin-pro reads wrong in the stories. 得 is de after a verb (走得快), dé before 第 and 了 (得第一) */
+const PY_STORY = { 地: 'de', 为了: 'wèi le', 看了看: 'kàn le kàn', 相: 'xiàng', 闭着: 'bì zhe', 还给: 'huán gěi', 待着: 'dāi zhe', 切: 'qiē', 教: 'jiāo' };
 function readTokens(toks) {
   let py = [];
   try { py = pinyinPro.pinyin(toks.join(''), { type: 'array' }); } catch (_) {}
   let i = 0;
-  return toks.map(h => {
+  return toks.map((h, k) => {
     const n = [...h].length, p = READ_PUNCT.test(h) ? '' : py.slice(i, i + n).join(' ').replace(/(?<=\S) ér$/, n > 1 && h.endsWith('儿') ? 'r' : ' ér');   // 一点儿 yì diǎnr
-    i += n; return { h, p };
+    i += n; return { h, p: h === '得' ? /^[第了]/.test(toks[k + 1] || '') ? 'dé' : 'de' : PY_STORY[h] || p };
   });
 }
 const readTok = new WeakMap();
@@ -10623,6 +10781,11 @@ function readMeaning(h) {
 function readStory() {
   if (S.readId) return db.readDone.find(s => s.id === S.readId) || null;
   if (!db.readCur) { db.readCur = makeStory(); save(); }
+  // 3.45.416: a waiting story of the old four-line kind is made again as a whole story (one you have open stays as it is)
+  else if (!db.readCur.opened && db.readCur.v !== 2) {
+    const was = db.readCur.zh, n = makeStory();
+    if (n) { if (db.free?.storyAt === was) db.free.storyAt = n.zh; db.readCur = n; save(); }   // Free: the story you had stays your free one
+  }
   // New Year is here: its story takes the place of one still waiting on the cover; once the season is over an unopened one makes way
   else if (!db.readCur.opened && (db.readCur.zh === NY_T[0] ? !nyNow() : nyDue())) { db.readCur = makeStory() || db.readCur; save(); }
   // a waiting story made before 3.45.199 with no new word in it: made again by the new-word rule (checked once the HSK lists are in)
@@ -10643,16 +10806,21 @@ function StoryBar(act) {
       <button class="aa-btn" data-act="read-aa" aria-label="Text size: tap for the next size">A<small>a</small></button>
       <button class="rd-py" data-act="read-py" role="switch" aria-checked="${on}"><span class="py-glyph">${ZH.jp ? '粵' : '拼'}</span>${PYN()}<span class="switch${on ? ' on' : ''}"></span></button></header>`;
 }
-function StoryCard(s, foot) {
+/* 3.45.416: a story reads like a page of a book: paragraphs of running text, the Listen button standing in the two-character
+   indent each one starts with. page: 0 or 1 of a two-page story, null for the whole of it (a finished story) */
+const storyPage = s => s.pg ? Math.min(1, s.at || 0) : null;
+function StoryCard(s, foot, page = null) {
   const on = !!db.prefs.readPy, fresh = new Set(storyNewWords(s).map(w => w.h));   // new for you: the words the end of the story asks and offers for your word bank
   const word = (t, li, wi) => READ_PUNCT.test(t.h) ? `<span class="rp">${esc(t.h)}</span>`
     : `<button class="rw${fresh.has(t.h) ? ' new' : ''}" data-act="rw" data-k="${li}.${wi}"><span class="rh">${esc(t.h)}</span><span class="ry">${esc(PY(t.h, t.p))}</span></button>`;
-  const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28;
-  let pi = -1;   // 3.45.129: each paragraph starts with its Listen button
-  const say = () => `<button class="rd-say${++pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
+  const sz = READ_SIZES[db.prefs.readSize ?? 1] ?? 28, T = storyTokens(s);
+  const say = pi => `<button class="rd-say${pi === RD.par ? ' on' : ''}" data-act="read-say" data-i="${pi}" aria-pressed="${pi === RD.par}">${I.sound}<b></b><span>${pi === RD.par ? 'Stop' : 'Listen'}</span></button>`;
+  const body = rdPars(s).map((ls, pi) => page != null && (ls[0] >= s.pg ? 1 : 0) !== page ? ''
+    : `<p class="story-line" data-l="${ls.join(',')}">${say(pi)}${ls.map(li => readGroups(T[li]).map(g => `<span class="rg">${g.map(wi => word(T[li][wi], li, wi)).join('')}</span>`).join('')).join('')}</p>`).join('');
   return `<article class="story${on ? ' st-py' : ''}" style="--rd-fs:${sz}px"><span class="rd-hl" aria-hidden="true"></span>
-      <div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>
-      ${storyTokens(s).map((l, li) => `${s.br?.includes(li) ? '<p class="story-brk" aria-hidden="true"><i></i><b>❖</b><i></i></p>' : ''}${!li || s.br?.includes(li) ? say() : ''}<p class="story-line">${readGroups(l).map(g => `<span class="rg">${g.map(wi => word(l[wi], li, wi)).join('')}</span>`).join('')}</p>`).join('')}
+      ${page ? '' : `<div class="story-head"><h3 class="story-zh">${esc(s.zh)}</h3><span class="story-en">${esc(s.en)}</span></div>`}
+      ${body}
+      ${page == null ? '' : `<p class="story-num">Page ${page + 1} of 2</p>`}
       ${foot || ''}
     </article>`;
 }
@@ -10901,22 +11069,30 @@ function mountGram() {
   LOG.add('grammar-note', g.n.id);
   db.gram.last = g.n.id; save();
 }
-/* inside a story: a small link under a sentence that uses a pattern, to its note. Patterns near your level first,
-   at most three a story, never two close together */
+/* inside a story: a small link under a paragraph that uses a pattern, to its note. Patterns near your level first, at most
+   three a story (two on a page), never two close together. The picks are kept with the story (s.gl: [sentence, note]), so a
+   note you mark as learned just goes from it and no other takes its place (3.45.416, ilkem: "when you go back to the
+   story, it shouldn't show anymore") */
 function grLinks() {
-  const lines = $$('#app .story-line'); if (!lines.length || $('#app .gr-link')) return;
+  const pars = $$('#app .story-line'), s = pars.length && readStory(); if (!s || $('#app .gr-link')) return;
   if (!grHas()) { loadGram().then(() => { if (S.view === 'read' && grHas()) grLinks(); }); return; }
-  const me = grMe(), C = [];
-  for (const l of GR_LV) if (l <= me + 1) for (const n of GR.lv[l]?.notes || []) if (n.find) { try { C.push({ n, l, re: new RegExp(n.find) }); } catch (e) {} }
-  C.sort((a, b) => Math.abs(a.l - me) - Math.abs(b.l - me) || b.l - a.l);
-  const used = new Set(); let last = -9;
-  lines.forEach((el, i) => {
-    if (used.size >= 3 || i - last < 4) return;
-    const t = [...el.querySelectorAll('.rh,.rp')].map(e => e.textContent).join('');
-    const c = C.find(c => !used.has(c.n.id) && c.re.test(t)); if (!c) return;
-    used.add(c.n.id); last = i;
-    el.insertAdjacentHTML('afterend', `<button class="gr-link" data-act="gr-note" data-id="${esc(c.n.id)}" aria-label="Grammar note: ${esc(c.n.title)}">${GR_LINES}<span><em>Grammar</em>${esc(c.n.title)}</span><small>›</small></button>`);
-  });
+  if (!s.gl) {
+    const me = grMe(), C = [];
+    for (const l of GR_LV) if (l <= me + 1) for (const n of GR.lv[l]?.notes || []) if (n.find && !db.gram.read[n.id]) { try { C.push({ n, l, re: new RegExp(n.find) }); } catch (e) {} }
+    C.sort((a, b) => Math.abs(a.l - me) - Math.abs(b.l - me) || b.l - a.l);
+    const used = new Set(), on = [0, 0]; let last = -9; s.gl = [];
+    s.lines.forEach((l, i) => {
+      const pg = s.pg && i >= s.pg ? 1 : 0;
+      if (used.size >= 3 || on[pg] >= 2 || i - last < 4) return;
+      const c = C.find(c => !used.has(c.n.id) && c.re.test(l.join(''))); if (!c) return;
+      used.add(c.n.id); on[pg]++; last = i; s.gl.push([i, c.n.id]);
+    });
+    save();
+  }
+  for (const [i, id] of [...s.gl].reverse()) {
+    const g = !db.gram.read[id] && grNote(id), el = g && pars.find(p => p.dataset.l.split(',').includes(String(i))); if (!el) continue;
+    el.insertAdjacentHTML('afterend', `<button class="gr-link" data-act="gr-note" data-id="${esc(id)}" aria-label="Grammar note: ${esc(g.n.title)}">${GR_LINES}<span><em>Grammar</em>${esc(g.n.title)}</span><small>›</small></button>`);
+  }
 }
 function ReadView() {
   const s = readStory();
@@ -10930,8 +11106,9 @@ function ReadView() {
   // 3.45.121: an open story is a quiet page of its own: no Stories heading, no reading card; the back arrow closes the book again
   if (s?.opened) return `<div class="screen fade-in">
     ${StoryBar('read-shut')}
-    ${StoryCard(s, `<div class="rd-foot">${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`)}
-    <div class="dock rd-dock"><button class="btn btn-seal wide" data-act="read-finish">I finished this story</button></div>
+    ${StoryCard(s, `<div class="rd-foot">${db.bank.length ? '<p class="read-note">Tap a word to see what it means. <u>Underlined</u> words are new: not in your word bank yet.</p>' : empty}<button class="rd-flag" data-act="report-story" aria-label="Report a problem with this story" title="Report a problem">${I.flag}</button></div>`, storyPage(s))}
+    <div class="dock rd-dock">${storyPage(s) === 0 ? '<button class="btn btn-seal wide" data-act="read-page" data-p="1">Next page</button>'
+      : `${storyPage(s) ? `<button class="rd-prev" data-act="read-page" data-p="0" aria-label="Page 1">${I.back}</button>` : ''}<button class="btn btn-seal wide" data-act="read-finish">I finished this story</button>`}</div>
   </div>`;
   const side = db.gram.side === 'g' ? 'g' : 's';   // 3.45.313: Stories | Grammar, no flag, XP or flame (they are on Decks and Profile)
   return `<div class="screen fade-in">${ReadSwitch(side)}<div id="rdSide">${side === 'g' ? GramHome() : ReadStories()}</div></div>`;
@@ -10982,7 +11159,7 @@ function StoryCover(s, st, readToday) {
   const hint = st.today ? '' : st.n ? `Finish it to keep your ${st.n}-day streak` : 'Finish it to start a streak';
   const meta = [fresh && db.bank.length ? plural(fresh, 'new word') : '', reads === 1 ? 'Read it again and its book turns gold' : ''].filter(Boolean).join(' · ');
   const tile = n => { const on = readLen() === n;
-    return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${plural(n * 4, 'sentence')}</span></button>`; };
+    return `<button role="radio" data-act="read-len" data-n="${n}" aria-checked="${on}"${on ? ' class="on"' : ''}><b>${n} min</b><span>${n === 2 ? 'Short' : n === 5 ? '1 page' : '2 pages'}</span></button>`; };
   return `<div class="rd-top"><div class="rd-eye">${readToday ? 'Another story' : 'Today’s story'}</div>
       <div class="rd-title"><h3>${esc(s.zh)}</h3><span>${esc(s.en)}</span></div></div>
     <article class="rd-hero">${readScene(s, K.mine.filter(h => bankHas(h)))}
@@ -10997,6 +11174,7 @@ function StoryCover(s, st, readToday) {
 function mountRead() {
   if ($('#app .story-line')) grLinks();   // 3.45.313: links from a story's sentences to the grammar notes they use
   else if (!grHas()) loadGram().catch(() => {});   // fetched while you look at Stories, so Grammar opens with no blank moment
+  const back = S.readY; if (back && back.h === location.hash && $('#app .story')) { S.readY = null; requestAnimationFrame(() => { $('#app').scrollTop = back.y; window.scrollTo(0, back.y); }); }
   if (S.H) return;
   loadHsk().then(() => {   // levels for stories finished before the HSK lists had loaded, and for the cover
     let ch = false; for (const s of db.readDone) if (!s.hsk) { const l = storyLevel(s); if (l) { s.hsk = l; ch = true; } }
@@ -11097,7 +11275,7 @@ function finishStory(words, offered) {
   const now = Date.now(), add = words.filter(w => !bankHas(w.h)).map((w, i) => ({ id: uid(), hanzi: w.h, pinyin: w.p, en: w.en, added: now - i, hsk: w.lv }));
   const lv = storyLevel(s);
   db.bank = [...add, ...db.bank];
-  db.readDone.unshift({ id: s.id, zh: s.zh, en: s.en, lines: s.lines, ...(s.br ? { br: s.br, parts: s.parts } : {}), hsk: lv, started: s.started, done: now, learned: add.map(w => w.hanzi) });
+  db.readDone.unshift({ id: s.id, zh: s.zh, en: s.en, lines: s.lines, ...(s.br ? { br: s.br } : {}), ...(s.v ? { v: s.v } : {}), ...(s.gl ? { gl: s.gl } : {}), hsk: lv, started: s.started, done: now, learned: add.map(w => w.hanzi) });
   S.readFrom = coverChars(s);   // the book riffles from this story to the next once the finish page is closed
   db.readCur = makeStory(s.zh); save();
   LOG.add('read-finish', { story: s.zh, level: lv ? HSK_NAME(lv) : 'none', new_words: offered, added: add.length });
@@ -11166,7 +11344,7 @@ function readPop(t) {
 function closeReadPop() { $$('.rpop').forEach(p => p.remove()); $$('.rw.hl').forEach(x => x.classList.remove('hl')); }
 document.addEventListener('click', e => {
   if (S.view !== 'read' || e.target.closest?.('.rw,.rpop')) return;
-  const line = e.target.closest?.('.story-line');   // a tap between words or after the last one opens the nearest word
+  const line = !e.target.closest?.('.rd-say') && e.target.closest?.('.story-line');   // a tap between words or after the last one opens the nearest word (not one on Listen)
   if (line) {
     let best = null, bd = Infinity;
     for (const w of line.querySelectorAll('.rw')) {
@@ -18375,7 +18553,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.416';
+const APP_VERSION = '3.45.417';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -21093,14 +21271,15 @@ const A = {
     db.prefs.readMin = n; const was = db.readCur; if (was?.opened) { save(); return; }
     db.readCur = makeStory(undefined, { len: n, first: was?.zh }) || was; save(); haptic(); LOG.add('read-len', { len: n }); S.instant = true; render(); },
   'read-new': () => { rdStop(); const from = coverChars(db.readCur); db.readCur = makeStory(db.readCur?.zh); save(); S.instant = true; render(); riffleBook(from); },
-  'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); },
+  'read-start': () => { if (!db.readCur) return; db.readCur.opened = Date.now(); db.last = { t: 'read' }; save(); LOG.add('read-start', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },
   'read-shut': () => { if (!db.readCur) return; rdStop(); closeReadPop(); db.readCur.opened = 0; save(); LOG.add('read-shut', db.readCur.zh); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },   // 3.45.121: back from the story to the Stories page
   'read-finish': () => { rdStop(); finishSheet(); },
+  'read-page': t => { if (!db.readCur) return; rdStop(); closeReadPop(); db.readCur.at = +t.dataset.p; save(); LOG.add('read-page', db.readCur.at + 1); render(); window.scrollTo(0, 0); $('#app').scrollTop = 0; },
   'read-open': t => nav('#/read/' + t.dataset.id),
   'read-back': () => goBack('#/read'),
   'rd-side': t => grSide(t.dataset.s),
   'gr-lv': t => nav('#/grammar/' + t.dataset.lv),
-  'gr-note': t => { const g = grNote(t.dataset.id); if (g) nav(`#/grammar/${g.lv}/${g.n.id}`); },
+  'gr-note': t => { const g = grNote(t.dataset.id); if (!g) return; if (S.view === 'read') S.readY = { h: location.hash, y: $('#app').scrollTop || window.scrollY }; nav(`#/grammar/${g.lv}/${g.n.id}`); },
   'gr-done': t => { const id = t.dataset.id; if (!grNote(id)) return;
     if (db.gram.read[id]) delete db.gram.read[id]; else { db.gram.read[id] = Date.now(); LOG.add('grammar-learned', id); chime(); }
     save(); t.outerHTML = grDoneBtn(id); },
