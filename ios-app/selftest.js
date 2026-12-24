@@ -51,11 +51,11 @@
 
   await shot('1-first-run');
   // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
-  // button says how to add one, and its streak widget is drawn as the square it is there
+  // button says how to add one. The streak widget is drawn as a square on both
   await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
     for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
-    const ok = OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND;
+    const ok = OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && im.naturalWidth === im.naturalHeight;
     if (!ok) {   // where the streak picture stalls: each step of its drawing on its own, with a time limit
       const T = (p, ms = 6000) => Promise.race([p.then(() => 'ok', e => 'err ' + (e?.message || e)), new Promise(r => setTimeout(() => r('hang'), ms))]), art = NAT?.streakArt, r = {};
       r.chillax = await T(document.fonts.load('600 46px Chillax', '7')); r.satoshi = await T(document.fonts.load('700 12px Satoshi', 'day streak'));
@@ -89,6 +89,8 @@
     }
     await check('gateGone', () => must(!document.querySelector('#ob') && !document.querySelector('#app').inert, 'still there'));
   });
+  // once the welcome pages are behind, the phone's own question about notifications comes by itself; Back closes it
+  if (AND) await check('askedAfterWelcome', async () => { await wait(1500); must(NAT.rem.asked, 'never asked'); console.log('ADB back'); await wait(3000); return true; });
   await shot('4-menu', async () => { settingsSheet(); await wait(600); await check('menu', () => must(!document.querySelector('#sDev,#sLog,#sUpd,#sInst') && !!document.getElementById('sRest') === SELLS && ['sHelp', 'sRep', 'sPriv', 'sDel'].every(id => document.getElementById(id)), 'wrong rows')); });
   await shot('4b-delete', async () => { closeSheet(); await wait(700); deleteSheet(); });
   await shot('4c-report', async () => { closeSheet(); await wait(700); reportSheet(); });
@@ -131,6 +133,18 @@
     await shot('6-reminder', async () => { document.activeElement?.blur(); closeSheet(); await wait(1200); remindSheet(); });
     await shot('8-notification-question', () => { remindSet(true, 19); });   // the phone's own question comes up
     console.log('ADB back'); await wait(2500); closeSheet(); await wait(700);   // "don't allow" by Back
+    // notifications allowed: planning a note must stay in the app, never open the phone's "Alarms and reminders" settings
+    if (AND) await check('noAlarmSettings', async () => {
+      console.log('ADB allow-notes'); await wait(5000);
+      let left = false; const away = () => { if (document.hidden) left = true; };
+      document.addEventListener('visibilitychange', away);
+      try {
+        NAT.setRem(true, 19);
+        const n = await within(NAT.planReminders([{ id: 77, at: Date.now() + 36e5, title: 'Test', body: 'Test', go: 'home', kind: 'nudge' }]), 20000, 'no answer');
+        await wait(3000);
+        return must(n === 1 && !left, `planned ${n}, left the app: ${left}`);
+      } finally { document.removeEventListener('visibilitychange', away); await NAT.planReminders(); NAT.setRem(false, 19); }
+    });
     await check('backButton', async () => { nav('#/read'); await wait(1200); console.log('ADB back'); await wait(3000); return must(location.hash === '#/', 'still on ' + location.hash); });
     const page = 'https://ilkegits.github.io/moka2/privacy.html';   // stands in for Google's sign-in page
     await check('signInReturn', async () => { const p = NAT.web(page); await wait(6000); console.log('ADB link'); const u = await within(p, 20000, 'no answer'); return must(/^com\.shihanzi\.app:\/\/auth\?code=selftest/.test(u || ''), String(u)); });
