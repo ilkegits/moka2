@@ -1168,5 +1168,17 @@
   "Ensuite, ShiHanzi Plus coûte {0} par an. Pour résilier : Réglages › votre nom › Abonnements.",
   "Danach kostet ShiHanzi Plus {0} pro Jahr. Kündigen: Einstellungen › dein Name › Abonnements.",
   "Depois, o ShiHanzi Plus custa {0} por ano. Para cancelar: Ajustes › seu nome › Assinaturas."
+ ],
+ "a stroke is missing or in the wrong place": [
+  "falta un trazo o está en el lugar equivocado",
+  "un trait manque ou est au mauvais endroit",
+  "ein Strich fehlt oder ist an der falschen Stelle",
+  "falta um traço ou ele está no lugar errado"
+ ],
+ "Not quite: a stroke is missing or in the wrong place.": [
+  "No exactamente: falta un trazo o está en el lugar equivocado.",
+  "Pas tout à fait : un trait manque ou est au mauvais endroit.",
+  "Nicht ganz: ein Strich fehlt oder ist an der falschen Stelle.",
+  "Não exatamente: falta um traço ou ele está no lugar errado."
  ]
 }

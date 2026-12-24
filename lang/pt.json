@@ -4091,7 +4091,7 @@
  "clipPath path": "caminho do clipPath",
  "Can’t remember it? Tap Show me.": "Não consegue se lembrar? Toque em Mostrar-me.",
  "it doesn’t read clearly yet": "ainda não lê claramente",
- "a stroke is missing or in the wrong place": "um acidente vascular cerebral está faltando ou no lugar errado",
+ "a stroke is missing or in the wrong place": "falta um traço ou ele está no lugar errado",
  "Not quite: {0}. {1}": "Não exatamente: {0}. {1}",
  "Fix it, or tap Show me to see it.": "Corrija ou toque em Mostre-me para ver.",
  "Fix it, or clear and try again.": "Corrija ou limpe e tente novamente.",
@@ -7824,5 +7824,7 @@
  "to stop; to park (a car)": "parar; estacionar (um carro)",
  "original; formerly; it turns out": "original; anteriormente; Acontece",
  "wet; damp": "molhado; úmido",
- "rice porridge; congee": "mingau de arroz; mingau"
+ "rice porridge; congee": "mingau de arroz; mingau",
+ "strokes too slow": "golpes muito lentos",
+ "Not quite: a stroke is missing or in the wrong place.": "Não exatamente: falta um traço ou ele está no lugar errado."
 }
