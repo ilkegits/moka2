@@ -201,7 +201,7 @@ Widget?.addListener('open', e => { const what = e?.what || 'word'; seenFirst.the
    six days as it will look if nothing more is practised (index.html, streakAhead). The phone shows the one for the day it
    is. Lossy WebP keeps the fourteen pictures small; the iPhone's web view can't make WebP, so there it is JPEG (its
    pictures have square corners: nothing needs to be see-through) */
-const S_KEY = 'shicards2.streakWidget', S_LOOK = 3;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
+const S_KEY = 'shicards2.streakWidget', S_LOOK = 4;   // S_LOOK: raise it when the pictures are drawn differently, so every phone gets new ones
 let sShown = null;
 try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
 async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame }], today first; none: back to the empty picture
@@ -209,7 +209,7 @@ async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame 
   if (key === sShown) return;
   sShown = key;
   try {
-    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide)).toDataURL('image/webp', .92)
+    const pic = async (d, wide) => (ANDROID ? (await streakArt(d, wide, wide ? 4 : 3)).toDataURL('image/webp', .92)
       : (await streakArt(d, wide ? 'medium' : 'square', 3)).toDataURL('image/jpeg', .9)).split(',')[1], out = [];
     for (const d of days) out.push({ day: d.day, small: await pic(d, false), wide: await pic(d, true) });
     if (key !== sShown) return;   // newer news came while these were drawn

@@ -51,11 +51,11 @@
 
   await shot('1-first-run');
   // the welcome pages' widget page: Android's button asks the home screen to add the widget; an iPhone app can't, so its
-  // button says how to add one, and its streak widget is drawn as the square it is there
+  // button says how to add one. The streak widget is drawn as a square on both
   await shot('1b-widget-page', async () => { obGo('widget'); await wait(5500); await check('widgetPage', async () => { const q = s => document.querySelector(s);
     for (let i = 0; i < 80 && !q('#wgSs img')?.naturalWidth; i++) await wait(500);   // drawn with the app's fonts: a slow simulator needs a while, and the page may be drawn again meanwhile
     const b = q('#ob .ob-dock .btn-seal'), s = q('#wgSs'), im = s?.querySelector('img');
-    const ok = OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && s.classList.contains('sq') === !AND && (im.naturalWidth === im.naturalHeight) === !AND;
+    const ok = OB_STEPS[S.ob.i] === 'widget' && b?.dataset.ob === (AND ? 'widget-add' : 'widget-how') && im?.naturalWidth > 0 && im.naturalWidth === im.naturalHeight;
     if (!ok) {   // where the streak picture stalls: each step of its drawing on its own, with a time limit
       const T = (p, ms = 6000) => Promise.race([p.then(() => 'ok', e => 'err ' + (e?.message || e)), new Promise(r => setTimeout(() => r('hang'), ms))]), art = NAT?.streakArt, r = {};
       r.chillax = await T(document.fonts.load('600 46px Chillax', '7')); r.satoshi = await T(document.fonts.load('700 12px Satoshi', 'day streak'));
