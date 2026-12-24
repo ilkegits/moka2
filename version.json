@@ -1,1 +1,1 @@
-{"version": "3.45.422", "notes": "First writing try: a wrong answer now turns red, clears, and leaves the light character to trace"}
+{"version": "3.45.423", "notes": "Android: the app no longer keeps opening the phone's Alarms and reminders settings, and the phone's own notification question comes right after the welcome pages"}
