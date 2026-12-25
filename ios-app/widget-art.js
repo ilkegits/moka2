@@ -9,7 +9,7 @@ const UI = '"Satoshi",system-ui,sans-serif', HZ = '"Noto Serif SC","Songti SC",s
    scripts set SHI_WIDGET_LANG) */
 const SAY = { 'Word of the day': ['Palabra del día', 'Mot du jour', 'Wort des Tages', 'Palavra do dia', 'Parola del giorno'], 'Tap to scratch': ['Toca y rasca', 'Touchez et grattez', 'Tippen und rubbeln', 'Toque e raspe', 'Tocca e gratta'], 'day streak': ['de racha', 'de série', 'Tage-Serie', 'de sequência', 'di fila'] };
 const tr = s => SAY[s]?.[['es', 'fr', 'de', 'pt', 'it'].indexOf((globalThis.SHI_WIDGET_LANG || document.documentElement.lang || '').slice(0, 2))] || s;
-const INK = '#1E1A15', INK2 = '#4A433A', MUTED = '#978C7C', CARD = '#FCF9F3', GOLD_INK = '#7A4A00';
+const INK = '#1E1A15', INK2 = '#4A433A', MUTED = '#978C7C', CARD = '#FFFFFF', GOLD_INK = '#7A4A00';
 
 function sheet(px, round = true) {   // a square of px pixels with the widget's round corners (Android); the corners stay see-through.
   // round false (iPhone): square corners, as the iPhone rounds every widget itself
