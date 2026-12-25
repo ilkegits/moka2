@@ -5,7 +5,7 @@ import WidgetKit
 /// How the iPhone's home-screen widgets look, in both the widget extension and the app (whose self-test draws them).
 /// Every widget is one picture filling it edge to edge: the iPhone rounds the corners itself.
 
-let shiCard = Color(red: 0xFC / 255, green: 0xF9 / 255, blue: 0xF3 / 255)   // the flashcard's paper (widget-art.js CARD)
+let shiCard = Color(red: 0xFF / 255, green: 0xFF / 255, blue: 0xFF / 255)   // pure white (widget-art.js CARD)
 let shiGold = Color(red: 0xE2 / 255, green: 0xAE / 255, blue: 0x3E / 255)   // the foil's edge (widget-art.js widgetBefore)
 
 /// Word of the day at a moment: the day, whether its word is uncovered (then the widget shows the word's picture), and
