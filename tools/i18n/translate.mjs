@@ -2,12 +2,12 @@
      npm i --no-save acorn      (once)
      node tools/i18n/translate.mjs          translate what is missing
      node tools/i18n/translate.mjs --list   only write what was found to tools/i18n/found.json
-   Lines in tools/i18n/fix.json ({ "English": ["es","fr","de","pt"] }) are written by hand and always win. */
+   Lines in tools/i18n/fix.json ({ "English": ["es","fr","de","pt","it"] }; an empty entry leaves the machine's line) are written by hand and always win. */
 import { readFileSync, writeFileSync, readdirSync, existsSync, mkdirSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const req = createRequire(process.env.ACORN_DIR ? process.env.ACORN_DIR + '/x.js' : import.meta.url);
 const acorn = req('acorn');
-const LANGS = ['es', 'fr', 'de', 'pt'];
+const LANGS = ['es', 'fr', 'de', 'pt', 'it'];
 const HAN = /[\u3400-\u9fff]/, WORD = /[A-Za-z]{2}/, INLINE = 'b|i|em|strong|br';
 const found = new Set();
 
@@ -108,7 +108,7 @@ const spaced = s => s.replace(/\}\{(?=\w:)/g, '} {').replace(/(\p{Script=Latin})
   .replace(/([\u3400-\u9fff])(?=\p{Script=Latin})/gu, '$1 ').replace(/:ICH\}/g, ':Ich}');
 const holes = s => (s.match(/\{\d\}/g) || []).sort().join();
 for (const [li, lang] of LANGS.entries()) {
-  const file = `lang/${lang}.json`, dict = JSON.parse(readFileSync(file, 'utf8'));
+  const file = `lang/${lang}.json`, dict = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : {};
   const missing = all.filter(s => !(s in dict));
   let bad = 0;
   for (let i = 0; i < missing.length;) {
@@ -121,7 +121,7 @@ for (const [li, lang] of LANGS.entries()) {
   delete dict['péng you'];   // pinyin from the sample words, not English: translating it wrote "Péng dich" on cards
   for (const k in dict) dict[k] = tidy(k, dict[k]);
   for (const k in dict) if (/^[A-Z]/.test(k)) dict[k] = dict[k].replace(/^([¿¡«„“"]?)(\p{Ll})/u, (_, q, c) => q + c.toUpperCase());   // a heading keeps its capital
-  for (const [k, v] of Object.entries(fix)) dict[k] = v[li];
+  for (const [k, v] of Object.entries(fix)) if (v[li]) dict[k] = v[li];
   writeFileSync(file, JSON.stringify(dict, null, 1));
   console.log(lang, 'added', missing.length - bad, 'skipped', bad, 'total', Object.keys(dict).length);
 }
