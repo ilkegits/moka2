@@ -5,7 +5,7 @@
    screen in index.html has to know about languages. English phones load nothing.
    Chinese text (lang="zh"), what people type and their own deck names are left alone. */
 (() => {
-  const LANGS = ['es', 'fr', 'de', 'pt'];
+  const LANGS = ['es', 'fr', 'de', 'pt', 'it'];
   let code = new URLSearchParams(location.search).get('lang');
   if (code) localStorage.setItem('shi.lang', code);
   code = localStorage.getItem('shi.lang') || (navigator.language || 'en').slice(0, 2).toLowerCase();
@@ -31,9 +31,25 @@
   const ours = new Set();   // what this file has written, so it is never looked up again
   const misses = window.SHI_MISSES = new Set();   // English still on screen: the list of what to translate next
   const part = x => x.includes(' · ') && !Object.hasOwn(dict, x) ? x.split(' · ').map(part).join(' · ') : look(x) ?? x;
+  // "Friday 25 December", "DECEMBER", "1 December 2026": the app writes dates in English, so say them in the phone's words
+  const MON = ['january', 'february', 'march', 'april', 'may', 'june', 'july', 'august', 'september', 'october', 'november', 'december'];
+  const DAY = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+  const DATE = new RegExp(`^(?:(${DAY.join('|')}),? )?(?:(\\d{1,2}) )?(${MON.join('|')})(?: (\\d{4}))?$|^(${DAY.join('|')})$`, 'i');
+  function date(s) {
+    const m = DATE.exec(s);
+    if (!m) return null;
+    const [, wd, d, mon, y, alone] = m, say = o => {
+      const at = alone ? new Date(2026, 1, 1 + DAY.indexOf(alone.toLowerCase())) : new Date(+y || new Date().getFullYear(), MON.indexOf(mon.toLowerCase()), +d || 1);
+      return at.toLocaleDateString(code === 'pt' ? 'pt-BR' : code, o);
+    };
+    const out = alone ? say({ weekday: 'long' }) : say({ weekday: wd ? 'long' : undefined, day: d ? 'numeric' : undefined, month: 'long', year: y ? 'numeric' : undefined });
+    return s === s.toUpperCase() ? out.toUpperCase() : out;
+  }
   function look(s) {
     if (ours.has(s)) return null;
     if (Object.hasOwn(dict, s)) return dict[s];
+    const when = date(s);
+    if (when) return when;
     if (/[āáǎàēěèīíǐìōóǒòūúǔùǖǘǚǜ]/.test(s)) return null;   // pinyin: "péng you" is not English "you"
     for (const p of patterns) {
       const m = p.re.exec(s);
@@ -61,8 +77,8 @@
     const out = translate(n.nodeValue);
     if (out != null) n.nodeValue = out;
   }
-  function attrs(el) {
-    if (el.closest('[lang^="zh"],[lang^="yue"]')) return;
+  function attrs(el) {   // a search box typed into in another language still has its own English hint
+    if ((el.tagName === 'INPUT' ? el.parentElement : el).closest('[lang^="zh"],[lang^="yue"]')) return;
     for (const a of ATTRS) {
       const v = el.getAttribute(a), out = v ? translate(v) : null;   // alt="" rewritten as itself looped for ever and froze the app
       if (out != null && out !== v) el.setAttribute(a, out);
