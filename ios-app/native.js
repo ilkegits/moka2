@@ -170,7 +170,7 @@ let wShown = null, wCount = 0, wTapped = false, wOpen = null;
 const wPics = new Map();   // word: its picture, so a new day ahead draws only its own
 async function widget(days) {   // days: [{ day, rev, h, p, e, lv, py, en: [meanings] }], today first; none when there is no word
   days = (Array.isArray(days) ? days : [days]).filter(d => d?.h && d.day);
-  const key = JSON.stringify(days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]]));
+  const key = JSON.stringify([document.documentElement.lang, days.map(d => [d.day, d.rev ? 1 : 0, d.h, d.en?.[0]])]);
   if (key === wShown) return wCount;
   wShown = key;
   try {
@@ -207,7 +207,7 @@ const S_KEY = 'shicards2.streakWidget', S_LOOK = 4;   // S_LOOK: raise it when t
 let sShown = null;
 try { sShown = localStorage.getItem(S_KEY); } catch (_) {}   // what the phone already has, so opening the app doesn't draw the same week again
 async function streakWidget(days) {   // days: [{ day, n, mode, wk, face, flame }], today first; none: back to the empty picture
-  const key = JSON.stringify([S_LOOK, ...days.map(d => [d.day, d.n, d.mode, d.wk.join()])]);
+  const key = JSON.stringify([S_LOOK, document.documentElement.lang, ...days.map(d => [d.day, d.n, d.mode, d.wk.join()])]);
   if (key === sShown) return;
   sShown = key;
   try {
