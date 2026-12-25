@@ -803,7 +803,7 @@
  "Time well spent": "Gut investierte Zeit",
  "minutes of practice": "Übungsminuten",
  "{0}About <b>{1}</b> on each day you studied.{2}": "{0}Um<b> {1}</b> an jedem Tag, an dem du gelernt hast. {2}",
- "That’s <b>{0} hours</b> of Chinese.": "Das ist <b> {0} Stunden</b> Chinesisch.",
+ "That’s <b>{0} hours</b> of Chinese.": "Das sind <b>{0} Stunden</b> Chinesisch.",
  "Small steps count.": "Kleine Schritte zählen.",
  "Your word bank grew": "Deine Wortdatenbank ist gewachsen",
  "new {0}": "neu {0}",
@@ -1692,7 +1692,7 @@
  "Characters appear here as you type.": "Während der Eingabe werden hier Zeichen angezeigt.",
  "Keep typing to add more.": "Tippe weiter, um weitere hinzuzufügen.",
  "Offline — pinyin lookup needs internet.": "Offline – Pinyin-Suche erfordert Internet.",
- "Type English — e.g. library": "Gib Englisch ein – z. B. Bibliothek",
+ "Type English — e.g. library": "Deutsch oder Englisch, z. B. Bibliothek",
  "Matching Chinese words appear here.": "Hier erscheinen passende chinesische Wörter.",
  "Couldn’t load the dictionary. Are you online?": "Das Wörterbuch konnte nicht geladen werden. Bist du online?",
  "Nothing found for “{0}”. Try another word.": "Nichts gefunden für „ {0} “. Versuch es mit einem anderen Wort.",
@@ -6554,7 +6554,7 @@
  "new words. Your word bank keeps growing.": "neue Wörter. Deine Wortdatenbank wächst ständig.",
  ", here’s your year in Chinese": ", hier ist dein Jahr auf Chinesisch",
  "of Chinese": "von Chinesisch",
- "About <b>{0}</b> on each day you studied.": "Um<b> {0}</b> an jedem Tag, an dem du gelernt hast.",
+ "About <b>{0}</b> on each day you studied.": "Etwa <b>{0}</b> an jedem Lerntag.",
  "Your top": "Dein Oberteil",
  "From <b>{0}</b> to <b>{1}</b>.": "Aus<b> {0}</b> Zu<b> {1}</b>.",
  "in Chinese": "auf Chinesisch",
@@ -7881,5 +7881,6 @@
  "German from HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) and machine translation": "Deutsch aus HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) und maschinelle Übersetzung",
  "French from CFDICT (chine-informations.com, CC BY-SA 3.0) and machine translation": "Französisch von CFDICT (chine-informations.com, CC BY-SA 3.0) und maschinelle Übersetzung",
  "Meanings in your language: machine translation": "Bedeutungen auf Deutsch: maschinelle Übersetzung",
- "Palabra en español o inglés": "Palabra en español o inglés"
+ "Palabra en español o inglés": "Palabra en español o inglés",
+ "You’re new here! | Let’s set you up first.": "Du bist neu hier! | Richten wir erst alles ein."
 }

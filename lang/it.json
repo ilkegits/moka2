@@ -990,9 +990,9 @@
  "Time well spent": "Tempo ben speso",
  "minutes of practice": "minuti di pratica",
  "{0}About <b>{1}</b> on each day you studied.{2}": "{0}Di<b> {1}</b> in ogni giorno in cui hai studiato. {2}",
- "About <b>{0}</b> on each day you studied.": "Di<b> {0}</b> in ogni giorno in cui hai studiato.",
- "That’s <b>{0} hours</b> of Chinese.": "Questo è <b> {0} ore</b> di cinese.",
- "Small steps count.": "I piccoli passi contano.",
+ "About <b>{0}</b> on each day you studied.": "Circa <b>{0}</b> per ogni giorno di studio.",
+ "That’s <b>{0} hours</b> of Chinese.": "Sono <b>{0} ore</b> di cinese.",
+ "Small steps count.": "Anche i piccoli passi contano.",
  "Your word bank grew": "La tua banca delle parole è cresciuta",
  "new {0}": "nuovo {0}",
  "new": "nuovo",
@@ -2384,7 +2384,7 @@
  "Characters appear here as you type.": "I caratteri vengono visualizzati qui durante la digitazione.",
  "Keep typing to add more.": "Continua a digitare per aggiungerne altri.",
  "Offline — pinyin lookup needs internet.": "Offline: la ricerca pinyin necessita di Internet.",
- "Type English — e.g. library": "Digita inglese: ad esempio biblioteca",
+ "Type English — e.g. library": "Scrivi in italiano o inglese, es. biblioteca",
  "Matching Chinese words appear here.": "Le parole cinesi corrispondenti appaiono qui.",
  "Couldn’t load the dictionary. Are you online?": "Impossibile caricare il dizionario. Sei in linea?",
  "Nothing found for “{0}”. Try another word.": "Non è stato trovato nulla per “ {0} \". Prova un’altra parola.",
@@ -7828,5 +7828,6 @@
  "German from HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) and machine translation": "Tedesco da HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) e traduzione automatica",
  "French from CFDICT (chine-informations.com, CC BY-SA 3.0) and machine translation": "Francese da CFDICT (chine-informations.com, CC BY-SA 3.0) e traduzione automatica",
  "Meanings in your language: machine translation": "Significati in italiano: traduzione automatica",
- "Palabra en español o inglés": "Palabra en español o inglés"
+ "Palabra en español o inglés": "Palabra en español o inglés",
+ "You’re new here! | Let’s set you up first.": "È la tua prima volta qui! | Prima prepariamo tutto."
 }
