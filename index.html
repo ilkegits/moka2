@@ -1319,7 +1319,7 @@ html.hdx-on,html.hdx-on body{overflow:hidden}
 .gbtn b{font-size:15.5px;font-weight:700}
 .gbtn small{font-size:12px;opacity:.75}
 /* 3.45.53: the calm look of 3.45.50 again (ilkem), with Forgot's red and Knew it's green a little stronger; Almost stays grey */
-.g-no{background:#CF3A30;color:#fff}.g-no small{opacity:.9}   /* 3.45.427 (ilkem): Forgot is a red button with white text, the same red in all three apps */
+.g-no{background:rgba(178,58,44,.17);color:#A42D1E}
 .g-mid{background:var(--fill);color:var(--ink)}
 .g-yes{background:#2B7752;color:#fff}
 @keyframes gradesIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
@@ -18572,7 +18572,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.427';
+const APP_VERSION = '3.45.428';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
