@@ -7826,5 +7826,6 @@
  "wet; damp": "mouillé; humide",
  "rice porridge; congee": "bouillie de riz; congee",
  "strokes too slow": "coups trop lents",
- "Not quite: a stroke is missing or in the wrong place.": "Pas tout à fait : un trait manque ou est au mauvais endroit."
+ "Not quite: a stroke is missing or in the wrong place.": "Pas tout à fait : un trait manque ou est au mauvais endroit.",
+ "Write <b>{0}</b>: follow the red arrow.": "Écrivez <b>{0}</b> : suivez la flèche rouge."
 }

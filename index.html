@@ -10129,7 +10129,7 @@ const natPlan = () => {
 };
 if (NAT) document.addEventListener('visibilitychange', natPlan);   // leaving or coming back: the plan is made again with today's numbers
 /* ilkem, 2026-12-24: the phone's own question about notifications comes right after the welcome pages, on the first home
-   page; once. (A finished round asks too.) Yes: the nudge comes at the hour closest to now, the time you study anyway.
+   page, once the short tour there is finished or skipped; once. (A finished round asks too.) Yes: the nudge comes at the hour closest to now, the time you study anyway.
    Never asked again; since 3.45.247 the menu has no reminder row (the phone's settings turn notifications off) */
 var notifWait = 0;
 function notifAsk() {
@@ -10138,6 +10138,7 @@ function notifAsk() {
     notifWait = 0;
     // never over the welcome, sign-in or Plus pages: the home page under them asks again once they are gone
     if (NAT.rem.asked || 'on' in NAT.rem || !db.prefs.ob || S.ob || $('#ob') || !CLOUD.user || plusHard()) return;
+    if (tourLive || $('#tour') || tourNew() && !tourSeen('home')) return;   // the tour asks when it ends
     const h = new Date().getHours(), hour = NOTE_HOURS.reduce((a, x) => Math.abs(x - h) < Math.abs(a - h) ? x : a, 19);
     NAT.setRem(false, hour, { asked: Date.now() });
     const ok = await NAT.askNotify().catch(() => false); LOG.add('notif-ask', { ok, hour });
@@ -12259,20 +12260,25 @@ function hdxTrace(el, H) {
   const cs = [...H.h], two = cs.length > 1, of = i => two ? `${cs[i]} (${i + 1} of ${cs.length}): ` : '';
   let writer = null, round = 0, miss = 0, arrow = null, fill = null;
   const start = (ci = 0) => {
-    writer?.cancelQuiz?.(); q.innerHTML = ''; if (!ci) { round++; miss = 0; }
+    writer?.cancelQuiz?.(); q.innerHTML = ''; box.classList.remove('w-pulse'); if (!ci) { round++; miss = 0; }
     arrow?.done(); arrow = strokeArrow(box, zhT(cs[ci]), S3);   // 3.45.365: the red arrow on the stroke to trace
     fill?.done(); fill = strokeFill(box, zhT(cs[ci]), S3, css('--ink'));   // the stroke fills in under your finger
     const me = round; cap.textContent = two ? `${of(ci)}follow the arrow, stroke by stroke` : 'Follow the arrow, stroke by stroke';
     writer = HanziWriter.create(q, zhT(cs[ci]), writerOpts(S3, {
       showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: '#E8E1D4', drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'),
-      drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: true, highlightCompleteColor: css('--jade'),
+      drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: false,
       charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
     writer.quiz({
       leniency: 1.6, markStrokeCorrectAfterMisses: 3,   // 3.45.155: a looser trace (a stroke a bit off or wobbly still counts), and the third try on a stroke always passes
       onMistake: () => { if (me === round) { miss++; fill?.miss(); } },
       onCorrectStroke: d => { fill?.right(d.strokeNum); arrow.show(d.strokeNum + 1); cap.textContent = of(ci) + (d.strokesRemaining ? `Stroke ${d.strokeNum + 1} of ${d.strokeNum + 1 + d.strokesRemaining} ✓` : 'Done ✓'); },
-      onComplete: () => { arrow.done(); fill?.done();
+      onComplete: () => { arrow.done(); const drawn = fill; setTimeout(() => drawn?.done(), 500);   // the last stroke stays filled until it is drawn in: no blink
         if (ci < cs.length - 1) { say(`Now ${cs[ci + 1]}!`, 'happy'); setTimeout(() => { if (me === round && q.isConnected) start(ci + 1); }, 650); return; }
+        /* ilkem 2026-12-25 (all three apps: the jade blink per character "doesn't look clean"): only the last character turns
+           jade, once the whole word is written, stays jade, and then the Use page slides in */
+        setTimeout(() => { if (me !== round || !q.isConnected) return;
+          ['strokeColor', 'radicalColor'].forEach(k => writer.updateColor(k, css('--jade'), { duration: 350 })); box.classList.add('w-pulse'); }, 500);
+        setTimeout(() => { if (me === round && q.isConnected && el._page === 1) el._go(2); }, 1600);
         LOG.add('hotd-trace', { hz: H.h, mistakes: miss, round }); writtenSfx();   // the bling: the word is written
         cap.textContent = miss ? `Done, ${plural(miss, 'slip')}` : 'Flawless ✓';
         say(miss ? `很好! You wrote ${H.h}. ${plural(miss, 'slip')}, so once more?` : `太棒了! Every stroke of ${H.h} right.`, 'cheer'); },
@@ -18566,7 +18572,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.423';
+const APP_VERSION = '3.45.426';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -20001,15 +20007,20 @@ function tryPage(el) {
       dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;   // Check and Continue share one place
       tryFree(el, hz, tryFit(el, body, s)); return;
     }
-    // 3.45.372 (ilkem: "the new settings acquire it to the onboarding too"): the trace page is Trace, as in Write: the character in light
-    // grey under the pen, your own line (the thick tracing pen), Undo, Clear and Check. No Show me: the character is already there
-    body.innerHTML = say('happy', `Trace <b>${esc(hz)}</b>: write over the light character.`)
+    // ilkem 2026-12-25: the first writing page is Guided, as in Write (tryGuided): the red arrow, each stroke filling in,
+    // no Check. It was Trace from 3.45.372
+    body.innerHTML = say('happy', `Write <b>${esc(hz)}</b>: follow the red arrow.`)
       + `<div class="tl-prompt ob2-in" style="--i:1"><b>${esc(w.en)}</b><span>${esc(w.p)}</span></div>
       <div class="tl-wbox ob2-in" style="--i:2"><div class="tzg no-drag tl-tzg" id="tlBox" style="--s:${s}px">${TZG}<div class="quiz"></div><canvas aria-label="Writing pad"></canvas></div></div>
-      <div class="tl-tools ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
-      <p class="tl-hint" id="tlHint">Write over it with your finger, then tap Check.</p>`;
-    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled>Check</button>${next()}</div>`;
-    tryFree(el, hz, tryFit(el, body, s), true); };
+      <div class="tl-tools gone ob2-in" style="--i:3"><button class="qa-tool" data-tl="undo" aria-label="Undo last stroke" disabled>${I.undo}</button><button class="qa-tool" data-tl="clear" aria-label="Clear" disabled>${I.trash}</button></div>
+      <p class="tl-hint" id="tlHint">Follow the arrow, stroke by stroke</p>`;
+    dock.innerHTML = `<div class="tl-slot"><button class="btn btn-seal" data-tl="check" disabled hidden>Check</button>${next()}</div>`;
+    T.free = null; const z = tryFit(el, body, s);
+    tryGuided(el, hz, z, () => {   // no stroke data (offline): the Trace pad, so nobody is stuck here
+      el.querySelector('.tl-tools').classList.remove('gone'); el.querySelector('[data-tl="check"]').hidden = false;
+      el.querySelector('#tlHint').textContent = 'Write over it with your finger, then tap Check.';
+      el.querySelector('.tl-say').innerHTML = obSay('happy', `Trace <b>${esc(hz)}</b>: write over the light character.`);
+      tryFree(el, hz, z, true); }); };
   if (step === 'meet0') meet(0);
   else if (step === 'trace0') box(0, false);
   else if (step === 'meet1') meet(1);
@@ -20139,6 +20150,33 @@ function tryFree(el, hz, s, trace = false) {   // a free pad, the same pen as Wr
   const up = e => { if (!cur || e.pointerId !== pid) return; pid = null; cur.done = true; cur = null; redraw(box); haptic(8); F.tools(); };
   cv.addEventListener('pointerup', up); cv.addEventListener('pointercancel', up);
 }
+/* ilkem 2026-12-25: "in the onboarding, it should not be on trace mode, but on guided mode". The welcome pages' writing is Guided,
+   as in Write: the light character, the red arrow on the stroke you are on, that stroke filling in under your finger, each stroke
+   judged as you lift (no Check). The pad under it (Trace) stays only for when the stroke data can't be had: fail() then */
+function tryGuided(el, hz, s, fail) {
+  const T = S.ob.les, box = el.querySelector('#tlBox'), live = () => S.ob?.les === T && el.isConnected && box.isConnected && !T.ready;
+  const no = () => { if (live()) fail(); };
+  if (!window.HanziWriter) return no();
+  loadRef(hz).then(() => {
+    if (!live()) return;
+    const cv = box.querySelector('canvas'), q = box.querySelector('.quiz'); let slips = 0;
+    box.querySelector(':scope > .tr-faint')?.remove(); cv.hidden = true; q.innerHTML = '';
+    el.querySelector('.tl-tools')?.classList.add('gone'); const c = el.querySelector('[data-tl="check"]'); if (c) c.hidden = true;
+    const w = HanziWriter.create(q, hz, writerOpts(s, { showCharacter: false, showOutline: true, strokeColor: css('--ink'), outlineColor: '#E8E1D4',
+      drawingColor: 'rgba(0,0,0,0)', highlightColor: css('--seal'), drawingWidth: LES_INK, showHintAfterMisses: 2, highlightOnComplete: false,
+      charDataLoader: (ch, ok, err) => loadRef(ch).then(ok, err) }));
+    const arrow = strokeArrow(box, hz, s), fill = strokeFill(box, hz, s, css('--ink'));
+    w.quiz({ leniency: 1.6, markStrokeCorrectAfterMisses: 3,
+      onMistake: () => { slips++; fill.miss(); },
+      onCorrectStroke: d => { fill.right(d.strokeNum); arrow.show(d.strokeNum + 1); },
+      onComplete: () => { arrow.done(); fill.done(); if (!live()) return;
+        // the whole character turns jade and stays (radicalColor: the radical has its own colour in HanziWriter)
+        w.updateColor('strokeColor', css('--jade'), { duration: 350 }); w.updateColor('radicalColor', css('--jade'), { duration: 350 });
+        box.classList.add('judged-ok'); T.ready = true;
+        LOG.add('onboarding-try-guided', { hz, mistakes: slips });
+        tryRight(el, 'Nice strokes.'); } });
+  }, no);
+}
 const tryWhy = sh => !sh ? 'it doesn’t read clearly yet' : sh.badPart || sh.leftOut || sh.thin || sh.missing || sh.misplaced ? 'a stroke is missing or in the wrong place'
   : sh.tooMany || sh.unneeded || sh.stray || sh.extra ? 'there’s one stroke too many' : 'it doesn’t read clearly yet';
 const TRY_MISS = 1300;   // ms a wrong answer stays in red before the pad clears
@@ -20156,7 +20194,7 @@ function tryMiss(el, why) {
     if (T.free !== F || !el.isConnected) return;
     F.box._strokes = []; redraw(F.box); F.cv.style.transition = F.cv.style.opacity = '';
     F.box.classList.remove('judged-no'); F.busy = false; F.tools();
-    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); }
+    if (!F.trace) { F.trace = F.shown = true; F.host.innerHTML = ''; traceFaint(F.box, F.hz, F.s); tryGuided(el, F.hz, F.s, () => {}); }   // Guided; the light character stays if it can't
   };
   fade = setTimeout(() => { F.cv.style.transition = 'opacity .3s'; F.cv.style.opacity = 0; gone = setTimeout(wipe, 300); }, TRY_MISS);
 }
@@ -20783,6 +20821,7 @@ function moments() {
    this version on (TOUR_FROM); db.prefs.tour = { home, read, dict, widget }: when each was seen. Developer menu replays them. */
 const TOUR_FROM = Date.UTC(2026, 11, 21);
 let tourT = 0;
+var tourLive = false;   // the three stops on Decks are running, also while the word pop-up is open between them
 const tourNew = () => S.tourDev || (db.prefs.ob?.done || 0) >= TOUR_FROM;
 const tourSeen = k => !!db.prefs.tour?.[k];
 function tourMark(k) { db.prefs.tour = { ...(db.prefs.tour || {}), [k]: Date.now() }; save(); LOG.add('tour', { seen: k }); }
@@ -20827,19 +20866,20 @@ function tourShow(o) {   // o: { sel, step, of, title, text, next ('Next' | 'Got
   requestAnimationFrame(() => el.classList.add('on'));
   return el;
 }
-function tourDrop() { const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
+function tourDrop() { tourLive = false; const t = $('#tour'); if (!t) return; t._unplace?.(); t.remove(); document.documentElement.classList.remove('touring'); }
 function tourOne(k, sel, title, text) { tourMark(k); tourShow({ sel, title, text, next: 'Got it', skip: false }); }
 function tourHome() {
-  tourMark('home');
+  tourMark('home'); tourLive = true;
+  const over = () => { tourLive = false; notifAsk(); };
   const card = $('#hotd'), gold = card && card.classList.contains('front') && !card.classList.contains('rev') && $('#hotd .tk-stub.foil');
   const steps = [gold && 'word', $('#fab-root .fab') && 'fab', 'done'].filter(Boolean), of = steps.length;
-  const go = i => { const s = steps[i], n = i + 1, next = () => go(i + 1), skip = () => {};
+  const go = i => { const s = steps[i], n = i + 1, next = () => go(i + 1), skip = over;
     if (s === 'word') return tourShow({ sel: '#hotd .tk-stub', step: n, of, rad: 14, title: 'Your word of the day',
       text: 'Every day a new word waits under the gold, picked for your level. Tap the gold, then rub it off with your finger.', doLabel: 'Tap the gold', skip,
-      tap: () => { hotdOpen(); const w = setInterval(() => { if (!$('.hdx') && S.view === 'home') { clearInterval(w); setTimeout(next, 450); } else if (S.view !== 'home') clearInterval(w); }, 300); } });
+      tap: () => { hotdOpen(); const w = setInterval(() => { if (!$('.hdx') && S.view === 'home') { clearInterval(w); setTimeout(next, 450); } else if (S.view !== 'home') { clearInterval(w); over(); } }, 300); } });
     if (s === 'fab') return tourShow({ sel: '#fab-root .fab', step: n, of, rad: 999, pad: 6, title: 'Make your own decks',
       text: 'Tap + to create a deck with the words you want to learn, or to add a deck a friend sent you.', next: 'Next', done: next, skip });
-    return tourShow({ step: n, of, title: 'You’re all set', skip: false, next: 'Start learning',
+    return tourShow({ step: n, of, title: 'You’re all set', skip: false, next: 'Start learning', done: over,
       text: 'Come back tomorrow for a new word. A few minutes a day keeps your streak going, and the words stick.' });
   };
   go(0);
