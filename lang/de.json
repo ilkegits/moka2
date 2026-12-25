@@ -7865,5 +7865,9 @@
  "Read Korean in a few minutes a day": "Koreanisch lesen in ein paar Minuten am Tag",
  "On": "An",
  "Language": "Sprache",
- "Couldn’t load that language. Are you online?": "Diese Sprache konnte nicht geladen werden. Bist du online?"
+ "Couldn’t load that language. Are you online?": "Diese Sprache konnte nicht geladen werden. Bist du online?",
+ "For 'fairly, rather', put <b>比较</b> where 很 would go: the subject, then 比较, then the describing word. 比较 <b>takes 很's place</b>, never both. And after <b>比</b> there is <b>no room for 很</b>: say 他比我高, never 他比我很高.": "Für „ziemlich“ setze <b>比较</b> dorthin, wo sonst 很 steht: das Subjekt, dann 比较, dann das beschreibende Wort. 比较 <b>ersetzt 很</b>, nie beide zusammen. Und nach <b>比</b> ist <b>kein Platz für 很</b>: Sag 他比我高, nie 他比我很高.",
+ "After a time, <b>就</b> means <b>sooner</b> than expected and <b>才</b> means <b>later</b>: the subject, the time, 就 or 才, then the verb. 他八点就来了, but 他十点才来.": "Nach einer Zeitangabe bedeutet <b>就</b> <b>früher</b> als erwartet und <b>才</b> <b>später</b>: das Subjekt, die Zeit, 就 oder 才, dann das Verb. 他八点就来了, aber 他十点才来.",
+ "Words for <b>when</b> go <b>before the verb</b>: the time, then the subject, then the verb and object. The time may also sit right after the subject, but never at the end like English.": "Wörter für das <b>Wann</b> stehen <b>vor dem Verb</b>: die Zeit, dann das Subjekt, dann Verb und Objekt. Die Zeit kann auch direkt nach dem Subjekt stehen, aber nie am Ende wie im Englischen.",
+ "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Wenn du Zeitwörter aneinanderreihst, beginne mit dem größten und ende mit dem kleinsten, umgekehrt wie im Englischen."
 }

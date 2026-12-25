@@ -7859,5 +7859,9 @@
  "Write <b>{0}</b>: follow the red arrow.": "Escreva <b>{0}</b>: siga a seta vermelha.",
  "On": "Ativado",
  "Language": "Idioma",
- "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?"
+ "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?",
+ "For 'fairly, rather', put <b>比较</b> where 很 would go: the subject, then 比较, then the describing word. 比较 <b>takes 很's place</b>, never both. And after <b>比</b> there is <b>no room for 很</b>: say 他比我高, never 他比我很高.": "Para dizer “bastante”, coloque <b>比较</b> onde ficaria 很: o sujeito, depois 比较, depois a palavra que descreve. 比较 <b>ocupa o lugar de 很</b>, nunca os dois. E depois de <b>比</b> <b>não cabe 很</b>: diga 他比我高, nunca 他比我很高.",
+ "After a time, <b>就</b> means <b>sooner</b> than expected and <b>才</b> means <b>later</b>: the subject, the time, 就 or 才, then the verb. 他八点就来了, but 他十点才来.": "Depois de um horário, <b>就</b> significa <b>mais cedo</b> que o esperado e <b>才</b> significa <b>mais tarde</b>: o sujeito, o horário, 就 ou 才, depois o verbo. 他八点就来了, mas 他十点才来.",
+ "Words for <b>when</b> go <b>before the verb</b>: the time, then the subject, then the verb and object. The time may also sit right after the subject, but never at the end like English.": "As palavras que dizem <b>quando</b> vêm <b>antes do verbo</b>: o tempo, depois o sujeito, depois o verbo e o objeto. O tempo também pode ficar logo após o sujeito, mas nunca no final, como em inglês.",
+ "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Ao juntar palavras de tempo, comece pela maior e termine pela menor, o contrário do inglês."
 }
