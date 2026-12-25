@@ -11000,7 +11000,7 @@ const GR = { lv: {}, p: null }, GR_LV = [1, 2, 3, 4, 5, 6, 7];   // 3.45.354: 7 
 const grL = l => l === 7 ? '7-9' : l;   // how a level is named on screen
 function loadGram() {
   return GR.p ||= Promise.all(GR_LV.map(l => fetch(`${window.SHI_DIR || ''}grammar/hsk${l}.json?v=${APP_VERSION}`).then(r => r.ok ? r.json() : null)
-    .then(d => { if (d && Array.isArray(d.notes)) GR.lv[l] = d; }, () => {})))
+    .then(d => { if (d && Array.isArray(d.notes)) { if (window.SHI_DIR) window.SHI_LANG.notes?.(d); GR.lv[l] = d; } }, () => {})))
     .then(() => { if (!GR_LV.some(l => GR.lv[l])) GR.p = null; });   // offline the first time: try again next time
 }
 const grHas = () => GR_LV.some(l => GR.lv[l]);
@@ -18658,7 +18658,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.445';
+const APP_VERSION = '3.45.446';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
