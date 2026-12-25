@@ -7857,5 +7857,7 @@
  "You’re learning": "Você aprende",
  ". Tap the flag to switch.": ". Toque na bandeira para trocar.",
  "Write <b>{0}</b>: follow the red arrow.": "Escreva <b>{0}</b>: siga a seta vermelha.",
- "On": "Ativado"
+ "On": "Ativado",
+ "Language": "Idioma",
+ "Couldn’t load that language. Are you online?": "Não foi possível carregar esse idioma. Você está online?"
 }

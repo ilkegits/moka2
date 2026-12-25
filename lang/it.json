@@ -7809,5 +7809,7 @@
  "You’re learning": "Stai imparando",
  ". Tap the flag to switch.": ". Tocca la bandiera per cambiare.",
  "Write <b>{0}</b>: follow the red arrow.": "Scrivi <b>{0}</b>: segui la freccia rossa.",
- "On": "Attivo"
+ "On": "Attivo",
+ "Language": "Lingua",
+ "Couldn’t load that language. Are you online?": "Impossibile caricare questa lingua. Sei online?"
 }
