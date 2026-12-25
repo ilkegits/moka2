@@ -462,7 +462,7 @@ button.pill.on{box-shadow:inset 0 -3px 0 rgba(0,0,0,.4),0 8px 14px -10px rgba(30
 .gr-bar{margin-top:7px;width:100%;height:4px;border-radius:4px;background:rgba(120,95,60,.13);overflow:hidden}
 .gr-bar i{display:block;height:100%;background:var(--seal);border-radius:4px}
 .gr-sec{font-size:13px;font-weight:600;color:var(--muted);margin:24px 4px 10px}
-.gr-row .row-t{font-size:19.5px;font-weight:600;line-height:1.15;letter-spacing:-.015em}   /* 3.45.318-319 (ilkem: the title bigger, the grey line under it shorter and smaller) */
+.gr-row .row-t{font-size:17px;font-weight:600;line-height:1.2;letter-spacing:-.01em}   /* the title bigger than the grey line under it, but calm (ilkem, 3.45.429: 19.5px was too much; most titles now fit one line) */
 .gr-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:1px;font:400 12.5px/1.35 var(--ui);color:var(--muted)}   /* 3.45.320: closer to its title */
 .gr-f{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin-top:5px}
 .gr-f i{font-style:normal;padding:3px 6px;border-radius:6px;font:700 11.5px/1.1 var(--ui)}
@@ -18572,7 +18572,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.428';
+const APP_VERSION = '3.45.429';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
