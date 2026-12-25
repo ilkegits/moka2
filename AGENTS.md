@@ -47,3 +47,5 @@ Same standing rule as the real app: when a change is finished and verified, comm
 5. The **Website** workflow (`.github/workflows/pages.yml`) publishes each push: it serves every font from the site itself (`tools/build-site.mjs`, `tools/fonts.mjs`; Fontshare's fonts may be self-hosted but never committed, this repo is public). Wait until that workflow's run for the pushed commit succeeds (`gh api repos/ilkegits/moka2/actions/runs?head_sha=<sha>`), then confirm the live `version.json` shows the new version.
 
 Still ask before force-pushes, rewriting history, or publishing anywhere other than this repo.
+
+- **Word meanings and example sentences** are translated too: after a change to `dict/`, run `node tools/i18n/words.mjs` and commit `lang/*/words.json` and `sentences.json`. Hand fixes go in `tools/i18n/words-fix.json`. The full dictionaries stay English. Widget words live in `ios-app/widget-art.js`, `ShiWidgetViews.swift` and `res/values-*`; redraw with `node widget-before.mjs` and `node widget-streak.mjs`.
