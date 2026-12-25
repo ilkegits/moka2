@@ -3311,7 +3311,7 @@
  "famous": "famoso",
  "strange": "extraño",
  "bright": "brillante",
- "I; me": "Yo",
+ "I; me": "yo",
  "you": "tú",
  "she": "ella",
  "you (more than one)": "tú (más de uno)",
@@ -7863,5 +7863,17 @@
  "For 'fairly, rather', put <b>比较</b> where 很 would go: the subject, then 比较, then the describing word. 比较 <b>takes 很's place</b>, never both. And after <b>比</b> there is <b>no room for 很</b>: say 他比我高, never 他比我很高.": "Para decir «bastante», pon <b>比较</b> donde iría 很: el sujeto, luego 比较, luego la palabra que describe. 比较 <b>ocupa el lugar de 很</b>, nunca van los dos. Y después de <b>比</b> <b>no cabe 很</b>: di 他比我高, nunca 他比我很高.",
  "After a time, <b>就</b> means <b>sooner</b> than expected and <b>才</b> means <b>later</b>: the subject, the time, 就 or 才, then the verb. 他八点就来了, but 他十点才来.": "Después de una hora, <b>就</b> significa <b>antes</b> de lo esperado y <b>才</b> significa <b>más tarde</b>: el sujeto, la hora, 就 o 才, luego el verbo. 他八点就来了, pero 他十点才来.",
  "Words for <b>when</b> go <b>before the verb</b>: the time, then the subject, then the verb and object. The time may also sit right after the subject, but never at the end like English.": "Las palabras que dicen <b>cuándo</b> van <b>antes del verbo</b>: el tiempo, luego el sujeto, luego el verbo y el objeto. El tiempo también puede ir justo después del sujeto, pero nunca al final como en inglés.",
- "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Cuando juntes palabras de tiempo, empieza por la más grande y termina por la más pequeña, al revés que en inglés."
+ "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Cuando juntes palabras de tiempo, empieza por la más grande y termina por la más pequeña, al revés que en inglés.",
+ "German": "Alemán",
+ "Deutsches oder englisches Wort": "Deutsches oder englisches Wort",
+ "Mot français ou anglais": "Mot français ou anglais",
+ "Italian": "Italiano",
+ "Parola italiana o inglese": "Parola italiana o inglese",
+ "Spanish": "Español",
+ "Portuguese": "Portugués",
+ "Palavra em português ou inglês": "Palavra em português ou inglês",
+ "German from HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) and machine translation": "Alemán de HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) y traducción automática",
+ "French from CFDICT (chine-informations.com, CC BY-SA 3.0) and machine translation": "Francés de CFDICT (chine-informations.com, CC BY-SA 3.0) y traducción automática",
+ "Meanings in your language: machine translation": "Significados en español: traducción automática",
+ "Palabra en español o inglés": "Palabra en español o inglés"
 }

@@ -1394,7 +1394,7 @@
  "afternoon": "pomeriggio",
  "evening": "sera",
  "to say": "dire",
- "I; me": "Io",
+ "I; me": "io",
  "you": "tu",
  "really": "Veramente",
  "tomorrow": "domani",
@@ -7816,5 +7816,17 @@
  "For 'fairly, rather', put <b>比较</b> where 很 would go: the subject, then 比较, then the describing word. 比较 <b>takes 很's place</b>, never both. And after <b>比</b> there is <b>no room for 很</b>: say 他比我高, never 他比我很高.": "Per dire «abbastanza, piuttosto», metti <b>比较</b> dove andrebbe 很: il soggetto, poi 比较, poi la parola che descrive. 比较 <b>prende il posto di 很</b>, mai tutti e due. E dopo <b>比</b> <b>non c’è posto per 很</b>: di’ 他比我高, mai 他比我很高.",
  "After a time, <b>就</b> means <b>sooner</b> than expected and <b>才</b> means <b>later</b>: the subject, the time, 就 or 才, then the verb. 他八点就来了, but 他十点才来.": "Dopo un orario, <b>就</b> significa <b>prima</b> del previsto e <b>才</b> significa <b>più tardi</b>: il soggetto, l’ora, 就 o 才, poi il verbo. 他八点就来了, ma 他十点才来.",
  "Words for <b>when</b> go <b>before the verb</b>: the time, then the subject, then the verb and object. The time may also sit right after the subject, but never at the end like English.": "Le parole che dicono <b>quando</b> vanno <b>prima del verbo</b>: il tempo, poi il soggetto, poi il verbo e l’oggetto. Il tempo può stare anche subito dopo il soggetto, ma mai alla fine come in inglese.",
- "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Quando metti insieme parole di tempo, inizia dalla più grande e finisci con la più piccola, il contrario dell’inglese."
+ "When you stack time words, start with the biggest and end with the smallest, the opposite of English.": "Quando metti insieme parole di tempo, inizia dalla più grande e finisci con la più piccola, il contrario dell’inglese.",
+ "German": "Tedesco",
+ "Deutsches oder englisches Wort": "Deutsches oder englisches Wort",
+ "Mot français ou anglais": "Mot français ou anglais",
+ "Italian": "Italiano",
+ "Parola italiana o inglese": "Parola italiana o inglese",
+ "Spanish": "Spagnolo",
+ "Portuguese": "Portoghese",
+ "Palavra em português ou inglês": "Palavra em português ou inglês",
+ "German from HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) and machine translation": "Tedesco da HanDeDict (handedict.zydeo.net, CC BY-SA 2.0 DE) e traduzione automatica",
+ "French from CFDICT (chine-informations.com, CC BY-SA 3.0) and machine translation": "Francese da CFDICT (chine-informations.com, CC BY-SA 3.0) e traduzione automatica",
+ "Meanings in your language: machine translation": "Significati in italiano: traduzione automatica",
+ "Palabra en español o inglés": "Palabra en español o inglés"
 }
