@@ -11,15 +11,13 @@
 <style>
   html, body { height: 100%; margin: 0; }
   body { display: grid; place-items: center; background: #fff; color: #2A1F1D; font: 500 17px/1.4 system-ui, -apple-system, "Segoe UI", sans-serif; text-align: center; }
-  img { width: 56px; height: 56px; display: block; margin: 0 auto 18px; }
   p { margin: 0 24px; }
   a { display: inline-flex; align-items: center; justify-content: center; margin-top: 22px; height: 50px; padding: 0 28px; border-radius: 10px; background: #B23A2C; color: #fff; font-weight: 700; text-decoration: none; }
   [hidden] { display: none !important; }
 </style>
 </head>
 <body>
-<main>
-  <img src="../seal.svg" alt="">
+<main hidden>
   <p id="say">Signing you in…</p>
   <a id="back" href="#" hidden>Back to ShiHanzi</a>
 </main>
@@ -28,7 +26,8 @@
    the web app and the iPhone and Android apps (moka2 3.45.307). Google's answer (id_token or error, with state) is after
    the #, which never reaches a server. This page only passes it on, unread, to the app that asked. The state says which
    one, and only the places listed here can receive it, so no other site can collect a token through this page. The app
-   checks the state and the nonce itself before it signs in. The page also stays at the
+   checks the state and the nonce itself before it signs in. It is on screen for a split second between Google and the app,
+   so it stays blank white: no logo (ilkem saw the old one flash), and words only if it is still here after 1.5 s. The page also stays at the
    old Vercel address until no released app uses it (ShiHanzi 1.0.1 on the App Store does) */
 const TO = { w: 'https://ilkegits.github.io/moka2/', a: 'com.shihanzi.app://auth', j: 'com.shikanji.app://auth', g: 'com.shihangul.app://auth',
   k: 'https://ilkegits.github.io/shikanji/', h: 'https://ilkegits.github.io/shihangul/' };   // k ShiKanji (0.3.6), h ShiHangul (g its phone app): the sister apps share this page and ShiHanzi's accounts
@@ -37,6 +36,9 @@ const answer = location.hash.slice(1), who = (new URLSearchParams(answer).get('s
 const APP = { k: 'ShiKanji', j: 'ShiKanji', h: 'ShiHangul', g: 'ShiHangul' }[who] || 'ShiHanzi';
 document.title = 'Signing you in to ' + APP;
 history.replaceState(null, '', location.pathname);   // the token doesn't stay in this page's address or history
+const show = () => { document.querySelector('main').hidden = false; };
+if (!to || !answer) show();
+else setTimeout(show, 1500);
 if (!to || !answer) document.getElementById('say').textContent = `This sign-in link is not complete. Go back to ${APP} and try again.`;
 else {
   const go = to + '#' + answer, back = document.getElementById('back');
@@ -44,7 +46,7 @@ else {
   back.href = go;
   location.replace(go);
   // a phone app: some browsers only open the app after a tap
-  if (to === TO.a || to === TO.j) setTimeout(() => { back.hidden = false; document.getElementById('say').textContent = 'Signed in with Google.'; }, 1200);
+  if (to.startsWith('com.')) setTimeout(() => { back.hidden = false; document.getElementById('say').textContent = 'Signed in with Google.'; }, 1200);
 }
 </script>
 </body>
