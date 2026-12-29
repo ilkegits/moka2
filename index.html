@@ -5475,8 +5475,18 @@ function route() {
   LOG.add('page', S.deckId ? { deck: d?.name } : undefined);
   if (S.toTop) { S.toTop = false; const top = () => { window.scrollTo(0, 0); $('#app').scrollTop = 0; }; top(); requestAnimationFrame(top); }
 }
+/* Back closes the pop-up that is open and stays on the page (it used to leave the page: from a dictionary word to Decks
+   instead of the search results). Added before route's own listener, so a Back that only closes the pop-up goes no further */
+let backUndo = false, sheetAt = 0;
+addEventListener('popstate', e => {
+  if (backUndo) { backUndo = false; e.stopImmediatePropagation(); return; }
+  const d = history.state?.d, dlg = $('#dlg-root')?.classList.contains('open');
+  if (!(d < sheetAt) || !(dlg || $('#sheet-root').classList.contains('open'))) return;   // not a step back, or nothing open
+  e.stopImmediatePropagation(); backUndo = true; history.forward();
+  const pk = $('#sheet-root .picker.on'); if (dlg) closeDlg(); else if (pk) pk._close(); else closeSheet();
+});
 function nav(h) { const d = (history.state?.d || 0) + 1; history.pushState({ d }, '', h); route(); window.scrollTo(0, 0); $('#app').scrollTop = 0; }
-function goBack(fallback) { if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
+function goBack(fallback) { closeSheet(true); closeDlg(true); if ((history.state?.d || 0) > 0) history.back(); else { history.replaceState({ d: 0 }, '', fallback); route(); } }
 addEventListener('popstate', route);
 
 /* ---------- activity log ----------
@@ -14172,7 +14182,7 @@ function nameDialog(kind, it, forDeck, inGroup) {   // it = a deck or group to r
   if (kind === 'deck' && !it && !freeDeckGo()) return;   // 3.45.249: Free has one deck
   const grp = kind === 'group', list = grp ? db.groups || [] : db.decks;
   const accent = it?.accent || ACCENTS[list.length % ACCENTS.length];
-  const title = it ? grp ? 'Rename group' : 'Rename deck' : grp ? 'Create group' : 'Create deck', root = $('#dlg-root');
+  const title = it ? grp ? 'Rename group' : 'Rename deck' : grp ? 'Create group' : 'Create deck', root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="${title}" novalidate>
     <div class="dlg-top"><h3>${title}</h3></div>
     <label class="fl"><input id="dlgName" maxlength="40" autocomplete="off" enterkeyhint="done" placeholder=" " value="${esc(it?.name || '')}"><span>Name</span></label>
@@ -14208,7 +14218,7 @@ function sidePlace(root, at) {   // 3.45.59: the options card beside the ··· 
   else el.style.top = (r.bottom + 6) + 'px';
 }
 function deckSide(d, at) {
-  if (!d) return; const root = $('#dlg-root'), g = groupById(d.group);
+  if (!d) return; const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), g = groupById(d.group);
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Deck options">
     <div class="side-top"><b>${esc(d.name)}</b><small>${plural(d.cards.length, 'card')}${g ? ` · in ${esc(g.name)}` : ''}</small></div>
     ${d.cards.length ? `<button class="side-row" data-side="edit">${I.minus}<span>Edit deck</span></button>
@@ -14236,7 +14246,7 @@ function deckSide(d, at) {
 }
 /* v4.23: a group's options in the same side panel, from the ··· on its line in Your decks or on its own page */
 function groupSide(g, at) {
-  if (!g) return; const root = $('#dlg-root');
+  if (!g) return; const root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><aside class="side" role="dialog" aria-modal="true" aria-label="Group options">
     <div class="side-top"><b>${esc(g.name)}</b><small>${plural(groupDecks(g).length, 'deck')}</small></div>
     <button class="side-row" data-side="add">${I.folder}<span>Add decks</span></button>
@@ -16285,6 +16295,7 @@ const autoPinyin = hz => { try { return window.pinyinPro && hz ? pinyinPro.pinyi
 
 /* ---------- sheets ---------- */
 function openSheet(html, mount) {
+  sheetAt = history.state?.d || 0;
   tourDrop();   // 3.45.413: a sheet opened by code while the tour shows: the tour card covered it (and its email box)
   const root = $('#sheet-root'); S.onSheetClose = null;
   root.innerHTML = `<div class="scrim" data-act="close-sheet"></div><div class="sheet" role="dialog"><div class="handle"></div>${html}</div>`;
@@ -18393,7 +18404,7 @@ function deckInTry() {   // a deck from a link shows once the app is open on Dec
   return true;
 }
 function deckInDialog(dk) {   // Add this deck?: its name, card count and first words; Add deck makes it and opens it
-  const root = $('#dlg-root'), n = dk.cards.length, peek = dk.cards.slice(0, 4);
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), n = dk.cards.length, peek = dk.cards.slice(0, 4);
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><div class="dlg" role="dialog" aria-modal="true" aria-label="Add this deck?">
     <div class="dlg-top"><h3>Add this deck?</h3></div>
     <div class="dk-card"><b>${esc(dk.name)}</b><small>${plural(n, 'card')}</small>
@@ -18416,7 +18427,7 @@ function deckInDialog(dk) {   // Add this deck?: its name, card count and first 
   LOG.add('dialog-open', 'Add this deck?');
 }
 function deckPasteDialog() {   // + > Add a shared deck: paste the link someone sent
-  const root = $('#dlg-root');
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root'));
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Add a shared deck" novalidate>
     <div class="dlg-top"><h3>Add a shared deck</h3></div>
     <label class="fl"><input id="dkLink" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder=" "><span>Paste the link</span></label>
@@ -18658,7 +18669,7 @@ function mountHsk() {
 
 /* ---------- install + updates ---------- */
 // For every release: raise APP_VERSION here AND "version" in version.json (same number).
-const APP_VERSION = '3.45.452';
+const APP_VERSION = '3.45.453';
 let installEvt = null;
 addEventListener('beforeinstallprompt', e => { e.preventDefault(); installEvt = e; });
 addEventListener('appinstalled', () => { installEvt = null; toast('ShiHanzi is on your home screen'); });
@@ -21710,7 +21721,7 @@ document.addEventListener('touchmove', e => { if (e.touches.length > 1 && e.canc
 /* 3.45.200 (ilkem: the keyboard popped up the moment you touched your name): the name is plain text with a pen; tapping it
    opens a small "Your name" card with Cancel and Save. The keyboard comes up once the card is in place, not on the first touch */
 function profileNameDialog() {
-  const root = $('#dlg-root'), cur = db.prefs.name || '';
+  const root = (sheetAt = history.state?.d || 0, $('#dlg-root')), cur = db.prefs.name || '';
   root.innerHTML = `<div class="dlg-scrim"></div><div class="dlg-wrap"><form class="dlg" role="dialog" aria-modal="true" aria-label="Your name" novalidate>
     <div class="dlg-top"><h3>Your name</h3></div>
     <label class="fl"><input id="dlgName" maxlength="24" autocomplete="given-name" enterkeyhint="done" spellcheck="false" placeholder=" " value="${esc(cur)}"><span>Name</span></label>
